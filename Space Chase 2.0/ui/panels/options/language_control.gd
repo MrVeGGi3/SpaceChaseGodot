@@ -14,7 +14,7 @@ func _on_es_pressed() -> void:
 	change_language("es")
 
 func change_language(language : String):
-	TranslationServer.set_locale(language)
+	Settings.set_locale(language)
 
 func _on_ru_pressed() -> void:
 	change_language("ru")

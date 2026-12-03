@@ -1,17 +1,14 @@
 extends Control
+## Modo de tela (cheia/janela) e borda; grava em Settings.
 
 func _on_fullscreen_pressed() -> void:
-	print("Estou pressionando a tecla de Fullscreen")
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	Settings.set_fullscreen(true)
 
 func _on_windowed_pressed() -> void:
-	print("Estou pressionando a tecla de Windowed")
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	Settings.set_fullscreen(false)
 
 func _on_borderless_pressed() -> void:
-	print("Estou pressionando a tecla de sem borda")
-	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, true)
+	Settings.set_borderless(true)
 
 func _on_with_border_pressed() -> void:
-	print("Estou pressionando a tecla de com borda")
-	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)
+	Settings.set_borderless(false)

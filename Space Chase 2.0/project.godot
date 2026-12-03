@@ -25,6 +25,7 @@ ConstructionSystem="*res://autoload/construction_system.gd"
 GameManager="*res://autoload/game_manager.gd"
 SaveSystem="*res://autoload/save_system.gd"
 UIStack="*res://autoload/ui_stack.gd"
+Settings="*res://autoload/settings.gd"
 
 [display]
 

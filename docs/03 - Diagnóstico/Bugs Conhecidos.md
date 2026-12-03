@@ -46,6 +46,7 @@ Levantados por leitura do código (não por execução). Caminhos relativos a `S
 | ✅ [[#B28]] | 🔴 | Construção quebrada segue produzindo e o conserto nunca avança | `scripts/constructions/*.gd` (`simulate`) | 2 |
 | ✅ [[#B30]] | 🔴 | Colocação sempre vermelha: a área contava o próprio corpo da construção | `entities/constructions/construction.gd` (`is_blocked`) | 2 |
 | ✅ [[#B31]] | 🟠 | Botão Comer sem efeito (handler apagado no refactor do SurvivalSystem) | `levels/inside_space_shuttle.gd` | 2 |
+| ✅ [[#B32]] | 🟠 | Barra de volume ia a +40 dB (0–100 tratado como 0–1) | `ui/panels/options/audio_control.gd` | 4 |
 | ✅ [[#B29]] | 🟡 | ESC não faz nada em sub-painéis de estudo, sintetizador e janelas de confirmação | `pause_menu.gd` (`blocking_panels`) | 2 |
 
 ---
@@ -198,3 +199,7 @@ A correção de [[#B20]] passou a bloquear qualquer sobreposição, mas a `Area2
 ### B31
 **Botão Comer sem efeito** · 🟠 ✅ *Fase 2 (achado no roteiro A)*
 `_on_eat_button_pressed` foi apagado no commit do `SurvivalSystem` (`dd0fe9f`); a cena seguia conectando o botão a um método inexistente. `tests/test_scene_connections.gd` agora confere todas as conexões de sinal das cenas.
+
+### B32
+**Volume estourado nas Opções** · 🟠 · ✅ Fase 4
+As barras BGM/SFX vão de 0 a 100, mas o código convertia o valor direto com `linear_to_db` (que espera 0–1): mexer na barra levava o volume até +40 dB. Agora a barra é porcentagem e o `Settings` guarda 0–1.

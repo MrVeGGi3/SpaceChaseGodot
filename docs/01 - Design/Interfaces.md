@@ -42,4 +42,4 @@ tags: [design, ui]
 - Tooltip de estudos "melhorias já realizadas / próximo level" (fig. 2.10) — parcialmente feito.
 
 ## Áudio
-Barramentos `BGM` e `SFX` (`default_bus_layout.tres`); volume ajustado em Opções (não é persistido entre sessões).
+Barramentos `BGM` e `SFX` (`default_bus_layout.tres`); volume, idioma e modo de tela ajustados em Opções e gravados em `user://settings.cfg` (autoload `Settings`, Fase 4); reaplicados ao abrir o jogo. Sem idioma escolhido, segue o do sistema.

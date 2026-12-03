@@ -68,7 +68,7 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 ## Fase 4 — Polimento
 - [ ] Arte e animações do personagem (README: "o que falta").
 - [ ] Balanceamento com planilha/simulação ([[Tabela de Balanceamento]]).
-- [ ] Persistir opções (volume, idioma, tela) em `user://settings.cfg`.
+- [x] Persistir opções (volume, idioma, tela) em `user://settings.cfg`. *(autoload `Settings`; corrigiu [[Bugs Conhecidos#B32]])*
 - [ ] Exportação Web testada.
 
 ---
