@@ -1,0 +1,93 @@
+---
+tags: [balanceamento, referencia]
+---
+
+# Tabela de Balanceamento
+
+Unidade de tempo: **minutos de jogo** (= segundos reais a 1×). Coluna **Final** fica vazia até a decisão em [[Divergências GDD x Código]]; depois deve espelhar os `.tres` ([[ADR-001 Dados de balanceamento em Resources]]).
+
+## Construções
+| Construção | Campo | GDD | Código | Final |
+|---|---|---|---|---|
+| Robô de Conserto | custo (kg metal) | 100 | 100 | |
+| | construção | 7200 | 7200 | 7200 − Eletrônica (mín. 1800) |
+| | intervalo de manutenção | — | 8000 | |
+| | tempo de conserto | — | 100 | |
+| | máximo | 10 (vitória) | 5 | 10 |
+| Robô de Mineração | custo | 100 | 100 | |
+| | construção | 7200 | 7200 | |
+| | manutenção / conserto | — | 20000 / 500 | |
+| | produção (kg/min) | — | 0,15–1,66 aleatório | |
+| | mín. coleta / máx. | — | 5 / 20 | |
+| | máximo | — | 5 | |
+| Painel Solar | custo | 22 | 22 | |
+| | construção | 360 | 360 | |
+| | manutenção / conserto | — | 10000 / 100 | |
+| | produção (A/h por min) | — | 0,15 (06h–18h) | |
+| | máximo | — | 5 | |
+| Condensador de Água | custo | 20 | 20 | |
+| | construção | 7200 | 3200 | |
+| | manutenção / conserto | — | 14000 / 100 | |
+| | produção (L/min) | — | 0,007 | |
+| | consumo energia | 0,1 A/h | 0 | |
+| | mín. / máx. | — | 5 / 20 | |
+| | máximo | 1 | 1 (não aplicado) | |
+| Hidropônica | custo | 20 | 10 | |
+| | construção | 60 | 60 | |
+| | manutenção / conserto | — | 20000 / 20 | |
+| | produção (kg/min) | — | 0,003 | |
+| | mín. / máx. | — | 2 / 14 | |
+| | máximo | — | 5 | |
+| Sintetizador | custo | 150 | 0 | 150 |
+| | construção | 10080 | 0 | 10080 |
+| | manutenção / conserto | — | 0 / 0 | 20000 / 500 |
+
+> [!question] Ritmo de produção
+> Hidropônica: 0,003 kg/min → **2 kg leva ~11h** de jogo; comer gasta 0,5 kg a cada ~4h. Minerador: até 1,66 kg/min → 20 kg em 12 min. A diferença de ordem de grandeza entre os dois parece não intencional.
+
+## Status do jogador
+| Status | Perda/min | Recuperação por ação | Limite em 0 (min) |
+|---|---|---|---|
+| Fome | 0,2 | +50 (−0,5 kg orgânicos) | 8040 |
+| Sede | 0,4 | +50 (−1 L água) | 4320 |
+| Fadiga | 0,06 | → 100 (dorme `(100−v)×16` min) | 480 |
+| Loucura | 0,01 | +20 (música) | 10080 (inativo) |
+| O₂ (fora) | 0,27 | — | 10 |
+| O₂ (dentro) | +5,0/min; nave gasta 0,1 L/min (+5 L/min enquanto recarrega) | | |
+
+## Recursos iniciais
+| Água | O₂ | H₂ | Energia | Metal | Orgânicos |
+|---|---|---|---|---|---|
+| 2800 L | 5000 L | 300 L | 20 A/h | 500 kg | 200 kg |
+
+## Sintetizador
+| Receita | Entrada | Saída |
+|---|---|---|
+| Combustão | 1 L H₂ | 64,6 A/h (código 64,75) |
+| Eletrólise | 1 L H₂O + 41,6 A/h | 1 L H₂ + 0,5 L O₂ |
+| Síntese de água | 1 L H₂ + 0,5 L O₂ | 1 L H₂O |
+
+## Estudos
+| Nível | XP | Metalurgia (kg) | Botânica (kg) | Eletrônica (−min) |
+|---|---|---|---|---|
+| 1 | 1440 | 2–4 | 1–2 | 400 |
+| 2 | 2000 | 5–7 | 3–5 | 800 |
+| 3 | 2100 | 8–10 | 7–9 | 1000 |
+| 4 | 2300 | 11–13 | 11–13 | 1200 |
+| 5 | 2500 | 14–18 | 15 | 1440 |
+
+> [!note] Fase 1
+> Tabela de estudos alinhada ao GDD. O bônus é sorteado **uma vez** ao subir de nível e salvo. Eletrônica vale só para robôs.
+
+Foco: após 50 min com o painel aberto, XP ×2.
+
+## Robôs
+`boost = 1 + 5 × robôs_prontos` → 1 robô 6×, 5 robôs 26×. GDD: 5×–10×.
+
+## Vitória
+| Requisito | GDD | Código |
+|---|---|---|
+| Bico | 100 kg ferro | 100 kg metal depositados ✅ |
+| Combustível | 5000 L H₂ | 5000 L H₂ depositados ✅ |
+| Reator | 3500 kg metal | 3500 kg metal depositados ✅ |
+| Robôs de conserto | 10 | 10 prontos ✅ |

@@ -1,0 +1,174 @@
+---
+tags: [diagnostico, bugs]
+levantado_em: 2026-12-02
+commit: d5c822e
+---
+
+# Bugs Conhecidos
+
+Levantados por leitura do código (não por execução). Caminhos relativos a `Space Chase 2.0/`. Linhas referem-se ao commit `d5c822e`.
+
+> [!success] Fase 1 concluída (2026-12-02)
+> ✅ = corrigido. Em aberto: B22 (consumo de energia, depende de balanceamento), B24 (limite de aceleração), B26 (clique em coordenadas de tela) — planejados para as Fases 2/3.
+> Também corrigido: `SpaceShuttle.gd` gerava erro quando um corpo que não é `CharacterBody2D` entrava na área da nave.
+
+**Severidade:** 🔴 crítico (crash ou impede o jogo) · 🟠 alto (regra central errada) · 🟡 médio · ⚪ baixo
+
+| ID | Sev. | Resumo | Onde | Fase |
+|---|---|---|---|---|
+| ✅ [[#B01]] | 🔴 | Ninguém morre: `GameOver()` vazio | `scripts/level/main_level.gd:187` | 1 |
+| ✅ [[#B02]] | 🔴 | Vitória impossível: combustível não tem fonte | `scripts/check_box_win_condition.gd:21` | 1 |
+| ✅ [[#B03]] | 🔴 | Coletar metal crasha (`GameManager.iron`) | `scripts/constructions/MinerRobot.gd:43` | 1 |
+| ✅ [[#B04]] | 🔴 | Estudos: crash ao abrir no nível 4 | `scripts/studies/studies.gd:145` | 1 |
+| ✅ [[#B05]] | 🔴 | Save duplica construções / corrompe dados | `Data/save.gd` | 1 |
+| ✅ [[#B06]] | 🔴 | Save em `res://` não funciona em build | `Data/save.gd:24` | 1 |
+| ✅ [[#B07]] | 🟠 | Dormir avança só 1 hora | `scripts/level/main_level.gd:70` | 1 |
+| ✅ [[#B08]] | 🟠 | Status passam de 100 e ficam negativos | `scripts/characther/player.gd:50,101` | 1 |
+| ✅ [[#B09]] | 🟠 | Flags de limite nunca resetam; sede liga loucura | `scripts/characther/player.gd:56` | 1 |
+| ✅ [[#B10]] | 🟠 | Recursos ficam negativos; construção sem metal suficiente | `scripts/Global/GameManager.gd:109` | 1 |
+| ✅ [[#B11]] | 🟠 | Limites de construção não são aplicados | `scripts/constructions/SpawnButton.gd` | 1 |
+| ✅ [[#B12]] | 🟠 | Contagem de robôs prontos errada | `scripts/Global/GameManager.gd:89` | 1 |
+| ✅ [[#B13]] | 🟠 | Estudos nunca aumentam o XP exigido | `scripts/studies/studies.gd:40` | 1 |
+| ✅ [[#B14]] | 🟠 | Bônus de Eletrônica gera tempo negativo | `scripts/constructions/Constructions.gd:123` | 1 |
+| ✅ [[#B15]] | 🟠 | ESC fecha janela **e** abre a pausa | `scripts/ui/pause_menu.gd:27` | 2 |
+| ✅ [[#B16]] | 🟡 | Botão Pause do HUD é desfeito pelo menu de pausa | `scripts/ui/pause_menu.gd:31` | 2 |
+| ✅ [[#B17]] | 🟠 | Sintetizador: sem checagem, fórmula O₂ errada, reset não zera | `scripts/constructions/Sintetizor.gd` | 1 |
+| ✅ [[#B18]] | 🟠 | Sintetizador grátis e instantâneo | `scripts/constructions/SintetyzorCons.gd:8` | 1 |
+| ✅ [[#B19]] | 🟡 | Bônus de estudo descartado no teto de coleta | `Hidroponics.gd:40`, `MinerRobot.gd:58` | 1 |
+| ✅ [[#B20]] | 🟡 | Placement aceita sobreposição | `scripts/Global/InstantiateConstructionsManager.gd:67` | 1 |
+| ✅ [[#B21]] | 🟡 | ESC não cancela placement em posição inválida | `InstantiateConstructionsManager.gd:44` | 2 |
+| [[#B22]] | 🟡 | Energia nunca é consumida pelo tempo/sono | `scripts/level/main_level.gd:43` | 1 |
+| ✅ [[#B23]] | ⚪ | ESC na tela de slots dispara no press e no release | `Data/save_screen.gd:42` | 2 |
+| [[#B24]] | ⚪ | Aceleração de tempo sem limite | `scripts/ui/StatusControl.gd:96` | 2 |
+| ✅ [[#B25]] | ⚪ | Meses de 29 dias | `scripts/level/main_level.gd:77` | 2 |
+| [[#B26]] | ⚪ | Clique-para-andar usa coordenada de tela | `scripts/characther/player.gd:34` | 3 |
+
+---
+
+### B01
+**Ninguém morre — `GameOver()` vazio** · 🔴
+`main_level.gd:187` — `func GameOver(): pass`. As contagens de morte rodam, mas nada acontece. Além disso, `_crazyness_countdown_to_game_over` não existe (só fome, sede, sono e O₂ são verificados em `_process`, linhas 86–90).
+**Correção:** emitir sinal `game_over(reason)`; tela de Game Over com causa da morte; implementar contagem de loucura.
+
+### B02
+**Vitória impossível** · 🔴
+`check_box_win_condition.gd:21` exige `GameManager.fuel >= 2000`, mas nada produz `fuel`. `cockpit.gd:39` — `GameEnd()` só faz `print`. Ver [[Condições de Vitória e Derrota]].
+**Correção:** usar H₂ (GDD: 5000 L), adicionar consertos de bico e reator, tela de final.
+
+### B03
+**Coletar metal crasha** · 🔴
+`MinerRobot.gd:43` — `GameManager.iron += iron_earnt`. `iron` não existe no `GameManager` → erro em runtime.
+**Correção:** `GameManager.metal += ...`.
+
+### B04
+**Estudos: crash no nível 4** · 🔴
+`studies.gd:145` — `get_upgrade_level("Metal", actual_level + 1)`; os arrays têm índices 0–4. No nível 4, acessa `[5]`.
+**Correção:** limitar `actual_level` ao máximo; adicionar nível 5 do GDD; dados em Resource ([[ADR-001 Dados de balanceamento em Resources]]).
+
+### B05
+**Save corrompe/duplica dados** · 🔴
+Ver lista S1–S11 em [[Sistema de Save#Bugs do save (resumo)]]. O mais grave: arrays de construção acumulam entre saves da mesma sessão → construções duplicadas ao carregar.
+
+### B06
+**Save em `res://`** · 🔴
+`save.gd:24-26`. Em build exportado `res://` é somente leitura; `FileAccess.open` retorna `null` → crash em `store_line`.
+**Correção:** `user://saves/slot_N.json` ([[ADR-002 Save versionado em user]]).
+
+### B07
+**Dormir avança só 1 hora** · 🟠
+`inside_space_shuttle.gd:68` soma `(100 − sleepy) × 16` minutos de uma vez. `main_level.gd:71-73`: `if minutes >= 60: hour += 1; minutes = 0` → converte só 1 hora e descarta o resto. O mesmo vale para dias (`hour == 24`).
+**Correção:** `TimeManager.advance(minutes)` com divisão inteira (`hours = floor(min/60)`), e avançar também as simulações (construções, produção) pelo mesmo tempo.
+
+### B08
+**Status fora de 0–100** · 🟠
+`player.gd:50-52` e `101-104` fazem `for value in [...]: value = 0` — isso altera a variável do laço, não o atributo. Comer 3× = fome 150.
+**Correção:** `clampf` em setters (`var hungry: float: set(v): hungry = clampf(v, 0, 100)`).
+
+### B09
+**Flags de limite** · 🟠
+`player.gd:56-66`: flags só viram `true`; os setters `_set_*_limit` nunca são chamados → após zerar uma vez, a contagem continua mesmo depois de comer. Linha 59-60: `if thirsty <= 0: is_crazyness_limit = true` (deveria ser `crazyness`). Linha 68: `limits` é uma cópia feita no `_ready`, então `critical_limit` nunca muda.
+**Correção:** derivar o limite do valor (`is_depleted = value <= 0`), sem flags guardadas.
+
+### B10
+**Recursos negativos** · 🟠
+`GameManager.gd:109-112` — mesmo problema de cópia de B08. `Constructions.gd:53` desconta metal sem verificar saldo; `SpawnButton` não checa custo.
+**Correção:** `ResourceStore.try_spend(cost) -> bool`; desabilitar botão sem saldo.
+
+### B11
+**Limites de construção ignorados** · 🟠
+- `InstantiateConstructionsManager._add_game_manager_number()` nunca é chamado → `hidroponics`, `miner_robots`, `solar_panel` ficam 0; `has_sint`/`has_water_cond` nunca viram `true` (exceto via load).
+- `SpawnButton.gd:30-32`: o condensador é construído **mesmo** quando `has_water_cond` é `true`.
+- Robôs: o limite compara com robôs **prontos**; dá para posicionar infinitos em obra.
+**Correção:** contar instâncias existentes por tipo (`get_nodes_in_group` ou registro central) no momento do clique.
+
+### B12
+**Contagem de robôs prontos** · 🟠
+`GameManager.gd:89-99`: para cada robô **não** pronto, subtrai 1 do total. 2 prontos + 1 em obra = 1. Também roda **todo frame**.
+**Correção:** `robots.filter(func(r): return r.is_constructed).size()`, recalculado só quando um robô muda de estado (sinal).
+
+### B13
+**XP exigido não muda** · 🟠
+`studies.gd:40-49` — `match actual_level:` com casos `"1"`, `"2"`… (String) contra `int`. Nenhum caso casa; `level_experience_upgrade` fica 1440.
+**Correção:** tabela de XP por nível em Resource; índice inteiro.
+
+### B14
+**Eletrônica → tempo negativo** · 🟠
+`Constructions.gd:123-124` subtrai `bonus_electronic_increase` (400–1200 s) de **todas** as construções, no `_ready`. Hidropônica (60 s) e Painel (360 s) ficam negativos → prontos instantaneamente. O Robô de Conserto (único que o GDD manda reduzir) **não** chama a função.
+**Correção:** aplicar só a robôs, `maxf(min_time, base − bônus)`, e calcular dinamicamente (não no `_ready`).
+
+### B15
+**ESC disputado** · 🟠
+`pause_menu.gd:27-30` alterna `is_paused` em qualquer ESC. Ao mesmo tempo, `constructionsUI.gd:16-20`, `StudiesInterface.gd:12-17`, `radar_conditions_list.gd:13-18`, `GameSaveLoadScreen.gd:28-35` e o placement também tratam ESC. Fechar uma janela liga/desliga a pausa.
+**Correção:** pilha de UI (`UIStack`): ESC fecha o topo; só abre pausa se a pilha estiver vazia. Consumir o evento com `get_viewport().set_input_as_handled()`.
+
+### B16
+**Pause do HUD desfeito** · 🟡
+`pause_menu.gd:31-39` roda com `process_mode = ALWAYS` e, quando `is_paused == false`, força `get_tree().paused = false` todo frame. O botão ⏸ do HUD (`StatusControl.gd:89`) pausa a árvore, e no frame seguinte ela é despausada. Só o `time_scale = 0` segura o jogo.
+**Correção:** um único dono do estado de pausa (`TimeManager`).
+
+### B17
+**Sintetizador** · 🟠
+`Sintetizor.gd`:
+- `85-90` converte sem verificar estoque.
+- `67` água via O₂ = `oxygen / 2` (deveria ser `oxygen × 2`).
+- `92-96` `reset_values()` itera sobre cópias — nada é zerado.
+- `76-77` "Voltar" faz `hide()`, mas a flag `can_activate_sint_ui` continua `true` e `_process` reabre.
+- `82-83` "Não" na confirmação de apagar fecha a UI inteira.
+
+### B18
+**Sintetizador grátis** · 🟠
+`SintetyzorCons.gd:8-12` não chama `set_initial_status` → `metal_price = 0`, `time_to_construct = 0`, `manutence_time = 0` (quebra assim que fica pronto, a cada frame).
+**Correção:** GDD: 150 kg, 10080 s.
+
+### B19
+**Teto descarta bônus** · 🟡
+`Hidroponics.gd:40-41` / `MinerRobot.gd:58-59`: compara com `max + bônus`, mas atribui `max` → o excedente do bônus é perdido. Hidropônica: o bônus de Botânica aumenta só o teto, não a taxa (o GDD fala em "aumento de geração").
+
+### B20
+**Placement aceita sobreposição** · 🟡
+`InstantiateConstructionsManager.gd:67` — `if bodies.size() == 0 or areas.size() == 0` → basta um dos dois vazio. Deveria ser `and`.
+
+### B21
+**ESC não cancela placement** · 🟡
+`InstantiateConstructionsManager.gd:44` exige `can_put_here` para cancelar. Sobre posição inválida, não dá para cancelar.
+
+### B22
+**Energia não é consumida** · 🟡
+`loss_energy_per_min` (`main_level.gd:43`) nunca é atribuído → 0. Dormir não gasta energia; o condensador não consome os 0,1 A/h do GDD. Energia só é gasta no sintetizador.
+
+### B23
+**ESC no menu de slots** · ⚪
+`save_screen.gd:42` — `event.is_pressed` sem parênteses (referência ao método, sempre verdadeira). Dispara também na soltura da tecla.
+
+### B24
+**Aceleração sem limite** · ⚪
+`StatusControl.gd:96` — `Engine.time_scale += 0.5` indefinidamente. Física e animações degeneram em escalas altas.
+**Correção:** níveis fixos (1×, 2×, 4×, 8×).
+
+### B25
+**Meses de 29 dias** · ⚪
+`main_level.gd:77` — `if day == 30` com dia começando em 1.
+
+### B26
+**Clique usa coordenada de tela** · ⚪
+`player.gd:34` usa `event.position` (viewport) como destino em coordenadas do mundo. Funciona só sem `Camera2D`/zoom. Usar `get_global_mouse_position()`.

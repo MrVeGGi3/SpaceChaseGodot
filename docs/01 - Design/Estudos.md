@@ -1,0 +1,37 @@
+---
+tags: [design, gdd, estudos]
+codigo: res://scripts/studies/
+---
+
+# Estudos
+
+O jogador pode estudar para melhorar produção e construção. Três áreas.
+
+## Tabela (GDD fig. 2.9)
+
+| Conhecimento | Efeito | LVL1 | LVL2 | LVL3 | LVL4 | LVL5 |
+|---|---|---|---|---|---|---|
+| Metalurgia | + metal dos robôs | 2–4 kg | 5–7 kg | 8–10 kg | 11–13 kg | 14–18 kg |
+| Botânica | + orgânicos | 1–2 kg | 3–5 kg | 7–9 kg | 11–13 kg | 15 kg |
+| Eletrônica | − tempo de construção de robôs | 400 s | 800 s | 1000 s | 1200 s | 1440 s |
+| **XP p/ nível** (s reais) | | 1440 | 2000 | 2100 | 2300 | 2500 |
+
+## Como funciona no código
+- Cada área é uma tela (`BotanicsStudiesUI`, `MechanicsStudiesUI`, `ElectronicStudiesUI`) que herda de `StudiesUI`.
+- **XP sobe enquanto a tela está aberta** (1 XP por segundo).
+- **Foco**: após 50 s com a tela aberta, multiplicador de XP vira **2×**. Fechar zera o foco.
+- O bônus do nível atual é escrito em `GameManager.bonus_*` todo frame.
+
+> [!bug] Progressão quebrada
+> - `_upgrade_level()` compara `int` com `"1"`, `"2"`… (strings) → o XP necessário fica em 1440 para sempre.
+> - Arrays têm só 5 posições (nível 0–4); exibir "próximo nível" no nível 4 acessa índice 5 → **crash**. Nível 5 do GDD não existe.
+> - Valores aleatórios (`randi_range`) são sorteados quando o nó é criado e **não são salvos** → mudam a cada load.
+> - Eletrônica é aplicada a **todas** as construções (GDD: só robôs) e não ao Robô de Conserto. Subtrai 400 s de construções de 60 s → tempo negativo → construção instantânea.
+> - Load de estudos (`load_studies_stats`) nunca é chamado; e carrega Eletrônica duas vezes, Mecânica nunca.
+> - Mecânica é chamada de "Mechnics" internamente e "Metalurgia" no GDD.
+
+## Decisões em aberto
+- [ ] Estudar deveria consumir tempo do personagem (impedindo outras ações) ou só exigir a tela aberta?
+- [ ] Valores fixos por nível ou faixa aleatória? Se aleatória, sortear **na subida de nível** e salvar.
+
+Relacionado: [[Construções]], [[Tabela de Balanceamento]].

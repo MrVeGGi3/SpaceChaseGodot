@@ -1,0 +1,43 @@
+---
+tags: [design, ui]
+---
+
+# Interfaces
+
+## Telas
+| Tela | Cena | Script | Notas |
+|---|---|---|---|
+| Intro (logo) | `scenes/introduction/Introduction.tscn` | `screen/introduction.gd` | Detecta idioma do SO; vai ao menu via Timer |
+| Menu principal | `scenes/menu/menu.tscn` | `menu/menu.gd`, `buttons_manager.gd` | Novo Jogo, Continuar, Opções, Sair |
+| Seleção de slot | `scenes/SaveLoad/SaveLoadScreen.tscn` | `Data/save_screen.gd` | 3 slots com preview |
+| Loading | `scenes/menu/LoadingScreen.tscn` | `loading/loading_screen.gd` | Curiosidades sobre o espaço; tempo fixo (não carrega nada de fato) |
+| Jogo | `scenes/level/MainLevel.tscn` | `level/main_level.gd` | Tudo no mesmo nível, mostrado/escondido |
+| HUD | dentro de MainLevel (`StatusControl`) | `ui/StatusControl.gd` | Status, recursos, hora, controles de tempo, botões Construções/Estudos |
+| Dentro da nave | `scenes/level/InsideSpaceShuttle.tscn` | `level/inside_space_shuttle.gd` | Comer, Beber, Dormir, Música, Cabine, Sair |
+| Cabine | `scenes/level/Cockpit.tscn` | `Storage/cockpit.gd` | Radar e botão Decolar |
+| Radar | `scenes/level/RadarConditionsList.tscn` | `level/radar_conditions_list.gd` | Checklist de vitória |
+| Construções | `scenes/HUD/Constructions.tscn` | `ui/constructionsUI.gd`, `constructions/SpawnButton.gd` | |
+| Sintetizador | `scenes/HUD/SintetyzeInterfacer.tscn` | `constructions/Sintetizor.gd` | Ver [[Sintetizador]] |
+| Estudos | `scenes/HUD/Studies.tscn` + 3 sub-telas | `StudiesInterface.gd`, `studies/*` | Ver [[Estudos]] |
+| Pausa | `scenes/HUD/PauseMenu.tscn` | `ui/pause_menu.gd` | Salvar, Carregar, Menu, Voltar |
+| Opções | `scenes/HUD/OptionsMenu.tscn` | `ui/options_menu.gd`, `resolution_control.gd`, `SoundControl/audio_control.gd`, `languages_control.gd` | Tela cheia/janela, borda, volume BGM/SFX, idioma |
+
+## Controles
+| Ação | Input |
+|---|---|
+| Andar | Clique **direito** (vai até o ponto) |
+| Interagir / posicionar construção | Clique **esquerdo** |
+| Pausa / fechar janela | **ESC** |
+| (declarados e sem uso) | `start` (Enter), `ação` (X) |
+
+> [!bug] ESC disputado
+> O menu de pausa alterna `is_paused` em **todo** ESC, enquanto Construções, Estudos, Radar e Save também fecham com ESC ao mesmo tempo. Resultado: fechar uma janela abre a pausa. Ver [[Bugs Conhecidos#B15]].
+
+## Conceitos do GDD ainda não feitos
+- Barras de status com cores (verde/amarelo/vermelho/preto).
+- Card de construção com status colorido e % (fig. 2.7).
+- Tooltip de estudos "melhorias já realizadas / próximo level" (fig. 2.10) — parcialmente feito.
+- Tela de feedback de decolagem (fig. 2.12).
+
+## Áudio
+Barramentos `BGM` e `SFX` (`default_bus_layout.tres`); volume ajustado em Opções (não é persistido entre sessões).

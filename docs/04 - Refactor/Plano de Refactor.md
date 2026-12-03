@@ -1,0 +1,81 @@
+---
+tags: [refactor, plano]
+status: proposta
+---
+
+# Plano de Refactor
+
+> [!abstract] Estratégia
+> Refactor **incremental**, sempre com o jogo rodando ao fim de cada fase. Primeiro corrigir o que impede jogar, depois reorganizar a estrutura, depois adicionar o que falta do GDD. Cada fase fecha com um commit/PR e um teste manual (roteiro abaixo).
+
+## Fase 0 — Preparação (½ dia)
+- [x] Remover `space-chase-2.0-(4.4)/` do repositório (fica no histórico).
+- [x] Remover `.rar` e `.png~`; `*~` e `*.rar` no `.gitignore`. (`Data/slot_*.json` mantidos por decisão; o jogo agora salva em `user://saves/`.)
+- [ ] Avaliar Git LFS para `mp4/fbx/glb/obj`.
+- [ ] Decidir [[ADR-003 Identificadores em inglês]] (afeta todas as fases seguintes).
+- [ ] Preencher a coluna *Decisão* em [[Divergências GDD x Código]].
+- [ ] Instalar **GUT** ou **gdUnit4** para testes de lógica pura.
+
+## Fase 1 — Deixar o jogo jogável (bugs críticos)
+Objetivo: dá para morrer, dá para vencer, save não corrompe. Sem mudanças grandes de arquitetura.
+- [x] [[Bugs Conhecidos#B03]] metal do minerador
+- [x] [[Bugs Conhecidos#B08]] clamp de status (setters)
+- [x] [[Bugs Conhecidos#B09]] flags de limite → derivadas do valor
+- [x] [[Bugs Conhecidos#B01]] Game Over com causa + contagem de loucura
+- [x] [[Bugs Conhecidos#B02]] vitória: H₂, bico, reator, robôs; tela de final
+- [x] [[Bugs Conhecidos#B07]] avanço de tempo correto ao dormir
+- [x] [[Bugs Conhecidos#B10]] / [[Bugs Conhecidos#B11]] / [[Bugs Conhecidos#B12]] custo e limites de construção
+- [x] [[Bugs Conhecidos#B13]] / [[Bugs Conhecidos#B04]] / [[Bugs Conhecidos#B14]] estudos
+- [x] [[Bugs Conhecidos#B17]] / [[Bugs Conhecidos#B18]] sintetizador
+- [x] [[Bugs Conhecidos#B05]] / [[Bugs Conhecidos#B06]] save (mínimo: limpar arrays, corrigir tipos, `user://`)
+
+**Pronto quando:** roteiro de teste A passa.
+
+> [!success] Concluída em 2026-12-02
+> Teste automatizado de fumaça (headless) cobriu clamp, relógio, depósitos, contagens, estudos, save/load e Game Over/Vitória. Falta rodar os roteiros A e B manualmente no editor.
+
+## Fase 2 — Fundações (arquitetura)
+Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
+1. [ ] **Dados em Resources** — `ConstructionData`, `StudyData`, `SynthesisRecipe`, `BalanceConfig` ([[ADR-001 Dados de balanceamento em Resources]]).
+2. [ ] **TimeManager** (autoload) — relógio, velocidade (1×/2×/4×/8×), pausa, `advance(minutes)`, sinais `minute_passed`, `hour_changed`, `day_changed`. Remove `Engine.time_scale`.
+3. [ ] **ResourceStore** (autoload) — `get`, `add`, `try_spend(cost: Dictionary)`, sinal `changed(id, value)`.
+4. [ ] **Vitals** — status do jogador com clamp e sinais; `SurvivalSystem` aplica perdas e contagens de morte.
+5. [ ] **Construction** genérica com `enum State` e `ConstructionData`; produção via componente `Producer`.
+6. [ ] **SaveSystem** com `to_dict/from_dict` e versão ([[ADR-002 Save versionado em user]]).
+7. [ ] **UIStack** — ESC e pausa centralizados ([[Bugs Conhecidos#B15]], [[Bugs Conhecidos#B16]]).
+8. [ ] Localização por chave no nó; apagar `scripts/localization/*` ([[Localização]]).
+9. [ ] Renomeações ([[Convenções de Código]]) e nova estrutura de pastas.
+
+**Ordem importa:** 1 → 2 → 3 → 4 → 5 → 6. O save deve ser reescrito **depois** que as entidades tiverem `to_dict`.
+**Pronto quando:** roteiro A passa de novo + testes unitários de TimeManager, ResourceStore, Vitals e receitas do sintetizador.
+
+## Fase 3 — Completar o GDD
+- [ ] [[Dificuldade]] — 4 perfis, seleção no novo jogo.
+- [ ] Imprevistos (`EventDirector`).
+- [ ] Robôs de conserto trabalhando sozinhos.
+- [ ] Consumo de energia (condensador, noite, dormir).
+- [ ] HUD com cores por faixa de status; cards de construção com status/% (fig. 2.7).
+- [ ] Feedback de decolagem (fig. 2.12) e finais.
+
+## Fase 4 — Polimento
+- [ ] Arte e animações do personagem (README: "o que falta").
+- [ ] Balanceamento com planilha/simulação ([[Tabela de Balanceamento]]).
+- [ ] Persistir opções (volume, idioma, tela) em `user://settings.cfg`.
+- [ ] Exportação Web testada.
+
+---
+
+## Roteiros de teste manual
+
+### Roteiro A — sobrevivência básica
+1. Novo jogo no slot 1.
+2. Construir 1 hidropônica, 1 painel, 1 minerador; verificar metal descontado e bloqueio sem saldo.
+3. Esperar produção; coletar orgânicos e metal (sem crash).
+4. Entrar na nave; comer/beber até 100 (não passa de 100); dormir (relógio avança horas corretas).
+5. Salvar; salvar de novo; carregar → mesmo número de construções, mesmos valores.
+6. Ficar fora até zerar O₂ → Game Over com causa "oxigênio".
+
+### Roteiro B — vitória (com cheat de recursos)
+1. Dar recursos via console/debug.
+2. Cumprir as 4 condições; checkboxes do radar marcam.
+3. Decolar → tela de final.
