@@ -1,0 +1,125 @@
+extends TestCase
+## Regressão da Fase 1: comportamentos que não podem quebrar durante o refactor.
+
+const TEST_SLOT := 2
+
+var level : Node
+var gm : Node
+
+func before_each() -> void:
+	gm = tree.root.get_node("GameManager")
+	gm.slot_index = TEST_SLOT
+	level = await load_level(true)
+
+func after_each() -> void:
+	await free_level(level)
+	DirAccess.remove_absolute("user://saves/slot_%d.json" % (TEST_SLOT + 1))
+
+func _add_construction(scene : PackedScene, constructed := false) -> Node:
+	var c = scene.instantiate()
+	level.add_child(c)
+	c.is_instancied = true
+	c.is_constructed = constructed
+	return c
+
+func test_status_are_clamped() -> void:
+	var player = level.player
+	player.hungry += 500
+	assert_eq(player.hungry, 100.0, "fome")
+	player.thirsty -= 500
+	assert_eq(player.thirsty, 0.0, "sede")
+	assert_true(player._get_thirsty_limit(), "sede zerada marca limite")
+	assert_false(player._get_crazyness_limit(), "sede zerada não liga loucura")
+	player.thirsty = 50
+	assert_false(player._get_thirsty_limit(), "limite volta a falso")
+
+func test_resources_never_negative() -> void:
+	gm.water = -10
+	assert_eq(gm.water, 0.0)
+
+func test_sleep_advances_clock() -> void:
+	gm.day = 30; gm.hour = 23; gm.minutes = 0.0
+	gm.minutes += 800.0
+	gm.normalize_time()
+	assert_eq([gm.day, gm.month, gm.hour, int(gm.minutes)], [1, 2, 12, 20], "30/01 23:00 + 800 min")
+
+func test_victory_deposits() -> void:
+	gm.metal = 5000; gm.hidrogen = 6000
+	gm.deposit(&"nozzle"); gm.deposit(&"reactor"); gm.deposit(&"fuel")
+	assert_eq([gm.nozzle_metal, gm.reactor_metal, gm.fuel_h2], [100.0, 3500.0, 5000.0], "metas")
+	assert_eq([gm.metal, gm.hidrogen], [1400.0, 1000.0], "estoque descontado")
+	gm.deposit(&"nozzle")
+	assert_eq(gm.metal, 1400.0, "não passa da meta")
+	assert_false(gm.get_win_game_status(), "sem robôs não vence")
+
+func test_victory_screen() -> void:
+	var icm = tree.root.get_node("InstantiateConstructionsManager")
+	for i in 10:
+		_add_construction(icm.CONSTRUCT_ROBOT, true)
+	gm.metal = 4000; gm.hidrogen = 5000
+	for k in [&"nozzle", &"reactor", &"fuel"]:
+		gm.deposit(k)
+	await wait_frames(2)
+	assert_true(gm.get_win_game_status(), "condições cumpridas")
+	level.cockpit._on_to_take_over_pressed()
+	assert_true(level.end_screen.visible, "tela de vitória")
+	assert_eq(level.end_screen.title_label.text, tr("VICTORY_TITLE"))
+
+func test_construction_counts_and_collect() -> void:
+	var icm = tree.root.get_node("InstantiateConstructionsManager")
+	_add_construction(icm.CONSTRUCT_ROBOT, true)
+	_add_construction(icm.CONSTRUCT_ROBOT, true)
+	_add_construction(icm.CONSTRUCT_ROBOT, false)
+	var miner = _add_construction(icm.MINER_ROBOT)
+	await wait_frames(2)
+	assert_eq([gm.placed_fix_robots, gm.fix_robots], [3, 2], "robôs posicionados/prontos")
+	assert_eq(gm.miner_robots, 1)
+	miner.iron_earnt = 7.0
+	var before : float = gm.metal
+	miner._on_catch_iron_button_pressed()
+	assert_almost(gm.metal, before + 7.0, "coleta de metal")
+
+func test_electronics_bonus_only_robots() -> void:
+	var icm = tree.root.get_node("InstantiateConstructionsManager")
+	var miner = _add_construction(icm.MINER_ROBOT)
+	var hydro = _add_construction(icm.HIDROPONICS)
+	gm.bonus_electronic_increase = 1440.0
+	assert_eq(miner.get_build_time(), 7200.0 - 1440.0, "robô")
+	assert_eq(hydro.get_build_time(), 60.0, "hidropônica")
+	gm.bonus_electronic_increase = 0.0
+
+func test_studies_max_level() -> void:
+	var botany = level.botanics_interface
+	for i in 7:
+		botany._upgrade_level()
+	assert_eq(botany.actual_level, 5)
+	assert_eq(botany.current_bonus, 15.0)
+	botany.show_upgrades_bars() # não pode travar no nível máximo
+
+func test_save_load_roundtrip() -> void:
+	var icm = tree.root.get_node("InstantiateConstructionsManager")
+	for i in 3:
+		_add_construction(icm.CONSTRUCT_ROBOT)
+	gm.metal = 4000
+	gm.deposit(&"reactor")
+	await wait_frames(1)
+	var sm = level.save_load_screen.save_manager_3
+	sm._save(TEST_SLOT)
+	sm._save(TEST_SLOT)
+	var data = sm.read_slot(TEST_SLOT)
+	assert_true(data != null, "save gravado")
+	assert_eq(data.fix_robot_status.positions.size(), 3, "salvar 2x não duplica")
+	gm.reset_ship_repairs()
+	sm._load(TEST_SLOT)
+	await wait_frames(2)
+	assert_eq(gm.reactor_metal, 3500.0, "consertos restaurados")
+	assert_eq(gm.placed_fix_robots, 3, "robôs recriados")
+
+func test_oxygen_game_over() -> void:
+	level.player.oxigen_tank = 0
+	gm.is_player_outside = true
+	level.oxigen_limit_counter = 999
+	await wait_frames(2)
+	assert_true(gm.is_game_over, "game over")
+	assert_eq(level.end_screen.reason_label.text, tr("DEATH_OXYGEN"))
+	gm.is_game_over = false
