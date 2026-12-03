@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ConstructionData" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/constructions/ConstructionRobot.tscn" id="1_gv2sm"]
+[ext_resource type="Script" path="res://data/construction_data.gd" id="2_38bil"]
+
+[resource]
+script = ExtResource("2_38bil")
+id = &"repair_robot"
+name_key = "CONS_FIX_ROBOT"
+description_key = "FIX_ROBOT_DESCRIPTION"
+scene = ExtResource("1_gv2sm")
+cost = Dictionary[StringName, float]({
+&"metal": 100.0
+})
+build_minutes = 7200.0
+maintenance_interval = 8000.0
+max_count = 10
+is_robot = true

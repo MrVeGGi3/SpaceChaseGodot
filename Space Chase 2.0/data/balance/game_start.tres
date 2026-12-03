@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameStartConfig" format=3]
+
+[ext_resource type="Script" path="res://data/game_start_config.gd" id="1_ke0a7"]
+
+[resource]
+script = ExtResource("1_ke0a7")
+resources = Dictionary[StringName, float]({
+&"energy": 20.0,
+&"hydrogen": 300.0,
+&"metal": 500.0,
+&"organics": 200.0,
+&"oxygen": 5000.0,
+&"water": 2800.0
+})

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="ConstructionData" format=3]
+
+[ext_resource type="Script" path="res://data/production_data.gd" id="1_te7rl"]
+[ext_resource type="PackedScene" path="res://scenes/constructions/MinerRobot.tscn" id="2_buqer"]
+[ext_resource type="Script" path="res://data/construction_data.gd" id="3_kgq40"]
+
+[sub_resource type="Resource" id="Resource_4u5fy"]
+script = ExtResource("1_te7rl")
+resource_id = &"metal"
+rate_min = 0.15
+rate_max = 1.66
+min_collect = 5.0
+max_storage = 20.0
+bonus_study = &"metallurgy"
+
+[resource]
+script = ExtResource("3_kgq40")
+id = &"miner_robot"
+name_key = "CONS_MINER_ROBOT"
+description_key = "CONS_MINER_DES"
+scene = ExtResource("2_buqer")
+cost = Dictionary[StringName, float]({
+&"metal": 100.0
+})
+build_minutes = 7200.0
+maintenance_interval = 20000.0
+repair_minutes = 500.0
+max_count = 5
+is_robot = true
+production = SubResource("Resource_4u5fy")

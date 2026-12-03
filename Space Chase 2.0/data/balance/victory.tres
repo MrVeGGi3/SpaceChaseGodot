@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="VictoryConfig" format=3]
+
+[ext_resource type="Script" path="res://data/victory_config.gd" id="1_oqp70"]
+
+[resource]
+script = ExtResource("1_oqp70")

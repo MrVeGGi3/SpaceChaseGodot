@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ConstructionData" format=3]
+
+[ext_resource type="Script" path="res://data/production_data.gd" id="1_urcpe"]
+[ext_resource type="PackedScene" path="res://scenes/constructions/SolarPanel.tscn" id="2_ecg4e"]
+[ext_resource type="Script" path="res://data/construction_data.gd" id="3_th5ly"]
+
+[sub_resource type="Resource" id="Resource_eyjco"]
+script = ExtResource("1_urcpe")
+resource_id = &"energy"
+rate_min = 0.15
+rate_max = 0.15
+auto_deposit = true
+active_hours = Vector2i(6, 18)
+
+[resource]
+script = ExtResource("3_th5ly")
+id = &"solar_panel"
+name_key = "CONS_SOLAR_PANEL"
+description_key = "CONS_SOLAR_PANEL_DES"
+scene = ExtResource("2_ecg4e")
+cost = Dictionary[StringName, float]({
+&"metal": 22.0
+})
+build_minutes = 360.0
+max_count = 5
+production = SubResource("Resource_eyjco")

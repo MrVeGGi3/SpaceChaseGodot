@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SynthesisRecipe" format=3]
+
+[ext_resource type="Script" path="res://data/synthesis_recipe.gd" id="1_h0uoe"]
+
+[resource]
+script = ExtResource("1_h0uoe")
+id = &"water_synthesis"
+primary_input = &"hydrogen"
+inputs = Dictionary[StringName, float]({
+&"hydrogen": 1.0,
+&"oxygen": 0.5
+})
+outputs = Dictionary[StringName, float]({
+&"water": 1.0
+})

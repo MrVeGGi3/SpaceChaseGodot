@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="VitalsConfig" format=3]
+
+[ext_resource type="Script" path="res://data/vitals_config.gd" id="1_863v5"]
+
+[resource]
+script = ExtResource("1_863v5")
+loss_per_minute = Dictionary[StringName, float]({
+&"hydration": 0.4,
+&"rest": 0.06,
+&"sanity": 0.01,
+&"satiety": 0.2
+})
+death_minutes = Dictionary[StringName, float]({
+&"hydration": 4320.0,
+&"oxygen_tank": 10.0,
+&"rest": 480.0,
+&"sanity": 10080.0,
+&"satiety": 8040.0
+})
+eat_cost = Dictionary[StringName, float]({
+&"organics": 0.5
+})
+drink_cost = Dictionary[StringName, float]({
+&"water": 1.0
+})

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ConstructionData" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/constructions/Sintetyzor.tscn" id="1_0jjsy"]
+[ext_resource type="Script" path="res://data/construction_data.gd" id="2_oy0n6"]
+
+[resource]
+script = ExtResource("2_oy0n6")
+id = &"synthesizer"
+name_key = "CONS_SYNTETIZOR"
+description_key = "CONS_SYNTETITOR_DES"
+scene = ExtResource("1_0jjsy")
+cost = Dictionary[StringName, float]({
+&"metal": 150.0
+})
+build_minutes = 10080.0
+maintenance_interval = 20000.0
+repair_minutes = 500.0

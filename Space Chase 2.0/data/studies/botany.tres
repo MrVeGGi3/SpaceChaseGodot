@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StudyData" format=3]
+
+[ext_resource type="Script" path="res://data/study_data.gd" id="1_ehd7s"]
+
+[resource]
+script = ExtResource("1_ehd7s")
+id = &"botany"
+title_key = "BOTANY"
+xp_per_level = Array[float]([1440.0, 2000.0, 2100.0, 2300.0, 2500.0])
+bonus_ranges = Array[Vector2i]([Vector2i(0, 0), Vector2i(1, 2), Vector2i(3, 5), Vector2i(7, 9), Vector2i(11, 13), Vector2i(15, 15)])
