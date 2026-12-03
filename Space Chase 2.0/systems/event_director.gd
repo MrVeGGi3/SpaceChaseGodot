@@ -114,6 +114,7 @@ func start(id : StringName) -> bool:
 	if event == null or _active.has(id):
 		return false
 	_active[id] = event.duration_minutes
+	GameManager.add_stat("events_faced")
 	_break_targets(event)
 	_apply_halts()
 	event_started.emit(event)

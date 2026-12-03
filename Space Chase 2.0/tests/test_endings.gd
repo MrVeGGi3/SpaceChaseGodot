@@ -54,3 +54,47 @@ func test_takeoff_with_conditions_launches() -> void:
 	cockpit.finish_launch()
 	assert_true(level.end_screen.visible, "tela de final")
 	assert_false(cockpit.is_launching)
+
+func test_ending_follows_difficulty() -> void:
+	for pair in [["relax", &"normal"], ["moderate", &"normal"],
+			["realistic", &"true_ending"], ["interstellar", &"bonus_ending"]]:
+		gm.difficulty = pair[0]
+		assert_eq(gm.ending_id(), pair[1], "final em %s" % pair[0])
+
+func test_epilogue_pages_then_summary() -> void:
+	gm.difficulty = "realistic"
+	gm.stats = {"events_faced": 4, "constructions_built": 9}
+	var screen = level.end_screen
+	screen.show_victory(42)
+	assert_eq(screen.title_label.text, screen.tr("ENDING_TRUE_TITLE"))
+	assert_eq(screen.reason_label.text, screen.tr("ENDING_TRUE_1"), "primeira tela")
+	assert_true(screen.continue_button.visible and not screen.main_menu_button.visible)
+	screen._on_continue_button_pressed()
+	screen._on_continue_button_pressed()
+	assert_eq(screen.reason_label.text, screen.tr("ENDING_TRUE_3"), "terceira tela")
+	screen._on_continue_button_pressed()
+	assert_true(screen.main_menu_button.visible and not screen.continue_button.visible, "resumo")
+	assert_eq(screen.reason_label.text, screen.tr("ENDING_TRUE_NAME"))
+	assert_true(screen.stats_label.text.contains("4") and screen.stats_label.text.contains("9"), "estatísticas")
+	tree.paused = false
+
+func test_every_ending_has_its_texts() -> void:
+	var script = level.end_screen.get_script()
+	for id in script.ENDING_KEYS:
+		for suffix in ["NAME", "TITLE"] + range(1, script.ENDING_PAGES + 1).map(func(n): return str(n)):
+			var k : String = script.key(id, suffix)
+			assert_true(TranslationServer.translate(k) != k, "chave %s traduzida" % k)
+
+func test_stats_count_events_and_builds() -> void:
+	assert_eq(gm.stats.events_faced, 0, "novo jogo zera")
+	level.event_director.start(&"power_outage")
+	assert_eq(gm.stats.events_faced, 1)
+	var c = add_construction(level, &"hydroponics", Construction.State.BUILDING)
+	c.simulate(c.get_build_time())
+	assert_eq(gm.stats.constructions_built, 1, "obra concluída conta")
+	var saves = tree.root.get_node("SaveSystem")
+	assert_true(saves.save(2))
+	gm.reset_stats()
+	assert_true(saves.load_slot(2))
+	assert_eq([gm.stats.events_faced, gm.stats.constructions_built], [1, 1], "voltam do save")
+	saves.delete(2)

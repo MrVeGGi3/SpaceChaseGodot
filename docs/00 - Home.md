@@ -22,6 +22,7 @@ atualizado: 2026-12-02
 - [[Tempo e Ciclo Dia-Noite]] — relógio do jogo e time scale
 - [[Condições de Vitória e Derrota]]
 - [[Dificuldade]] — Relax, Moderado, Realístico, Interestelar
+- [[Finais]] — epílogos Normal, Verdadeiro e Bônus
 - [[Interfaces]] — menus, HUD, save/load, loading, cockpit
 
 ### 02 — Arquitetura (o que o código *é* hoje)

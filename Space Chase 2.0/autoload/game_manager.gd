@@ -103,6 +103,28 @@ func victory_from_dict(data : Dictionary) -> void:
 	reactor_metal = float(data.get("reactor_metal", 0.0))
 	fuel_h2 = float(data.get("fuel_h2", 0.0))
 
+## Estatísticas da partida mostradas no final (salvas em "stats").
+var stats := {"events_faced": 0, "constructions_built": 0}
+
+func reset_stats() -> void:
+	stats = {"events_faced": 0, "constructions_built": 0}
+
+func add_stat(key : String, amount := 1) -> void:
+	stats[key] = int(stats.get(key, 0)) + amount
+
+func stats_to_dict() -> Dictionary:
+	return stats.duplicate()
+
+func stats_from_dict(data : Dictionary) -> void:
+	reset_stats()
+	for key in stats:
+		stats[key] = int(data.get(key, 0))
+
+## Final da partida: o extra da dificuldade (Realístico, Interestelar) ou o normal.
+func ending_id() -> StringName:
+	var extra := difficulty_profile().extra_ending
+	return extra if extra != &"" else &"normal"
+
 func reset_ship_repairs() -> void:
 	nozzle_metal = 0.0
 	reactor_metal = 0.0

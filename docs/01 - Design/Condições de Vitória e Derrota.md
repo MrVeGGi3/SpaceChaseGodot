@@ -32,4 +32,4 @@ Qualquer status em 0 por mais tempo que o limite → Game Over. Ver tabela em [[
 > Os 5 status têm contagem de morte; a tela de Game Over mostra a causa e os dias sobrevividos, com botão para o menu.
 
 ## Finais (GDD)
-Modos **Realístico** e **Interestelar** dão final adicional (*Final Verdadeiro* e *Final Bônus*). Conteúdo dos finais ainda não definido. Ver [[Dificuldade]].
+Modos **Realístico** e **Interestelar** dão final adicional (*Final Verdadeiro* e *Final Bônus*); os outros, o *Final Normal*. Epílogos e resumo em [[Finais]].

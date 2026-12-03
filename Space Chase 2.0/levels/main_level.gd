@@ -40,6 +40,7 @@ func _ready() -> void:
 			start_resources[id] *= GameManager.difficulty_profile().start_resources
 		ResourceStore.set_all(start_resources)
 		GameManager.reset_ship_repairs()
+		GameManager.reset_stats()
 		GameManager.metallurgy_bonus = 0.0
 		GameManager.botany_bonus = 0.0
 		GameManager.electronics_bonus = 0.0

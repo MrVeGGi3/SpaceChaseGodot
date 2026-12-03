@@ -63,7 +63,7 @@ func test_victory_screen() -> void:
 	assert_true(level.cockpit.is_launching, "sequência de decolagem")
 	level.cockpit.finish_launch()
 	assert_true(level.end_screen.visible, "tela de vitória")
-	assert_eq(level.end_screen.title_label.text, tr("VICTORY_TITLE"))
+	assert_eq(level.end_screen.title_label.text, tr("ENDING_NORMAL_TITLE"), "epílogo do final normal")
 
 func test_construction_counts_and_collect() -> void:
 	_add(&"repair_robot", true)

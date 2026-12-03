@@ -116,6 +116,7 @@ func simulate(minutes : float) -> void:
 			build_progress += minutes * work_rate()
 			if build_progress >= get_build_time():
 				build_progress = get_build_time()
+				GameManager.add_stat("constructions_built")
 				_finish_work(State.ACTIVE)
 			_update_progress()
 		State.BROKEN, State.REPAIRING:

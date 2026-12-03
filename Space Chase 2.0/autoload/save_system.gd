@@ -79,6 +79,7 @@ func collect() -> Dictionary:
 		"resources": ResourceStore.to_dict(),
 		"victory": GameManager.victory_to_dict(),
 		"constructions": ConstructionSystem.to_array(),
+		"stats": GameManager.stats_to_dict(),
 	}
 	for node in get_tree().get_nodes_in_group(PERSIST_GROUP):
 		_set_path(data, node.persist_key(), node.to_dict())
@@ -91,6 +92,7 @@ func apply(data : Dictionary) -> void:
 	TimeManager.from_dict(data.get("time", {}))
 	ResourceStore.from_dict(data.get("resources", {}))
 	GameManager.victory_from_dict(data.get("victory", {}))
+	GameManager.stats_from_dict(data.get("stats", {}))
 	for node in get_tree().get_nodes_in_group(PERSIST_GROUP):
 		node.from_dict(_get_path(data, node.persist_key()))
 	var world := get_tree().get_first_node_in_group(WORLD_GROUP)
