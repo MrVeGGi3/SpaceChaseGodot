@@ -27,7 +27,30 @@ const LEAK := &"oxygen_leak"
 
 @onready var musics = [mozart, chopin, marriage, liszt]
 
+## Objetos desenhados no fundo viram áreas clicáveis: transparentes, com brilho ciano no hover.
+const HOTSPOT_COLOR := Color(0.35, 0.95, 1.0)
+
+static func hotspot_styles() -> Dictionary:
+	var hover := StyleBoxFlat.new()
+	hover.bg_color = Color(HOTSPOT_COLOR, 0.12)
+	hover.border_color = HOTSPOT_COLOR
+	hover.set_border_width_all(3)
+	hover.set_corner_radius_all(14)
+	hover.shadow_color = Color(HOTSPOT_COLOR, 0.45)
+	hover.shadow_size = 10
+	var pressed := hover.duplicate()
+	pressed.bg_color = Color(HOTSPOT_COLOR, 0.25)
+	var empty := StyleBoxEmpty.new()
+	return {&"normal": empty, &"focus": empty, &"disabled": empty, &"hover": hover, &"pressed": pressed, &"hover_pressed": pressed}
+
+func _style_hotspots() -> void:
+	var styles := hotspot_styles()
+	for button in get_tree().get_nodes_in_group(&"interior_hotspot"):
+		for state in styles:
+			button.add_theme_stylebox_override(state, styles[state])
+
 func _ready() -> void:
+	_style_hotspots()
 	event_director.changed.connect(_update_repair_leak_button)
 	ResourceStore.changed.connect(func(_id, _value): _update_repair_leak_button())
 	_update_repair_leak_button()

@@ -123,3 +123,7 @@ ENDING_STATS_DIFFICULTY,Difficulty: {difficulty},Dificuldade: {difficulty},难�
 ENDING_STATS_EVENTS,Unexpected events faced: {count},Imprevistos enfrentados: {count},遭遇的意外事件：{count},Imprevistos enfrentados: {count},Пережито непредвиденных событий: {count}
 ENDING_STATS_BUILT,Constructions completed: {count},Construções concluídas: {count},完成的建筑：{count},Construcciones terminadas: {count},Завершено построек: {count}
 ENDINGS_UNLOCKED,Endings: {count}/{total},Finais: {count}/{total},结局：{count}/{total},Finales: {count}/{total},Концовки: {count}/{total}
+INTERIOR_EAT,Eat,Comer,吃饭,Comer,Поесть
+INTERIOR_DRINK,Drink water,Beber água,喝水,Beber agua,Попить воды
+INTERIOR_SLEEP,Sleep,Dormir,睡觉,Dormir,Спать
+INTERIOR_MUSIC,Listen to music,Ouvir música,听音乐,Escuchar música,Слушать музыку

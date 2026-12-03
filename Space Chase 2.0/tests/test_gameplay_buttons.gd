@@ -63,3 +63,12 @@ func test_placement_blocked_by_other_construction() -> void:
 	assert_true(placer.current.is_blocked(), "sobre outra construção fica bloqueado (B20)")
 	assert_false(placer.can_put_here, "e vermelho")
 	placer.cancel()
+
+func test_interior_hotspots_are_transparent_with_cyan_hover() -> void:
+	for name in ["EatButton", "DrinkButton", "SleepButton", "FunButton"]:
+		var button : Button = level.inside_space_shuttle.get_node(name)
+		assert_true(button.get_theme_stylebox(&"normal") is StyleBoxEmpty, "%s transparente" % name)
+		var hover := button.get_theme_stylebox(&"hover") as StyleBoxFlat
+		assert_true(hover != null and hover.border_color == level.inside_space_shuttle.HOTSPOT_COLOR, "%s brilho ciano" % name)
+		assert_true(button.tooltip_text.begins_with("INTERIOR_"), "%s dica traduzível" % name)
+

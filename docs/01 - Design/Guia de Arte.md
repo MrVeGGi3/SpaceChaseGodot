@@ -57,7 +57,8 @@ Todos os prompts estão prontos, um por arquivo, em **[[Prompts de Arte]]**: é 
 - [ ] Barry em cima de um ladrilho laranja de chão em todas as poses. Prompt corrigido (sem chão).
 - [ ] Fumaça/vapor das quebradas (`rassor`, `synthesizer`) e o vidro da `hydroponics` quebrada ficaram esverdeados (semitransparentes sobre o verde). Aceitável; se incomodar, pedir "smoke in dark grey, fully opaque cartoon puffs".
 - [ ] `water_condenser_1..4` (só a imagem do painel foi trocada; no mapa o condensador ainda usa os quadros antigos).
-- [ ] Interior da nave: o fundo novo já desenha cama e dispensers; os objetos antigos por cima destoam. Ver decisão no chat.
+- [x] Interior da nave: cama, dispensers e console do fundo viraram áreas clicáveis (brilho ciano no hover, dica traduzida). Objetos antigos apagados.
+- [ ] Nave no mapa (`sprites/space_shuttle.png`) destoa do chão novo: prompt em [[Prompts de Arte#7. Nave no mapa]].
 - [ ] Cabine: conferir no editor se os botões do radar e de decolar caem no lugar certo do desenho novo.
 
 ### Usar o importador nas próximas
@@ -117,7 +118,7 @@ Legenda de "Ajustar cena": proporção mudou → as escalas/colisões dessa cena
 |---|---|---|---|
 | [x] | `backgrounds/space_background.png` | menu principal | 1312×887 |
 | [x] | `backgrounds/space_shuttle.png` | interior da nave | 500×500 |
-| [ ] | `images/objects/normal/` + `hovered/` eat, drink, sleep, fun (8) | interior da nave | ~500×450 |
+| — | ~~`images/objects/*`~~ (8) | dispensado: áreas clicáveis no fundo do interior | apagados |
 | [x] | `cockpit/cockpit.png` | cockpit | 955×607 |
 | [ ] | `radar/radar.png` | radar | 711×715 |
 | [x] | `backgrounds/mars_i.jpeg`, `mars_ii.jpeg` | tela de carregamento | 292×180, 330×163 |
@@ -133,7 +134,7 @@ Legenda de "Ajustar cena": proporção mudou → as escalas/colisões dessa cena
 ### Faltando (o jogo não tem) — prompts em [[Prompts de Arte]]
 | ✓ | Arquivo | Prompt | Precisa de código |
 |---|---|---|---|
-| [ ] | `images/backgrounds/mars_ground.png` | Chão de Marte | sim (fundo do mapa) |
+| [x] | `images/backgrounds/mars_ground.png` | Chão de Marte | feito: `MarsGround` no `main_level`, repetido, escala 0,5 |
 | ½ | `sprites/player/idle_*`, `walk_*` (5 de 15; ver lote 1) | Jogador (Barry) | sim (animações) |
 | ½ | `images/constructions/broken/*` (5 de 6; falta `repair_robot`) | Construção quebrada | sim (sprite no `BROKEN`) |
 | [ ] | `icons/events/*` (4) | Ícones | sim (aviso do HUD) |

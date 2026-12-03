@@ -1,15 +1,7 @@
-[gd_scene load_steps=35 format=3 uid="uid://htmt4jmpujlc"]
+[gd_scene format=3 uid="uid://htmt4jmpujlc"]
 
 [ext_resource type="Script" uid="uid://c0o6c2r7d1ew8" path="res://levels/inside_space_shuttle.gd" id="1_afms6"]
 [ext_resource type="Texture2D" uid="uid://d0lmktf0c2e4u" path="res://assets/images/backgrounds/space_shuttle.png" id="1_nx75k"]
-[ext_resource type="Texture2D" uid="uid://eck4p6bxx7jq" path="res://assets/images/objects/normal/eat.png" id="2_u67ih"]
-[ext_resource type="Texture2D" uid="uid://de4pidbsyexkn" path="res://assets/images/objects/hovered/eat.png" id="3_u4cne"]
-[ext_resource type="Texture2D" uid="uid://dmgiv7m0ie2gw" path="res://assets/images/objects/normal/drink.png" id="4_rapy5"]
-[ext_resource type="Texture2D" uid="uid://dumuuluf50xeh" path="res://assets/images/objects/hovered/drink.png" id="5_pxlex"]
-[ext_resource type="Texture2D" uid="uid://co115oaq4jc6n" path="res://assets/images/objects/hovered/sleep.png" id="6_lpea7"]
-[ext_resource type="Texture2D" uid="uid://ghw3n5wtgqnv" path="res://assets/images/objects/normal/sleep.png" id="7_alp4c"]
-[ext_resource type="Texture2D" uid="uid://bqrdwg01yirae" path="res://assets/images/objects/hovered/fun.png" id="8_dir4p"]
-[ext_resource type="Texture2D" uid="uid://be14gcws0sq0m" path="res://assets/images/objects/normal/fun.png" id="9_f6x5r"]
 [ext_resource type="FontFile" uid="uid://bhigehvyc2nom" path="res://assets/fonts/jet_brains_mono_bold.ttf" id="10_4vyve"]
 [ext_resource type="AudioStream" uid="uid://2k2yuqq1yin3" path="res://assets/sounds/eat_light.wav" id="13_thhnp"]
 [ext_resource type="AudioStream" uid="uid://c1davylpj4s3r" path="res://assets/sounds/drinking.wav" id="14_8lr48"]
@@ -19,30 +11,6 @@
 [ext_resource type="AudioStream" uid="uid://bkvjav27nsua0" path="res://assets/sounds/piano/chopin.wav" id="18_x7w4g"]
 [ext_resource type="AudioStream" uid="uid://dvfjhog6tptqf" path="res://assets/sounds/piano/marriage.wav" id="19_jl02u"]
 [ext_resource type="AudioStream" uid="uid://do8jpeiuvjc4k" path="res://assets/sounds/piano/la_campanella.wav" id="20_aaalk"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_biof4"]
-texture = ExtResource("3_u4cne")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_osaa3"]
-texture = ExtResource("2_u67ih")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_muqwj"]
-texture = ExtResource("5_pxlex")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5wqg1"]
-texture = ExtResource("4_rapy5")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4o26l"]
-texture = ExtResource("6_lpea7")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wd8y3"]
-texture = ExtResource("7_alp4c")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1v5aq"]
-texture = ExtResource("8_dir4p")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1fhi8"]
-texture = ExtResource("9_f6x5r")
 
 [sub_resource type="Animation" id="Animation_huen1"]
 length = 0.001
@@ -181,56 +149,41 @@ grow_vertical = 2
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("1_nx75k")
 
-[node name="EatButton" type="Button" parent="."]
-offset_left = 661.0
-offset_top = 284.0
-offset_right = 1190.0
-offset_bottom = 756.0
-scale = Vector2(0.364054, 0.364054)
-theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
-theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
-theme_override_colors/icon_disabled_color = Color(0, 0, 0, 0)
-theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 0)
-theme_override_colors/icon_hover_color = Color(0, 0, 0, 0)
-theme_override_colors/icon_pressed_color = Color(0, 0, 0, 0)
-theme_override_colors/icon_focus_color = Color(0, 0, 0, 0)
-theme_override_colors/icon_normal_color = Color(0, 0, 0, 0)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
-theme_override_colors/font_color = Color(0, 0, 0, 0)
-theme_override_colors/font_focus_color = Color(0, 0, 0, 0)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
-theme_override_icons/icon = ExtResource("2_u67ih")
-theme_override_styles/hover = SubResource("StyleBoxTexture_biof4")
-theme_override_styles/normal = SubResource("StyleBoxTexture_osaa3")
+[node name="EatButton" type="Button" parent="." groups=["interior_hotspot"]]
+offset_left = 955.0
+offset_top = 170.0
+offset_right = 1062.0
+offset_bottom = 400.0
+mouse_default_cursor_shape = 2
+tooltip_text = "INTERIOR_EAT"
+flat = true
 
-[node name="DrinkButton" type="Button" parent="."]
-offset_left = -87.0
-offset_top = 117.0
-offset_right = 444.0
-offset_bottom = 587.0
-scale = Vector2(0.750085, 0.750085)
-theme_override_styles/hover = SubResource("StyleBoxTexture_muqwj")
-theme_override_styles/normal = SubResource("StyleBoxTexture_5wqg1")
+[node name="DrinkButton" type="Button" parent="." groups=["interior_hotspot"]]
+offset_left = 860.0
+offset_top = 150.0
+offset_right = 955.0
+offset_bottom = 380.0
+mouse_default_cursor_shape = 2
+tooltip_text = "INTERIOR_DRINK"
+flat = true
 
-[node name="SleepButton" type="Button" parent="."]
-offset_left = 901.0
-offset_top = 334.0
-offset_right = 909.0
-offset_bottom = 342.0
-scale = Vector2(39.3097, 39.3097)
-theme_override_styles/hover = SubResource("StyleBoxTexture_4o26l")
-theme_override_styles/normal = SubResource("StyleBoxTexture_wd8y3")
+[node name="SleepButton" type="Button" parent="." groups=["interior_hotspot"]]
+offset_left = 100.0
+offset_top = 140.0
+offset_right = 488.0
+offset_bottom = 455.0
+mouse_default_cursor_shape = 2
+tooltip_text = "INTERIOR_SLEEP"
+flat = true
 
-[node name="FunButton" type="Button" parent="."]
-offset_left = 420.0
-offset_top = 246.0
-offset_right = 428.0
-offset_bottom = 254.0
-rotation = 0.596678
-scale = Vector2(25.24, 25.24)
-theme_override_styles/hover = SubResource("StyleBoxTexture_1v5aq")
-theme_override_styles/normal = SubResource("StyleBoxTexture_1fhi8")
+[node name="FunButton" type="Button" parent="." groups=["interior_hotspot"]]
+offset_left = 500.0
+offset_top = 155.0
+offset_right = 690.0
+offset_bottom = 320.0
+mouse_default_cursor_shape = 2
+tooltip_text = "INTERIOR_MUSIC"
+flat = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

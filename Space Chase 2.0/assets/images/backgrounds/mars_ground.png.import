@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ghw3n5wtgqnv"
-path="res://.godot/imported/sleep.png-11f94eec36d5d132107c863688423d45.ctex"
+uid="uid://djgkb3xj30b3w"
+path="res://.godot/imported/mars_ground.png-0e5d71aa95f2b51cda8727d6ddbe5469.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/objects/normal/sleep.png"
-dest_files=["res://.godot/imported/sleep.png-11f94eec36d5d132107c863688423d45.ctex"]
+source_file="res://assets/images/backgrounds/mars_ground.png"
+dest_files=["res://.godot/imported/mars_ground.png-0e5d71aa95f2b51cda8727d6ddbe5469.ctex"]
 
 [params]
 

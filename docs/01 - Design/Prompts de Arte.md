@@ -555,11 +555,11 @@ Wide 16:9 background for a 2D Mars survival game, same illustrated style as the 
 Scene: circular green radar screen, empty, with grid rings, seen straight on. Leave the center calm and low-detail so UI can sit on top. No text, no letters, no logos, no watermark.
 ```
 
-## 7. Interior da nave (objetos clicáveis)
-📎 `backgrounds/space_shuttle.png` já gerado. Gerar só o `normal`; o `hovered` é a mesma imagem com contorno ciano feito no GIMP.
+## 7. Nave no mapa
+📎 `hydroponics.png`. Salvar em `sprites/space_shuttle.png` (hoje 377×661; o importador encaixa nesse tamanho, retrato).
 
-#### `images/objects/normal/eat.png`
-📎 `space_shuttle.png`
+#### `sprites/space_shuttle.png`
+📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
 Clean stylized illustration, bold dark outlines, flat colors with two-tone cel shading, soft light from the top-left.
@@ -567,47 +567,15 @@ Palette: rusty Mars oranges and ochres for terrain; white, light grey and slate-
 Single object, centered, fully visible, nothing cropped. Solid pure green background (#00FF00), no shadow on the background,
 no text, no letters, no logos, no watermark, no frame, no border.
 Match the style of the attached reference image exactly.
-Subject: a food dispenser with a tray of space food inside a spaceship cabin, seen from the same angle as the attached cabin image.
+Subject: a small crewed spaceship standing upright on its landing legs, ready for takeoff: white and slate-blue hull with orange
+heat-shield panels, two side boosters, a cockpit window with cyan glow and a short boarding ramp. Tall portrait proportions about 4:7.
 ```
 
-#### `images/objects/normal/drink.png`
-📎 `space_shuttle.png`
-```
-Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
-Clean stylized illustration, bold dark outlines, flat colors with two-tone cel shading, soft light from the top-left.
-Palette: rusty Mars oranges and ochres for terrain; white, light grey and slate-blue metal for technology; small cyan accents for lights and screens.
-Single object, centered, fully visible, nothing cropped. Solid pure green background (#00FF00), no shadow on the background,
-no text, no letters, no logos, no watermark, no frame, no border.
-Match the style of the attached reference image exactly.
-Subject: a water dispenser with a cup inside a spaceship cabin, seen from the same angle as the attached cabin image.
-```
-
-#### `images/objects/normal/sleep.png`
-📎 `space_shuttle.png`
-```
-Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
-Clean stylized illustration, bold dark outlines, flat colors with two-tone cel shading, soft light from the top-left.
-Palette: rusty Mars oranges and ochres for terrain; white, light grey and slate-blue metal for technology; small cyan accents for lights and screens.
-Single object, centered, fully visible, nothing cropped. Solid pure green background (#00FF00), no shadow on the background,
-no text, no letters, no logos, no watermark, no frame, no border.
-Match the style of the attached reference image exactly.
-Subject: a sleeping bag bunk strapped to the wall inside a spaceship cabin, seen from the same angle as the attached cabin image.
-```
-
-#### `images/objects/normal/fun.png`
-📎 `space_shuttle.png`
-```
-Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
-Clean stylized illustration, bold dark outlines, flat colors with two-tone cel shading, soft light from the top-left.
-Palette: rusty Mars oranges and ochres for terrain; white, light grey and slate-blue metal for technology; small cyan accents for lights and screens.
-Single object, centered, fully visible, nothing cropped. Solid pure green background (#00FF00), no shadow on the background,
-no text, no letters, no logos, no watermark, no frame, no border.
-Match the style of the attached reference image exactly.
-Subject: a small music player with headphones inside a spaceship cabin, seen from the same angle as the attached cabin image.
-```
+> [!note] Interior da nave
+> Não precisa gerar objetos do interior: desde 2026-12-03 a cama, os dispensers e o console desenhados no fundo são as áreas clicáveis.
 
 ## 8. Chão de Marte (mapa)
-#### `images/backgrounds/mars_ground.png`
+#### ✅ `images/backgrounds/mars_ground.png`
 📎 `hydroponics.png` · exportar 1024×1024 e conferir a emenda no GIMP
 ```
 Seamless tileable texture of red Martian ground seen from directly above (top-down), for a 2D game map.
