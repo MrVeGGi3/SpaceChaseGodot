@@ -10,7 +10,7 @@ func _ready() -> void:
 	hide_construction_UI()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func simulate(delta: float) -> void:
 	set_button_mode()
 	
 	if is_in_construction:
@@ -28,12 +28,8 @@ func _process(delta: float) -> void:
 			time_to_fix += GameManager.boost_construction * delta
 	
 func check_energy_catch_status(delta : float):
-	if GameManager.hour >= 06 and GameManager.hour < 18:
+	if TimeManager.hour >= 6 and TimeManager.hour < 18:
 		GameManager.energy += ENERGY_GENERATED_PER_MINUTE * delta
-	elif GameManager.hour >= 18 and GameManager.hour < 24:
-		return
-	elif GameManager.hour >= 0 and GameManager.hour < 6:
-		return
 	
 
 

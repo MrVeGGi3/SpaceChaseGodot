@@ -42,7 +42,7 @@ func _input(event):
 			is_moving = true
 
 func _process(delta):
-	if is_moving:
+	if is_moving and not TimeManager.paused:
 		var direction = (target_position - position).normalized()
 		var movement = direction * speed * delta
 		if position.distance_to(target_position) <= movement.length():

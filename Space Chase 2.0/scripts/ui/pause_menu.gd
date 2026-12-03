@@ -86,7 +86,7 @@ func _on_load_game_pressed() -> void:
 func _on_yes_pressed() -> void:
 	_play_button_sound()
 	get_tree().paused = false
-	Engine.time_scale = 1.0
+	TimeManager.reset_flow()
 	GameManager.is_paused = false
 	get_tree().change_scene_to_file(MENU)
 

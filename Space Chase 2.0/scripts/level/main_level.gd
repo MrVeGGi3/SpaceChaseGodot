@@ -54,13 +54,16 @@ var oxigen_limit_counter : float
 @onready var slot_index = GameManager.slot_index
 
 # Called when the node enters the scene tree for the first time.
+const GAME_START : GameStartConfig = preload("res://data/balance/game_start.tres")
+
 func _ready() -> void:
-	Engine.time_scale = 1.0
+	TimeManager.reset_flow()
+	TimeManager.tick.connect(_on_time_tick)
 	GameManager.is_game_over = false
 	GameManager.is_paused = false
 	GameManager.is_player_outside = true
 	if save_load_screen.get_acess_type():
-		_set_new_game_time_value(1, 1, 6, 0, 1)
+		TimeManager.set_time(GAME_START.month, GAME_START.day, GAME_START.hour, GAME_START.minute)
 		_set_resources_value(2800, 5000 , 300, 20, 500, 200)
 		GameManager.reset_ship_repairs()
 		GameManager.bonus_metal_increase = 0.0
@@ -73,13 +76,10 @@ func _ready() -> void:
 	_set_loss_status_per_minute(0.2, 0.4, 0.01, 0.06)
 	_hide_UI_and_levels()
 	
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+## Simulação dos status por minuto de jogo (ver TimeManager).
+func _on_time_tick(delta: float) -> void:
 	if GameManager.is_game_over:
 		return
-	GameManager.minutes += delta
-	GameManager.normalize_time()
-
 	player.hungry -= delta * loss_hungry_per_min
 	player.thirsty -= delta * loss_thirsty_per_min
 	player.crazyness -= delta * loss_crazyness_per_min
@@ -117,13 +117,6 @@ func _set_status_value(oxigen_tank : float, thirsty : float, sleepy : float, cra
 	player.sleepy = sleepy
 	player.crazyness = crazyness
 	player.hungry = hungry
-
-func _set_new_game_time_value(month : int, day : int, hour : int, minutes : int, minute_per_second : int):
-	GameManager.month = month
-	GameManager.day = day
-	GameManager.hour = hour
-	GameManager.minutes = minutes
-	GameManager.minute_per_second = minute_per_second
 
 func _see_player_place_to_oxygen_status(delta : float):
 	if GameManager.get_player_outside():
@@ -201,7 +194,7 @@ func GameOver(reason : StringName):
 	player.stop_working_sound()
 	_hide_UI_and_levels()
 	status_control.hide()
-	end_screen.show_game_over(reason, GameManager.get_days_survived())
+	end_screen.show_game_over(reason, TimeManager.days_survived())
 
 func _get_hungry_loss_per_minute():
 	return loss_hungry_per_min

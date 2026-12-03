@@ -38,7 +38,7 @@ func _show_end(days : int) -> void:
 
 func _on_main_menu_button_pressed() -> void:
 	get_tree().paused = false
-	Engine.time_scale = 1.0
+	TimeManager.reset_flow()
 	GameManager.is_game_over = false
 	GameManager.is_paused = false
 	get_tree().change_scene_to_file(MENU)

@@ -29,13 +29,6 @@ extends Node
 
 @onready var can_activate_sint_ui : bool = false
 
-@export_category("Game Time Adjustment")
-const DAYS_PER_MONTH := 30
-@export var day : int = 1
-@export var month : int = 1
-@export var hour : int = 6
-@export var minutes : float = 0
-
 # Contagens recalculadas a partir das construções posicionadas no mapa.
 @export_category("Number of Constructions")
 @onready var fix_robots : int = 0 ## Robôs de conserto prontos e funcionando
@@ -56,7 +49,6 @@ var has_water_cond = false
 
 
 var boost_construction : float = 1.0
-var minute_per_second : float = 1.0
 
 @export_category("Studies Variables")
 var bonus_metal_increase : float
@@ -90,22 +82,6 @@ func _process(_delta: float) -> void:
 
 func update_boost_construction():
 	boost_construction = 1.0 + fix_robots * 5
-
-## Avança o relógio corretamente mesmo quando muitos minutos são somados de
-## uma vez (ex.: ao dormir).
-func normalize_time() -> void:
-	while minutes >= 60.0:
-		minutes -= 60.0
-		hour += 1
-	while hour >= 24:
-		hour -= 24
-		day += 1
-	while day > DAYS_PER_MONTH:
-		day -= DAYS_PER_MONTH
-		month += 1
-
-func get_days_survived() -> int:
-	return (month - 1) * DAYS_PER_MONTH + day
 
 func _refresh_construction_counts() -> void:
 	var ready_robots := 0

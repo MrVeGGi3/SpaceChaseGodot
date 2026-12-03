@@ -78,11 +78,6 @@ func adjust_exp_bar(delta : float):
 	
 	progress_exp_bar.max_value = level_experience_upgrade
 	progress_exp_bar.value = actual_experience
-	
-	if visible and not is_max_level():
-		actual_experience += delta * exp_multiplier
-	else:
-		return
 
 func set_progress_nodes(p_bar : ProgressBar, e_bar : ProgressBar):
 	progress_focus_bar = p_bar 
@@ -103,19 +98,25 @@ func set_initial_status():
 	level_experience_upgrade = XP_PER_LEVEL[0]
 	current_bonus = 0.0
 
-func adjust_focus_bar(delta : float):
+func adjust_focus_bar(_delta : float):
 	progress_focus_bar.value = current_time_focus
 	progress_focus_bar.max_value = time_to_focus_boost
-	
-	if visible:
-		current_time_focus += delta 
-		
-		if current_time_focus >= time_to_focus_boost:
-			exp_multiplier = 2.0
-			current_time_focus = time_to_focus_boost
-	else:
+
+func _enter_tree() -> void:
+	if not TimeManager.tick.is_connected(_on_time_tick):
+		TimeManager.tick.connect(_on_time_tick)
+
+## XP e foco avançam em minutos de jogo, só com o painel aberto.
+func _on_time_tick(minutes : float) -> void:
+	if not visible:
 		current_time_focus = 0.0
 		exp_multiplier = 1.0
+		return
+	current_time_focus = minf(current_time_focus + minutes, time_to_focus_boost)
+	if current_time_focus >= time_to_focus_boost:
+		exp_multiplier = 2.0
+	if not is_max_level():
+		actual_experience += minutes * exp_multiplier
 		
 func set_buttons(s_button, l_button):
 	study_button = s_button

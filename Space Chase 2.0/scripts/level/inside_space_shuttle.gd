@@ -64,12 +64,13 @@ func _on_go_out_button_pressed() -> void:
 func _add_sleepy_status(sleepy : float):
 	add_time_when_sleeping = (100 - sleepy) * 16.00
 	animation_player.play("sleep")
-	GameManager.energy -= add_time_when_sleeping * main_level._get_loss_energy_per_minute()
-	GameManager.minutes += add_time_when_sleeping
+	# O sono simula o tempo passando: status, O2, construções e produção
+	# avançam pelo TimeManager.tick durante o advance().
+	TimeManager.advance(add_time_when_sleeping)
 	player.sleepy = 100.00
-	player.hungry -= add_time_when_sleeping* main_level._get_hungry_loss_per_minute()
-	player.thirsty -= add_time_when_sleeping * main_level._get_thirsty_loss_per_minute()
-	player.crazyness += add_time_when_sleeping * main_level._get_crazyness_loss_per_minute()
+	# Paridade com o comportamento anterior: dormir *recupera* sanidade na
+	# mesma taxa em que ela cairia acordado (o tick já descontou uma vez).
+	player.crazyness += 2.0 * add_time_when_sleeping * main_level._get_crazyness_loss_per_minute()
 		
 
 func _add_thirsty_status():

@@ -38,6 +38,15 @@ func get_build_time() -> float:
 				time_to_construct * MIN_BUILD_TIME_RATIO)
 	return time_to_construct
 
+func _enter_tree() -> void:
+	if not TimeManager.tick.is_connected(simulate):
+		TimeManager.tick.connect(simulate)
+		TimeManager.paused_changed.connect(_on_time_paused_changed)
+
+## Avança a construção por `minutes` de jogo (chamado pelo TimeManager.tick).
+func simulate(_minutes : float) -> void:
+	pass
+
 func check_time_to_construct():
 	if time_constructed >= get_build_time():
 		is_constructed = true
@@ -104,6 +113,7 @@ func player_exited_area():
 	player.stop_working_sound()
 
 func player_entered_area():
+	set_button_mode()
 	if is_instancied:
 		if not is_constructed or is_broken:
 			construction_fix_button.show()
@@ -116,9 +126,9 @@ func construction_button_pressed():
 	player.play_working_sound()
 	construction_progress_bar.show()
 
-func check_stop_time():
+func _on_time_paused_changed(paused : bool) -> void:
 	if is_in_construction:
-		if get_tree().paused:
+		if paused:
 			player.stop_working_sound()
 		else:
 			player.play_working_sound()

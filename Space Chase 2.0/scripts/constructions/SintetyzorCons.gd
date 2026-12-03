@@ -13,7 +13,7 @@ func _ready() -> void:
 	show_sintetyzor.hide()
 
 
-func _process(delta: float) -> void:
+func simulate(delta: float) -> void:
 	set_button_mode()
 	
 	if is_in_construction:

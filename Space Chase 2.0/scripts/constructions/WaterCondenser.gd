@@ -16,7 +16,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func simulate(delta: float) -> void:
 	set_button_mode()
 	check_water_condition()
 	

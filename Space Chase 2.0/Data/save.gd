@@ -116,12 +116,7 @@ func _save(index):
 	 	"gametype":{
 			"type": GameManager.game_type
 		},
-	 	"gametime":{
-			"day": GameManager.day,
-			"month": GameManager.month,
-			"hour": GameManager.hour,
-			"minutes": GameManager.minutes
-		},
+		"gametime": TimeManager.to_dict(),
 		"time_var":{
 			"t_day": current_time.day,
 			"t_month": current_time.month,
@@ -369,10 +364,7 @@ func load_level_misc(data):
 	GameManager.bonus_organic_increase = float(data.studies_misc.organics_bonus)
 
 func load_level_time(data):
-	GameManager.day = int(data.gametime.day)
-	GameManager.hour = int(data.gametime.hour)
-	GameManager.month = int(data.gametime.month)
-	GameManager.minutes = int(data.gametime.minutes)
+	TimeManager.from_dict(data.gametime)
 
 func load_construction_numbers(data):
 	GameManager.has_sint = bool(data.cons_misc.has_syntetizor)

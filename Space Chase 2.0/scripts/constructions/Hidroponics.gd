@@ -14,7 +14,7 @@ func _ready() -> void:
 	hide_construction_UI()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func simulate(delta: float) -> void:
 	set_button_mode()
 	
 	if is_in_construction:

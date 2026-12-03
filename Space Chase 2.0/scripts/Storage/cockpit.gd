@@ -39,4 +39,4 @@ func _on_go_to_shuttle_pressed() -> void:
 
 func GameEnd():
 	GameManager.is_game_over = true
-	end_screen.show_victory(GameManager.get_days_survived())
+	end_screen.show_victory(TimeManager.days_survived())

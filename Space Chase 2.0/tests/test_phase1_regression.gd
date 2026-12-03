@@ -38,10 +38,11 @@ func test_resources_never_negative() -> void:
 	assert_eq(gm.water, 0.0)
 
 func test_sleep_advances_clock() -> void:
-	gm.day = 30; gm.hour = 23; gm.minutes = 0.0
-	gm.minutes += 800.0
-	gm.normalize_time()
-	assert_eq([gm.day, gm.month, gm.hour, int(gm.minutes)], [1, 2, 12, 20], "30/01 23:00 + 800 min")
+	var clock = tree.root.get_node("TimeManager")
+	clock.set_time(1, 30, 23, 0.0)
+	level.inside_space_shuttle._add_sleepy_status(50.0) # (100 - 50) × 16 = 800 min
+	assert_eq([clock.day, clock.month, clock.hour, int(clock.minute)], [1, 2, 12, 20], "30/01 23:00 + 800 min")
+	assert_eq(level.player.sleepy, 100.0, "descansado")
 
 func test_victory_deposits() -> void:
 	gm.metal = 5000; gm.hidrogen = 6000

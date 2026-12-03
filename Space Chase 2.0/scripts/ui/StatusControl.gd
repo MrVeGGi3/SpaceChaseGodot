@@ -28,7 +28,6 @@ extends Control
 
 @export var constructions : Control
 @export var studies : Control
-@export var time_cons_audio_set : Node
 @onready var status_animation: AnimationPlayer = $StatusAnimation
 
 
@@ -49,8 +48,8 @@ func _ready():
 func _process(_delta):
 
 
-	hora_minutos.text = "%02d:%02d" % [GameManager.hour, GameManager.minutes]
-	dia_month.text = "%02d/%02d" % [GameManager.day, GameManager.month]
+	hora_minutos.text = "%02d:%02d" % [TimeManager.hour, TimeManager.minute]
+	dia_month.text = "%02d/%02d" % [TimeManager.day, TimeManager.month]
 	water_label.text = "%d L" % [GameManager.water]
 	o2_label.text = "%d L" % [GameManager.oxigen]
 	h2_label.text = "%d L" % [GameManager.hidrogen]
@@ -64,7 +63,7 @@ func _process(_delta):
 	tired_progress_bar.value = floori(player.sleepy)
 	crazyness_progress_bar.value = floori(player.crazyness)
 	
-	time_scale_label.text = tr("TIME_SCALE") + str(Engine.time_scale, " x")
+	time_scale_label.text = tr("TIME_SCALE") + ("0 x" if TimeManager.paused else "%d x" % TimeManager.speed)
 	#A amostra dos status do player serão mostrados em 4 cores diferentes:
 	#Verde = Ok, Amarelo = Mais ou Menos, Vermelho = Risco, Preto = Prestes ao Game Over
 	#Condições de Game Over:
@@ -78,22 +77,17 @@ func _process(_delta):
 
 func _on_play_time_pressed() -> void:
 	_play_time_button()
-	print("Botão Play Apertado")
-	get_tree().paused = false
-	time_cons_audio_set.emit_signal("set_cons_audio")
-	Engine.time_scale = 1.0
+	TimeManager.paused = false
+	TimeManager.speed_index = 0
 
 func _on_pause_time_pressed() -> void:
 	_play_time_button()
-	print("Botão Pausa Apertado")
-	get_tree().paused = true
-	time_cons_audio_set.emit_signal("set_cons_audio")
-	Engine.time_scale = 0.0
+	TimeManager.paused = true
 	
 func _on_accelerate_time_pressed() -> void:
 	_play_time_button()
-	print("Botão Acelerar Apertado")
-	Engine.time_scale += 0.5
+	TimeManager.paused = false
+	TimeManager.cycle_speed()
 		
 func _on_construction_button_pressed() -> void:
 	cons_effect.play()

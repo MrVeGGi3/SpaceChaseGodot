@@ -1,4 +1,4 @@
-[gd_scene load_steps=105 format=3 uid="uid://fq3h44myryer"]
+[gd_scene load_steps=104 format=3 uid="uid://fq3h44myryer"]
 
 [ext_resource type="Script" uid="uid://dcpwvi02ossnq" path="res://scripts/level/main_level.gd" id="1_0ohvt"]
 [ext_resource type="PackedScene" uid="uid://dx4ckn55atgno" path="res://scenes/Player/Player.tscn" id="3_lyp37"]
@@ -69,7 +69,6 @@
 [ext_resource type="AudioStream" uid="uid://3rgchrai7678" path="res://Assets/sounds/studies/studies_button.wav" id="48_5o2ny"]
 [ext_resource type="AudioStream" uid="uid://cemyebp5swc0n" path="res://Assets/sounds/Cons/cons_sound.wav" id="49_5n4ke"]
 [ext_resource type="AudioStream" uid="uid://co1xvluioe0ao" path="res://Assets/sounds/cockpit_button_pressed.wav" id="50_ogag5"]
-[ext_resource type="Script" uid="uid://l3jddfpbg8ay" path="res://scripts/constructions/time_cons_audio_set.gd" id="70_0ib6l"]
 [ext_resource type="PackedScene" path="res://scenes/HUD/EndScreen.tscn" id="71_endsc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dgupp"]
@@ -248,7 +247,7 @@ scale = Vector2(1.51391, 1.51391)
 visible = false
 z_index = 2
 
-[node name="StatusControl" type="Control" parent="." node_paths=PackedStringArray("constructions", "studies", "time_cons_audio_set", "studies_effect", "cons_effect", "time_button")]
+[node name="StatusControl" type="Control" parent="." node_paths=PackedStringArray("constructions", "studies", "studies_effect", "cons_effect", "time_button")]
 z_index = 5
 layout_mode = 3
 anchors_preset = 15
@@ -259,7 +258,6 @@ grow_vertical = 2
 script = ExtResource("5_p0abj")
 constructions = NodePath("../Constructions")
 studies = NodePath("../Studies")
-time_cons_audio_set = NodePath("../TimeConsAudioSet")
 studies_effect = NodePath("../AudioManager/StudiesButton")
 cons_effect = NodePath("../AudioManager/ConsButton")
 time_button = NodePath("../AudioManager/TimeSound")
@@ -1927,9 +1925,6 @@ bus = &"SFX"
 stream = ExtResource("50_ogag5")
 volume_db = -5.0
 bus = &"SFX"
-
-[node name="TimeConsAudioSet" type="Node" parent="."]
-script = ExtResource("70_0ib6l")
 
 [node name="EndScreen" parent="." instance=ExtResource("71_endsc")]
 
