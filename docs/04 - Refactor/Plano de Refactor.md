@@ -84,3 +84,9 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 1. Dar recursos via console/debug.
 2. Cumprir as 4 condições; checkboxes do radar marcam.
 3. Decolar → tela de final.
+
+### Roteiro C — dificuldade
+1. Novo jogo em **Relax** no slot 1: metal inicial 750, O₂ 7500.
+2. Novo jogo em **Interestelar** no slot 2: metal inicial 250, O₂ 2500.
+3. Na tela de slots, cada slot mostra o nome traduzido da dificuldade; trocar o idioma e conferir.
+4. Carregar um save antigo (sem dificuldade) → slot mostra **Moderado**.

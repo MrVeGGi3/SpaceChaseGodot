@@ -224,15 +224,14 @@ func _update_visuals() -> void:
 	else:
 		build_stage_sprite.play(str(clampi(floori(build_ratio() * 4.0) + 1, 1, 4)))
 
-# --- colocação --------------------------------------------------------------
-
-## Há algo (corpo ou área) ocupando o lugar?
 ## Tempos de conserto e manutenção já com a dificuldade.
 func repair_minutes() -> float:
 	return data.repair_minutes * GameManager.difficulty_profile().repair_minutes
 
 func maintenance_interval() -> float:
 	return data.maintenance_interval * GameManager.difficulty_profile().maintenance_interval
+
+# --- colocação --------------------------------------------------------------
 
 ## Há algo de fora (outra construção, a nave, o jogador) sobre a área desta construção.
 ## O corpo e as áreas da própria cena não contam: estão na mesma camada da máscara.

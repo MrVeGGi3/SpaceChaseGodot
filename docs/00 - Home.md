@@ -54,7 +54,7 @@ atualizado: 2026-12-02
 - [[Glossário]]
 - Templates em `99 - Templates/`
 
-## 📌 Estado atual (após a Fase 1, dez/2026)
+## 📌 Estado atual (Fase 3 em andamento, dez/2026)
 
 | Área | Estado |
 |---|---|
@@ -65,7 +65,7 @@ atualizado: 2026-12-02
 | Save / Load | ✅ `user://saves/`, sem duplicação |
 | Game Over | ✅ 5 causas, tela de fim |
 | Vitória | ✅ 4 condições com depósito na cabine |
-| Dificuldade | ❌ não implementado |
+| Dificuldade | ✅ 4 perfis, escolha no Novo Jogo |
 | Imprevistos (tempestades etc.) | ❌ não implementado |
 
 Detalhes em [[Bugs Conhecidos]].

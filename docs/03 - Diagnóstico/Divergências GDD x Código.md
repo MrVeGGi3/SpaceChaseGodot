@@ -27,7 +27,7 @@ Onde o GDD e o código discordam. Cada linha precisa de uma **decisão**: alinha
 | Morte por fome | "7 dias" = 8040 s ⚠️ (7 dias = 10080) | 8040 | ☐ |
 | Morte por O₂ | "10 min" = 10 s | 10 s | ☐ |
 | Loucura | condição de morte | contagem nunca roda | ✅ GDD: contagem de 10080 min ativa |
-| Dificuldade | 4 modos | nenhum | ☐ |
+| Dificuldade | 4 modos | nenhum | ✅ GDD: 4 perfis `DifficultyProfile` (valores iniciais em [[Dificuldade]]) |
 | Imprevistos | por modo | só desgaste por tempo | ☐ |
 | Recursos | 6 | 7 (`fuel`) | ✅ GDD: 6 recursos |
 | Status — cores (comentário) | verde/amarelo/vermelho/preto | sem cor | ☐ |

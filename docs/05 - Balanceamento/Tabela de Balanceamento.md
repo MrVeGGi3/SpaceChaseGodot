@@ -91,3 +91,16 @@ Foco: após 50 min com o painel aberto, XP ×2.
 | Combustível | 5000 L H₂ | 5000 L H₂ depositados ✅ |
 | Reator | 3500 kg metal | 3500 kg metal depositados ✅ |
 | Robôs de conserto | 10 | 10 prontos ✅ |
+
+## Dificuldade
+Multiplicadores sobre todos os números acima (**Moderado = 1**). Espelha `data/difficulty/*.tres`; tabela completa e explicação em [[Dificuldade]].
+
+| Campo | Relax | Moderado | Realístico | Interestelar |
+|---|---|---|---|---|
+| Perda de status | 0,6 | 1 | 1,5 | 2,5 |
+| Perda do tanque de O₂ (fora) | 0,6 | 1 | 1,25 | 2 |
+| Tempo até morrer | 1,5 | 1 | 0,75 | 0,4 |
+| Recursos iniciais | 1,5 | 1 | 0,8 | 0,5 |
+| Gasto de recursos | 0,75 | 1 | 1,25 | 1,5 |
+| Tempo de conserto | 0,5 | 1 | 1,25 | 1,5 |
+| Intervalo de manutenção | 1,5 | 1 | 0,8 | 0,6 |

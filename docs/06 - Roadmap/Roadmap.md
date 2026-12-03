@@ -28,16 +28,16 @@ Fase 0 + Fase 1 do [[Plano de Refactor]].
 
 ## 🏗️ M2 — Fundações
 Fase 2.
-- [ ] Dados em Resources
-- [ ] TimeManager / ResourceStore / Vitals
-- [ ] Construção genérica com máquina de estados
-- [ ] SaveSystem v1
-- [ ] UIStack e localização por chave
-- [ ] Testes unitários dos sistemas
+- [x] Dados em Resources
+- [x] TimeManager / ResourceStore / Vitals
+- [x] Construção genérica com máquina de estados
+- [x] SaveSystem v1
+- [x] UIStack e localização por chave
+- [x] Testes unitários dos sistemas
 
 ## 🪐 M3 — GDD completo
 Fase 3.
-- [ ] 4 níveis de [[Dificuldade]]
+- [x] 4 níveis de [[Dificuldade]]
 - [ ] Imprevistos
 - [ ] Robôs autônomos
 - [ ] HUD com cores e cards de construção
