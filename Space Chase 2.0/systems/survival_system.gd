@@ -65,9 +65,18 @@ func _simulate_oxygen(minutes : float) -> void:
 				* GameManager.difficulty_profile().oxygen_tank_loss * minutes)
 		return
 	var used := config.ship_oxygen_use * GameManager.difficulty_profile().resource_use * minutes
+	var stock := ResourceStore.amount(&"oxygen")
+	if stock < used:
+		# Nave sem O₂: respira do tanque como lá fora até o estoque voltar.
+		ResourceStore.set_amount(&"oxygen", 0.0)
+		vitals.add(&"oxygen_tank", -config.oxygen_tank_loss_outside \
+				* GameManager.difficulty_profile().oxygen_tank_loss * minutes)
+		return
 	if not vitals.is_full(&"oxygen_tank"):
-		vitals.add(&"oxygen_tank", config.oxygen_tank_gain_inside * minutes)
-		used += config.oxygen_tank_gain_inside * minutes
+		# A recarga só usa o que o estoque tem.
+		var refill := minf(config.oxygen_tank_gain_inside * minutes, stock - used)
+		vitals.add(&"oxygen_tank", refill)
+		used += refill
 	ResourceStore.add(&"oxygen", -used)
 
 func _track_depletion(minutes : float) -> void:

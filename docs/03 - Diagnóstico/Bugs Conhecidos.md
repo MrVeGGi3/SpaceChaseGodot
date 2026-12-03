@@ -47,6 +47,8 @@ Levantados por leitura do código (não por execução). Caminhos relativos a `S
 | ✅ [[#B30]] | 🔴 | Colocação sempre vermelha: a área contava o próprio corpo da construção | `entities/constructions/construction.gd` (`is_blocked`) | 2 |
 | ✅ [[#B31]] | 🟠 | Botão Comer sem efeito (handler apagado no refactor do SurvivalSystem) | `levels/inside_space_shuttle.gd` | 2 |
 | ✅ [[#B32]] | 🟠 | Barra de volume ia a +40 dB (0–100 tratado como 0–1) | `ui/panels/options/audio_control.gd` | 4 |
+| ✅ [[#B33]] | 🔴 | O₂ infinito: tanque enchia dentro da nave com o estoque em 0 | `systems/survival_system.gd` | 4 |
+| ✅ [[#B34]] | ⚪ | Sintetizador sem animação de cor da barra (erro a cada atualização da obra) | `entities/constructions/construction.gd` | 4 |
 | ✅ [[#B29]] | 🟡 | ESC não faz nada em sub-painéis de estudo, sintetizador e janelas de confirmação | `pause_menu.gd` (`blocking_panels`) | 2 |
 
 ---
@@ -203,3 +205,11 @@ A correção de [[#B20]] passou a bloquear qualquer sobreposição, mas a `Area2
 ### B32
 **Volume estourado nas Opções** · 🟠 · ✅ Fase 4
 As barras BGM/SFX vão de 0 a 100, mas o código convertia o valor direto com `linear_to_db` (que espera 0–1): mexer na barra levava o volume até +40 dB. Agora a barra é porcentagem e o `Settings` guarda 0–1.
+
+### B33
+**O₂ infinito** · 🔴 · ✅ Fase 4 (achado pelo bot de balanceamento)
+Dentro da nave, o tanque do traje recarregava 5/min mesmo com o estoque de O₂ em 0 (o `ResourceStore` só travava o estoque em zero). Ninguém morria por falta de O₂. Agora a recarga usa só o que o estoque tem e, com a nave sem O₂, o tanque cai como lá fora.
+
+### B34
+**Sintetizador sem animação de cor** · ⚪ · ✅ Fase 4
+A cena do sintetizador não tem `construction_progress_color` nem `maintenance_progress_color`; cada atualização da obra gerava `Animation not found`. `Construction` agora só toca a animação se ela existir.

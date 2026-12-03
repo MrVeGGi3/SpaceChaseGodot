@@ -312,13 +312,16 @@ func _update_progress() -> void:
 		return
 	if state in [State.PENDING, State.BUILDING]:
 		progress_bar.value = build_ratio() * 100.0
-		if progress_color:
-			progress_color.play("construction_progress_color")
+		_play_progress_color("construction_progress_color")
 	elif state in [State.BROKEN, State.REPAIRING]:
 		progress_bar.value = repair_progress / repair_minutes() * 100.0
-		if progress_color:
-			progress_color.play("maintenance_progress_color")
+		_play_progress_color("maintenance_progress_color")
 	_update_visuals()
+
+## A cena do sintetizador não tem as animações de cor da barra.
+func _play_progress_color(animation : String) -> void:
+	if progress_color and progress_color.has_animation(animation):
+		progress_color.play(animation)
 
 func _update_visuals() -> void:
 	if build_stage_sprite == null:

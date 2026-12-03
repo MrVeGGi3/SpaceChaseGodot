@@ -44,6 +44,19 @@ func test_oxygen_inside_refills_from_stock() -> void:
 	survival.simulate(10.0)
 	assert_almost(ResourceStore.amount(&"oxygen"), 1000.0 - 10.2 - 1.0, "tanque cheio: só consumo")
 
+func test_empty_ship_oxygen_drains_the_tank() -> void:
+	gm.is_player_outside = false
+	ResourceStore.set_amount(&"oxygen", 0)
+	vitals.set_value(&"oxygen_tank", 50)
+	survival.simulate(10.0)
+	assert_almost(vitals.value(&"oxygen_tank"), 50.0 - config.oxygen_tank_loss_outside * 10.0, "sem O₂ na nave, o tanque cai")
+	assert_eq(ResourceStore.amount(&"oxygen"), 0.0)
+	ResourceStore.set_amount(&"oxygen", 3.0)
+	vitals.set_value(&"oxygen_tank", 50)
+	survival.simulate(1.0)
+	assert_almost(vitals.value(&"oxygen_tank"), 50.0 + 2.9, "recarga limitada ao estoque")
+	assert_almost(ResourceStore.amount(&"oxygen"), 0.0)
+
 func test_oxygen_death_after_limit() -> void:
 	gm.is_player_outside = true
 	vitals.set_value(&"oxygen_tank", 0)
