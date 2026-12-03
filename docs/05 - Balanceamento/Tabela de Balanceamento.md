@@ -107,4 +107,4 @@ Multiplicadores sobre todos os números acima (**Moderado = 1**). Espelha `data/
 | Imprevistos por dia | 0 | 0,3 | 0,6 | 1,2 |
 | Gravidade máxima | 0 | 1 | 2 | 3 |
 
-Eventos (`data/events/*.tres`): rajada 30 min / 50% / máx. 1 quebra; pane 6 h; tempestade 8 h / 25% por painel; vazamento 12 h / 2 L/min de O₂. Detalhes em [[Dificuldade#Imprevistos]].
+Eventos (`data/events/*.tres`): rajada 30 min / 50% / máx. 1 quebra; pane 6 h; tempestade 8 h / 25% por painel; vazamento até consertar (20 kg de metal, 1 h) / 2 L/min de O₂. Carência: 2 dias. Detalhes em [[Dificuldade#Imprevistos]].

@@ -37,21 +37,22 @@ Multiplicadores sobre o balanceamento base ([[Status do Jogador]], [[Recursos]],
 - Testes: `tests/test_difficulty.gd`.
 
 ## Imprevistos
-Fase 3.2. O `EventDirector` (nó do nível) sorteia a cada tick com chance `events_per_day × minutos / 1440`; entre os eventos com gravidade ≤ `max_event_severity` que não estão acontecendo, escolhe um ao acaso. Vários eventos diferentes podem correr ao mesmo tempo; o mesmo evento não se repete enquanto dura.
+Fase 3.2. **Carência:** nenhum imprevisto nos 2 primeiros dias de partida. Depois, o `EventDirector` (nó do nível) sorteia a cada tick com chance `events_per_day × minutos / 1440`; entre os eventos com gravidade ≤ `max_event_severity` que não estão acontecendo, escolhe um ao acaso. Vários eventos diferentes podem correr ao mesmo tempo; o mesmo evento não se repete enquanto dura.
 
 | Evento | Gravidade | Duração | Efeito | Libera em |
 |---|---|---|---|---|
 | **Rajada de vento** | 1 | 30 min | 50% de chance por construção pronta de quebrar, no máximo 1 | Moderado+ |
 | **Pane elétrica** | 1 | 6 h | sintetizador não abre | Moderado+ |
 | **Tempestade de areia** | 2 | 8 h | painéis solares param; 25% de chance de cada um quebrar | Realístico+ |
-| **Vazamento de O₂** | 3 | 12 h | nave perde 2 L/min de O₂ (× `resource_use`) | Interestelar |
+| **Vazamento de O₂** | 3 | até consertar | nave perde 2 L/min de O₂ (× `resource_use`); botão na nave conserta com 20 kg de metal e 1 h | Interestelar |
 
 - Dados em `data/events/*.tres` (`GameEventData`): alvos, chance e limite de quebras, `halts_targets`, `resource_drain`. Evento novo = um `.tres` + entrada no `CATALOG` do `EventDirector` + 2 chaves de tradução.
 - Construção quebrada pelo evento vai para `BROKEN` (conserto normal). Parada (`Construction.halted`) não produz nem abre; o diretor reaplica a cada tick, então vale para construções colocadas ou carregadas durante o evento.
 - Aviso no HUD (`EventLabel`): nome e descrição de cada evento ativo; some ao acabar.
-- Save: `events.active` = `{id: minutos restantes}`.
+- Save: `events.active` = `{id: minutos restantes}` e `events.elapsed_minutes` (carência; saves sem o campo contam como já passados).
+- Eventos `until_repaired` (`GameEventData`): não acabam sozinhos; `EventDirector.repair(id)` gasta `repair_cost`, avança `repair_minutes` (o dreno continua durante o conserto) e encerra.
 - Testes: `tests/test_events.gd`.
 
-> [!question] Para decidir jogando
-> - O vazamento de O₂ acaba sozinho em 12 h; o GDD diz "até consertar". Um conserto pela nave (custo em metal?) fica para depois.
-> - Não há carência no começo da partida: um imprevisto pode cair no primeiro dia.
+> [!success] Decidido em 2026-12-03
+> - Vazamento de O₂ dura **até consertar** (GDD), pelo botão dentro da nave.
+> - **2 dias de carência** no começo da partida.

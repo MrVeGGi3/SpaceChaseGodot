@@ -97,7 +97,9 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 3. Tempestade de areia: energia para de subir de dia; ao acabar, o aviso some e a produção volta.
 4. Pane elétrica: o botão de abrir do sintetizador some; volta depois de 6 h.
 5. Salvar com um evento ativo, carregar → o aviso volta e o efeito continua.
-6. Novo jogo em **Relax**: vários dias sem nenhum aviso.
+6. Vazamento de O₂: dentro da nave aparece **Consertar vazamento (20 kg)**; sem metal fica desabilitado; consertar passa 1 h e o aviso some.
+7. Nos 2 primeiros dias de partida nenhum aviso aparece.
+8. Novo jogo em **Relax**: vários dias sem nenhum aviso.
 
 ### Roteiro E — robôs de conserto
 1. Construir 2 robôs de conserto (carregar um save com metal sobrando ajuda).

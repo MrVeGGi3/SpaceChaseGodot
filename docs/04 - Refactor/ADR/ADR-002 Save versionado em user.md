@@ -25,7 +25,7 @@ O save atual escreve em `res://Data/` (somente leitura em builds), usa arrays pa
   ],
   "studies": { "metallurgy": { "level": 2, "xp": 300, "rolled_bonus": [3, 6] }, ... },
   "victory": { "nozzle_metal": 40, "reactor_metal": 0, "fuel_h2": 0 },
-  "events": { "active": { "sandstorm": 380 } }
+  "events": { "active": { "sandstorm": 380 }, "elapsed_minutes": 4320 }
 }
 ```
 > `events` entrou na Fase 3.2 (imprevistos ativos e minutos restantes). Campo novo e opcional: saves sem ele carregam sem eventos, sem subir a versão.

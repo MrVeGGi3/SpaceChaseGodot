@@ -1,8 +1,9 @@
 class_name EventDirector
 extends Node
-## Imprevistos (GDD: Dificuldade). A cada tick sorteia um evento com chance
-## `events_per_day * minutos / 1440` do perfil; só entram eventos com gravidade
-## até `max_event_severity` e que não estejam acontecendo. Aplica os efeitos
+## Imprevistos (GDD: Dificuldade). Depois da carência (GRACE_MINUTES de partida),
+## a cada tick sorteia um evento com chance `events_per_day * minutos / 1440` do perfil;
+## só entram eventos com gravidade até `max_event_severity` e que não estejam acontecendo.
+## Eventos `until_repaired` só acabam com repair(). Aplica os efeitos
 ## (quebrar, parar construções, drenar recursos) e avisa o HUD por sinais.
 
 signal event_started(event : GameEventData)
@@ -11,6 +12,8 @@ signal event_ended(event : GameEventData)
 signal changed
 
 const MINUTES_PER_DAY := 1440.0
+## Sem imprevistos nos 2 primeiros dias de partida.
+const GRACE_MINUTES := 2.0 * MINUTES_PER_DAY
 const CATALOG : Array[GameEventData] = [
 	preload("res://data/events/wind_gust.tres"),
 	preload("res://data/events/power_outage.tres"),
@@ -21,6 +24,8 @@ const CATALOG : Array[GameEventData] = [
 var rng := RandomNumberGenerator.new()
 ## Eventos em andamento: id -> minutos restantes.
 var _active : Dictionary[StringName, float] = {}
+## Minutos de jogo desde o começo da partida (para a carência).
+var elapsed_minutes := 0.0
 
 func _ready() -> void:
 	add_to_group(SaveSystem.PERSIST_GROUP)
@@ -53,17 +58,19 @@ func eligible() -> Array[GameEventData]:
 func simulate(minutes : float) -> void:
 	if GameManager.is_game_over:
 		return
+	elapsed_minutes += minutes
 	for id in _active.keys():
 		var event := data(id)
 		for resource_id in event.resource_drain:
 			ResourceStore.add(resource_id, -event.resource_drain[resource_id] \
 					* GameManager.difficulty_profile().resource_use * minutes)
+		if event.until_repaired:
+			continue
 		_active[id] -= minutes
 		if _active[id] <= 0.0:
-			_active.erase(id)
-			event_ended.emit(event)
-			changed.emit()
-	_roll(minutes)
+			_end(id)
+	if not is_inside_grace():
+		_roll(minutes)
 	_apply_halts()
 
 func _roll(minutes : float) -> void:
@@ -73,6 +80,33 @@ func _roll(minutes : float) -> void:
 	var options := eligible()
 	if not options.is_empty():
 		start(options[rng.randi_range(0, options.size() - 1)].id)
+
+func is_inside_grace() -> bool:
+	return elapsed_minutes < GRACE_MINUTES
+
+func _end(id : StringName) -> void:
+	var event := data(id)
+	_active.erase(id)
+	_apply_halts()
+	event_ended.emit(event)
+	changed.emit()
+
+## Dá para consertar agora: evento ativo com conserto e recursos no estoque.
+func can_repair(id : StringName) -> bool:
+	var event := data(id)
+	return _active.has(id) and event.until_repaired and ResourceStore.can_afford(event.repair_cost)
+
+## Conserta um evento `until_repaired`: gasta o custo, o tempo do conserto passa
+## (o efeito continua durante ele) e o evento acaba.
+func repair(id : StringName) -> bool:
+	if not can_repair(id):
+		return false
+	var event := data(id)
+	ResourceStore.try_spend(event.repair_cost)
+	TimeManager.advance(event.repair_minutes)
+	if _active.has(id):
+		_end(id)
+	return true
 
 ## Começa um evento agora (também usado pelos testes). Falso se já está acontecendo.
 func start(id : StringName) -> bool:
@@ -128,10 +162,12 @@ func to_dict() -> Dictionary:
 	var active := {}
 	for id in _active:
 		active[String(id)] = _active[id]
-	return {"active": active}
+	return {"active": active, "elapsed_minutes": elapsed_minutes}
 
 func from_dict(d : Dictionary) -> void:
 	_active.clear()
+	# Saves de antes da carência já passaram dela.
+	elapsed_minutes = float(d.get("elapsed_minutes", GRACE_MINUTES))
 	var active = d.get("active", {})
 	if active is Dictionary:
 		for id in active:

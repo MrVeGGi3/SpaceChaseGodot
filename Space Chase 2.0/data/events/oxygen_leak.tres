@@ -8,7 +8,12 @@ id = &"oxygen_leak"
 name_key = "EVENT_OXYGEN_LEAK"
 description_key = "EVENT_OXYGEN_LEAK_DES"
 severity = 3
-duration_minutes = 720.0
+duration_minutes = 0.0
+until_repaired = true
+repair_cost = Dictionary[StringName, float]({
+&"metal": 20.0
+})
+repair_minutes = 60.0
 resource_drain = Dictionary[StringName, float]({
 &"oxygen": 2.0
 })

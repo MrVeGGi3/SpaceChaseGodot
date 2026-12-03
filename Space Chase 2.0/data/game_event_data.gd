@@ -11,8 +11,16 @@ extends Resource
 @export var description_key : String
 ## 1 = leve, 2 = médio, 3 = grave.
 @export_range(1, 3) var severity : int = 1
-## Quanto dura, em minutos de jogo.
+## Quanto dura, em minutos de jogo (ignorado com `until_repaired`).
 @export var duration_minutes : float = 60.0
+
+@export_group("Conserto")
+## Só acaba quando o jogador conserta (EventDirector.repair), em vez de passar o tempo.
+@export var until_repaired : bool = false
+## Custo do conserto (id do ResourceStore -> quantidade).
+@export var repair_cost : Dictionary[StringName, float] = {}
+## Minutos de jogo que o conserto leva (o tempo passa, como dormir).
+@export var repair_minutes : float = 0.0
 
 @export_group("Construções")
 ## Ids das construções atingidas (vazio = todas).

@@ -5,7 +5,11 @@ extends Node2D
 @onready var main_level: Node2D = $".."
 @onready var space_shuttle: Node2D = $"../SpaceShuttle"
 @onready var cockpit: Node2D = $"../Cockpit"
+@onready var event_director: EventDirector = $"../EventDirector"
 @onready var sleep_button: Button = $SleepButton
+## Imprevisto Vazamento de O₂: só aparece enquanto ele está acontecendo.
+@onready var repair_leak_button: Button = $HBoxContainer/RepairLeakButton
+const LEAK := &"oxygen_leak"
 
 
 
@@ -22,6 +26,22 @@ extends Node2D
 @onready var liszt: AudioStreamPlayer = $AudioManager/PianoSounds/Liszt
 
 @onready var musics = [mozart, chopin, marriage, liszt]
+
+func _ready() -> void:
+	event_director.changed.connect(_update_repair_leak_button)
+	ResourceStore.changed.connect(func(_id, _value): _update_repair_leak_button())
+	_update_repair_leak_button()
+
+func _update_repair_leak_button() -> void:
+	var director := event_director
+	repair_leak_button.visible = director.is_active(LEAK)
+	if repair_leak_button.visible:
+		var event := director.data(LEAK)
+		repair_leak_button.text = tr("EVENT_REPAIR_LEAK") % [event.repair_cost.get(&"metal", 0.0)]
+		repair_leak_button.disabled = not director.can_repair(LEAK)
+
+func _on_repair_leak_button_pressed() -> void:
+	event_director.repair(LEAK)
 
 	
 func _on_eat_button_pressed() -> void:
