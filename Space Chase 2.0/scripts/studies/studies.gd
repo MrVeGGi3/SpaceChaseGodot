@@ -92,6 +92,31 @@ func set_effects_nodes(nl_effects : Control, al_effects : Control):
 	next_level_effects = nl_effects
 	actual_level_effects = al_effects
 	
+func persist_key() -> String:
+	match interface_type:
+		"Mechnics":
+			return "studies.mechanics"
+		"Botanics":
+			return "studies.botany"
+		_:
+			return "studies.electronics"
+
+func to_dict() -> Dictionary:
+	return {
+		"level": actual_level,
+		"xp": actual_experience,
+		"focus_minutes": current_time_focus,
+		"bonus": current_bonus,
+	}
+
+## O XP para o próximo nível vem do nível; o bônus vai para o GameManager no _process.
+func from_dict(data : Dictionary) -> void:
+	actual_level = clampi(int(data.get("level", 0)), 0, MAX_LEVEL)
+	actual_experience = float(data.get("xp", 0.0))
+	level_experience_upgrade = XP_PER_LEVEL[mini(actual_level, XP_PER_LEVEL.size() - 1)]
+	current_time_focus = float(data.get("focus_minutes", 0.0))
+	current_bonus = float(data.get("bonus", 0.0))
+
 func set_initial_status():
 	actual_level = 0
 	actual_experience = 0.0
@@ -103,6 +128,7 @@ func adjust_focus_bar(_delta : float):
 	progress_focus_bar.max_value = time_to_focus_boost
 
 func _enter_tree() -> void:
+	add_to_group(SaveSystem.PERSIST_GROUP)
 	if not TimeManager.tick.is_connected(_on_time_tick):
 		TimeManager.tick.connect(_on_time_tick)
 

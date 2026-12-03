@@ -5,6 +5,9 @@ codigo: res://Data/save.gd
 
 # Sistema de Save (estado atual)
 
+> [!info] Substituído na Fase 2
+> Esta nota descreve o save **antigo** (formato v0). O atual é o `SaveSystem` de [[ADR-002 Save versionado em user]]; saves v0 em `user://saves/` são migrados ao ler.
+
 ## Onde
 3 slots em `res://Data/slot_1.json`, `slot_2.json`, `slot_3.json`.
 

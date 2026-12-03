@@ -30,6 +30,7 @@ extends Node2D
 const GAME_START : GameStartConfig = preload("res://data/balance/game_start.tres")
 
 func _ready() -> void:
+	add_to_group(SaveSystem.WORLD_GROUP)
 	TimeManager.reset_flow()
 	survival_system.vitals = player.vitals
 	survival_system.game_over.connect(GameOver)
@@ -44,18 +45,8 @@ func _ready() -> void:
 		GameManager.bonus_organic_increase = 0.0
 		GameManager.bonus_electronic_increase = 0.0
 	else:
-		_get_save_manager_index()._load(slot_index)
+		SaveSystem.load_slot(slot_index)
 	_hide_UI_and_levels()
-	
-func _get_save_manager_index():
-	if slot_index == 0:
-		return save_load_screen.save_manager_1
-	elif slot_index == 1:
-		return save_load_screen.save_manager_2
-	elif slot_index == 2:
-		return save_load_screen.save_manager_3
-	else:
-		print("Ocorreu um erro aqui")
 
 func GameOver(reason : StringName):
 	if GameManager.is_game_over:

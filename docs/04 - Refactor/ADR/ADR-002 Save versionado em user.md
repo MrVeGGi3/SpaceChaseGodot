@@ -1,6 +1,6 @@
 ---
 tags: [adr, refactor, save]
-status: proposta
+status: aceita
 data: 2026-12-02
 ---
 
@@ -30,6 +30,15 @@ O save atual escreve em `res://Data/` (somente leitura em builds), usa arrays pa
 4. Cada entidade implementa `to_dict()` / `from_dict()`. `SaveSystem` só agrega.
 5. `migrate(data)` sobe versões antigas para a atual.
 6. Arquivo ausente/corrompido → slot "vazio" sem crash.
+
+## Implementação (2026-12-03)
+`autoload/save_system.gd` (`SaveSystem`): `save(slot)`, `load_slot(slot)`, `read(slot)`, `migrate(data)`.
+- Partes fixas: `TimeManager`, `ResourceStore`, `GameManager.victory_*`, `ConstructionSystem.to_array/load_array`.
+- Partes da cena entram no grupo `persist` com `persist_key()` (`"player"`, `"studies.botany"`…), `to_dict()` e `from_dict()`.
+- Construções são recriadas dentro do nó do grupo `world` (o `MainLevel`).
+- `migrate` sobe o formato da Fase 1 (v0, sem `version`) para v1.
+- `Data/save.gd` virou `SaveSlotView`, só a prévia do slot (agora com a data **de jogo** correta).
+- Diferenças do esboço acima: estudos guardam `bonus` (valor sorteado único), não `rolled_bonus`; o XP do próximo nível é derivado do nível.
 
 ## Alternativas
 - **`ResourceSaver` com `.tres`** — trivial de implementar, mas permite execução de código ao carregar arquivos de terceiros e acopla o save às classes.

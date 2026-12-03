@@ -1,9 +1,9 @@
 class_name  SaveLoadMainGame
 extends Node2D
 
-@onready var save_manager_1: DataManipulator = $SaveManager
-@onready var save_manager_2: DataManipulator = $SaveManager2
-@onready var save_manager_3: DataManipulator = $SaveManager3
+@onready var save_manager_1: SaveSlotView = $SaveManager
+@onready var save_manager_2: SaveSlotView = $SaveManager2
+@onready var save_manager_3: SaveSlotView = $SaveManager3
 
 @onready var window_text: Label = $SaveLoadWindow/Text
 @onready var ok_button: Button = $SaveLoadWindow/OK
@@ -36,9 +36,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _show_data():
-	save_manager_1._showSlot(0)
-	save_manager_2._showSlot(1)
-	save_manager_3._showSlot(2)
+	for i in saves_manager.size():
+		saves_manager[i].show_slot(i)
 	
 func set_acess_type(value):
 	GameManager.is_new_game = value
@@ -72,22 +71,22 @@ func _on_confirm_pressed() -> void:
 	
 	if save_or_load == "Save":
 		hide_buttons_and_status()
-		saves_manager[index_to_save]._save(index_to_save)
+		SaveSystem.save(index_to_save)
 		save_load_window.title = tr("SAVING_THE_GAME")
 		await get_tree().create_timer(5.0).timeout
 		window_text.text = tr("SAVED_SUCESS")
 		save_load_window.title = tr("SUCESS")
-		saves_manager[index_to_save]._showSlot(index_to_save)
+		saves_manager[index_to_save].show_slot(index_to_save)
 		ok_button.show()
 		
 	elif save_or_load == "Load":
 		hide_buttons_and_status()
 		save_load_window.title = tr("LOADING_THE_GAME")
 		await get_tree().create_timer(5.0).timeout
-		saves_manager[index_to_save]._load(index_to_save)
+		SaveSystem.load_slot(index_to_save)
 		window_text.text = tr("LOAD_SUCESS")
 		save_load_window.title = tr("SUCESS")
-		saves_manager[index_to_save]._showSlot(index_to_save)
+		saves_manager[index_to_save].show_slot(index_to_save)
 		ok_button.show()
 	
 	activate_save_button()

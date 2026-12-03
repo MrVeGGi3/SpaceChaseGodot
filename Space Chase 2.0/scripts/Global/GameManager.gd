@@ -58,6 +58,14 @@ func get_win_game_status() -> bool:
 		and fuel_h2 >= FUEL_H2_GOAL \
 		and ConstructionSystem.ready_count(&"repair_robot") >= REPAIR_ROBOTS_GOAL
 
+func victory_to_dict() -> Dictionary:
+	return {"nozzle_metal": nozzle_metal, "reactor_metal": reactor_metal, "fuel_h2": fuel_h2}
+
+func victory_from_dict(data : Dictionary) -> void:
+	nozzle_metal = float(data.get("nozzle_metal", 0.0))
+	reactor_metal = float(data.get("reactor_metal", 0.0))
+	fuel_h2 = float(data.get("fuel_h2", 0.0))
+
 func reset_ship_repairs() -> void:
 	nozzle_metal = 0.0
 	reactor_metal = 0.0

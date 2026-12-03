@@ -16,6 +16,25 @@ var vitals := Vitals.new()
 
 func _ready():
 	target_position = position
+	add_to_group(SaveSystem.PERSIST_GROUP)
+
+func persist_key() -> String:
+	return "player"
+
+func to_dict() -> Dictionary:
+	return {
+		"x": position.x,
+		"y": position.y,
+		"outside": GameManager.is_player_outside,
+		"vitals": vitals.to_dict(),
+	}
+
+func from_dict(data : Dictionary) -> void:
+	position = Vector2(float(data.get("x", position.x)), float(data.get("y", position.y)))
+	target_position = position
+	is_moving = false
+	GameManager.is_player_outside = bool(data.get("outside", true))
+	vitals.from_dict(data.get("vitals", {}))
 
 func _input(event):
 	if event is InputEventMouseButton:

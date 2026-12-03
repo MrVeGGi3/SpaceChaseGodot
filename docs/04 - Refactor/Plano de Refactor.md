@@ -36,12 +36,12 @@ Objetivo: dá para morrer, dá para vencer, save não corrompe. Sem mudanças gr
 
 ## Fase 2 — Fundações (arquitetura)
 Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
-1. [ ] **Dados em Resources** — `ConstructionData`, `StudyData`, `SynthesisRecipe`, `BalanceConfig` ([[ADR-001 Dados de balanceamento em Resources]]).
-2. [ ] **TimeManager** (autoload) — relógio, velocidade (1×/2×/4×/8×), pausa, `advance(minutes)`, sinais `minute_passed`, `hour_changed`, `day_changed`. Remove `Engine.time_scale`.
-3. [ ] **ResourceStore** (autoload) — `get`, `add`, `try_spend(cost: Dictionary)`, sinal `changed(id, value)`.
-4. [ ] **Vitals** — status do jogador com clamp e sinais; `SurvivalSystem` aplica perdas e contagens de morte.
-5. [ ] **Construction** genérica com `enum State` e `ConstructionData`; produção via componente `Producer`.
-6. [ ] **SaveSystem** com `to_dict/from_dict` e versão ([[ADR-002 Save versionado em user]]).
+1. [x] **Dados em Resources** — `ConstructionData`, `StudyData`, `SynthesisRecipe`, `BalanceConfig` ([[ADR-001 Dados de balanceamento em Resources]]).
+2. [x] **TimeManager** (autoload) — relógio, velocidade (1×/2×/4×/8×), pausa, `advance(minutes)`, sinais `minute_passed`, `hour_changed`, `day_changed`. Remove `Engine.time_scale`.
+3. [x] **ResourceStore** (autoload) — `get`, `add`, `try_spend(cost: Dictionary)`, sinal `changed(id, value)`.
+4. [x] **Vitals** — status do jogador com clamp e sinais; `SurvivalSystem` aplica perdas e contagens de morte.
+5. [x] **Construction** genérica com `enum State` e `ConstructionData`; produção via componente `Producer`.
+6. [x] **SaveSystem** com `to_dict/from_dict` e versão ([[ADR-002 Save versionado em user]]).
 7. [ ] **UIStack** — ESC e pausa centralizados ([[Bugs Conhecidos#B15]], [[Bugs Conhecidos#B16]]).
 8. [ ] Localização por chave no nó; apagar `scripts/localization/*` ([[Localização]]).
 9. [ ] Renomeações ([[Convenções de Código]]) e nova estrutura de pastas.

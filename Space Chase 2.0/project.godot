@@ -23,6 +23,7 @@ TimeManager="*res://autoload/time_manager.gd"
 ResourceStore="*res://autoload/resource_store.gd"
 ConstructionSystem="*res://autoload/construction_system.gd"
 GameManager="*res://scripts/Global/GameManager.gd"
+SaveSystem="*res://autoload/save_system.gd"
 
 [display]
 

@@ -1767,7 +1767,7 @@ text = "18:20
 
 "
 
-[node name="SaveManager" parent="SaveLoadScreen" node_paths=PackedStringArray("DateLabel", "HourLabel", "GameDateTimeLabel", "GameHourTimeLabel", "o2Label", "H2Label", "EnergyLabel", "MetalLabel", "OrganicsLabel", "GameTypeLabel", "WaterLabel", "botanics_studies", "electronics_studies", "mechanics_studies", "main_level") instance=ExtResource("20_52mor")]
+[node name="SaveManager" parent="SaveLoadScreen" node_paths=PackedStringArray("DateLabel", "HourLabel", "GameDateTimeLabel", "GameHourTimeLabel", "o2Label", "H2Label", "EnergyLabel", "MetalLabel", "OrganicsLabel", "GameTypeLabel", "WaterLabel") instance=ExtResource("20_52mor")]
 DateLabel = NodePath("../Save1/LastTimeContainer/LastDateTimeSaved")
 HourLabel = NodePath("../Save1/LastHourTimeSaved")
 GameDateTimeLabel = NodePath("../Save1/GameTimeContainer/GameDateTimeLabel")
@@ -1779,12 +1779,8 @@ MetalLabel = NodePath("../Save1/ResourcesContainer/Metal")
 OrganicsLabel = NodePath("../Save1/ResourcesContainer/Organics")
 GameTypeLabel = NodePath("../Save1/GameType")
 WaterLabel = NodePath("../Save1/ResourcesContainer/Water")
-botanics_studies = NodePath("../../BotanicsInterface")
-electronics_studies = NodePath("../../ElectronicInterface")
-mechanics_studies = NodePath("../../MechanicsInterface")
-main_level = NodePath("../..")
 
-[node name="SaveManager2" parent="SaveLoadScreen" node_paths=PackedStringArray("DateLabel", "HourLabel", "GameDateTimeLabel", "GameHourTimeLabel", "o2Label", "H2Label", "EnergyLabel", "MetalLabel", "OrganicsLabel", "GameTypeLabel", "WaterLabel", "botanics_studies", "electronics_studies", "mechanics_studies", "main_level") instance=ExtResource("20_52mor")]
+[node name="SaveManager2" parent="SaveLoadScreen" node_paths=PackedStringArray("DateLabel", "HourLabel", "GameDateTimeLabel", "GameHourTimeLabel", "o2Label", "H2Label", "EnergyLabel", "MetalLabel", "OrganicsLabel", "GameTypeLabel", "WaterLabel") instance=ExtResource("20_52mor")]
 DateLabel = NodePath("../Save2/LastTimeContainer/LastDateTimeSaved")
 HourLabel = NodePath("../Save2/LastHourTimeSaved")
 GameDateTimeLabel = NodePath("../Save2/GameTimeContainer/GameDateTimeLabel")
@@ -1796,12 +1792,8 @@ MetalLabel = NodePath("../Save2/ResourcesContainer/Metal")
 OrganicsLabel = NodePath("../Save2/ResourcesContainer/Organics")
 GameTypeLabel = NodePath("../Save2/GameType")
 WaterLabel = NodePath("../Save2/ResourcesContainer/Water")
-botanics_studies = NodePath("../../BotanicsInterface")
-electronics_studies = NodePath("../../ElectronicInterface")
-mechanics_studies = NodePath("../../MechanicsInterface")
-main_level = NodePath("../..")
 
-[node name="SaveManager3" parent="SaveLoadScreen" node_paths=PackedStringArray("DateLabel", "HourLabel", "GameDateTimeLabel", "GameHourTimeLabel", "o2Label", "H2Label", "EnergyLabel", "MetalLabel", "OrganicsLabel", "GameTypeLabel", "WaterLabel", "botanics_studies", "electronics_studies", "mechanics_studies", "main_level") instance=ExtResource("20_52mor")]
+[node name="SaveManager3" parent="SaveLoadScreen" node_paths=PackedStringArray("DateLabel", "HourLabel", "GameDateTimeLabel", "GameHourTimeLabel", "o2Label", "H2Label", "EnergyLabel", "MetalLabel", "OrganicsLabel", "GameTypeLabel", "WaterLabel") instance=ExtResource("20_52mor")]
 DateLabel = NodePath("../Save3/LastTimeContainer/LastDateTimeSaved")
 HourLabel = NodePath("../Save3/LastHourTimeSaved")
 GameDateTimeLabel = NodePath("../Save3/GameTimeContainer/GameDateTimeLabel")
@@ -1813,10 +1805,6 @@ MetalLabel = NodePath("../Save3/ResourcesContainer/Metal")
 OrganicsLabel = NodePath("../Save3/ResourcesContainer/Organics")
 GameTypeLabel = NodePath("../Save3/GameType")
 WaterLabel = NodePath("../Save3/ResourcesContainer/Water")
-botanics_studies = NodePath("../../BotanicsInterface")
-electronics_studies = NodePath("../../ElectronicInterface")
-mechanics_studies = NodePath("../../MechanicsInterface")
-main_level = NodePath("../..")
 
 [node name="Background" type="Panel" parent="SaveLoadScreen"]
 anchors_preset = 15

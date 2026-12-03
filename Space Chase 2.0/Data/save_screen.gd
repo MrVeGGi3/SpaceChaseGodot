@@ -1,8 +1,8 @@
 extends Node2D
 
-@onready var save_manager_1: DataManipulator = $SaveManager
-@onready var save_manager_2: DataManipulator = $SaveManager2
-@onready var save_manager_3: DataManipulator = $SaveManager3
+@onready var save_manager_1: SaveSlotView = $SaveManager
+@onready var save_manager_2: SaveSlotView = $SaveManager2
+@onready var save_manager_3: SaveSlotView = $SaveManager3
 
 
 @onready var new_game_window: Window = $NewGameWindow
@@ -48,9 +48,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				new_game_window.hide()
 				continue_game_window.hide()
 func _show_data():
-	save_manager_1._showSlot(0)
-	save_manager_2._showSlot(1)
-	save_manager_3._showSlot(2)
+	save_manager_1.show_slot(0)
+	save_manager_2.show_slot(1)
+	save_manager_3.show_slot(2)
 	
 func set_acess_type(value):
 	GameManager.is_new_game = value
