@@ -69,7 +69,7 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 - [ ] Arte e animações do personagem (README: "o que falta").
 - [ ] Balanceamento com planilha/simulação ([[Tabela de Balanceamento]]).
 - [x] Persistir opções (volume, idioma, tela) em `user://settings.cfg`. *(autoload `Settings`; corrigiu [[Bugs Conhecidos#B32]])*
-- [ ] Exportação Web testada.
+- [ ] Exportação Web testada. *(presets Web/Linux/Windows em `export_presets.cfg`; exporta sem erro; Linux roda; falta abrir a Web no navegador — roteiro I)*
 
 ---
 
@@ -124,6 +124,12 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 3. Epílogo: 3 telas com Continuar, depois resumo com dias, dificuldade, imprevistos e construções.
 4. Repetir em **Realístico** (Volta para Casa) e **Interestelar** (A Pane).
 5. Voltar ao menu: aparece "Finais: n/3" com os nomes; trocar o idioma e conferir.
+
+### Roteiro I — builds
+1. Exportar: `flatpak run org.godotengine.Godot --headless --path "Space Chase 2.0" --export-release Web ../builds/web/index.html` (idem `Linux`, `Windows`). Saída em `builds/` (fora do git).
+2. Web local: `cd builds/web && python3 -m http.server 8000` e abrir `http://localhost:8000` no Firefox/Chrome. A build é *sem threads*: não precisa de cabeçalhos COOP/COEP (funciona no itch.io).
+3. Conferir: intro, menu com Marte 3D, novo jogo, salvar e carregar (na Web o `user://` é o IndexedDB do navegador), opções mudam e persistem ao recarregar.
+4. Windows: rodar `builds/windows/SpaceChase.exe` (o `.pck` fica ao lado).
 
 ### Roteiro E — robôs de conserto
 1. Construir 2 robôs de conserto (carregar um save com metal sobrando ajuda).
