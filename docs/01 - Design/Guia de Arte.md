@@ -12,10 +12,12 @@ Refazer a arte 2D com IA (Gemini) com **um estilo só**. Hoje cada imagem tem um
 Regra de ouro: **salve a imagem nova com o mesmo nome e na mesma pasta**. O Godot mantém as referências e nenhuma cena precisa mudar. Se o tamanho ou a proporção mudar, as escalas e colisões das cenas precisam de ajuste (anote na coluna "Ajustar cena" e me avise).
 
 ## 1. Decisões de estilo (fechar antes de gerar o resto)
-- [ ] **Vista:** ☐ 3/4 de cima (*top-down 3/4*, recomendado: o mapa é uma grade de 32 px vista de cima) ☐ isométrica ☐ lateral
-- [ ] **Técnica:** ☐ ilustração limpa / vetorial com contorno (recomendado: a IA acerta bem e é fácil de limpar) ☐ pintada ☐ pixel art (a IA quase nunca alinha os pixels à grade; exige retoque manual em todas)
-- [ ] **Paleta:** Marte em ferrugem/laranja/ocre + tecnologia em branco, cinza-azulado e detalhes ciano. Escrever os hex aqui depois da imagem âncora: `______`
-- [ ] **Luz:** vinda de cima à esquerda, sombra curta embaixo à direita, em todas as imagens.
+> [!success] Decidido em 2026-12-03 — o bloco de estilo da seção 4 já segue estas escolhas.
+
+- [x] **Vista:** 3/4 de cima (*top-down 3/4*): o mapa é uma grade de 32 px vista de cima.
+- [x] **Técnica:** ilustração limpa com contorno (a IA acerta bem e é fácil de limpar).
+- [ ] **Paleta:** Marte em ferrugem/laranja/ocre + tecnologia em branco, cinza-azulado e detalhes ciano *(aceita)*. Escrever os hex aqui depois da imagem âncora: `______`
+- [x] **Luz:** vinda de cima à esquerda, sombra curta embaixo à direita, em todas as imagens.
 - [ ] **Imagem âncora aprovada** (a hidropônica é uma boa primeira): `assets/images/constructions/hydroponics.png`. Toda geração seguinte anexa essa imagem como referência.
 
 ## 2. Especificação técnica
@@ -188,7 +190,7 @@ Legenda de "Ajustar cena": proporção mudou → as escalas/colisões dessa cena
 - **Logo** `images/introduction/veggi3_logo.png`: é a sua marca; manter.
 - **Modelos 3D** (`models/`) e quadros da tela de carregamento (`models/loading/`): fora deste escopo.
 
-### Sem uso hoje (não refazer; decidir se apaga)
+### Sem uso (apagados em 2026-12-03; recuperáveis pelo git)
 `icons/mouse/*` (3), `images/backgrounds/cabin_space_shuttle.png`, `images/backgrounds/mars_desert.jpg`, `images/buttons/interact/base_button.png`, `images/ui/constructions/construction_icon_hover.png`, `sprites/repair_robot/repair_robot_5.png`, `videos/*.mp4`.
 
 ### Faltando (o jogo não tem)

@@ -11,10 +11,10 @@ status: proposta
 ## Fase 0 — Preparação (½ dia)
 - [x] Remover `space-chase-2.0-(4.4)/` do repositório (fica no histórico).
 - [x] Remover `.rar` e `.png~`; `*~` e `*.rar` no `.gitignore`. (`Data/slot_*.json` mantidos por decisão; o jogo agora salva em `user://saves/`.)
-- [ ] Avaliar Git LFS para `mp4/fbx/glb/obj`.
+- [x] Avaliar Git LFS para `mp4/fbx/glb/obj` — **não usar por enquanto** (arquivos já estão no histórico; LFS complica clone e CI). Rever se o repositório crescer. Os `.mp4` sem uso foram apagados.
 - [x] Decidir [[ADR-003 Identificadores em inglês]] (afeta todas as fases seguintes) — inglês.
-- [ ] Preencher a coluna *Decisão* em [[Divergências GDD x Código]].
-- [ ] Instalar **GUT** ou **gdUnit4** para testes de lógica pura.
+- [x] Preencher a coluna *Decisão* em [[Divergências GDD x Código]]. *(2026-12-03)*
+- [x] ~~Instalar GUT ou gdUnit4~~ — substituído pela suíte própria (`tests/test_runner.gd`, `tools/run_tests.sh`).
 
 ## Fase 1 — Deixar o jogo jogável (bugs críticos)
 Objetivo: dá para morrer, dá para vencer, save não corrompe. Sem mudanças grandes de arquitetura.

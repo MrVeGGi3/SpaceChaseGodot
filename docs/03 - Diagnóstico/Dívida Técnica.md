@@ -79,6 +79,6 @@ Português e inglês misturados em identificadores, comentários e `print`. Ver 
 - `Assets/models/loading/rover_rotation.gd` — script dentro de Assets.
 - Nomes com acento corrompido: `BaseBotÃ£o.png`.
 - Espaços e acentos em caminhos (`Space Chase 2.0/`, `Condensador de Água.png`) — funcionam, mas complicam CLI/CI e exportação Web.
-- ~161 MB em `Assets/` (vídeo `mars.mp4`, `.fbx`, `.glb`, `.obj`) — considerar Git LFS.
+- ~161 MB em `Assets/` (vídeo `mars.mp4`, `.fbx`, `.glb`, `.obj`) — Git LFS avaliado: não usar por enquanto; vídeos sem uso apagados (2026-12-03).
 - `.gitignore` só ignora `.godot/`.
 - Sem testes automatizados.
