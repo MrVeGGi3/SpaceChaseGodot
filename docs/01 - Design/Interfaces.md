@@ -40,7 +40,6 @@ tags: [design, ui]
 
 ## Conceitos do GDD ainda não feitos
 - Tooltip de estudos "melhorias já realizadas / próximo level" (fig. 2.10) — parcialmente feito.
-- Tela de feedback de decolagem (fig. 2.12).
 
 ## Áudio
 Barramentos `BGM` e `SFX` (`default_bus_layout.tres`); volume ajustado em Opções (não é persistido entre sessões).

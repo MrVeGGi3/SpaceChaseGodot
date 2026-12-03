@@ -66,10 +66,34 @@ func deposit(kind : StringName) -> float:
 	return amount
 
 func get_win_game_status() -> bool:
-	return nozzle_metal >= NOZZLE_METAL_GOAL \
-		and reactor_metal >= REACTOR_METAL_GOAL \
-		and fuel_h2 >= FUEL_H2_GOAL \
-		and ConstructionSystem.ready_count(&"repair_robot") >= REPAIR_ROBOTS_GOAL
+	return missing_conditions().is_empty()
+
+## As 4 condições de vitória, na ordem do radar: kind, name_key, current, goal, unit, done.
+func conditions() -> Array[Dictionary]:
+	var list : Array[Dictionary] = [
+		_condition(&"nozzle", "NOZZLE", nozzle_metal, NOZZLE_METAL_GOAL, "kg"),
+		_condition(&"reactor", "REACTOR", reactor_metal, REACTOR_METAL_GOAL, "kg"),
+		_condition(&"fuel", "FUEL", fuel_h2, FUEL_H2_GOAL, "L"),
+		_condition(&"robots", "FIX_ROBOTS_NECESSARY",
+				ConstructionSystem.ready_count(&"repair_robot"), REPAIR_ROBOTS_GOAL, ""),
+	]
+	return list
+
+func _condition(kind : StringName, name_key : String, current : float, goal : float, unit : String) -> Dictionary:
+	return {"kind": kind, "name_key": name_key, "current": current, "goal": goal,
+			"unit": unit, "done": current >= goal}
+
+## Condições de vitória que ainda faltam (vazio = pode decolar).
+func missing_conditions() -> Array[StringName]:
+	var missing : Array[StringName] = []
+	for c in conditions():
+		if not c.done:
+			missing.append(c.kind)
+	return missing
+
+## Texto de progresso de uma condição: "40/100 kg".
+static func condition_progress(c : Dictionary) -> String:
+	return ("%d/%d %s" % [mini(int(c.current), int(c.goal)), int(c.goal), c.unit]).strip_edges()
 
 func victory_to_dict() -> Dictionary:
 	return {"nozzle_metal": nozzle_metal, "reactor_metal": reactor_metal, "fuel_h2": fuel_h2}

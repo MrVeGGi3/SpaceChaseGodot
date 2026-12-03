@@ -60,6 +60,8 @@ func test_victory_screen() -> void:
 	await wait_frames(2)
 	assert_true(gm.get_win_game_status(), "condições cumpridas")
 	level.cockpit._on_take_off_button_pressed()
+	assert_true(level.cockpit.is_launching, "sequência de decolagem")
+	level.cockpit.finish_launch()
 	assert_true(level.end_screen.visible, "tela de vitória")
 	assert_eq(level.end_screen.title_label.text, tr("VICTORY_TITLE"))
 

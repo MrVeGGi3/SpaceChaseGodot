@@ -37,20 +37,20 @@ func _close() -> void:
 func _process(_delta: float) -> void:
 	if not visible:
 		return
-	_update_row(&"nozzle", GameManager.nozzle_metal, GameManager.NOZZLE_METAL_GOAL, "kg", ResourceStore.amount(&"metal"))
-	_update_row(&"reactor", GameManager.reactor_metal, GameManager.REACTOR_METAL_GOAL, "kg", ResourceStore.amount(&"metal"))
-	_update_row(&"fuel", GameManager.fuel_h2, GameManager.FUEL_H2_GOAL, "L", ResourceStore.amount(&"hydrogen"))
-	_update_row(&"robots", ConstructionSystem.ready_count(&"repair_robot"), GameManager.REPAIR_ROBOTS_GOAL, "", 0.0)
+	for c in GameManager.conditions():
+		_update_row(c)
 
-func _update_row(kind : StringName, current : float, goal : float, unit : String, available : float) -> void:
-	var row : Dictionary = _rows[kind]
-	var done := current >= goal
-	row.name.text = ("✔ " if done else "") + tr(row.name_key)
-	row.progress.text = "%d/%d %s" % [mini(int(current), int(goal)), int(goal), unit]
-	row.progress.modulate = Color.GREEN if done else Color.WHITE
+## O que cada depósito gasta do estoque.
+const DEPOSIT_RESOURCE := {&"nozzle": &"metal", &"reactor": &"metal", &"fuel": &"hydrogen"}
+
+func _update_row(c : Dictionary) -> void:
+	var row : Dictionary = _rows[c.kind]
+	row.name.text = ("✔ " if c.done else "") + tr(row.name_key)
+	row.progress.text = GameManager.condition_progress(c)
+	row.progress.modulate = Color.GREEN if c.done else Color.WHITE
 	if row.button:
 		row.button.text = tr("DEPOSIT")
-		row.button.disabled = done or available <= 0.0
+		row.button.disabled = c.done or ResourceStore.amount(DEPOSIT_RESOURCE[c.kind]) <= 0.0
 
 func _on_deposit_pressed(kind : StringName) -> void:
 	GameManager.deposit(kind)

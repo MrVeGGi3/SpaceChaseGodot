@@ -20,6 +20,11 @@ O feedback das condições aparece no **radar da cabine** (`RadarConditionsList`
 > [!success] Implementado na Fase 1
 > No **radar da cabine**, o jogador **deposita** metal (bico e reator) e H₂ (combustível); o progresso fica salvo (`ship` no save). Com as 4 metas cumpridas, "Decolar" abre a tela de vitória. Código: `GameManager.deposit()`, `radar_conditions_list.gd`, `cockpit.gd`, `end_screen.gd`.
 
+## Decolagem (fig. 2.12, Fase 3)
+- **Decolar sem as metas:** abre a janela "Ainda não dá para decolar" com as 4 condições (✔/✘ e `atual/meta`). Fecha com OK ou ESC.
+- **Decolar com as metas:** o jogo para, contagem **3-2-1** com a cabine tremendo, "Decolagem!", fade para preto e a tela de final.
+- Código: `GameManager.conditions()` / `missing_conditions()` / `condition_progress()` (também usados pelo radar), `cockpit.gd::launch()` / `finish_launch()`.
+
 ## Derrota
 Qualquer status em 0 por mais tempo que o limite → Game Over. Ver tabela em [[Status do Jogador#Condições de morte (GDD)]].
 
