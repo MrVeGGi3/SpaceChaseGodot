@@ -8,7 +8,6 @@ func _ready() -> void:
 	set_initial_nodes($SolarPanelButton, $SolarPanelProgressBar, $Area2D)
 	set_initial_status(360, 22, 10000, 100)
 	hide_construction_UI()
-	decrease_time_with_bonus()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

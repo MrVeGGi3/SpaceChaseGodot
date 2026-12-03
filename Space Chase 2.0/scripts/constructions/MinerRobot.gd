@@ -11,8 +11,8 @@ func _ready() -> void:
 	material_collect_button = $CatchIronButton
 	set_initial_nodes($MinerConstructButton,$MinerProgressBar, $Area2D)
 	set_initial_status(7200, 100, 20000, 500)
+	is_robot = true
 	hide_construction_UI()
-	decrease_time_with_bonus()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -40,7 +40,7 @@ func _on_miner_construct_button_pressed() -> void:
 	construction_button_pressed()
 	
 func _on_catch_iron_button_pressed() -> void:
-	GameManager.iron += iron_earnt
+	GameManager.metal += iron_earnt
 	iron_earnt = 0.0
 	material_collect_button.hide()
 
@@ -55,5 +55,4 @@ func check_iron_condition():
 	if iron_earnt >= minimum_iron_to_collect:
 		material_collect_button.show()
 		
-	if iron_earnt >= maximum_iron_to_collect + GameManager.bonus_metal_increase:
-		iron_earnt = maximum_iron_to_collect
+	iron_earnt = minf(iron_earnt, maximum_iron_to_collect + GameManager.bonus_metal_increase)

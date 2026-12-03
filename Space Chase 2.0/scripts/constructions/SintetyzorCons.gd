@@ -7,9 +7,10 @@ signal interface_pressed(state)
 
 func _ready() -> void:
 	set_initial_nodes($ConstructSintetyzor, $SintetyzorProgressBar, $Area2D)
+	# GDD: 150 kg de metal e 7 dias (10080 min). Manutenção/conserto iguais ao minerador.
+	set_initial_status(10080, 150, 20000, 500)
 	hide_construction_UI()
 	show_sintetyzor.hide()
-	decrease_time_with_bonus()
 
 
 func _process(delta: float) -> void:

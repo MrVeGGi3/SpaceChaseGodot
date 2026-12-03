@@ -12,7 +12,6 @@ func _ready() -> void:
 	set_initial_nodes($HidroponicsButton, $HidroponicsProgressBar, $Area2D)
 	set_initial_status(60, 10, 20000, 20)
 	hide_construction_UI()
-	decrease_time_with_bonus()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -37,8 +36,7 @@ func check_organics_condition():
 	if organics_earnt >= min_organics_collect:
 		material_collect_button.show()
 		
-	if organics_earnt >= max_organics_collect + GameManager.bonus_organic_increase:
-		organics_earnt = max_organics_collect
+	organics_earnt = minf(organics_earnt, max_organics_collect + GameManager.bonus_organic_increase)
 
 
 func _on_area_2d_body_entered(body: Player) -> void:

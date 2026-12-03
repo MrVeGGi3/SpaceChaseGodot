@@ -23,7 +23,7 @@ func set_node_local(cons_node : Node2D
 func switch_progress_bar_value():
 	if not construction.is_constructed:
 		change_progress_bar_color.play("construction_progress_color")
-		value = (construction.time_constructed / construction.time_to_construct) * 100
+		value = (construction.time_constructed / construction.get_build_time()) * 100
 		
 	elif construction.is_broken:
 		change_progress_bar_color.play("manutence_progress_color")

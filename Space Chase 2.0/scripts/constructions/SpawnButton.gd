@@ -15,7 +15,7 @@ func _process(delta: float) -> void:
 	set_buttons_text()
 
 func _on_cons_robot_build_pressed() -> void:
-	if GameManager.fix_robots < GameManager.max_fix_robots:
+	if GameManager.placed_fix_robots < GameManager.max_fix_robots:
 		InstantiateConstructionsManager.build_item(0)
 	else:
 		disable_button(cons_robot_build)
@@ -29,7 +29,8 @@ func _on_miner_robot_build_pressed() -> void:
 func _on_water_condenser_build_pressed() -> void:
 	if GameManager.has_water_cond:
 		disable_button(water_condenser_build)
-	InstantiateConstructionsManager.build_item(2)
+	else:
+		InstantiateConstructionsManager.build_item(2)
 
 func _on_hidroponics_buikd_pressed() -> void:
 	if GameManager.hidroponics < GameManager.max_hidroponics:

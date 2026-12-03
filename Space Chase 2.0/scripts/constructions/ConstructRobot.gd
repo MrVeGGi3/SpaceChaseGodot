@@ -6,6 +6,7 @@ extends Construction
 func _ready() -> void:
 	set_initial_nodes($ConstructFixButton, $RobotProgressBar, $RobotArea2D)
 	set_initial_status(7200.00, 100.00, 8000.0, 100.00)
+	is_robot = true
 	hide_construction_UI()
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.

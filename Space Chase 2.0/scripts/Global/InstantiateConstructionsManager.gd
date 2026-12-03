@@ -41,8 +41,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if event is InputEventKey:
 		if event.keycode == KEY_ESCAPE and event.pressed:
-			if can_place and actual_item and can_put_here:
+			if can_place and actual_item:
+				get_viewport().set_input_as_handled()
 				actual_item.queue_free()
+				actual_item = null
 				can_place = false
 				status_ui.show()
 				return
@@ -64,13 +66,10 @@ func _process(delta: float) -> void:
 		var bodies = actual_item.see_bodies_around()
 		var areas = actual_item.see_areas_around()
 		
-		if bodies.size() == 0 or areas.size() == 0:
-			actual_item.modulate = Color.GREEN
-			can_put_here = true
-			
-		elif bodies.size() > 0 or areas.size() > 0:
-			actual_item.modulate = Color.RED
-			can_put_here = false
+		var has_space : bool = bodies.is_empty() and areas.is_empty()
+		var can_afford : bool = GameManager.metal >= actual_item.metal_price
+		can_put_here = has_space and can_afford
+		actual_item.modulate = Color.GREEN if can_put_here else Color.RED
 		
 		
 
@@ -82,18 +81,3 @@ func set_main_nodes_path(status_path, ml_path, constructions_path):
 func disable_cons_UI():
 	status_ui.hide()
 	constructions.hide()
-
-func _add_game_manager_number(number : int):
-	match number:
-		1:
-			GameManager.fix_robots += 1
-		2:
-			GameManager.miner_robots += 1
-		3:
-			GameManager.has_water_cond = true
-		4:
-			GameManager.hidroponics += 1
-		5:
-			GameManager.has_sint = true
-		6:
-			GameManager.solar_panel += 1

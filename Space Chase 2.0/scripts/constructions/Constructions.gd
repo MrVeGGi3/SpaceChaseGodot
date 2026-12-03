@@ -6,7 +6,9 @@ extends Node2D
 
 
 var metal_price : float
-var time_to_construct : float
+var time_to_construct : float ## Tempo base, sem bônus de estudo
+var is_robot : bool = false ## Robôs recebem o bônus de Eletrônica (GDD)
+const MIN_BUILD_TIME_RATIO := 0.25
 var fixing_time : float
 var manutence_time : float
 
@@ -29,8 +31,15 @@ var construction_progress_bar
 var construction_fix_button
 var material_collect_button
 
+## Tempo de construção com o bônus de Eletrônica aplicado (só robôs).
+func get_build_time() -> float:
+	if is_robot:
+		return maxf(time_to_construct - GameManager.bonus_electronic_increase,
+				time_to_construct * MIN_BUILD_TIME_RATIO)
+	return time_to_construct
+
 func check_time_to_construct():
-	if time_constructed >= time_to_construct:
+	if time_constructed >= get_build_time():
 		is_constructed = true
 		is_in_construction = false
 
@@ -120,5 +129,3 @@ func see_bodies_around():
 func see_areas_around():
 	return construction_area_2d.get_overlapping_areas()
 	
-func decrease_time_with_bonus():
-	time_to_construct -= GameManager.bonus_electronic_increase

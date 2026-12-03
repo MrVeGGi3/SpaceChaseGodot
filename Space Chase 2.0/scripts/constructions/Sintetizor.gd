@@ -1,5 +1,6 @@
 class_name Sintetizor
-extends Construction
+extends Node2D
+## Interface do Sintetizador (a construção no mapa é SintetyzorCons).
 
 @onready var hidrogen_input: LineEdit = $HidroToEnergy/HidrogenInput
 @onready var water_input: LineEdit = $WaterToHidroAndOxi/WaterInput
@@ -28,13 +29,13 @@ const water_to_energy_rate = 41.6
 @onready var water_value_2 : float
 
 @onready var confirm_erase_window: Window = $ConfirmEraseWindow
-@onready var subtract_materials = [hidrogen_value, hidrogen_value_2, oxygen_value, water_value]
-@onready var add_materials = [energy_conversion, oxigen_conversion, water_value_2, hidrogen_conversion]
+@onready var confirm_button: Button = $Confirm
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	check_can_sint_ui_status()
-	
+	confirm_button.disabled = not can_convert()
+
 	energy_output.text = str(energy_conversion)
 	energy_auto_fill.text = str(energy_spending)
 	hidrogen_output.text = str(hidrogen_conversion)
@@ -64,7 +65,7 @@ func _on_oxygen_input_text_changed(new_text: String) -> void:
 	oxygen_value = float(new_text)
 	hidrogen_input_2.text = str(oxygen_value/hidro_to_oxy_proportion)
 	hidrogen_value_2 = oxygen_value / hidro_to_oxy_proportion
-	water_value_2 = oxygen_value / 2
+	water_value_2 = oxygen_value * 2
 
 
 func _on_confirm_pressed() -> void:
@@ -74,26 +75,44 @@ func _on_apagar_pressed() -> void:
 	confirm_erase_window.show()
 
 func _on_voltar_pressed() -> void:
+	GameManager.can_activate_sint_ui = false
 	hide()
 
 func _on_yes_pressed() -> void:
 	reset_values()
+	confirm_erase_window.hide()
 
 func _on_no_pressed() -> void:
-	GameManager.can_activate_sint_ui = false
+	confirm_erase_window.hide()
+
+## Só converte se houver estoque para todas as entradas preenchidas.
+func can_convert() -> bool:
+	return GameManager.hidrogen >= hidrogen_value + hidrogen_value_2 \
+		and GameManager.water >= water_value \
+		and GameManager.energy >= energy_spending \
+		and GameManager.oxigen >= oxygen_value
 
 func convert_materials():
+	if not can_convert():
+		return
 	GameManager.energy += energy_conversion - energy_spending
 	GameManager.hidrogen += hidrogen_value + hidrogen_value_2 - hidrogen_conversion
 	GameManager.oxigen += oxigen_conversion - oxygen_value
 	GameManager.water += water_value_2 - water_value
 	reset_values()
 
-func reset_values(): 
-	for item in subtract_materials:
-		item = 0.0
-	for item in add_materials:
-		item = 0.0
+func reset_values():
+	hidrogen_value = 0.0
+	hidrogen_value_2 = 0.0
+	oxygen_value = 0.0
+	water_value = 0.0
+	water_value_2 = 0.0
+	energy_conversion = 0.0
+	energy_spending = 0.0
+	oxigen_conversion = 0.0
+	hidrogen_conversion = 0.0
+	for line_edit in [hidrogen_input, water_input, hidrogen_input_2, oxygen_input]:
+		line_edit.text = ""
 
 func check_can_sint_ui_status():
 	if GameManager.can_activate_sint_ui == true:

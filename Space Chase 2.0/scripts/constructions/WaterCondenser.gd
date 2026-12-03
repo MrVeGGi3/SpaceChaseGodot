@@ -13,7 +13,6 @@ func _ready() -> void:
 	set_initial_nodes($WaterConstructionButton, $WaterCondenserProgressBar, $Area2D)
 	set_initial_status(3200, 20.0, 14000.0, 100.0)
 	hide_construction_UI()
-	decrease_time_with_bonus()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
