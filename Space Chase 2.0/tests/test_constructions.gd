@@ -12,6 +12,8 @@ func before_each() -> void:
 	clock = tree.root.get_node("TimeManager")
 	level = await load_level(true)
 	clock.paused = true
+	# Sem imprevistos sorteados no meio dos testes de tempo.
+	clock.tick.disconnect(level.event_director.simulate)
 	gm.metallurgy_bonus = 0.0
 	gm.botany_bonus = 0.0
 	gm.electronics_bonus = 0.0
@@ -68,16 +70,79 @@ func test_solar_panel_only_by_day() -> void:
 	assert_almost(ResourceStore.amount(&"energy"), 0.15 * 60.0, "dia")
 	assert_eq(panel.stored, 0.0, "deposita direto")
 
-func test_boost_from_repair_robots() -> void:
+func test_assigned_robots_work_at_player_speed() -> void:
 	for i in 2:
 		add_construction(level, &"repair_robot", S.ACTIVE)
 	add_construction(level, &"repair_robot", S.BROKEN)
-	assert_eq(ConstructionSystem.boost(), 11.0, "1 + 2 prontos × 5")
+	assert_eq(ConstructionSystem.free_robots(), 2, "só os prontos ficam livres")
 	var c := add_construction(level, &"hydroponics", S.BUILDING)
-	clock.advance(5.0)
-	assert_eq(c.state, S.BUILDING, "5 min × 11 = 55 < 60")
-	clock.advance(1.0)
-	assert_eq(c.state, S.ACTIVE, "6 min × 11 ≥ 60")
+	clock.advance(10.0)
+	assert_almost(c.build_progress, 10.0, "robôs livres não ajudam")
+	assert_true(ConstructionSystem.assign_robot(c))
+	assert_true(ConstructionSystem.assign_robot(c))
+	assert_false(ConstructionSystem.assign_robot(c), "sem robô livre")
+	assert_eq(ConstructionSystem.free_robots(), 0)
+	clock.advance(10.0)
+	assert_almost(c.build_progress, 40.0, "jogador + 2 robôs = 3×")
+	clock.advance(10.0)
+	assert_eq(c.state, S.ACTIVE, "terminou")
+	assert_eq(c.assigned_robots, 0, "robôs liberados ao terminar")
+	assert_eq(ConstructionSystem.free_robots(), 2)
+
+func test_robots_build_and_repair_alone() -> void:
+	add_construction(level, &"repair_robot", S.ACTIVE)
+	var c := add_construction(level, &"hydroponics", S.PENDING)
+	clock.advance(10.0)
+	assert_eq(c.build_progress, 0.0, "sem ninguém, parada")
+	ConstructionSystem.assign_robot(c)
+	clock.advance(30.0)
+	assert_almost(c.build_progress, 30.0, "robô sozinho = 1×")
+	assert_eq(c.state, S.PENDING, "jogador não está trabalhando")
+	var broken := add_construction(level, &"solar_panel", S.BROKEN)
+	assert_false(ConstructionSystem.assign_robot(broken), "o único robô está ocupado")
+	ConstructionSystem.unassign_robot(c)
+	assert_true(ConstructionSystem.assign_robot(broken))
+	clock.advance(broken.repair_minutes())
+	assert_eq(broken.state, S.ACTIVE, "robô consertou sozinho")
+
+func test_cannot_assign_to_finished_construction() -> void:
+	add_construction(level, &"repair_robot", S.ACTIVE)
+	var c := add_construction(level, &"solar_panel", S.ACTIVE)
+	assert_false(ConstructionSystem.assign_robot(c))
+
+func test_broken_robot_leaves_its_job() -> void:
+	var robots := []
+	for i in 2:
+		robots.append(add_construction(level, &"repair_robot", S.ACTIVE))
+	var c := add_construction(level, &"hydroponics", S.PENDING)
+	ConstructionSystem.assign_robot(c)
+	ConstructionSystem.assign_robot(c)
+	robots[0].break_down()
+	assert_eq(c.assigned_robots, 1, "o robô quebrado sai da obra")
+	assert_eq(ConstructionSystem.free_robots(), 0)
+
+func test_assignments_are_saved() -> void:
+	add_construction(level, &"repair_robot", S.ACTIVE)
+	var c := add_construction(level, &"hydroponics", S.PENDING)
+	ConstructionSystem.assign_robot(c)
+	var saved := ConstructionSystem.to_array()
+	ConstructionSystem.load_array(saved, level)
+	await wait_frames(1)
+	var loaded := ConstructionSystem.placed(&"hydroponics")[0]
+	assert_eq(loaded.assigned_robots, 1, "designação volta do save")
+	assert_eq(ConstructionSystem.free_robots(), 0)
+
+func test_robot_row_shows_near_unfinished_work() -> void:
+	add_construction(level, &"repair_robot", S.ACTIVE)
+	var c := add_construction(level, &"hydroponics", S.PENDING)
+	c.player_inside = true
+	c._update_robot_row()
+	assert_true(c.robot_row.visible, "linha de robôs aparece")
+	c._robot_plus.pressed.emit()
+	assert_eq(c.assigned_robots, 1, "botão + designa")
+	assert_true(c._robot_plus.disabled, "sem mais robôs livres")
+	c._robot_minus.pressed.emit()
+	assert_eq(c.assigned_robots, 0, "botão − libera")
 
 func test_limits_and_cost() -> void:
 	ResourceStore.set_amount(&"metal", 1000)

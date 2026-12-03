@@ -39,7 +39,7 @@ Fase 2.
 Fase 3.
 - [x] 4 níveis de [[Dificuldade]]
 - [x] Imprevistos
-- [ ] Robôs autônomos
+- [x] Robôs autônomos
 - [ ] HUD com cores e cards de construção
 - [ ] Finais (normal, verdadeiro, bônus)
 

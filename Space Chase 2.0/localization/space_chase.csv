@@ -95,3 +95,4 @@ EVENT_SANDSTORM,Sandstorm,Tempestade de areia,沙尘暴,Tormenta de arena,Пес
 EVENT_SANDSTORM_DES,Solar panels stopped and some may break.,Os painéis solares pararam e alguns podem quebrar.,太阳能板停止工作，部分可能损坏。,Los paneles solares se detuvieron y algunos pueden romperse.,"Солнечные панели остановились, некоторые могут сломаться."
 EVENT_OXYGEN_LEAK,Oxygen leak,Vazamento de O₂,氧气泄漏,Fuga de O₂,Утечка O₂
 EVENT_OXYGEN_LEAK_DES,The ship is losing oxygen fast.,A nave está perdendo oxigênio rápido.,飞船正在快速流失氧气。,La nave está perdiendo oxígeno rápido.,Корабль быстро теряет кислород.
+CONS_ROBOTS_ASSIGNED,Robots: %d (free: %d),Robôs: %d (livres: %d),机器人：%d（空闲：%d）,Robots: %d (libres: %d),Роботы: %d (свободно: %d)

@@ -11,8 +11,8 @@ Onde o GDD e o código discordam. Cada linha precisa de uma **decisão**: alinha
 | Condição de vitória — combustível | 5000 L de H₂ | `fuel >= 2000` (sem fonte) | ✅ GDD: depositar 5000 L de H₂ na cabine; `fuel` removido |
 | Condição de vitória — robôs | 10 robôs de conserto | `== max_fix_robots` (5) | ✅ GDD: 10 robôs prontos; limite de construção = 10 |
 | Condição de vitória — bico (100 kg) e reator (3500 kg) | exigidos | inexistentes | ✅ GDD: metal depositado no radar da cabine |
-| Boost dos robôs | reduz tempo 5×–10× | `1 + 5 × robôs` (até 26×) | ☐ |
-| Robôs constroem sozinhos | "constrói de forma automática" | só multiplica o trabalho do jogador | ☐ |
+| Boost dos robôs | reduz tempo 5×–10× | `1 + 5 × robôs` (até 26×) | ✅ Novo valor: cada robô designado = 1× (9 robôs + jogador = 10×); livres não ajudam |
+| Robôs constroem sozinhos | "constrói de forma automática" | só multiplica o trabalho do jogador | ✅ GDD: jogador designa robôs para obras novas e consertos; trabalham sem ele ([[Construções#Robô de Conserto / Manutenção]]) |
 | Custo da Hidropônica | 20 kg | 10 kg | ☐ |
 | Tempo do Condensador | 7200 s (5 dias) | 3200 s | ☐ |
 | Consumo do Condensador | 0,1 A/h | nenhum | ☐ |

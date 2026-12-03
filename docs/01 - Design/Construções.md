@@ -29,6 +29,7 @@ stateDiagram-v2
     Posicionando --> AguardandoObra: clique esquerdo em local livre<br/>(desconta Metal)
     AguardandoObra --> EmConstrucao: jogador perto + botão Construct
     EmConstrucao --> AguardandoObra: jogador sai da área
+    AguardandoObra --> Completo: robôs designados terminam sozinhos
     EmConstrucao --> Completo: time_constructed ≥ time_to_construct
     Completo --> Quebrado: time_to_go_manutence ≥ manutence_time
     Quebrado --> EmConserto: jogador perto + botão Fix
@@ -49,8 +50,13 @@ Recursos acumulam **dentro** da construção até um máximo; o jogador clica em
 | Painel Solar | 0,15 A/h direto no estoque, das 06h às 18h | — | — |
 
 ## Robô de Conserto / Manutenção
-- Constrói e conserta automaticamente as outras construções (GDD), reduzindo o tempo **5× a 10×**.
-- No código: `boost_construction = 1 + robôs_prontos × 5` → com 5 robôs, **26×**. Não constrói sozinho; só multiplica o tempo quando o jogador está trabalhando.
+- GDD: constrói e conserta automaticamente as outras construções, reduzindo o tempo **5× a 10×**.
+- **Decisão (2026-12-03, Fase 3.3):** o jogador **designa** robôs prontos para cada obra ou conserto (linha `− Robôs: n (livres: m) +` abaixo do botão Construir/Consertar, com o jogador perto).
+  - Cada robô designado trabalha na **velocidade do jogador (1×)**, mesmo sem o jogador por perto. Velocidade = jogador trabalhando (0 ou 1) + robôs designados → 9 robôs + jogador = 10×, dentro da faixa do GDD.
+  - Robôs **livres não ajudam** (o boost global `1 + 5 × robôs` saiu).
+  - Ao terminar a obra/conserto, os robôs voltam a ficar livres. Robô que quebra sai da obra (das com mais robôs primeiro).
+  - Vale para obras novas e consertos de qualquer construção, inclusive outros robôs.
+- Código: `ConstructionSystem.assign_robot / unassign_robot / free_robots`, `Construction.assigned_robots` (salvo), `work_rate()`. Testes em `tests/test_constructions.gd`.
 
 ## Colocação
 `InstantiateConstructionsManager` instancia a cena, segue o mouse com snap de **32 px**, pinta de verde/vermelho conforme colisão e confirma com clique esquerdo. ESC cancela.

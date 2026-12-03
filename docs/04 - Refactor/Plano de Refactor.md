@@ -57,7 +57,7 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 ## Fase 3 — Completar o GDD
 - [x] [[Dificuldade]] — 4 perfis, seleção no novo jogo. *(multiplicadores aplicados; imprevistos e finais extras usam os campos nos itens seguintes)*
 - [x] Imprevistos (`EventDirector`) — 4 eventos do GDD em `data/events/`, aviso no HUD, save. *(ver [[Dificuldade#Imprevistos]])*
-- [ ] Robôs de conserto trabalhando sozinhos.
+- [x] Robôs de conserto trabalhando sozinhos — o jogador designa robôs por obra/conserto; 1× cada. *(ver [[Construções#Robô de Conserto / Manutenção]])*
 - [ ] Consumo de energia (condensador, noite, dormir).
 - [ ] HUD com cores por faixa de status; cards de construção com status/% (fig. 2.7).
 - [ ] Feedback de decolagem (fig. 2.12) e finais.
@@ -98,3 +98,11 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 4. Pane elétrica: o botão de abrir do sintetizador some; volta depois de 6 h.
 5. Salvar com um evento ativo, carregar → o aviso volta e o efeito continua.
 6. Novo jogo em **Relax**: vários dias sem nenhum aviso.
+
+### Roteiro E — robôs de conserto
+1. Construir 2 robôs de conserto (carregar um save com metal sobrando ajuda).
+2. Colocar uma hidropônica e ficar perto: aparece `− Robôs: 0 (livres: 2) +`.
+3. Apertar **+** duas vezes e sair de perto: a obra avança sozinha (voltar e ver a barra).
+4. Ao terminar, os robôs voltam a ficar livres (`livres: 2`).
+5. Com um robô designado, salvar e carregar: a designação continua.
+6. Construção quebrada: designar um robô e conferir o conserto sem o jogador.

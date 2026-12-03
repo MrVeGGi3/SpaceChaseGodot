@@ -12,7 +12,7 @@ Caminhos relativos a `Space Chase 2.0/` (`res://`), depois da Fase 2 ([[ADR-003 
 |---|---|---|
 | `TimeManager` | `autoload/time_manager.gd` | Relógio (1 s real = 1 min de jogo), velocidades 1/2/4/8×, pausa; sinal `tick(minutes)` |
 | `ResourceStore` | `autoload/resource_store.gd` | Estoque de recursos; `try_spend`, `try_exchange`; sinal `changed` |
-| `ConstructionSystem` | `autoload/construction_system.gd` | Catálogo (`data/constructions/*.tres`), registro das colocadas, limites, boost |
+| `ConstructionSystem` | `autoload/construction_system.gd` | Catálogo (`data/constructions/*.tres`), registro das colocadas, limites, designação de robôs de conserto |
 | `GameManager` | `autoload/game_manager.gd` | Dados da partida: slot, novo jogo, dificuldade (`difficulty_profile()`), bônus de estudo, consertos da nave |
 | `SaveSystem` | `autoload/save_system.gd` | Save versionado com migração ([[ADR-002 Save versionado em user]]) |
 | `UIStack` | `autoload/ui_stack.gd` | Dono do ESC: fecha o painel do topo ou abre a pausa |

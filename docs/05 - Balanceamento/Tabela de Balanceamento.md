@@ -82,7 +82,7 @@ Unidade de tempo: **minutos de jogo** (= segundos reais a 1×). Coluna **Final**
 Foco: após 50 min com o painel aberto, XP ×2.
 
 ## Robôs
-`boost = 1 + 5 × robôs_prontos` → 1 robô 6×, 5 robôs 26×. GDD: 5×–10×.
+Velocidade de obra/conserto = jogador trabalhando (0 ou 1) + robôs designados (1 cada). Robôs livres não contam. 9 robôs + jogador = 10× (GDD: 5×–10×). *(antes: `1 + 5 × robôs_prontos`, até 51×)*
 
 ## Vitória
 | Requisito | GDD | Código |

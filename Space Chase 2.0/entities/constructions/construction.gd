@@ -2,7 +2,8 @@ class_name Construction
 extends Node2D
 ## Construção genérica. O balanceamento vem de `data` (ConstructionData), injetado
 ## por ConstructionSystem.create(). Simula por TimeManager.tick:
-## obra e conserto só avançam com o jogador trabalhando; produção e desgaste, sempre.
+## obra e conserto avançam com o jogador trabalhando e/ou robôs de conserto designados
+## (cada um vale 1×); produção e desgaste, sempre.
 
 signal state_changed(state : State)
 
@@ -33,6 +34,13 @@ var player_inside := false
 ## Parada por um imprevisto (EventDirector): sem produção e sem abrir. Não vai para o save;
 ## o EventDirector reaplica a partir dos eventos ativos.
 var halted := false
+## Robôs de conserto trabalhando nesta obra/conserto (ConstructionSystem.assign_robot).
+var assigned_robots := 0
+## Linha "− Robôs: n (livres: m) +" criada em código abaixo do botão de construir.
+var robot_row : HBoxContainer
+var _robot_label : Label
+var _robot_minus : Button
+var _robot_plus : Button
 
 @onready var player : Player = get_tree().get_first_node_in_group("player")
 
@@ -48,6 +56,8 @@ func _ready() -> void:
 		open_button.pressed.connect(_on_open_pressed)
 	TimeManager.tick.connect(simulate)
 	TimeManager.paused_changed.connect(_on_time_paused_changed)
+	ConstructionSystem.registry_changed.connect(_update_robot_row)
+	_build_robot_row()
 	_hide_ui()
 	_update_visuals()
 
@@ -63,8 +73,17 @@ func is_ready() -> bool:
 func is_built() -> bool:
 	return state in [State.ACTIVE, State.BROKEN, State.REPAIRING]
 
+## O jogador está trabalhando aqui.
 func is_working() -> bool:
 	return state == State.BUILDING or state == State.REPAIRING
+
+## Falta construir ou consertar.
+func needs_work() -> bool:
+	return state in [State.PENDING, State.BUILDING, State.BROKEN, State.REPAIRING]
+
+## Trabalhadores nesta obra: o jogador (se estiver trabalhando) + robôs designados.
+func work_rate() -> float:
+	return (1.0 if is_working() else 0.0) + assigned_robots
 
 func _set_state(new_state : State) -> void:
 	if state == new_state:
@@ -91,14 +110,18 @@ func get_build_time() -> float:
 
 func simulate(minutes : float) -> void:
 	match state:
-		State.BUILDING:
-			build_progress += minutes * ConstructionSystem.boost()
+		State.PENDING, State.BUILDING:
+			if work_rate() <= 0.0:
+				return
+			build_progress += minutes * work_rate()
 			if build_progress >= get_build_time():
 				build_progress = get_build_time()
 				_finish_work(State.ACTIVE)
 			_update_progress()
-		State.REPAIRING:
-			repair_progress += minutes * ConstructionSystem.boost()
+		State.BROKEN, State.REPAIRING:
+			if work_rate() <= 0.0:
+				return
+			repair_progress += minutes * work_rate()
 			if repair_progress >= repair_minutes():
 				repair_progress = 0.0
 				_finish_work(State.ACTIVE)
@@ -111,10 +134,12 @@ func simulate(minutes : float) -> void:
 				_set_state(State.BROKEN)
 
 func _finish_work(next : State) -> void:
-	player.stop_working_sound()
+	if is_working():
+		player.stop_working_sound()
 	if progress_bar:
 		progress_bar.hide()
 	build_button.hide()
+	ConstructionSystem.release_robots(self)
 	_set_state(next)
 	if player_inside and open_button and can_open():
 		open_button.show()
@@ -174,14 +199,19 @@ func _on_body_entered(body : Node2D) -> void:
 	if state in [State.PENDING, State.BROKEN]:
 		build_button.text = "Construct" if state == State.PENDING else "Fix"
 		build_button.show()
+	if progress_bar and assigned_robots > 0:
+		progress_bar.show()
+		_update_progress()
 	if open_button and can_open():
 		open_button.show()
+	_update_robot_row()
 
 func _on_body_exited(body : Node2D) -> void:
 	if not body is Player or not is_placed():
 		return
 	player_inside = false
 	build_button.hide()
+	robot_row.hide()
 	if open_button:
 		open_button.hide()
 	if progress_bar:
@@ -215,10 +245,41 @@ func _on_time_paused_changed(paused : bool) -> void:
 		else:
 			player.play_working_sound()
 
+# --- robôs -------------------------------------------------------------------
+
+func _build_robot_row() -> void:
+	robot_row = HBoxContainer.new()
+	robot_row.name = "RobotRow"
+	robot_row.position = build_button.position + Vector2(0, build_button.size.y + 4)
+	robot_row.custom_minimum_size.x = build_button.size.x
+	robot_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	_robot_minus = Button.new()
+	_robot_minus.text = "−"
+	_robot_minus.pressed.connect(func(): ConstructionSystem.unassign_robot(self))
+	_robot_label = Label.new()
+	_robot_plus = Button.new()
+	_robot_plus.text = "+"
+	_robot_plus.pressed.connect(func(): ConstructionSystem.assign_robot(self))
+	for node in [_robot_minus, _robot_label, _robot_plus]:
+		robot_row.add_child(node)
+	add_child(robot_row)
+
+## Mostra a linha de robôs com o jogador perto de uma obra/conserto.
+func _update_robot_row() -> void:
+	if robot_row == null:
+		return
+	robot_row.visible = player_inside and is_placed() and needs_work()
+	if not robot_row.visible:
+		return
+	_robot_label.text = tr("CONS_ROBOTS_ASSIGNED") % [assigned_robots, ConstructionSystem.free_robots()]
+	_robot_minus.disabled = assigned_robots <= 0
+	_robot_plus.disabled = ConstructionSystem.free_robots() <= 0
+
 # --- visual -----------------------------------------------------------------
 
 func _hide_ui() -> void:
 	build_button.hide()
+	robot_row.hide()
 	if progress_bar:
 		progress_bar.hide()
 	if collect_button:
@@ -280,6 +341,7 @@ func to_dict() -> Dictionary:
 		"maintenance_timer": maintenance_timer,
 		"stored": stored,
 		"production_rate": production_rate,
+		"assigned_robots": assigned_robots,
 	}
 
 ## Restaura uma construção já colocada (chamar antes de add_child ou logo depois).
@@ -297,6 +359,7 @@ func from_dict(d : Dictionary) -> void:
 	maintenance_timer = float(d.get("maintenance_timer", 0.0))
 	stored = float(d.get("stored", 0.0))
 	production_rate = float(d.get("production_rate", 0.0))
+	assigned_robots = int(d.get("assigned_robots", 0)) if needs_work() else 0
 	if is_inside_tree():
 		_hide_ui()
 		_update_visuals()

@@ -18,7 +18,7 @@ tags: [referencia, glossario]
 | Combustível | `fuel` | — (usar H₂) | Requisito de decolagem |
 | Tempo útil de construção | `time_to_construct` | `build_minutes` | Minutos de trabalho necessários |
 | Manutenção / Avaria | `manutence_time`, `is_broken` | `maintenance_interval`, `State.BROKEN` | Desgaste periódico das construções |
-| Robô de Conserto | `ConstructRobot`, `FixRobot` | `RepairRobot` | Acelera (e no GDD, faz) construção e conserto |
+| Robô de Conserto | `ConstructRobot`, `FixRobot` | `RepairRobot` | Designado pelo jogador para obras e consertos; trabalha sozinho (1× cada) |
 | Robô de Mineração | `MinerRobot` | `MinerRobot` | Produz metal |
 | Hidropônica | `Hidroponics` | `Hydroponics` | Produz orgânicos |
 | Condensador de Água | `WaterCondenser` | `WaterCondenser` | Produz água |
