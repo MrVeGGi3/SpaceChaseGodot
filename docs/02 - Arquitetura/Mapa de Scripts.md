@@ -13,12 +13,12 @@ Caminhos relativos a `Space Chase 2.0/` (`res://`), depois da Fase 2 ([[ADR-003 
 | `TimeManager` | `autoload/time_manager.gd` | Relógio (1 s real = 1 min de jogo), velocidades 1/2/4/8×, pausa; sinal `tick(minutes)` |
 | `ResourceStore` | `autoload/resource_store.gd` | Estoque de recursos; `try_spend`, `try_exchange`; sinal `changed` |
 | `ConstructionSystem` | `autoload/construction_system.gd` | Catálogo (`data/constructions/*.tres`), registro das colocadas, limites, boost |
-| `GameManager` | `autoload/game_manager.gd` | Dados da partida: slot, novo jogo, dificuldade, bônus de estudo, consertos da nave |
+| `GameManager` | `autoload/game_manager.gd` | Dados da partida: slot, novo jogo, dificuldade (`difficulty_profile()`), bônus de estudo, consertos da nave |
 | `SaveSystem` | `autoload/save_system.gd` | Save versionado com migração ([[ADR-002 Save versionado em user]]) |
 | `UIStack` | `autoload/ui_stack.gd` | Dono do ESC: fecha o painel do topo ou abre a pausa |
 
 ## Dados (`data/`)
-`ConstructionData`, `ProductionData`, `StudyData`, `SynthesisRecipe`, `VitalsConfig`, `VictoryConfig`, `GameStartConfig` — scripts de Resource; os valores ficam nos `.tres` de `data/constructions/`, `data/studies/`, `data/synthesis/` e `data/balance/` ([[ADR-001 Dados de balanceamento em Resources]]).
+`ConstructionData`, `ProductionData`, `StudyData`, `SynthesisRecipe`, `VitalsConfig`, `VictoryConfig`, `GameStartConfig`, `DifficultyProfile` — scripts de Resource; os valores ficam nos `.tres` de `data/constructions/`, `data/studies/`, `data/synthesis/`, `data/balance/` e `data/difficulty/` ([[ADR-001 Dados de balanceamento em Resources]]).
 
 ## Entidades (`entities/`)
 | Script | Classe | Papel |

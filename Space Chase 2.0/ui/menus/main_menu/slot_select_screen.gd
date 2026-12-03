@@ -10,6 +10,8 @@ extends Node2D
 @export var buttons : MenuButtons
 
 @onready var saves_buttons = [$Save1, $Save2, $Save3]
+@onready var difficulty_option: OptionButton = $NewGameWindow/DifficultyOption
+@onready var difficulty_description: Label = $NewGameWindow/DifficultyDescription
 
 var LoadingScreen = "res://ui/menus/loading/loading_screen.tscn"
 
@@ -20,6 +22,7 @@ func _ready() -> void:
 	UIStack.register(self, _close)
 	UIStack.watch_window(new_game_window)
 	UIStack.watch_window(continue_game_window)
+	_fill_difficulties()
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 ## ESC: fecha a confirmação aberta; senão volta aos botões do menu.
@@ -59,8 +62,26 @@ func _on_save_3_pressed() -> void:
 	GameManager.slot_index = 2
 	_window_management()
 
+## Uma opção por perfil (texto = chave de tradução; o OptionButton traduz sozinho).
+func _fill_difficulties() -> void:
+	difficulty_option.clear()
+	for id in GameManager.DIFFICULTIES:
+		difficulty_option.add_item(GameManager.load_difficulty(id).name_key)
+		difficulty_option.set_item_metadata(difficulty_option.item_count - 1, id)
+
+func _select_difficulty(index : int) -> void:
+	difficulty_option.select(index)
+	var id : StringName = difficulty_option.get_item_metadata(index)
+	GameManager.difficulty = String(id)
+	difficulty_description.text = GameManager.load_difficulty(id).description_key
+
+func _on_difficulty_selected(index : int) -> void:
+	_play_button_sound()
+	_select_difficulty(index)
+
 func _window_management():
 	if GameManager.is_new_game:
+		_select_difficulty(GameManager.DIFFICULTIES.find(GameManager.DEFAULT_DIFFICULTY))
 		new_game_window.show()
 	else:
 		continue_game_window.show()

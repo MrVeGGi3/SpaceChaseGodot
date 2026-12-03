@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DifficultyProfile" format=3]
+
+[ext_resource type="Script" path="res://data/difficulty_profile.gd" id="1_diff"]
+
+[resource]
+script = ExtResource("1_diff")
+id = &"relax"
+name_key = "DIFFICULTY_RELAX"
+description_key = "DIFFICULTY_RELAX_DES"
+vitals_loss = 0.6
+oxygen_tank_loss = 0.6
+death_minutes = 1.5
+start_resources = 1.5
+resource_use = 0.75
+repair_minutes = 0.5
+maintenance_interval = 1.5
+events_per_day = 0.0
+max_event_severity = 0

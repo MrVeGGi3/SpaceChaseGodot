@@ -26,7 +26,10 @@ func show_slot(index : int) -> void:
 	var saved_at := str(meta.get("saved_at", "")).split("T")
 	DateLabel.text = saved_at[0]
 	HourLabel.text = saved_at[1].left(5) if saved_at.size() > 1 else ""
-	GameTypeLabel.text = str(meta.get("difficulty", ""))
+	var difficulty := StringName(str(meta.get("difficulty", "")))
+	if difficulty not in GameManager.DIFFICULTIES:
+		difficulty = GameManager.DEFAULT_DIFFICULTY
+	GameTypeLabel.text = tr(GameManager.load_difficulty(difficulty).name_key)
 
 	var time : Dictionary = data.get("time", {})
 	GameDateTimeLabel.text = "%02d-%02d" % [int(time.get("month", 1)), int(time.get("day", 1))]

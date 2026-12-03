@@ -2,8 +2,15 @@ extends Node
 
 ## Fora da nave o O₂ vem do tanque do traje (SurvivalSystem).
 var is_player_outside : bool = false
-## Dificuldade escolhida no novo jogo ("" enquanto a Fase 3 não traz os perfis).
-var difficulty : String = ""
+## Ids dos perfis em data/difficulty/, do mais fácil ao mais difícil.
+const DIFFICULTIES : Array[StringName] = [&"relax", &"moderate", &"realistic", &"interstellar"]
+const DEFAULT_DIFFICULTY := &"moderate"
+## Dificuldade da partida (id de DIFFICULTIES). Saves antigos sem dificuldade contam como Moderado.
+var difficulty : String = "moderate":
+	set(value):
+		difficulty = value if StringName(value) in DIFFICULTIES else String(DEFAULT_DIFFICULTY)
+		_profile = null
+var _profile : DifficultyProfile
 ## A construção do sintetizador pede para o painel abrir.
 var synthesizer_requested : bool = false
 
@@ -76,3 +83,12 @@ func reset_ship_repairs() -> void:
 	nozzle_metal = 0.0
 	reactor_metal = 0.0
 	fuel_h2 = 0.0
+
+## Perfil da dificuldade atual (multiplicadores de balanceamento).
+func difficulty_profile() -> DifficultyProfile:
+	if _profile == null:
+		_profile = load_difficulty(StringName(difficulty))
+	return _profile
+
+static func load_difficulty(id : StringName) -> DifficultyProfile:
+	return load("res://data/difficulty/%s.tres" % id)

@@ -96,14 +96,14 @@ func simulate(minutes : float) -> void:
 			_update_progress()
 		State.REPAIRING:
 			repair_progress += minutes * ConstructionSystem.boost()
-			if repair_progress >= data.repair_minutes:
+			if repair_progress >= repair_minutes():
 				repair_progress = 0.0
 				_finish_work(State.ACTIVE)
 			_update_progress()
 		State.ACTIVE:
 			_produce(minutes)
 			maintenance_timer += minutes
-			if maintenance_timer >= data.maintenance_interval:
+			if maintenance_timer >= maintenance_interval():
 				maintenance_timer = 0.0
 				_set_state(State.BROKEN)
 
@@ -211,7 +211,7 @@ func _update_progress() -> void:
 		if progress_color:
 			progress_color.play("construction_progress_color")
 	elif state in [State.BROKEN, State.REPAIRING]:
-		progress_bar.value = repair_progress / data.repair_minutes * 100.0
+		progress_bar.value = repair_progress / repair_minutes() * 100.0
 		if progress_color:
 			progress_color.play("maintenance_progress_color")
 	_update_visuals()
@@ -227,6 +227,13 @@ func _update_visuals() -> void:
 # --- colocação --------------------------------------------------------------
 
 ## Há algo (corpo ou área) ocupando o lugar?
+## Tempos de conserto e manutenção já com a dificuldade.
+func repair_minutes() -> float:
+	return data.repair_minutes * GameManager.difficulty_profile().repair_minutes
+
+func maintenance_interval() -> float:
+	return data.maintenance_interval * GameManager.difficulty_profile().maintenance_interval
+
 ## Há algo de fora (outra construção, a nave, o jogador) sobre a área desta construção.
 ## O corpo e as áreas da própria cena não contam: estão na mesma camada da máscara.
 func is_blocked() -> bool:

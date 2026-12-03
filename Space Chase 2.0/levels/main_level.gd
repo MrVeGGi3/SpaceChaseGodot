@@ -33,7 +33,10 @@ func _ready() -> void:
 	GameManager.is_player_outside = true
 	if GameManager.is_new_game:
 		TimeManager.set_time(GAME_START.month, GAME_START.day, GAME_START.hour, GAME_START.minute)
-		ResourceStore.set_all(GAME_START.resources)
+		var start_resources := GAME_START.resources.duplicate()
+		for id in start_resources:
+			start_resources[id] *= GameManager.difficulty_profile().start_resources
+		ResourceStore.set_all(start_resources)
 		GameManager.reset_ship_repairs()
 		GameManager.metallurgy_bonus = 0.0
 		GameManager.botany_bonus = 0.0

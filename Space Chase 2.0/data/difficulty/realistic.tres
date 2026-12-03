@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DifficultyProfile" format=3]
+
+[ext_resource type="Script" path="res://data/difficulty_profile.gd" id="1_diff"]
+
+[resource]
+script = ExtResource("1_diff")
+id = &"realistic"
+name_key = "DIFFICULTY_REALISTIC"
+description_key = "DIFFICULTY_REALISTIC_DES"
+vitals_loss = 1.5
+oxygen_tank_loss = 1.25
+death_minutes = 0.75
+start_resources = 0.8
+resource_use = 1.25
+repair_minutes = 1.25
+maintenance_interval = 0.8
+events_per_day = 0.6
+max_event_severity = 2
+extra_ending = &"true_ending"

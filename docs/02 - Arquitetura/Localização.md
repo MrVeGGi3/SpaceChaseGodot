@@ -5,7 +5,7 @@ tags: [arquitetura, i18n]
 # Localização
 
 ## Arquivos
-- Fonte: `Data/SpaceChase - Localization.xlsx` → exportado para `.csv` (65 chaves).
+- Fonte: **`localization/space_chase.csv`** (desde a Fase 3; a planilha `space_chase.xlsx` ficou desatualizada nas renomeações da 2.9 e não é mais a fonte).
 - Godot importa o CSV e gera `*.translation` para `en`, `pt_BR`, `cmn`, `es`, `ru`.
 - Idioma inicial: `introduction.gd` usa `OS.get_locale_language()`; `pt` → `pt_BR`, desconhecido → `en`.
   - ⚠️ A lista de suportados não inclui `ru`, então russo cai para inglês.

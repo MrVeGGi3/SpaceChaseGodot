@@ -1,6 +1,7 @@
 ---
 tags: [design, gdd, dificuldade]
-status: não implementado
+status: parcial (perfis prontos; imprevistos e finais extras pendentes)
+codigo: res://data/difficulty/, res://data/difficulty_profile.gd
 ---
 
 # Níveis de Dificuldade
@@ -12,18 +13,28 @@ status: não implementado
 | **Realístico** | "realista" para o tempo do jogo | mais frequentes, consequências brandas a graves | — | Final Verdadeiro |
 | **Interestelar** | absurda | muitos e graves | poucos recursos; pequenos erros matam rápido | Final Bônus |
 
+## Valores (Fase 3.1)
+Multiplicadores sobre o balanceamento base ([[Status do Jogador]], [[Recursos]], [[Construções]]); **Moderado = 1** em tudo. Valores iniciais, para ajustar jogando.
+
+| Campo | Relax | Moderado | Realístico | Interestelar | Onde age |
+|---|---|---|---|---|---|
+| `vitals_loss` | 0,6 | 1 | 1,5 | 2,5 | perda de fome, sede, sono, sanidade |
+| `oxygen_tank_loss` | 0,6 | 1 | 1,25 | 2 | tanque de O₂ fora da nave |
+| `death_minutes` | 1,5 | 1 | 0,75 | 0,4 | tempo com status zerado até morrer |
+| `start_resources` | 1,5 | 1 | 0,8 | 0,5 | recursos do novo jogo |
+| `resource_use` | 0,75 | 1 | 1,25 | 1,5 | O₂ da nave, comida e água das ações |
+| `repair_minutes` | 0,5 | 1 | 1,25 | 1,5 | tempo de conserto |
+| `maintenance_interval` | 1,5 | 1 | 0,8 | 0,6 | tempo até precisar de manutenção |
+| `events_per_day` | 0 | 0,3 | 0,6 | 1,2 | imprevistos (EventDirector, Fase 3.2) |
+| `max_event_severity` | 0 | 1 | 2 | 3 | gravidade máxima |
+| `extra_ending` | — | — | `true_ending` | `bonus_ending` | final extra (Fase 3.6) |
+
 ## Estado no código
-- `GameManager.game_type` existe e é salvo/exibido no slot, mas **nunca é atribuído** (fica `null`).
-- `main_level.gd` declara `manutence_ratio_chance`, `storm_destruction_ratio`, `wind_destruction_ratio` — sem uso. Era o embrião dos **imprevistos**.
-- Hoje a única "avaria" é determinística: cada construção quebra após `manutence_time` minutos.
-
-## Proposta de implementação
-1. `DifficultyProfile` (Resource) com multiplicadores: perda de status, perda de recursos, tempo de conserto, recursos iniciais, frequência de eventos, limites de morte.
-2. Quatro arquivos `.tres` — `relax.tres`, `moderate.tres`, `realistic.tres`, `interstellar.tres`.
-3. Escolha no **Novo Jogo**, antes de selecionar o slot.
-4. `EventDirector` sorteia imprevistos (tempestade de areia, vento, falha elétrica) usando a frequência do perfil.
-
-Ver [[Arquitetura Alvo]] e [[Roadmap]].
+- `DifficultyProfile` (`data/difficulty_profile.gd`) + `data/difficulty/{relax,moderate,realistic,interstellar}.tres`.
+- `GameManager.difficulty` guarda o id (`String`, salvo em `meta.difficulty`); `difficulty_profile()` devolve o perfil. Vazio ou desconhecido (saves antigos) vira **Moderado**.
+- Escolha na janela de confirmação do **Novo Jogo** (lista + descrição); o slot mostra o nome traduzido.
+- Aplicado em `SurvivalSystem`, `Construction.repair_minutes()/maintenance_interval()` e nos recursos iniciais do `main_level`.
+- Testes: `tests/test_difficulty.gd`.
 
 ## Ideias de imprevistos
 - [ ] **Tempestade de areia** — painéis solares param e podem quebrar.

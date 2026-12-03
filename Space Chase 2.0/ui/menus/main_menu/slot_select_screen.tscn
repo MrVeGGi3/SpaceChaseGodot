@@ -512,8 +512,8 @@ theme = SubResource("Theme_atach")
 
 [node name="NewGameWindow" type="Window" parent="."]
 title = "NEW_GAME_BUTTON"
-position = Vector2i(320, 285)
-size = Vector2i(395, 150)
+position = Vector2i(296, 220)
+size = Vector2i(440, 260)
 visible = false
 
 [node name="Text" type="Label" parent="NewGameWindow"]
@@ -526,6 +526,36 @@ offset_bottom = 23.0
 grow_horizontal = 2
 text = "CONFIRM_NEW_GAME"
 horizontal_alignment = 1
+
+[node name="DifficultyLabel" type="Label" parent="NewGameWindow"]
+offset_left = 12.0
+offset_top = 40.0
+offset_right = 160.0
+offset_bottom = 63.0
+text = "DIFFICULTY"
+
+[node name="DifficultyOption" type="OptionButton" parent="NewGameWindow"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 170.0
+offset_top = 36.0
+offset_right = -12.0
+offset_bottom = 67.0
+grow_horizontal = 2
+theme = ExtResource("17_rcc8e")
+
+[node name="DifficultyDescription" type="Label" parent="NewGameWindow"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 78.0
+offset_right = -12.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 2
+autowrap_mode = 3
+vertical_alignment = 1
 
 [node name="Confirm" type="Button" parent="NewGameWindow"]
 anchors_preset = 2
@@ -607,6 +637,7 @@ stream = ExtResource("18_buxhw")
 [connection signal="pressed" from="Save3" to="." method="_on_save_3_pressed"]
 [connection signal="close_requested" from="NewGameWindow" to="." method="_on_new_game_close_requested"]
 [connection signal="pressed" from="NewGameWindow/Confirm" to="." method="_on_new_game_window_confirm_pressed"]
+[connection signal="item_selected" from="NewGameWindow/DifficultyOption" to="." method="_on_difficulty_selected"]
 [connection signal="pressed" from="NewGameWindow/Cancel" to="." method="_on_new_game_window_cancel_pressed"]
 [connection signal="close_requested" from="ContinueGameWindow" to="." method="_on_continue_game_close_requested"]
 [connection signal="pressed" from="ContinueGameWindow/Confirm" to="." method="_on_continue_window_confirm_pressed"]

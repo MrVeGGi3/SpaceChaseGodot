@@ -55,7 +55,7 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 > **Roteiro A jogado em 2026-12-03:** achou [[Bugs Conhecidos#B30|B30]] (nada podia ser construído) e [[Bugs Conhecidos#B31|B31]] (botão Comer), ambos corrigidos. Construir, comer, salvar e carregar OK. Não exercitados nesta rodada: save com construção em obra e Game Over por O₂ (cobertos por testes).
 
 ## Fase 3 — Completar o GDD
-- [ ] [[Dificuldade]] — 4 perfis, seleção no novo jogo.
+- [x] [[Dificuldade]] — 4 perfis, seleção no novo jogo. *(multiplicadores aplicados; imprevistos e finais extras usam os campos nos itens seguintes)*
 - [ ] Imprevistos (`EventDirector`).
 - [ ] Robôs de conserto trabalhando sozinhos.
 - [ ] Consumo de energia (condensador, noite, dormir).

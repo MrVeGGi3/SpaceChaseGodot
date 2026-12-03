@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DifficultyProfile" format=3]
+
+[ext_resource type="Script" path="res://data/difficulty_profile.gd" id="1_diff"]
+
+[resource]
+script = ExtResource("1_diff")
+id = &"moderate"
+name_key = "DIFFICULTY_MODERATE"
+description_key = "DIFFICULTY_MODERATE_DES"
+vitals_loss = 1.0
+oxygen_tank_loss = 1.0
+death_minutes = 1.0
+start_resources = 1.0
+resource_use = 1.0
+repair_minutes = 1.0
+maintenance_interval = 1.0
+events_per_day = 0.3
+max_event_severity = 1

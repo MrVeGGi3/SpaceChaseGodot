@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DifficultyProfile" format=3]
+
+[ext_resource type="Script" path="res://data/difficulty_profile.gd" id="1_diff"]
+
+[resource]
+script = ExtResource("1_diff")
+id = &"interstellar"
+name_key = "DIFFICULTY_INTERSTELLAR"
+description_key = "DIFFICULTY_INTERSTELLAR_DES"
+vitals_loss = 2.5
+oxygen_tank_loss = 2.0
+death_minutes = 0.4
+start_resources = 0.5
+resource_use = 1.5
+repair_minutes = 1.5
+maintenance_interval = 0.6
+events_per_day = 1.2
+max_event_severity = 3
+extra_ending = &"bonus_ending"

@@ -26,8 +26,9 @@ func _ready() -> void:
 func simulate(minutes : float) -> void:
 	if vitals == null or is_dead or GameManager.is_game_over:
 		return
+	var profile := GameManager.difficulty_profile()
 	for id in config.loss_per_minute:
-		var loss : float = config.loss_per_minute[id] * minutes
+		var loss : float = config.loss_per_minute[id] * profile.vitals_loss * minutes
 		if is_sleeping and id == &"rest":
 			continue
 		if is_sleeping and id == &"sanity":
@@ -40,9 +41,10 @@ func simulate(minutes : float) -> void:
 
 func _simulate_oxygen(minutes : float) -> void:
 	if GameManager.is_player_outside:
-		vitals.add(&"oxygen_tank", -config.oxygen_tank_loss_outside * minutes)
+		vitals.add(&"oxygen_tank", -config.oxygen_tank_loss_outside \
+				* GameManager.difficulty_profile().oxygen_tank_loss * minutes)
 		return
-	var used := config.ship_oxygen_use * minutes
+	var used := config.ship_oxygen_use * GameManager.difficulty_profile().resource_use * minutes
 	if not vitals.is_full(&"oxygen_tank"):
 		vitals.add(&"oxygen_tank", config.oxygen_tank_gain_inside * minutes)
 		used += config.oxygen_tank_gain_inside * minutes
@@ -56,10 +58,14 @@ func _track_depletion(minutes : float) -> void:
 			vitals.depleted_minutes[id] = 0.0
 			continue
 		vitals.depleted_minutes[id] += minutes
-		if vitals.depleted_minutes[id] >= config.death_minutes.get(id, INF):
+		if vitals.depleted_minutes[id] >= death_minutes(id):
 			is_dead = true
 			game_over.emit(DEATH_REASONS[id])
 			return
+
+## Minutos com o status em zero até morrer, já com a dificuldade.
+func death_minutes(id : StringName) -> float:
+	return config.death_minutes.get(id, INF) * GameManager.difficulty_profile().death_minutes
 
 ## Minutos de sono para recuperar todo o descanso.
 func sleep_minutes() -> float:
@@ -90,5 +96,5 @@ func _consume(id : StringName, gain : float, cost : Dictionary) -> bool:
 		return false
 	vitals.add(id, gain)
 	for resource_id in cost:
-		ResourceStore.add(resource_id, -cost[resource_id])
+		ResourceStore.add(resource_id, -cost[resource_id] * GameManager.difficulty_profile().resource_use)
 	return true

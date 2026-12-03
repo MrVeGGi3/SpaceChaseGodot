@@ -78,3 +78,12 @@ REACTOR,Reactor (Hyperdrive),Reator (Hyperdrive),反应堆（超空间引擎）,
 DEPOSIT,Deposit,Depositar,存入,Depositar,Внести
 MAX_LEVEL,Max level,Nível máximo,最高等级,Nivel máximo,Макс. уровень
 MIN_OF, min of , min de ,分钟, min de , мин 
+DIFFICULTY,Difficulty,Dificuldade,难度,Dificultad,Сложность
+DIFFICULTY_RELAX,Relax,Relax,休闲,Relax,Релакс
+DIFFICULTY_MODERATE,Moderate,Moderado,中等,Moderado,Умеренный
+DIFFICULTY_REALISTIC,Realistic,Realístico,写实,Realista,Реалистичный
+DIFFICULTY_INTERSTELLAR,Interstellar,Interestelar,星际,Interestelar,Межзвёздный
+DIFFICULTY_RELAX_DES,"Slow status and resource loss, no unexpected events and faster repairs.","Perda lenta de status e recursos, sem imprevistos e conserto mais rápido.",状态和资源消耗缓慢，没有意外事件，维修更快。,"Pérdida lenta de estado y recursos, sin imprevistos y reparaciones más rápidas.","Медленная потеря показателей и ресурсов, без непредвиденных событий, быстрый ремонт."
+DIFFICULTY_MODERATE_DES,Normal status and resource loss and a few easy unexpected events.,Perda normal de status e recursos e alguns imprevistos fáceis.,正常的状态和资源消耗，少量简单的意外事件。,Pérdida normal de estado y recursos y algunos imprevistos fáciles.,Обычная потеря показателей и ресурсов и несколько лёгких непредвиденных событий.
+DIFFICULTY_REALISTIC_DES,Realistic status loss and frequent unexpected events with mild to serious consequences. Unlocks the True Ending.,"Perda de status realista e imprevistos frequentes, com consequências brandas a graves. Libera o Final Verdadeiro.",真实的状态消耗，频繁的意外事件，后果从轻微到严重。解锁真结局。,Pérdida de estado realista e imprevistos frecuentes con consecuencias leves a graves. Desbloquea el Final Verdadero.,Реалистичная потеря показателей и частые непредвиденные события с лёгкими и серьёзными последствиями. Открывает Истинную концовку.
+DIFFICULTY_INTERSTELLAR_DES,"Extreme status loss, few resources and many serious unexpected events: small mistakes kill fast. Unlocks the Bonus Ending.","Perda de status absurda, poucos recursos e muitos imprevistos graves: pequenos erros matam rápido. Libera o Final Bônus.",极端的状态消耗，资源稀少，大量严重意外事件：小失误就会迅速致命。解锁奖励结局。,"Pérdida de estado extrema, pocos recursos y muchos imprevistos graves: los pequeños errores matan rápido. Desbloquea el Final Extra.","Огромная потеря показателей, мало ресурсов и много серьёзных событий: мелкие ошибки быстро убивают. Открывает Бонусную концовку."

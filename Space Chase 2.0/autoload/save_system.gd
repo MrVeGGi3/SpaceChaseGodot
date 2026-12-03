@@ -86,8 +86,8 @@ func collect() -> Dictionary:
 
 func apply(data : Dictionary) -> void:
 	var meta : Dictionary = data.get("meta", {})
-	if meta.get("difficulty", "") != "":
-		GameManager.difficulty = meta.difficulty
+	# vazio ou desconhecido (saves antigos) vira Moderado no setter
+	GameManager.difficulty = str(meta.get("difficulty", ""))
 	TimeManager.from_dict(data.get("time", {}))
 	ResourceStore.from_dict(data.get("resources", {}))
 	GameManager.victory_from_dict(data.get("victory", {}))
