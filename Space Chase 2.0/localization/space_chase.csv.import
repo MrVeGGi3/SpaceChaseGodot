@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://b1ogi01v41ftq"
+
+[deps]
+
+files=["res://localization/space_chase.en.translation", "res://localization/space_chase.pt_BR.translation", "res://localization/space_chase.cmn.translation", "res://localization/space_chase.es.translation", "res://localization/space_chase.ru.translation"]
+
+source_file="res://localization/space_chase.csv"
+dest_files=["res://localization/space_chase.en.translation", "res://localization/space_chase.pt_BR.translation", "res://localization/space_chase.cmn.translation", "res://localization/space_chase.es.translation", "res://localization/space_chase.ru.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

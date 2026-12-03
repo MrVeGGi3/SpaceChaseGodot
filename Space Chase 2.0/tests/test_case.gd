@@ -45,7 +45,7 @@ func wait_frames(count := 1) -> void:
 func load_level(new_game := true) -> Node:
 	var session = tree.root.get_node("GameManager")
 	session.is_new_game = new_game
-	var level = load("res://scenes/level/MainLevel.tscn").instantiate()
+	var level = load("res://levels/main_level.tscn").instantiate()
 	tree.root.add_child(level)
 	await wait_frames(3)
 	return level

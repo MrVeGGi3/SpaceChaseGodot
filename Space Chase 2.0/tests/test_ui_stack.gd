@@ -133,7 +133,7 @@ func test_no_pause_after_game_over() -> void:
 	tree.root.get_node("GameManager").is_game_over = false
 
 func test_main_menu_esc_closes_slots_and_options() -> void:
-	level = load("res://scenes/menu/menu.tscn").instantiate()
+	level = load("res://ui/menus/main_menu/main_menu.tscn").instantiate()
 	tree.root.add_child(level)
 	await wait_frames(2)
 	level._on_start_new_game_pressed()

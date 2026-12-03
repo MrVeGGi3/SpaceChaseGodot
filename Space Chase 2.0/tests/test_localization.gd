@@ -10,7 +10,7 @@ const LITERALS := ["H2", "O2", "OK"]
 
 var _key_re := RegEx.create_from_string(KEY)
 
-func _scenes(dir := "res://scenes") -> PackedStringArray:
+func _scenes(dir : String) -> PackedStringArray:
 	var out := PackedStringArray()
 	for d in DirAccess.get_directories_at(dir):
 		out.append_array(_scenes(dir + "/" + d))
@@ -42,7 +42,10 @@ func _translation_disabled(node : Node) -> bool:
 func test_scene_keys_exist_and_auto_translate() -> void:
 	var previous := TranslationServer.get_locale()
 	var checked := 0
-	for scene_path in _scenes():
+	var scene_paths := PackedStringArray()
+	for dir in ["res://entities", "res://levels", "res://ui"]:
+		scene_paths.append_array(_scenes(dir))
+	for scene_path in scene_paths:
 		var root : Node = load(scene_path).instantiate()
 		var found := []
 		_texts(root, scene_path.get_file(), found)

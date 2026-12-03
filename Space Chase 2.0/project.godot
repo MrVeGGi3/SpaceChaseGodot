@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Space Chase 2.0"
 config/description="Space Chase is a Management Survivor Game where an Astronaut needs to survive in Mars until he loses all of his basic resources to live. This game is an adaptation of my first game in Construct. "
-run/main_scene="res://scenes/introduction/Introduction.tscn"
+run/main_scene="res://ui/menus/intro/introduction.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 boot_splash/bg_color=Color(0.125613, 0.0997069, 0.307094, 1)
 config/icon="res://icon.svg"
@@ -22,7 +22,7 @@ config/icon="res://icon.svg"
 TimeManager="*res://autoload/time_manager.gd"
 ResourceStore="*res://autoload/resource_store.gd"
 ConstructionSystem="*res://autoload/construction_system.gd"
-GameManager="*res://scripts/Global/GameManager.gd"
+GameManager="*res://autoload/game_manager.gd"
 SaveSystem="*res://autoload/save_system.gd"
 UIStack="*res://autoload/ui_stack.gd"
 
@@ -65,7 +65,7 @@ start={
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://Data/SpaceChase - Localization.cmn.translation", "res://Data/SpaceChase - Localization.en.translation", "res://Data/SpaceChase - Localization.es.translation", "res://Data/SpaceChase - Localization.pt_BR.translation", "res://Data/SpaceChase - Localization.ru.translation")
+locale/translations=PackedStringArray("res://localization/space_chase.cmn.translation", "res://localization/space_chase.en.translation", "res://localization/space_chase.es.translation", "res://localization/space_chase.pt_BR.translation", "res://localization/space_chase.ru.translation")
 
 [layer_names]
 

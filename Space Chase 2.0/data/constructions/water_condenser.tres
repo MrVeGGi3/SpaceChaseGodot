@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ConstructionData" format=3]
 
 [ext_resource type="Script" path="res://data/production_data.gd" id="1_4x1d0"]
-[ext_resource type="PackedScene" path="res://scenes/constructions/WaterCondenser.tscn" id="2_8rnvk"]
+[ext_resource type="PackedScene" path="res://entities/constructions/water_condenser.tscn" id="2_8rnvk"]
 [ext_resource type="Script" path="res://data/construction_data.gd" id="3_2gw8g"]
 
 [sub_resource type="Resource" id="Resource_nwnt6"]
