@@ -17,6 +17,7 @@ atualizado: 2026-12-02
 - [[Recursos]] — O₂, H₂, energia, orgânicos, metal, água (+ combustível)
 - [[Construções]] — custos, tempos, produção, manutenção
 - [[Sintetizador]] — tabela de conversão química
+- [[Guia de Arte]] — estilo, prompts do Gemini e checklist de cada imagem
 - [[Estudos]] — metalurgia, botânica, eletrônica
 - [[Tempo e Ciclo Dia-Noite]] — relógio do jogo e time scale
 - [[Condições de Vitória e Derrota]]
