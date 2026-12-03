@@ -1,4 +1,4 @@
-class_name LanguageManager
+class_name LanguageControl
 extends Control
 
 func _on_ptbr_pressed() -> void:

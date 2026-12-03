@@ -48,9 +48,9 @@ func test_new_game_uses_start_config() -> void:
 ## B27: as conversões do sintetizador consomem as entradas e geram as saídas.
 func test_synthesizer_conversions() -> void:
 	var level = await load_level(true)
-	var synth = level.find_children("*", "Sintetizor", true, false)[0]
+	var synth = level.find_children("*", "SynthesizerPanel", true, false)[0]
 	store.set_all({&"oxygen": 0, &"hydrogen": 10, &"energy": 1000, &"metal": 0, &"water": 10, &"organics": 0})
-	synth._on_hidrogen_input_text_changed("2") # combustão: 2 L H2 → 129.5 A/h
+	synth._on_hydrogen_input_text_changed("2") # combustão: 2 L H2 → 129.5 A/h
 	synth.convert_materials()
 	assert_almost(store.amount(&"hydrogen"), 8.0, "combustão gasta H2")
 	assert_almost(store.amount(&"energy"), 1129.5, "combustão gera energia")
@@ -60,7 +60,7 @@ func test_synthesizer_conversions() -> void:
 	assert_almost(store.amount(&"hydrogen"), 12.0, "eletrólise gera H2")
 	assert_almost(store.amount(&"oxygen"), 2.0)
 	assert_almost(store.amount(&"energy"), 1129.5 - 166.4)
-	synth._on_hidrogen_input_2_text_changed("2") # síntese: 2 L H2 + 1 L O2 → 2 L água
+	synth._on_hydrogen_input_2_text_changed("2") # síntese: 2 L H2 + 1 L O2 → 2 L água
 	synth.convert_materials()
 	assert_almost(store.amount(&"hydrogen"), 10.0, "síntese gasta H2")
 	assert_almost(store.amount(&"oxygen"), 1.0)

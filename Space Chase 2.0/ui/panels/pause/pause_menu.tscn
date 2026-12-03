@@ -137,7 +137,7 @@ layout_mode = 2
 theme_override_icons/icon = ExtResource("5_hqi60")
 action_mode = 0
 
-[node name="BorderTypeContaine" type="HBoxContainer" parent="WindowControl"]
+[node name="BorderTypeContainer" type="HBoxContainer" parent="WindowControl"]
 layout_mode = 2
 offset_left = 778.0
 offset_top = 266.0
@@ -145,12 +145,12 @@ offset_right = 2846.0
 offset_bottom = 778.0
 scale = Vector2(0.102644, 0.102644)
 
-[node name="Borderless" type="Button" parent="WindowControl/BorderTypeContaine"]
+[node name="Borderless" type="Button" parent="WindowControl/BorderTypeContainer"]
 layout_mode = 2
 theme_override_icons/icon = ExtResource("6_l40yw")
 action_mode = 0
 
-[node name="WithBorder" type="Button" parent="WindowControl/BorderTypeContaine"]
+[node name="WithBorder" type="Button" parent="WindowControl/BorderTypeContainer"]
 layout_mode = 2
 theme_override_icons/icon = ExtResource("7_wd4va")
 action_mode = 0
@@ -272,8 +272,8 @@ text = "NO_WINDOW_CONFIRM"
 [connection signal="value_changed" from="AudioControl/SoundContainer/BGMContainer/BGMBar" to="AudioControl" method="_on_bgm_bar_value_changed"]
 [connection signal="pressed" from="WindowControl/ScreenTypeContainer/Fullscreen" to="WindowControl" method="_on_fullscreen_pressed"]
 [connection signal="pressed" from="WindowControl/ScreenTypeContainer/Windowed" to="WindowControl" method="_on_windowed_pressed"]
-[connection signal="pressed" from="WindowControl/BorderTypeContaine/Borderless" to="WindowControl" method="_on_borderless_pressed"]
-[connection signal="pressed" from="WindowControl/BorderTypeContaine/WithBorder" to="WindowControl" method="_on_with_border_pressed"]
+[connection signal="pressed" from="WindowControl/BorderTypeContainer/Borderless" to="WindowControl" method="_on_borderless_pressed"]
+[connection signal="pressed" from="WindowControl/BorderTypeContainer/WithBorder" to="WindowControl" method="_on_with_border_pressed"]
 [connection signal="pressed" from="LanguagesControl/LanguagesContainer/PTBR" to="LanguagesControl" method="_on_ptbr_pressed"]
 [connection signal="pressed" from="LanguagesControl/LanguagesContainer/EN" to="LanguagesControl" method="_on_en_pressed"]
 [connection signal="pressed" from="LanguagesControl/LanguagesContainer/CH" to="LanguagesControl" method="_on_ch_pressed"]

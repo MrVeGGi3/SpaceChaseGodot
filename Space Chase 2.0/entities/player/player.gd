@@ -12,7 +12,7 @@ var vitals := Vitals.new()
 @onready var working_sound: AudioStreamPlayer = $WorkingSound
 
 @export_category("Nós de Conexão")
-@export var status_ui: Control
+@export var status_hud: Control
 
 func _ready():
 	target_position = position

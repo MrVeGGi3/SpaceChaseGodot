@@ -12,9 +12,9 @@ func before_each() -> void:
 	clock = tree.root.get_node("TimeManager")
 	level = await load_level(true)
 	clock.paused = true
-	gm.bonus_metal_increase = 0.0
-	gm.bonus_organic_increase = 0.0
-	gm.bonus_electronic_increase = 0.0
+	gm.metallurgy_bonus = 0.0
+	gm.botany_bonus = 0.0
+	gm.electronics_bonus = 0.0
 
 func after_each() -> void:
 	await free_level(level)
@@ -52,7 +52,7 @@ func test_production_capped_with_study_bonus() -> void:
 	miner.production_rate = 1.0
 	clock.advance(100.0)
 	assert_eq(miner.stored, 20.0, "teto do minerador")
-	gm.bonus_metal_increase = 4.0
+	gm.metallurgy_bonus = 4.0
 	clock.advance(100.0)
 	assert_eq(miner.stored, 24.0, "teto + bônus de Metalurgia")
 	assert_true(miner.collect_button.visible, "botão de coleta aparece")

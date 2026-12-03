@@ -10,7 +10,7 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2yngs"]
 bg_color = Color(0.293965, 0.155743, 0.109027, 1)
 
-[node name="Studies" type="Control"]
+[node name="StudiesPanel" type="Control"]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_xn1u8")
@@ -30,11 +30,11 @@ offset_top = 215.0
 offset_right = 877.0
 offset_bottom = 365.0
 
-[node name="MetalurgicButton" type="Button" parent="Buttons"]
+[node name="MetallurgyButton" type="Button" parent="Buttons"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="GearIcon" type="TextureRect" parent="Buttons/MetalurgicButton"]
+[node name="GearIcon" type="TextureRect" parent="Buttons/MetallurgyButton"]
 layout_mode = 0
 offset_left = 17.0
 offset_right = 465.0
@@ -42,11 +42,11 @@ offset_bottom = 405.0
 scale = Vector2(0.356826, 0.356826)
 texture = ExtResource("1_aeqq3")
 
-[node name="BotanicsButton" type="Button" parent="Buttons"]
+[node name="BotanyButton" type="Button" parent="Buttons"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="BotanicsIcon" type="TextureRect" parent="Buttons/BotanicsButton"]
+[node name="BotanyIcon" type="TextureRect" parent="Buttons/BotanyButton"]
 layout_mode = 0
 offset_left = 14.0
 offset_top = -4.0
@@ -55,11 +55,11 @@ offset_bottom = 338.0
 scale = Vector2(0.446539, 0.446539)
 texture = ExtResource("2_r51bo")
 
-[node name="ElectronicButton" type="Button" parent="Buttons"]
+[node name="ElectronicsButton" type="Button" parent="Buttons"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ElectronicIcon" type="TextureRect" parent="Buttons/ElectronicButton"]
+[node name="ElectronicsIcon" type="TextureRect" parent="Buttons/ElectronicsButton"]
 layout_mode = 0
 offset_left = 19.0
 offset_right = 487.0
@@ -78,7 +78,7 @@ theme_override_font_sizes/font_size = 40
 text = "STUDIES_TITLE"
 horizontal_alignment = 1
 
-[node name="Voltar" type="Button" parent="."]
+[node name="BackButton" type="Button" parent="."]
 layout_mode = 0
 offset_left = 525.0
 offset_top = 419.0
@@ -88,7 +88,7 @@ theme_override_fonts/font = ExtResource("5_c1yfe")
 theme_override_font_sizes/font_size = 25
 text = "BACK_HIDE"
 
-[connection signal="pressed" from="Buttons/MetalurgicButton" to="." method="_on_metalurgic_button_pressed"]
-[connection signal="pressed" from="Buttons/BotanicsButton" to="." method="_on_botanics_button_pressed"]
-[connection signal="pressed" from="Buttons/ElectronicButton" to="." method="_on_electronic_button_pressed"]
-[connection signal="pressed" from="Voltar" to="." method="_on_voltar_pressed"]
+[connection signal="pressed" from="Buttons/MetallurgyButton" to="." method="_on_metallurgy_button_pressed"]
+[connection signal="pressed" from="Buttons/BotanyButton" to="." method="_on_botany_button_pressed"]
+[connection signal="pressed" from="Buttons/ElectronicsButton" to="." method="_on_electronics_button_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

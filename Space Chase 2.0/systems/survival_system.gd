@@ -39,7 +39,7 @@ func simulate(minutes : float) -> void:
 	_track_depletion(minutes)
 
 func _simulate_oxygen(minutes : float) -> void:
-	if GameManager.get_player_outside():
+	if GameManager.is_player_outside:
 		vitals.add(&"oxygen_tank", -config.oxygen_tank_loss_outside * minutes)
 		return
 	var used := config.ship_oxygen_use * minutes

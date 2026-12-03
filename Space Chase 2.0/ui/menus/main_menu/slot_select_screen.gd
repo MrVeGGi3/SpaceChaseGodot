@@ -1,8 +1,8 @@
 extends Node2D
 
-@onready var save_manager_1: SaveSlotView = $SaveManager
-@onready var save_manager_2: SaveSlotView = $SaveManager2
-@onready var save_manager_3: SaveSlotView = $SaveManager3
+@onready var slot_view_1: SaveSlotView = $SlotView1
+@onready var slot_view_2: SaveSlotView = $SlotView2
+@onready var slot_view_3: SaveSlotView = $SlotView3
 
 @onready var new_game_window: Window = $NewGameWindow
 @onready var continue_game_window: Window = $ContinueGameWindow
@@ -33,15 +33,10 @@ func _close() -> void:
 	buttons.activate_options_buttons()
 	hide()
 func _show_data():
-	save_manager_1.show_slot(0)
-	save_manager_2.show_slot(1)
-	save_manager_3.show_slot(2)
+	slot_view_1.show_slot(0)
+	slot_view_2.show_slot(1)
+	slot_view_3.show_slot(2)
 	
-func set_acess_type(value):
-	GameManager.is_new_game = value
-	
-func get_acess_type():
-	return GameManager.is_new_game
 
 func _on_continue_game_close_requested() -> void:
 	continue_game_window.hide()
@@ -65,12 +60,12 @@ func _on_save_3_pressed() -> void:
 	_window_management()
 
 func _window_management():
-	if get_acess_type():
+	if GameManager.is_new_game:
 		new_game_window.show()
-	elif !get_acess_type():
+	else:
 		continue_game_window.show()
 
-func _on_new_game_windoow_confirm_pressed() -> void:
+func _on_new_game_window_confirm_pressed() -> void:
 	button_sound.play()
 	get_tree().change_scene_to_file(LoadingScreen)
 	

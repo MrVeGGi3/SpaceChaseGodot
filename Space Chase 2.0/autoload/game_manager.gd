@@ -1,18 +1,16 @@
 extends Node
 
-##Check if player is outside to adjust Oxigen loss
-@onready var is_player_outside : bool = false
-@onready var is_player_touching_interaction_area = false
-##Check the Game's Difficulty
-@onready var game_type
-
-@onready var can_activate_sint_ui : bool = false
+## Fora da nave o O₂ vem do tanque do traje (SurvivalSystem).
+var is_player_outside : bool = false
+## Dificuldade escolhida no novo jogo ("" enquanto a Fase 3 não traz os perfis).
+var difficulty : String = ""
+## A construção do sintetizador pede para o painel abrir.
+var synthesizer_requested : bool = false
 
 @export_category("Studies Variables")
-var bonus_metal_increase : float
-var bonus_organic_increase : float
-var bonus_electronic_increase : float
-
+var metallurgy_bonus : float
+var botany_bonus : float
+var electronics_bonus : float
 
 @export_category("Control")
 var slot_index : int
@@ -31,10 +29,18 @@ var nozzle_metal : float = 0.0
 var reactor_metal : float = 0.0
 var fuel_h2 : float = 0.0
 
-func get_player_outside():
-	return is_player_outside
-
 ## Deposita metal ou H2 nos consertos da nave. Retorna quanto foi depositado.
+## Bônus atual de um estudo (&"metallurgy", &"botany", &"electronics"); 0 para outros ids.
+func study_bonus(study : StringName) -> float:
+	match study:
+		&"metallurgy":
+			return metallurgy_bonus
+		&"botany":
+			return botany_bonus
+		&"electronics":
+			return electronics_bonus
+	return 0.0
+
 func deposit(kind : StringName) -> float:
 	var amount := 0.0
 	match kind:

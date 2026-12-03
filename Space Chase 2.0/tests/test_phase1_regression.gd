@@ -59,7 +59,7 @@ func test_victory_screen() -> void:
 		gm.deposit(k)
 	await wait_frames(2)
 	assert_true(gm.get_win_game_status(), "condições cumpridas")
-	level.cockpit._on_to_take_over_pressed()
+	level.cockpit._on_take_off_button_pressed()
 	assert_true(level.end_screen.visible, "tela de vitória")
 	assert_eq(level.end_screen.title_label.text, tr("VICTORY_TITLE"))
 
@@ -78,18 +78,18 @@ func test_construction_counts_and_collect() -> void:
 func test_electronics_bonus_only_robots() -> void:
 	var miner := _add(&"miner_robot")
 	var hydro := _add(&"hydroponics")
-	gm.bonus_electronic_increase = 1440.0
+	gm.electronics_bonus = 1440.0
 	assert_eq(miner.get_build_time(), 7200.0 - 1440.0, "robô")
 	assert_eq(hydro.get_build_time(), 60.0, "hidropônica")
-	gm.bonus_electronic_increase = 0.0
+	gm.electronics_bonus = 0.0
 
 func test_studies_max_level() -> void:
-	var botany = level.botanics_interface
+	var botany = level.botany_panel
 	for i in 7:
-		botany._upgrade_level()
-	assert_eq(botany.actual_level, 5)
-	assert_eq(botany.current_bonus, 15.0)
-	botany.show_upgrades_bars() # não pode travar no nível máximo
+		botany.level_up()
+	assert_eq(botany.level, 5)
+	assert_eq(botany.bonus, 15.0)
+	botany.refresh_effects() # não pode travar no nível máximo
 
 func test_save_load_roundtrip() -> void:
 	for i in 3:

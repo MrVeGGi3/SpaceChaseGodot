@@ -6,7 +6,7 @@ extends Node2D
 
 const GRID := Vector2(32, 32)
 
-@export var status_ui : Control
+@export var status_hud : Control
 @export var constructions_panel : Control
 ## Onde as construções colocadas ficam na árvore.
 @export var world : Node
@@ -24,9 +24,9 @@ func start(id : StringName) -> bool:
 	current = ConstructionSystem.create(id)
 	world.add_child(current)
 	_follow_mouse()
-	status_ui.hide()
+	status_hud.hide()
 	constructions_panel.hide()
-	world._hide_UI_and_levels()
+	world.hide_ui_and_levels()
 	return true
 
 func cancel() -> void:
@@ -38,7 +38,7 @@ func cancel() -> void:
 func _finish() -> void:
 	current = null
 	can_put_here = false
-	status_ui.show()
+	status_hud.show()
 
 func _process(_delta : float) -> void:
 	if not is_placing():

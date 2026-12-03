@@ -3,27 +3,20 @@ extends Node2D
 @onready var player = get_tree().get_first_node_in_group("player")
 
 @export_category("Level Scenes")
-@onready var save_load_screen: Node2D = $SaveLoadScreen
+@onready var save_load_panel: SaveLoadPanel = $SaveLoadPanel
 @onready var inside_space_shuttle: Node2D = $InsideSpaceShuttle
 @onready var cockpit: Node2D = $Cockpit
 @onready var radar_conditions_list: Node2D = $RadarConditionsList
-@onready var constructions: Control = $Constructions
-@onready var sintetyzer_interface: Sintetizor = $SintetyzerInterface
-@onready var studies_ui: Control = $Studies
-@onready var botanics_interface: BotanicsStudiesUI = $BotanicsInterface
-@onready var mechanics_interface: MechanicsStudiesUI = $MechanicsInterface
-@onready var electronic_interface: ElectronicStudiesUI = $ElectronicInterface
-@onready var status_control: Control = $StatusControl
+@onready var constructions_panel: Control = $ConstructionsPanel
+@onready var synthesizer_panel: SynthesizerPanel = $SynthesizerPanel
+@onready var studies_panel: Control = $StudiesPanel
+@onready var botany_panel: BotanyPanel = $BotanyPanel
+@onready var metallurgy_panel: MetallurgyPanel = $MetallurgyPanel
+@onready var electronics_panel: ElectronicsPanel = $ElectronicsPanel
+@onready var status_hud: Control = $StatusHUD
 @onready var end_screen: EndScreen = $EndScreen
 @onready var survival_system: SurvivalSystem = $SurvivalSystem
 @onready var pause_menu: PauseMenu = $PauseMenu
-
-
-@export_category("Manutence Ratio Adjustment")
-@export var manutence_ratio_chance : float
-@export var storm_destruction_ratio : float
-@export var wind_destruction_ratio : float
-@export var ratio : float
 
 @onready var slot_index = GameManager.slot_index
 
@@ -34,38 +27,38 @@ func _ready() -> void:
 	add_to_group(SaveSystem.WORLD_GROUP)
 	TimeManager.reset_flow()
 	survival_system.vitals = player.vitals
-	survival_system.game_over.connect(GameOver)
+	survival_system.game_over.connect(_on_game_over)
 	GameManager.is_game_over = false
 	GameManager.is_paused = false
 	GameManager.is_player_outside = true
-	if save_load_screen.get_acess_type():
+	if GameManager.is_new_game:
 		TimeManager.set_time(GAME_START.month, GAME_START.day, GAME_START.hour, GAME_START.minute)
 		ResourceStore.set_all(GAME_START.resources)
 		GameManager.reset_ship_repairs()
-		GameManager.bonus_metal_increase = 0.0
-		GameManager.bonus_organic_increase = 0.0
-		GameManager.bonus_electronic_increase = 0.0
+		GameManager.metallurgy_bonus = 0.0
+		GameManager.botany_bonus = 0.0
+		GameManager.electronics_bonus = 0.0
 	else:
 		SaveSystem.load_slot(slot_index)
-	_hide_UI_and_levels()
+	hide_ui_and_levels()
 
-func GameOver(reason : StringName):
+func _on_game_over(reason : StringName):
 	if GameManager.is_game_over:
 		return
 	GameManager.is_game_over = true
 	player.stop_working_sound()
-	_hide_UI_and_levels()
-	status_control.hide()
+	hide_ui_and_levels()
+	status_hud.hide()
 	end_screen.show_game_over(reason, TimeManager.days_survived())
 
-func _hide_UI_and_levels():
+func hide_ui_and_levels():
 	inside_space_shuttle.hide()
-	save_load_screen.hide()
+	save_load_panel.hide()
 	cockpit.hide()
 	radar_conditions_list.hide()
-	constructions.hide()
-	studies_ui.hide()
-	sintetyzer_interface.hide()
-	botanics_interface.hide()
-	mechanics_interface.hide()
-	electronic_interface.hide()
+	constructions_panel.hide()
+	studies_panel.hide()
+	synthesizer_panel.hide()
+	botany_panel.hide()
+	metallurgy_panel.hide()
+	electronics_panel.hide()

@@ -88,30 +88,30 @@ func test_esc_toggles_pause_when_nothing_open() -> void:
 
 func test_esc_closes_panel_without_pausing() -> void:
 	level = await load_level(true)
-	level.constructions.show()
+	level.constructions_panel.show()
 	await _esc()
-	assert_false(level.constructions.visible, "fechou construções")
+	assert_false(level.constructions_panel.visible, "fechou construções")
 	assert_false(level.pause_menu.visible or tree.paused, "não pausou (B15)")
 
 func test_esc_walks_back_study_panels() -> void:
 	level = await load_level(true)
-	level.studies_ui.show()
-	level.studies_ui._on_botanics_button_pressed()
-	assert_true(level.botanics_interface.visible)
+	level.studies_panel.show()
+	level.studies_panel._on_botany_button_pressed()
+	assert_true(level.botany_panel.visible)
 	await _esc()
-	assert_false(level.botanics_interface.visible, "fechou botânica")
-	assert_true(level.studies_ui.visible, "voltou para a lista de estudos")
+	assert_false(level.botany_panel.visible, "fechou botânica")
+	assert_true(level.studies_panel.visible, "voltou para a lista de estudos")
 	await _esc()
-	assert_false(level.studies_ui.visible)
+	assert_false(level.studies_panel.visible)
 	assert_false(tree.paused, "não pausou")
 
 func test_esc_from_save_screen_returns_to_pause() -> void:
 	level = await load_level(true)
 	await _esc()
 	level.pause_menu._on_save_game_pressed()
-	assert_true(level.save_load_screen.visible and not level.pause_menu.visible)
+	assert_true(level.save_load_panel.visible and not level.pause_menu.visible)
 	await _esc()
-	assert_false(level.save_load_screen.visible, "fechou slots")
+	assert_false(level.save_load_panel.visible, "fechou slots")
 	assert_true(level.pause_menu.visible and tree.paused, "voltou à pausa")
 	await _esc()
 	assert_false(tree.paused, "saiu da pausa")
@@ -137,7 +137,7 @@ func test_main_menu_esc_closes_slots_and_options() -> void:
 	tree.root.add_child(level)
 	await wait_frames(2)
 	level._on_start_new_game_pressed()
-	var slots = level.save_load_screen
+	var slots = level.slot_select_screen
 	assert_true(slots.visible)
 	slots._on_save_1_pressed()
 	assert_true(slots.new_game_window.visible, "confirmação aberta")
@@ -160,7 +160,7 @@ func test_esc_in_game_confirmation_windows() -> void:
 	assert_false(level.pause_menu.go_main_menu_window.visible, "fechou 'voltar ao menu?'")
 	assert_true(level.pause_menu.visible and tree.paused, "continua pausado")
 	level.pause_menu._on_save_game_pressed()
-	var screen = level.save_load_screen
+	var screen = level.save_load_panel
 	screen._on_save_1_pressed()
 	assert_true(screen.save_load_window.visible)
 	await _esc()

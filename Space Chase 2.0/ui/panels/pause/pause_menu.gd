@@ -3,9 +3,9 @@ class_name PauseMenu
 
 @onready var go_main_menu_window: Window = $GoMainMenuWindow
 
-@export var save_manager : SaveLoadMainGame
+@export var save_load_panel : SaveLoadPanel
 @export var constructions_build : Control
-@export var status_ui : Control
+@export var status_hud : Control
 
 @export var button_effect : AudioStreamPlayer
 const MENU = "res://ui/menus/main_menu/main_menu.tscn"
@@ -34,7 +34,7 @@ func _on_cancel_on_empty() -> void:
 func set_paused(value : bool) -> void:
 	GameManager.is_paused = value
 	visible = value
-	status_ui.visible = not value
+	status_hud.visible = not value
 	get_tree().paused = value
 	if not value:
 		go_main_menu_window.hide()
@@ -52,15 +52,15 @@ func _on_no_pressed() -> void:
 
 func _on_save_game_pressed() -> void:
 	_play_button_sound()
-	save_manager.hide_pause_menu()
-	save_manager.show()
-	save_manager.save_or_load = "Save"
+	save_load_panel.hide_pause_menu()
+	save_load_panel.show()
+	save_load_panel.save_or_load = "Save"
 
 func _on_load_game_pressed() -> void:
 	_play_button_sound()
-	save_manager.hide_pause_menu()
-	save_manager.show()
-	save_manager.save_or_load = "Load"
+	save_load_panel.hide_pause_menu()
+	save_load_panel.show()
+	save_load_panel.save_or_load = "Load"
 
 func _on_yes_pressed() -> void:
 	_play_button_sound()

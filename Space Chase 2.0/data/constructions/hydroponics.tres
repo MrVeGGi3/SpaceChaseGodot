@@ -16,8 +16,8 @@ bonus_study = &"botany"
 [resource]
 script = ExtResource("3_gkfav")
 id = &"hydroponics"
-name_key = "CONS_HIDROPONIC"
-description_key = "CONS_HIDROPONIC_DES"
+name_key = "CONS_HYDROPONICS"
+description_key = "CONS_HYDROPONICS_DES"
 scene = ExtResource("2_iv38x")
 cost = Dictionary[StringName, float]({
 &"metal": 10.0

@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("2_oy0n6")
 id = &"synthesizer"
-name_key = "CONS_SYNTETIZOR"
-description_key = "CONS_SYNTETITOR_DES"
+name_key = "CONS_SYNTHESIZER"
+description_key = "CONS_SYNTHESIZER_DES"
 scene = ExtResource("1_0jjsy")
 cost = Dictionary[StringName, float]({
 &"metal": 150.0

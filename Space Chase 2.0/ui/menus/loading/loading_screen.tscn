@@ -83,7 +83,7 @@ position = Vector2(551, 281)
 scale = Vector2(1.13667, 1.165)
 mesh = SubResource("BoxMesh_r6j04")
 
-[node name="UKnowLabel" type="Label" parent="."]
+[node name="DidYouKnowLabel" type="Label" parent="."]
 layout_mode = 0
 offset_left = 404.0
 offset_top = 175.0

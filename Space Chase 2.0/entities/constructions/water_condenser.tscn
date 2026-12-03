@@ -77,7 +77,7 @@ tracks/1/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_urq7b"]
-resource_name = "manutence_progress_color"
+resource_name = "maintenance_progress_color"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -106,10 +106,10 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_6dirq"]
 _data = {
 &"construction_progress_color": SubResource("Animation_sflmv"),
-&"manutence_progress_color": SubResource("Animation_urq7b")
+&"maintenance_progress_color": SubResource("Animation_urq7b")
 }
 
-[node name="WaterCondenser" type="Node2D" groups=["Construction", "WaterCondenser"] node_paths=PackedStringArray("interaction_area", "build_button", "collect_button", "progress_bar", "progress_color")]
+[node name="WaterCondenser" type="Node2D" node_paths=PackedStringArray("interaction_area", "build_button", "collect_button", "progress_bar", "progress_color")]
 script = ExtResource("1_k6ows")
 interaction_area = NodePath("Area2D")
 build_button = NodePath("WaterConstructionButton")

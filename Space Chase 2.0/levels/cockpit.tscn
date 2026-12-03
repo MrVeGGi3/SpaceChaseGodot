@@ -213,7 +213,7 @@ scale = Vector2(26.6017, 26.6017)
 theme_override_styles/hover = SubResource("StyleBoxTexture_3dy0f")
 theme_override_styles/normal = SubResource("StyleBoxFlat_1hemo")
 
-[node name="ToTakeOver" type="Button" parent="."]
+[node name="TakeOffButton" type="Button" parent="."]
 offset_left = 490.0
 offset_top = 378.0
 offset_right = 498.0
@@ -265,5 +265,5 @@ stream = ExtResource("6_ovqmj")
 bus = &"SFX"
 
 [connection signal="pressed" from="Cockpit" to="." method="_on_cockpit_pressed"]
-[connection signal="pressed" from="ToTakeOver" to="." method="_on_to_take_over_pressed"]
+[connection signal="pressed" from="TakeOffButton" to="." method="_on_take_off_button_pressed"]
 [connection signal="pressed" from="GoToShuttle" to="." method="_on_go_to_shuttle_pressed"]

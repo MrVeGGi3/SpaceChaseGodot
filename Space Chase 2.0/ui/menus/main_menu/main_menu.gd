@@ -1,29 +1,21 @@
-class_name Menu
+class_name MainMenu
 extends Control
 
 @onready var exit_window: Window = $ExitWindow
-@onready var save_load_screen: Node2D = $SaveLoadScreen
+@onready var slot_select_screen: Node2D = $SlotSelectScreen
 @onready var menu_buttons: Control = $Buttons
 @onready var options_menu: Control = $OptionsMenu
 @onready var button_sound: AudioStreamPlayer = $AudioManager/ButtonSound
 
-
 @export var buttons : MenuButtons
-
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	hide_UI()
-
-func _options():
-	pass
+	hide_ui()
 
 func _exit_game():
 	_play_button_sound()
 	get_tree().quit()
-
-
-
 
 func _on_exit_game_pressed() -> void:
 	buttons.disable_options_buttons()
@@ -47,20 +39,16 @@ func _on_exit_window_close_requested() -> void:
 func _on_start_new_game_pressed() -> void:
 	_play_button_sound()
 	buttons.disable_options_buttons()
-	save_load_screen.set_acess_type(true)
-	if save_load_screen.get_acess_type():
-		save_load_screen.show()
-		menu_buttons.hide()
+	GameManager.is_new_game = true
+	slot_select_screen.show()
+	menu_buttons.hide()
 		
 func _on_continue_game_pressed() -> void:
 	_play_button_sound()
 	buttons.disable_options_buttons()
-	save_load_screen.set_acess_type(false)
-	if !save_load_screen.get_acess_type():
-		save_load_screen.show()
-		menu_buttons.hide()
-
-
+	GameManager.is_new_game = false
+	slot_select_screen.show()
+	menu_buttons.hide()
 
 func _play_button_sound():
 	button_sound.play()
@@ -69,7 +57,7 @@ func _on_options_pressed() -> void:
 	buttons.disable_options_buttons()
 	options_menu.show()
 	
-func hide_UI():
+func hide_ui():
 	exit_window.hide()
-	save_load_screen.hide()
+	slot_select_screen.hide()
 	options_menu.hide()

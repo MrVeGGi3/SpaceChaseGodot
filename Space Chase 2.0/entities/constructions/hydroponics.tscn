@@ -27,7 +27,7 @@ resource_name = "construction_progress_color"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("HidroponicsProgressBar:theme_override_styles/fill")
+tracks/0/path = NodePath("HydroponicsProgressBar:theme_override_styles/fill")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -39,7 +39,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("HidroponicsProgressBar:theme_override_styles/fill:bg_color")
+tracks/1/path = NodePath("HydroponicsProgressBar:theme_override_styles/fill:bg_color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -50,11 +50,11 @@ tracks/1/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_yreyy"]
-resource_name = "manutence_progress_color"
+resource_name = "maintenance_progress_color"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("HidroponicsProgressBar:theme_override_styles/fill")
+tracks/0/path = NodePath("HydroponicsProgressBar:theme_override_styles/fill")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -66,7 +66,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("HidroponicsProgressBar:theme_override_styles/fill:bg_color")
+tracks/1/path = NodePath("HydroponicsProgressBar:theme_override_styles/fill:bg_color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -79,16 +79,16 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jix5d"]
 _data = {
 &"construction_progress_color": SubResource("Animation_3yy18"),
-&"manutence_progress_color": SubResource("Animation_yreyy")
+&"maintenance_progress_color": SubResource("Animation_yreyy")
 }
 
-[node name="Hidroponics" type="Node2D" groups=["Construction", "Hidroponics"] node_paths=PackedStringArray("interaction_area", "build_button", "collect_button", "progress_bar", "progress_color")]
+[node name="Hydroponics" type="Node2D" node_paths=PackedStringArray("interaction_area", "build_button", "collect_button", "progress_bar", "progress_color")]
 script = ExtResource("1_yreyy")
 interaction_area = NodePath("Area2D")
-build_button = NodePath("HidroponicsButton")
-collect_button = NodePath("OrganicsEarnt")
-progress_bar = NodePath("HidroponicsProgressBar")
-progress_color = NodePath("HidroponicsAnimPlayer")
+build_button = NodePath("HydroponicsButton")
+collect_button = NodePath("OrganicsStored")
+progress_bar = NodePath("HydroponicsProgressBar")
+progress_color = NodePath("HydroponicsAnimPlayer")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.340851, 0.340851)
@@ -110,12 +110,12 @@ collision_mask = 5
 position = Vector2(0.5, -4.5)
 shape = SubResource("RectangleShape2D_cems8")
 
-[node name="HidroponicsAnimPlayer" type="AnimationPlayer" parent="."]
+[node name="HydroponicsAnimPlayer" type="AnimationPlayer" parent="."]
 libraries = {
 &"": SubResource("AnimationLibrary_jix5d")
 }
 
-[node name="HidroponicsButton" type="Button" parent="."]
+[node name="HydroponicsButton" type="Button" parent="."]
 offset_left = -78.0
 offset_top = -24.0
 offset_right = 78.0
@@ -124,7 +124,7 @@ theme_override_fonts/font = ExtResource("4_cems8")
 theme_override_font_sizes/font_size = 25
 text = "Construct"
 
-[node name="OrganicsEarnt" type="Button" parent="."]
+[node name="OrganicsStored" type="Button" parent="."]
 offset_left = -17.0
 offset_top = -115.0
 offset_right = 503.0
@@ -132,7 +132,7 @@ offset_bottom = 405.0
 scale = Vector2(0.0661369, 0.0684585)
 theme_override_icons/icon = ExtResource("5_lnq8y")
 
-[node name="HidroponicsProgressBar" type="ProgressBar" parent="."]
+[node name="HydroponicsProgressBar" type="ProgressBar" parent="."]
 offset_left = -1.0
 offset_top = -52.0
 offset_right = 3.0

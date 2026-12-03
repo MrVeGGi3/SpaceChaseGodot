@@ -176,7 +176,7 @@ position = Vector2(602, 324)
 scale = Vector2(0.736833, 0.718779)
 texture = ExtResource("1_0ni3r")
 
-[node name="ItensToBuild" type="Control" parent="."]
+[node name="TakeOffChecklist" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 373.0
@@ -185,7 +185,7 @@ offset_right = 413.0
 offset_bottom = 177.0
 scale = Vector2(1.82589, 1.82589)
 
-[node name="Panel" type="Panel" parent="ItensToBuild"]
+[node name="Panel" type="Panel" parent="TakeOffChecklist"]
 layout_mode = 0
 offset_left = -13.0
 offset_top = -18.0
@@ -193,7 +193,7 @@ offset_right = 27.0
 offset_bottom = 22.0
 scale = Vector2(6.41208, 5.67825)
 
-[node name="Label" type="Label" parent="ItensToBuild"]
+[node name="Label" type="Label" parent="TakeOffChecklist"]
 layout_mode = 0
 offset_left = -2.0
 offset_top = -1.0
@@ -202,7 +202,7 @@ offset_bottom = 41.0
 theme = ExtResource("2_tssv7")
 text = "TO_TAKE_OFF"
 
-[node name="Conditions" type="GridContainer" parent="ItensToBuild"]
+[node name="Conditions" type="GridContainer" parent="TakeOffChecklist"]
 layout_mode = 0
 offset_left = 0.0
 offset_top = 40.0

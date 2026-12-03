@@ -72,7 +72,7 @@ func collect() -> Dictionary:
 		"version": VERSION,
 		"meta": {
 			"saved_at": Time.get_datetime_string_from_system(),
-			"difficulty": str(GameManager.game_type) if GameManager.game_type != null else "",
+			"difficulty": GameManager.difficulty,
 			"days_survived": TimeManager.days_survived(),
 		},
 		"time": TimeManager.to_dict(),
@@ -87,7 +87,7 @@ func collect() -> Dictionary:
 func apply(data : Dictionary) -> void:
 	var meta : Dictionary = data.get("meta", {})
 	if meta.get("difficulty", "") != "":
-		GameManager.game_type = meta.difficulty
+		GameManager.difficulty = meta.difficulty
 	TimeManager.from_dict(data.get("time", {}))
 	ResourceStore.from_dict(data.get("resources", {}))
 	GameManager.victory_from_dict(data.get("victory", {}))
@@ -137,7 +137,7 @@ func _migrate_0_to_1(old : Dictionary) -> Dictionary:
 		res.erase("hidrogen")
 	var real : Dictionary = old.get("time_var", {})
 	var studies := {}
-	for pair in [["botany", "botanics_studies"], ["electronics", "electronics_studies"], ["mechanics", "mechanics_studies"]]:
+	for pair in [["botany", "botanics_studies"], ["electronics", "electronics_studies"], ["metallurgy", "mechanics_studies"]]:
 		var s : Dictionary = old.get(pair[1], {})
 		studies[pair[0]] = {
 			"level": s.get("actual_level", 0),

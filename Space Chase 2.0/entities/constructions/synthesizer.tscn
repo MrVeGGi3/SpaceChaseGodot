@@ -23,7 +23,7 @@ resource_name = "construction_progress_bar"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("SintetyzorProgressBar:theme_override_styles/background")
+tracks/0/path = NodePath("SynthesizerProgressBar:theme_override_styles/background")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -35,7 +35,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("SintetyzorProgressBar:theme_override_styles/fill:bg_color")
+tracks/1/path = NodePath("SynthesizerProgressBar:theme_override_styles/fill:bg_color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -49,11 +49,11 @@ tracks/1/keys = {
 bg_color = Color(0.6, 0.964706, 0.6, 1)
 
 [sub_resource type="Animation" id="Animation_dutfx"]
-resource_name = "manutence_progress_bar"
+resource_name = "maintenance_progress_bar"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("SintetyzorProgressBar:theme_override_styles/fill")
+tracks/0/path = NodePath("SynthesizerProgressBar:theme_override_styles/fill")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -65,7 +65,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("SintetyzorProgressBar:theme_override_styles/fill:bg_color")
+tracks/1/path = NodePath("SynthesizerProgressBar:theme_override_styles/fill:bg_color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -78,17 +78,17 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_glbrm"]
 _data = {
 &"construction_progress_bar": SubResource("Animation_a7ljy"),
-&"manutence_progress_bar": SubResource("Animation_dutfx")
+&"maintenance_progress_bar": SubResource("Animation_dutfx")
 }
 
-[node name="Sintetyzor" type="Node2D" groups=["Construction", "Sintetyzor", "Syntetizor"] node_paths=PackedStringArray("interaction_area", "build_button", "open_button", "progress_bar", "progress_color")]
+[node name="Synthesizer" type="Node2D" node_paths=PackedStringArray("interaction_area", "build_button", "open_button", "progress_bar", "progress_color")]
 position = Vector2(1, 0)
 script = ExtResource("1_glbrm")
 interaction_area = NodePath("Area2D")
-build_button = NodePath("ConstructSintetyzor")
-open_button = NodePath("ShowSintetyzor")
-progress_bar = NodePath("SintetyzorProgressBar")
-progress_color = NodePath("ChangeSintetyzorStats")
+build_button = NodePath("ConstructSynthesizer")
+open_button = NodePath("ShowSynthesizer")
+progress_bar = NodePath("SynthesizerProgressBar")
+progress_color = NodePath("ChangeSynthesizerStats")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.453263, 0.453263)
@@ -111,12 +111,12 @@ collision_mask = 5
 position = Vector2(-1, -1)
 shape = SubResource("RectangleShape2D_dutfx")
 
-[node name="ChangeSintetyzorStats" type="AnimationPlayer" parent="."]
+[node name="ChangeSynthesizerStats" type="AnimationPlayer" parent="."]
 libraries = {
 &"": SubResource("AnimationLibrary_glbrm")
 }
 
-[node name="ConstructSintetyzor" type="Button" parent="."]
+[node name="ConstructSynthesizer" type="Button" parent="."]
 offset_left = -73.0
 offset_top = -4.0
 offset_right = 83.0
@@ -125,7 +125,7 @@ theme_override_fonts/font = ExtResource("2_dutfx")
 theme_override_font_sizes/font_size = 25
 text = "Construct"
 
-[node name="ShowSintetyzor" type="Button" parent="."]
+[node name="ShowSynthesizer" type="Button" parent="."]
 offset_left = -75.0
 offset_top = -61.0
 offset_right = 91.0
@@ -135,7 +135,7 @@ theme_override_fonts/font = ExtResource("2_dutfx")
 theme_override_font_sizes/font_size = 25
 text = "Conversion"
 
-[node name="SintetyzorProgressBar" type="ProgressBar" parent="."]
+[node name="SynthesizerProgressBar" type="ProgressBar" parent="."]
 offset_left = -54.0
 offset_top = -129.0
 offset_right = 66.0

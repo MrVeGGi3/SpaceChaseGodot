@@ -1,10 +1,8 @@
 extends Control
 
-
 @onready var player : Player = get_tree().get_first_node_in_group("player")
-@onready var hora_minutos = $HourLabel
-@onready var dia_month = $DateLabel
-
+@onready var hour_label = $HourLabel
+@onready var date_label = $DateLabel
 
 #labels
 @onready var water_label = $ResourcesBackground/WaterVBoxContainer/Water
@@ -12,33 +10,26 @@ extends Control
 @onready var h2_label = $ResourcesBackground/H2VBoxContainer/H2
 @onready var energy_label = $ResourcesBackground/EnergyVBoxContainer/Energy
 @onready var metal_label = $ResourcesBackground/MetalVBoxContainer/Metal
-@onready var food_label = $ResourcesBackground/FoodVBoxContainer/Food
+@onready var organics_label = $ResourcesBackground/FoodVBoxContainer/Food
 
-@onready var thirsty_progress_bar: ProgressBar = $ThirstyVBoxContainer/ThirstyProgressBar
-@onready var hungry_progress_bar: ProgressBar = $HungryVBoxContainer/HungryProgressBar
-@onready var oxygen_progress_bar: ProgressBar = $OxygenVBoxContainer2/OxygenProgressBar
-@onready var tired_progress_bar: ProgressBar = $TiredVBoxContainer3/TiredProgressBar
-@onready var crazyness_progress_bar: ProgressBar = $CrazynessVBoxContainer4/CrazynessProgressBar
+@onready var hydration_bar: ProgressBar = $HydrationVBoxContainer/HydrationProgressBar
+@onready var satiety_bar: ProgressBar = $SatietyVBoxContainer/SatietyProgressBar
+@onready var oxygen_bar: ProgressBar = $OxygenVBoxContainer/OxygenProgressBar
+@onready var rest_bar: ProgressBar = $RestVBoxContainer/RestProgressBar
+@onready var sanity_bar: ProgressBar = $SanityVBoxContainer/SanityProgressBar
 @onready var time_scale_label: Label = $TimeScaleLabel
-
 
 @onready var play_time_button: Button = $GameTimeDisplayBackground/TimeDisplay/PlayTime
 @onready var pause_time_button: Button = $GameTimeDisplayBackground/TimeDisplay/PauseTime
 @onready var accelerate_time_button: Button = $GameTimeDisplayBackground/TimeDisplay/AccelerateTime
 
-@export var constructions : Control
-@export var studies : Control
+@export var constructions_panel : Control
+@export var studies_panel : Control
 @onready var status_animation: AnimationPlayer = $StatusAnimation
 
-
-
-
-#booleanas de controle de status
-@onready var is_time_slowed : bool = false
-
-@export var studies_effect : AudioStreamPlayer
-@export var cons_effect : AudioStreamPlayer
-@export var time_button : AudioStreamPlayer
+@export var studies_sound : AudioStreamPlayer
+@export var constructions_sound : AudioStreamPlayer
+@export var time_sound : AudioStreamPlayer
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	ResourceStore.changed.connect(_on_resource_changed)
@@ -50,11 +41,11 @@ func _ready():
 
 func _on_vital_changed(id : StringName, value : float) -> void:
 	match id:
-		&"hydration": thirsty_progress_bar.value = floori(value)
-		&"satiety": hungry_progress_bar.value = floori(value)
-		&"oxygen_tank": oxygen_progress_bar.value = floori(value)
-		&"rest": tired_progress_bar.value = floori(value)
-		&"sanity": crazyness_progress_bar.value = floori(value)
+		&"hydration": hydration_bar.value = floori(value)
+		&"satiety": satiety_bar.value = floori(value)
+		&"oxygen_tank": oxygen_bar.value = floori(value)
+		&"rest": rest_bar.value = floori(value)
+		&"sanity": sanity_bar.value = floori(value)
 
 func _on_resource_changed(id : StringName, value : float) -> void:
 	match id:
@@ -63,15 +54,13 @@ func _on_resource_changed(id : StringName, value : float) -> void:
 		&"hydrogen": h2_label.text = "%d L" % value
 		&"energy": energy_label.text = "%d A/h" % value
 		&"metal": metal_label.text = "%d Kg" % value
-		&"organics": food_label.text = "%d Kg" % value
-
+		&"organics": organics_label.text = "%d Kg" % value
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
 
-
-	hora_minutos.text = "%02d:%02d" % [TimeManager.hour, TimeManager.minute]
-	dia_month.text = "%02d/%02d" % [TimeManager.day, TimeManager.month]
+	hour_label.text = "%02d:%02d" % [TimeManager.hour, TimeManager.minute]
+	date_label.text = "%02d/%02d" % [TimeManager.day, TimeManager.month]
 	
 	
 	time_scale_label.text = tr("TIME_SCALE") + ("0 x" if TimeManager.paused else "%d x" % TimeManager.speed)
@@ -87,29 +76,29 @@ func _process(_delta):
 	
 
 func _on_play_time_pressed() -> void:
-	_play_time_button()
+	_play_time_sound()
 	TimeManager.paused = false
 	TimeManager.speed_index = 0
 
 func _on_pause_time_pressed() -> void:
-	_play_time_button()
+	_play_time_sound()
 	TimeManager.paused = true
 	
 func _on_accelerate_time_pressed() -> void:
-	_play_time_button()
+	_play_time_sound()
 	TimeManager.paused = false
 	TimeManager.cycle_speed()
 		
 func _on_construction_button_pressed() -> void:
-	cons_effect.play()
-	constructions.show()
+	constructions_sound.play()
+	constructions_panel.show()
 
 func _on_studies_button_pressed() -> void:
-	studies_effect.play()
-	studies.show()
+	studies_sound.play()
+	studies_panel.show()
 
-func _play_time_button():
-	time_button.play()
+func _play_time_sound():
+	time_sound.play()
 	
 func play_status_animation(animation : String):
 	status_animation.play(animation)

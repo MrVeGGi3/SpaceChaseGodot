@@ -1,8 +1,6 @@
 extends Node2D
 
-@onready var rocket_area = $Sprite2D/Area2D
 @onready var can_interact_ui: Control = $CanInteractUI
-@onready var status_control: Control = $"../StatusControl"
 @onready var inside_space_shuttle: Node2D = $"../InsideSpaceShuttle"
 @onready var player = get_tree().get_first_node_in_group("player")
 
@@ -27,7 +25,6 @@ func _hide_player_and_shuttle():
 
 func _on_enter_ship_button_pressed() -> void:
 	if can_action:
-		print("Botão para acionar o StatusControl acionado")
 		inside_space_shuttle.show()
 		_hide_player_and_shuttle()
 		GameManager.is_player_outside = false

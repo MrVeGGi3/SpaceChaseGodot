@@ -31,7 +31,7 @@ func test_schema_has_version_and_sections() -> void:
 	assert_eq(int(data.version), saves.VERSION, "versão")
 	for key in ["meta", "time", "resources", "victory", "constructions", "player", "studies"]:
 		assert_true(data.has(key), "seção %s" % key)
-	for key in ["botany", "electronics", "mechanics"]:
+	for key in ["botany", "electronics", "metallurgy"]:
 		assert_true(data.studies.has(key), "estudo %s" % key)
 	assert_false(FileAccess.file_exists(saves.slot_path(TEST_SLOT) + ".tmp"), "sem .tmp sobrando")
 
@@ -45,10 +45,10 @@ func test_roundtrip_restores_everything() -> void:
 	level.player.vitals.set_value(&"sanity", 0)
 	level.player.vitals.depleted_minutes[&"sanity"] = 30.0
 	gm.is_player_outside = false
-	var botany = level.botanics_interface
-	botany.actual_level = 2
-	botany.actual_experience = 300.0
-	botany.current_bonus = 4.0
+	var botany = level.botany_panel
+	botany.level = 2
+	botany.xp = 300.0
+	botany.bonus = 4.0
 	var miner := add_construction(level, &"miner_robot", Construction.State.ACTIVE)
 	miner.position = Vector2(64, 64)
 	miner.stored = 3.5
@@ -62,7 +62,7 @@ func test_roundtrip_restores_everything() -> void:
 	level.player.position = Vector2.ZERO
 	level.player.vitals.set_value(&"satiety", 100)
 	gm.is_player_outside = true
-	botany.set_initial_status()
+	botany.reset_progress()
 	ConstructionSystem.clear()
 	await wait_frames(1)
 	assert_true(saves.load_slot(TEST_SLOT), "carregou")
@@ -76,8 +76,8 @@ func test_roundtrip_restores_everything() -> void:
 	assert_eq(level.player.vitals.value(&"satiety"), 42.0, "fome")
 	assert_eq(level.player.vitals.depleted_minutes[&"sanity"], 30.0, "contagem de loucura")
 	assert_false(gm.is_player_outside, "dentro da nave")
-	assert_eq([botany.actual_level, botany.actual_experience, botany.current_bonus], [2, 300.0, 4.0], "botânica")
-	assert_eq(botany.level_experience_upgrade, StudiesUI.XP_PER_LEVEL[2], "XP do nível derivado")
+	assert_eq([botany.level, botany.xp, botany.bonus], [2, 300.0, 4.0], "botânica")
+	assert_eq(botany.xp_to_next_level, StudyPanel.XP_PER_LEVEL[2], "XP do nível derivado")
 	var miners := ConstructionSystem.placed(&"miner_robot")
 	assert_eq(miners.size(), 1, "minerador recriado")
 	if miners.size() == 1:
@@ -97,7 +97,7 @@ func test_missing_and_corrupt_slots_are_empty() -> void:
 
 func test_slot_view_handles_empty_slot() -> void:
 	saves.delete(TEST_SLOT)
-	var view = level.save_load_screen.save_manager_3
+	var view = level.save_load_panel.slot_view_3
 	view.show_slot(TEST_SLOT)
 	assert_eq(view.GameTypeLabel.text, "Não Criado")
 	tree.root.get_node("TimeManager").set_time(2, 9, 7, 5.0)
@@ -129,5 +129,5 @@ func test_migrates_v0_save() -> void:
 	assert_eq(level.player.vitals.value(&"sanity"), 60.0, "loucura")
 	assert_eq(level.player.position, Vector2(10, 20))
 	assert_eq(gm.reactor_metal, 50.0)
-	assert_eq(level.botanics_interface.actual_level, 1)
-	assert_eq(gm.game_type, "moderate")
+	assert_eq(level.botany_panel.level, 1)
+	assert_eq(gm.difficulty, "moderate")

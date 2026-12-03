@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://cq32wcmejxgh6" path="res://Assets/images/constructions/Sintetizador.png" id="8_wjnxh"]
 [ext_resource type="Texture2D" uid="uid://x3pmo6q4jxow" path="res://Assets/images/constructions/Painel Solar.png" id="9_tjown"]
 [ext_resource type="Script" uid="uid://cs1onqvucn3bq" path="res://ui/panels/constructions/build_buttons.gd" id="13_15e8u"]
-[node name="Constructions" type="Control"]
+[node name="ConstructionsPanel" type="Control"]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_rlfvj")
@@ -35,7 +35,7 @@ text = "CONS_TITLE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ConsertRobotContainer" type="HBoxContainer" parent="."]
+[node name="RepairRobotContainer" type="HBoxContainer" parent="."]
 layout_mode = 0
 offset_left = 2.0
 offset_top = 80.0
@@ -43,11 +43,11 @@ offset_right = 1190.0
 offset_bottom = 558.0
 scale = Vector2(0.374182, 0.374182)
 
-[node name="ConsertRobot" type="TextureRect" parent="ConsertRobotContainer"]
+[node name="RepairRobot" type="TextureRect" parent="RepairRobotContainer"]
 layout_mode = 2
 texture = ExtResource("2_xdeho")
 
-[node name="ConsertRobot" type="TextureRect" parent="ConsertRobotContainer/ConsertRobot"]
+[node name="RepairRobot" type="TextureRect" parent="RepairRobotContainer/RepairRobot"]
 layout_mode = 0
 offset_left = 45.4324
 offset_top = -5.345
@@ -55,11 +55,11 @@ offset_right = 519.432
 offset_bottom = 455.655
 texture = ExtResource("3_ke4aa")
 
-[node name="ConsertRobotDesc" type="TextureRect" parent="ConsertRobotContainer"]
+[node name="RepairRobotDesc" type="TextureRect" parent="RepairRobotContainer"]
 layout_mode = 2
 texture = ExtResource("3_tp6tt")
 
-[node name="Description" type="Label" parent="ConsertRobotContainer/ConsertRobotDesc"]
+[node name="Description" type="Label" parent="RepairRobotContainer/RepairRobotDesc"]
 layout_mode = 0
 offset_left = 61.9494
 offset_top = 141.642
@@ -70,7 +70,7 @@ text = "FIX_ROBOT_DESCRIPTION"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ConstructQuantityLabel" type="Label" parent="ConsertRobotContainer/ConsertRobotDesc"]
+[node name="RepairRobotQuantityLabel" type="Label" parent="RepairRobotContainer/RepairRobotDesc"]
 layout_mode = 0
 offset_left = -202.628
 offset_top = 384.839
@@ -80,7 +80,7 @@ theme = ExtResource("6_d1s2a")
 theme_override_font_sizes/font_size = 60
 text = "10/10"
 
-[node name="ConstructRobotTitleLabel" type="Label" parent="ConsertRobotContainer/ConsertRobotDesc"]
+[node name="RepairRobotTitleLabel" type="Label" parent="RepairRobotContainer/RepairRobotDesc"]
 layout_mode = 0
 offset_left = 59.2767
 offset_top = 42.7599
@@ -204,7 +204,7 @@ text = "CONS_WATER_COND_DES"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HidroponicContainer" type="HBoxContainer" parent="."]
+[node name="HydroponicsContainer" type="HBoxContainer" parent="."]
 layout_mode = 0
 offset_left = 454.0
 offset_top = 269.0
@@ -212,11 +212,11 @@ offset_right = 1642.0
 offset_bottom = 747.0
 scale = Vector2(0.374182, 0.374182)
 
-[node name="Hidroponic" type="TextureRect" parent="HidroponicContainer"]
+[node name="Hydroponics" type="TextureRect" parent="HydroponicsContainer"]
 layout_mode = 2
 texture = ExtResource("2_xdeho")
 
-[node name="HidroponicImage" type="TextureRect" parent="HidroponicContainer/Hidroponic"]
+[node name="HydroponicsImage" type="TextureRect" parent="HydroponicsContainer/Hydroponics"]
 layout_mode = 0
 offset_left = 45.4325
 offset_top = 32.07
@@ -225,7 +225,7 @@ offset_bottom = 532.07
 scale = Vector2(0.848408, 0.848408)
 texture = ExtResource("7_feids")
 
-[node name="HidroQuantityLabel" type="Label" parent="HidroponicContainer/Hidroponic"]
+[node name="HydroponicsQuantityLabel" type="Label" parent="HydroponicsContainer/Hydroponics"]
 layout_mode = 0
 offset_left = 360.787
 offset_top = 374.149
@@ -235,33 +235,33 @@ theme = ExtResource("6_d1s2a")
 theme_override_font_sizes/font_size = 60
 text = "10/10"
 
-[node name="HidroDesc" type="TextureRect" parent="HidroponicContainer"]
+[node name="HydroponicsDesc" type="TextureRect" parent="HydroponicsContainer"]
 layout_mode = 2
 texture = ExtResource("3_tp6tt")
 
-[node name="HidroTitleLabel" type="Label" parent="HidroponicContainer/HidroDesc"]
+[node name="HydroponicsTitleLabel" type="Label" parent="HydroponicsContainer/HydroponicsDesc"]
 layout_mode = 0
 offset_left = 51.2593
 offset_top = 48.1049
 offset_right = 643.259
 offset_bottom = 124.105
 theme = ExtResource("5_tukpp")
-text = "CONS_HIDROPONIC"
+text = "CONS_HYDROPONICS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HidroDescription" type="Label" parent="HidroponicContainer/HidroDesc"]
+[node name="HydroponicsDescription" type="Label" parent="HydroponicsContainer/HydroponicsDesc"]
 layout_mode = 0
 offset_left = 59.2767
 offset_top = 149.66
 offset_right = 652.277
 offset_bottom = 204.66
 theme_override_font_sizes/font_size = 40
-text = "CONS_HIDROPONIC_DES"
+text = "CONS_HYDROPONICS_DES"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Sintetizator" type="HBoxContainer" parent="."]
+[node name="SynthesizerContainer" type="HBoxContainer" parent="."]
 layout_mode = 0
 offset_left = 1.0
 offset_top = 449.0
@@ -269,11 +269,11 @@ offset_right = 1189.0
 offset_bottom = 927.0
 scale = Vector2(0.374182, 0.374182)
 
-[node name="Sintetizator" type="TextureRect" parent="Sintetizator"]
+[node name="Synthesizer" type="TextureRect" parent="SynthesizerContainer"]
 layout_mode = 2
 texture = ExtResource("2_xdeho")
 
-[node name="Sintetizer" type="TextureRect" parent="Sintetizator/Sintetizator"]
+[node name="SynthesizerIcon" type="TextureRect" parent="SynthesizerContainer/Synthesizer"]
 layout_mode = 0
 offset_left = 2.67242
 offset_top = -21.38
@@ -281,7 +281,7 @@ offset_right = 502.672
 offset_bottom = 478.62
 texture = ExtResource("8_wjnxh")
 
-[node name="SintQuantityLabel" type="Label" parent="Sintetizator/Sintetizator"]
+[node name="SynthesizerQuantityLabel" type="Label" parent="SynthesizerContainer/Synthesizer"]
 layout_mode = 0
 offset_left = 350.097
 offset_top = 374.15
@@ -291,29 +291,29 @@ theme = ExtResource("6_d1s2a")
 theme_override_font_sizes/font_size = 60
 text = "10/10"
 
-[node name="SintDesc" type="TextureRect" parent="Sintetizator"]
+[node name="SynthesizerDesc" type="TextureRect" parent="SynthesizerContainer"]
 layout_mode = 2
 texture = ExtResource("3_tp6tt")
 
-[node name="SintTitleLabel" type="Label" parent="Sintetizator/SintDesc"]
+[node name="SynthesizerTitleLabel" type="Label" parent="SynthesizerContainer/SynthesizerDesc"]
 layout_mode = 0
 offset_left = 61.9492
 offset_top = 48.105
 offset_right = 653.949
 offset_bottom = 124.105
 theme = ExtResource("5_tukpp")
-text = "CONS_SYNTETIZOR"
+text = "CONS_SYNTHESIZER"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SintDescription" type="Label" parent="Sintetizator/SintDesc"]
+[node name="SynthesizerDescription" type="Label" parent="SynthesizerContainer/SynthesizerDesc"]
 layout_mode = 0
 offset_left = 40.5693
 offset_top = 141.642
 offset_right = 633.569
 offset_bottom = 196.642
 theme_override_font_sizes/font_size = 40
-text = "CONS_SYNTETITOR_DES"
+text = "CONS_SYNTHESIZER_DES"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -381,7 +381,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("13_15e8u")
 
-[node name="ConsRobotBuild" type="Button" parent="ConstructButtons"]
+[node name="RepairRobotBuild" type="Button" parent="ConstructButtons"]
 layout_mode = 0
 offset_left = 244.0
 offset_top = 221.0
@@ -408,7 +408,7 @@ offset_bottom = 432.0
 text = "Build"
 icon_alignment = 1
 
-[node name="HidroponicsBuild" type="Button" parent="ConstructButtons"]
+[node name="HydroponicsBuild" type="Button" parent="ConstructButtons"]
 layout_mode = 0
 offset_left = 703.0
 offset_top = 405.0
@@ -416,7 +416,7 @@ offset_right = 855.0
 offset_bottom = 436.0
 text = "Build"
 
-[node name="SintetizorBuild" type="Button" parent="ConstructButtons"]
+[node name="SynthesizerBuild" type="Button" parent="ConstructButtons"]
 layout_mode = 0
 offset_left = 245.0
 offset_top = 583.0
@@ -434,9 +434,9 @@ offset_bottom = 617.0
 text = "Build"
 icon_alignment = 1
 
-[connection signal="pressed" from="ConstructButtons/ConsRobotBuild" to="ConstructButtons" method="_on_cons_robot_build_pressed"]
+[connection signal="pressed" from="ConstructButtons/RepairRobotBuild" to="ConstructButtons" method="_on_repair_robot_build_pressed"]
 [connection signal="pressed" from="ConstructButtons/MinerRobotBuild" to="ConstructButtons" method="_on_miner_robot_build_pressed"]
 [connection signal="pressed" from="ConstructButtons/WaterCondenserBuild" to="ConstructButtons" method="_on_water_condenser_build_pressed"]
-[connection signal="pressed" from="ConstructButtons/HidroponicsBuild" to="ConstructButtons" method="_on_hidroponics_buikd_pressed"]
-[connection signal="pressed" from="ConstructButtons/SintetizorBuild" to="ConstructButtons" method="_on_sintetizor_build_pressed"]
+[connection signal="pressed" from="ConstructButtons/HydroponicsBuild" to="ConstructButtons" method="_on_hydroponics_build_pressed"]
+[connection signal="pressed" from="ConstructButtons/SynthesizerBuild" to="ConstructButtons" method="_on_synthesizer_build_pressed"]
 [connection signal="pressed" from="ConstructButtons/SolarPanelBuild" to="ConstructButtons" method="_on_solar_panel_build_pressed"]

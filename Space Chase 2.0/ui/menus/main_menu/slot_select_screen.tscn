@@ -37,7 +37,7 @@ Label/fonts/font = ExtResource("1_wugry")
 [sub_resource type="Theme" id="Theme_atach"]
 Panel/styles/panel = SubResource("StyleBoxFlat_q0v65")
 
-[node name="SaveLoadScreen" type="Node2D"]
+[node name="SlotSelectScreen" type="Node2D"]
 script = ExtResource("1_ef01h")
 
 [node name="Save1" type="Button" parent="."]
@@ -63,7 +63,7 @@ offset_top = 2.0
 offset_right = 539.0
 offset_bottom = 59.0
 
-[node name="LastTime Played" type="Label" parent="Save1/LastTimeContainer"]
+[node name="LastTimePlayed" type="Label" parent="Save1/LastTimeContainer"]
 layout_mode = 2
 theme = SubResource("Theme_hj82k")
 text = "LAST_TIME_PLAY"
@@ -210,7 +210,7 @@ offset_top = 2.0
 offset_right = 539.0
 offset_bottom = 59.0
 
-[node name="LastTime Played" type="Label" parent="Save2/LastTimeContainer"]
+[node name="LastTimePlayed" type="Label" parent="Save2/LastTimeContainer"]
 layout_mode = 2
 theme = SubResource("Theme_hj82k")
 text = "LAST_TIME_PLAY"
@@ -348,7 +348,7 @@ offset_top = 2.0
 offset_right = 539.0
 offset_bottom = 59.0
 
-[node name="LastTime Played" type="Label" parent="Save3/LastTimeContainer"]
+[node name="LastTimePlayed" type="Label" parent="Save3/LastTimeContainer"]
 layout_mode = 2
 theme = SubResource("Theme_hj82k")
 text = "LAST_TIME_PLAY"
@@ -463,7 +463,7 @@ text = "18:20
 
 "
 
-[node name="SaveManager" parent="." node_paths=PackedStringArray("DateLabel", "HourLabel", "GameDateTimeLabel", "GameHourTimeLabel", "o2Label", "H2Label", "EnergyLabel", "MetalLabel", "OrganicsLabel", "GameTypeLabel", "WaterLabel") instance=ExtResource("15_gsdy1")]
+[node name="SlotView1" parent="." node_paths=PackedStringArray("DateLabel", "HourLabel", "GameDateTimeLabel", "GameHourTimeLabel", "o2Label", "H2Label", "EnergyLabel", "MetalLabel", "OrganicsLabel", "GameTypeLabel", "WaterLabel") instance=ExtResource("15_gsdy1")]
 DateLabel = NodePath("../Save1/LastTimeContainer/LastDateTimeSaved")
 HourLabel = NodePath("../Save1/LastHourTimeSaved")
 GameDateTimeLabel = NodePath("../Save1/GameTimeContainer/GameDateTimeLabel")
@@ -476,7 +476,7 @@ OrganicsLabel = NodePath("../Save1/ResourcesContainer/Organics")
 GameTypeLabel = NodePath("../Save1/GameType")
 WaterLabel = NodePath("../Save1/ResourcesContainer/Water")
 
-[node name="SaveManager2" parent="." node_paths=PackedStringArray("DateLabel", "HourLabel", "GameDateTimeLabel", "GameHourTimeLabel", "o2Label", "H2Label", "EnergyLabel", "MetalLabel", "OrganicsLabel", "GameTypeLabel", "WaterLabel") instance=ExtResource("15_gsdy1")]
+[node name="SlotView2" parent="." node_paths=PackedStringArray("DateLabel", "HourLabel", "GameDateTimeLabel", "GameHourTimeLabel", "o2Label", "H2Label", "EnergyLabel", "MetalLabel", "OrganicsLabel", "GameTypeLabel", "WaterLabel") instance=ExtResource("15_gsdy1")]
 DateLabel = NodePath("../Save2/LastTimeContainer/LastDateTimeSaved")
 HourLabel = NodePath("../Save2/LastHourTimeSaved")
 GameDateTimeLabel = NodePath("../Save2/GameTimeContainer/GameDateTimeLabel")
@@ -489,7 +489,7 @@ OrganicsLabel = NodePath("../Save2/ResourcesContainer/Organics")
 GameTypeLabel = NodePath("../Save2/GameType")
 WaterLabel = NodePath("../Save2/ResourcesContainer/Water")
 
-[node name="SaveManager3" parent="." node_paths=PackedStringArray("DateLabel", "HourLabel", "GameDateTimeLabel", "GameHourTimeLabel", "o2Label", "H2Label", "EnergyLabel", "MetalLabel", "OrganicsLabel", "GameTypeLabel", "WaterLabel") instance=ExtResource("15_gsdy1")]
+[node name="SlotView3" parent="." node_paths=PackedStringArray("DateLabel", "HourLabel", "GameDateTimeLabel", "GameHourTimeLabel", "o2Label", "H2Label", "EnergyLabel", "MetalLabel", "OrganicsLabel", "GameTypeLabel", "WaterLabel") instance=ExtResource("15_gsdy1")]
 DateLabel = NodePath("../Save3/LastTimeContainer/LastDateTimeSaved")
 HourLabel = NodePath("../Save3/LastHourTimeSaved")
 GameDateTimeLabel = NodePath("../Save3/GameTimeContainer/GameDateTimeLabel")
@@ -606,7 +606,7 @@ stream = ExtResource("18_buxhw")
 [connection signal="pressed" from="Save2" to="." method="_on_save_2_pressed"]
 [connection signal="pressed" from="Save3" to="." method="_on_save_3_pressed"]
 [connection signal="close_requested" from="NewGameWindow" to="." method="_on_new_game_close_requested"]
-[connection signal="pressed" from="NewGameWindow/Confirm" to="." method="_on_new_game_windoow_confirm_pressed"]
+[connection signal="pressed" from="NewGameWindow/Confirm" to="." method="_on_new_game_window_confirm_pressed"]
 [connection signal="pressed" from="NewGameWindow/Cancel" to="." method="_on_new_game_window_cancel_pressed"]
 [connection signal="close_requested" from="ContinueGameWindow" to="." method="_on_continue_game_close_requested"]
 [connection signal="pressed" from="ContinueGameWindow/Confirm" to="." method="_on_continue_window_confirm_pressed"]

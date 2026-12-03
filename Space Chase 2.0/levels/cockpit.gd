@@ -16,9 +16,9 @@ func _on_cockpit_pressed() -> void:
 	radar_opened.play()
 	radar_conditions_list.show()
 
-func _on_to_take_over_pressed() -> void:
+func _on_take_off_button_pressed() -> void:
 	if GameManager.get_win_game_status():
-		GameEnd()
+		_win()
 	else:
 		cockpit_animation_player.play("can't travel")
 
@@ -26,6 +26,6 @@ func _on_go_to_shuttle_pressed() -> void:
 	visible = false
 	inside_space_shuttle.show()
 
-func GameEnd():
+func _win():
 	GameManager.is_game_over = true
 	end_screen.show_victory(TimeManager.days_survived())

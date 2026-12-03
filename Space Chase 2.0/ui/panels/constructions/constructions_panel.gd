@@ -1,11 +1,11 @@
 extends Control
 
 @export_category("Quantity Labels")
-@onready var construct_quantity_label: Label = $ConsertRobotContainer/ConsertRobotDesc/ConstructQuantityLabel
+@onready var repair_robot_quantity_label: Label = $RepairRobotContainer/RepairRobotDesc/RepairRobotQuantityLabel
 @onready var miner_quantity_label: Label = $MinerRobotContainer/MinerRobotContainer/MinerQuantityLabel
 @onready var water_quantity_label: Label = $WaterCondenserContainer/WaterCondenser/Condenser/WaterQuantityLabel
-@onready var hidro_quantity_label: Label = $HidroponicContainer/Hidroponic/HidroQuantityLabel
-@onready var sint_quantity_label: Label = $Sintetizator/Sintetizator/SintQuantityLabel
+@onready var hydroponics_quantity_label: Label = $HydroponicsContainer/Hydroponics/HydroponicsQuantityLabel
+@onready var synthesizer_quantity_label: Label = $SynthesizerContainer/Synthesizer/SynthesizerQuantityLabel
 @onready var solar_quantity_label: Label = $SolarPanelContainer/SolarPanel/SolarQuantityLabel
 
 func _ready() -> void:
@@ -16,11 +16,11 @@ func _ready() -> void:
 
 
 func refresh() -> void:
-	construct_quantity_label.text = _quantity(&"repair_robot")
+	repair_robot_quantity_label.text = _quantity(&"repair_robot")
 	miner_quantity_label.text = _quantity(&"miner_robot")
 	water_quantity_label.text = ""
-	hidro_quantity_label.text = _quantity(&"hydroponics")
-	sint_quantity_label.text = ""
+	hydroponics_quantity_label.text = _quantity(&"hydroponics")
+	synthesizer_quantity_label.text = ""
 	solar_quantity_label.text = _quantity(&"solar_panel")
 
 func _quantity(id : StringName) -> String:

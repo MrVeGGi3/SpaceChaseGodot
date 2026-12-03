@@ -35,17 +35,17 @@ CONS_FIX_ROBOT,Fix Robot,Robô de Construção,	建造机器人,	Robot Construct
 FIX_ROBOT_DESCRIPTION,Building Construction and Automatic Manutence,Aceleração de Construções e Manutenção Automática,加速建造与自动维护,	Construcción y Mantenimiento Automático,Авто Строительство и обслуживание
 CONS_MINER_ROBOT,Miner Robot,Robô de Mineração,	采矿机器人,	Robot Minero,Шахтёрский робот
 CONS_WATER_CONDENSER,Water Condenser,Condensador de Água,水凝器,Condensador de Agua,Водо-конденсатор
-CONS_HIDROPONIC,HIdroponics,Hidropônica,	水培系统,Hidropónicos,Гидропоника
+CONS_HYDROPONICS,HIdroponics,Hidropônica,	水培系统,Hidropónicos,Гидропоника
 CONS_SOLAR_PANEL,Solar Panel,Painel Solar,	太阳能板,	Panel Solar,Солнечная панель
-CONS_SYNTETIZOR,Syntetizor,Sintetizador,合成器,	Sintetizador,Синтезатор
+CONS_SYNTHESIZER,Syntetizor,Sintetizador,合成器,	Sintetizador,Синтезатор
 CONS_MINER_DES,Collect Metal,Encontra Metal no Ambiente,	在环境中探测金属,Recolectar Metal del Entorno,Сбор металла из окружающей среды
-CONS_HIDROPONIC_DES,Generate Food,Gera Orgânicos e Alimentos,	生成有机物和食物,Generar Alimentos y Orgánicos,Извлечение воды из воздуха
-CONS_SYNTETITOR_DES,Convert Resources,Converte Recursos em outros,	转换资源,	Convertir Recursos,Преобразовать ресурсы
+CONS_HYDROPONICS_DES,Generate Food,Gera Orgânicos e Alimentos,	生成有机物和食物,Generar Alimentos y Orgánicos,Извлечение воды из воздуха
+CONS_SYNTHESIZER_DES,Convert Resources,Converte Recursos em outros,	转换资源,	Convertir Recursos,Преобразовать ресурсы
 CONS_WATER_COND_DES,Generate Water from Air,Gera Água a partir do Ar,从空气中提取水,	Generar Agua del Aire,Извлечение воды из воздуха
 CONS_SOLAR_PANEL_DES,Generate Energy,Gera Energia,	产生能量,	Generar Energía,Генерация энергии
 LAST_TIME_PLAY,Last Time Played,Partida Anterior,上一局,	Última Partida,Последняя игра
-OXIGEN,Oxigen,Oxigênio,	氧气,Oxígeno,	Кислород
-HIDROGEN,Hidrogen,Hidrogênio,	氢气,	Hidrógeno,	Водород
+OXYGEN,Oxigen,Oxigênio,	氧气,Oxígeno,	Кислород
+HYDROGEN,Hidrogen,Hidrogênio,	氢气,	Hidrógeno,	Водород
 ORGANICS,Organics,Orgânicos,有机物,	Orgánicos,Органика
 METAL,Metal,Metal ,金属,	Metal,Металл
 WATER,Water,Água,	水,Agua,Вода
@@ -59,10 +59,10 @@ I_LOAD_GAME,Load Game?,Carregar Jogo Salvo?,载入游戏？,¿Cargar partida?,З
 GO_TO_MAIN_MENU,Exit to Main Menu,Sair para o Menu Principal,返回主菜单 ,Salir al menú principal,Выйти в главное меню 
 WAIT_A_MOMENT,Wait a minute,Aguarde um Momento,请稍候,Espera un momento,"Пожалуйста, подождите"
 SAVING_THE_GAME,Saving Game,Salvando o Jogo,正在保存游戏,Guardando el juego,Сохранение игры
-SAVED_SUCESS,Saved,Salvo com sucesso!,游戏保存成功！,¡Guardado con éxito!,Игра успешно сохранена!
-SUCESS,Sucess!,Sucesso!,成功！,¡Éxito!,Успешно!
+SAVED_SUCCESS,Saved,Salvo com sucesso!,游戏保存成功！,¡Guardado con éxito!,Игра успешно сохранена!
+SUCCESS,Sucess!,Sucesso!,成功！,¡Éxito!,Успешно!
 LOADING_THE_GAME,Loading Game,Carregando o Jogo,正在加载游戏,Cargando el juego,Загрузка игры
-LOAD_SUCESS,Loaded,Carregado com sucesso!,游戏加载成功！,¡Juego cargado con éxito!,Игра успешно загружена!
+LOAD_SUCCESS,Loaded,Carregado com sucesso!,游戏加载成功！,¡Juego cargado con éxito!,Игра успешно загружена!
 CONFIRM_THE_ACTION,Confirm Action,Confirmar a Ação,确认操作,Confirmar acción,Подтвердить действие
 WRITE_FILE,Overwrite the file?,Deseja sobreescrever o arquivo?,是否要覆盖该文件？,¿Deseas sobrescribir el archivo?,Вы хотите перезаписать файл?
 GAME_OVER_TITLE,Game Over,Fim de Jogo,游戏结束,Fin del Juego,Игра окончена

@@ -148,7 +148,7 @@ grow_vertical = 0
 theme = ExtResource("8_fpyja")
 text = "NO_WINDOW_CONFIRM"
 
-[node name="SaveLoadScreen" parent="." node_paths=PackedStringArray("buttons") instance=ExtResource("9_bbiu0")]
+[node name="SlotSelectScreen" parent="." node_paths=PackedStringArray("buttons") instance=ExtResource("9_bbiu0")]
 visible = false
 buttons = NodePath("../Buttons")
 

@@ -9,8 +9,6 @@ signal state_changed(state : State)
 enum State { PLACING, PENDING, BUILDING, ACTIVE, BROKEN, REPAIRING }
 
 const MIN_BUILD_TIME_RATIO := 0.25
-const STUDY_BONUS_FIELDS := {&"metallurgy": "bonus_metal_increase", &"botany": "bonus_organic_increase"}
-
 var data : ConstructionData
 
 @export_group("Nós")
@@ -20,7 +18,7 @@ var data : ConstructionData
 ## Só o sintetizador: abre a interface.
 @export var open_button : Button
 @export var progress_bar : ProgressBar
-## AnimationPlayer com "construction_progress_color" e "manutence_progress_color".
+## AnimationPlayer com "construction_progress_color" e "maintenance_progress_color".
 @export var progress_color : AnimationPlayer
 ## Só o robô de conserto: animações "1".."4" durante a obra e "Constructed".
 @export var build_stage_sprite : AnimatedSprite2D
@@ -33,7 +31,7 @@ var stored := 0.0
 var production_rate := 0.0
 var player_inside := false
 
-@onready var player : Player = get_tree().get_first_node_in_group("Player")
+@onready var player : Player = get_tree().get_first_node_in_group("player")
 
 func _ready() -> void:
 	if data and data.production and production_rate == 0.0:
@@ -82,7 +80,7 @@ func place() -> void:
 ## Tempo de construção com o bônus de Eletrônica aplicado (só robôs).
 func get_build_time() -> float:
 	if data.is_robot:
-		return maxf(data.build_minutes - GameManager.bonus_electronic_increase,
+		return maxf(data.build_minutes - GameManager.electronics_bonus,
 				data.build_minutes * MIN_BUILD_TIME_RATIO)
 	return data.build_minutes
 
@@ -133,10 +131,7 @@ func _produce(minutes : float) -> void:
 ## Teto acumulado, somando o bônus do estudo ligado à produção.
 func max_storage() -> float:
 	var production := data.production
-	var bonus := 0.0
-	if STUDY_BONUS_FIELDS.has(production.bonus_study):
-		bonus = GameManager.get(STUDY_BONUS_FIELDS[production.bonus_study])
-	return production.max_storage + bonus
+	return production.max_storage + GameManager.study_bonus(production.bonus_study)
 
 func collect() -> void:
 	ResourceStore.add(data.production.resource_id, stored)
@@ -185,7 +180,7 @@ func start_work() -> void:
 	_update_progress()
 
 func _on_open_pressed() -> void:
-	GameManager.can_activate_sint_ui = true
+	GameManager.synthesizer_requested = true
 
 func _on_time_paused_changed(paused : bool) -> void:
 	if is_working():
@@ -218,7 +213,7 @@ func _update_progress() -> void:
 	elif state in [State.BROKEN, State.REPAIRING]:
 		progress_bar.value = repair_progress / data.repair_minutes * 100.0
 		if progress_color:
-			progress_color.play("manutence_progress_color")
+			progress_color.play("maintenance_progress_color")
 	_update_visuals()
 
 func _update_visuals() -> void:

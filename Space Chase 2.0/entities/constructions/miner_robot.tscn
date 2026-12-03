@@ -65,7 +65,7 @@ tracks/1/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_4jxc4"]
-resource_name = "manutence_progress_color"
+resource_name = "maintenance_progress_color"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -95,14 +95,14 @@ tracks/1/keys = {
 _data = {
 &"RESET": SubResource("Animation_g6i8k"),
 &"construction_progress_color": SubResource("Animation_wgtj5"),
-&"manutence_progress_color": SubResource("Animation_4jxc4")
+&"maintenance_progress_color": SubResource("Animation_4jxc4")
 }
 
-[node name="MinerRobot" type="Node2D" groups=["Construction", "MinerRobot"] node_paths=PackedStringArray("interaction_area", "build_button", "collect_button", "progress_bar", "progress_color")]
+[node name="MinerRobot" type="Node2D" node_paths=PackedStringArray("interaction_area", "build_button", "collect_button", "progress_bar", "progress_color")]
 script = ExtResource("1_oiexs")
 interaction_area = NodePath("Area2D")
 build_button = NodePath("MinerConstructButton")
-collect_button = NodePath("CatchIronButton")
+collect_button = NodePath("CollectMetalButton")
 progress_bar = NodePath("MinerProgressBar")
 progress_color = NodePath("ChangeProgressBarColor")
 
@@ -140,7 +140,7 @@ offset_bottom = -38.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_c2wd8")
 step = 1.0
 
-[node name="CatchIronButton" type="Button" parent="."]
+[node name="CollectMetalButton" type="Button" parent="."]
 offset_left = -28.0
 offset_top = -125.0
 offset_right = 492.0

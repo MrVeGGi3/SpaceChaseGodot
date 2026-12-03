@@ -2,7 +2,7 @@ extends Node2D
 ## Radar da cabine: mostra o progresso das condições de vitória e permite
 ## depositar metal (bico, reator) e H2 (combustível).
 
-@onready var conditions: GridContainer = $ItensToBuild/Conditions
+@onready var conditions: GridContainer = $TakeOffChecklist/Conditions
 @onready var radar_conditions_animation_player: AnimationPlayer = $RadarConditionsAnimationPlayer
 @onready var radar_closed: AudioStreamPlayer = $RadarClosed
 

@@ -30,16 +30,6 @@ UIStack="*res://autoload/ui_stack.gd"
 
 window/stretch/mode="canvas_items"
 
-[global_group]
-
-FixRobot=""
-Hidroponics=""
-MinerRobot=""
-Syntetizor=""
-SolarPanel=""
-WaterCondenser=""
-Construction=""
-
 [input]
 
 interagir={
