@@ -7,6 +7,7 @@ extends Node2D
 @onready var go_to_shuttle: Button = $GoToShuttle
 
 @onready var radar_opened: AudioStreamPlayer = $AudioManager/RadarOpened
+@export var end_screen : EndScreen
 
 
 # Called when the node enters the scene tree for the first time.
@@ -16,7 +17,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	cant_travel.text = tr("NO_ITENS_TO FLIGHT")
+	cant_travel.text = tr("NO_ITEMS_TO_FLIGHT")
 	go_to_shuttle.text = tr("BACK_HIDE")
 
 
@@ -37,4 +38,5 @@ func _on_go_to_shuttle_pressed() -> void:
 	inside_space_shuttle.show()
 
 func GameEnd():
-	print("O jogo acabou")
+	GameManager.is_game_over = true
+	end_screen.show_victory(GameManager.get_days_survived())

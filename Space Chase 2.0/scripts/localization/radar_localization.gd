@@ -1,11 +1,9 @@
 extends Control
 
 @onready var close_radar: Button = $"../CloseRadar"
-@onready var fuel_drive_label: Label = $"../ItensToBuild/ItensContainer/FuelDriveLabel"
-@onready var fix_robots_label: Label = $"../ItensToBuild/ItensContainer/FixRobotsLabel"
+@onready var title_label: Label = $"../ItensToBuild/Label"
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	close_radar.text = tr("BACK_HIDE")
-	fuel_drive_label.text = tr("FUEL")
-	fix_robots_label.text = tr("FIX_ROBOTS_NECESSARY")
+	title_label.text = tr("TO_TAKE_OFF")
