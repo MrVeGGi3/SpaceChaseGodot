@@ -26,7 +26,7 @@ TIME_SCALE,Time Scale,Escala de Tempo,	时间倍率,Escala de Tiempo,Масшт�
 ENTER_ROCKET,Enter,Entrar,	进入,	Entrar,Войти
 GO_OUT_BUTTON,Go out,Sair para Fora,	出舱,Salir al Exterior,Выйти наружу
 COCKPIT_GO,Cockpit,Cabine de Decolagem,发射舱,	Cabina de Despegue,Кабина пилота
-NO_ITENS_TO FLIGHT,Insuficcient Itens,Itens pendentes!,有待处理的物品!,	¡Faltan Ítems!,Недостаточно предметов!
+NO_ITEMS_TO_FLIGHT,Insuficcient Itens,Itens pendentes!,有待处理的物品!,	¡Faltan Ítems!,Недостаточно предметов!
 TO_TAKE_OFF,To Take Off,Para Decolar,准备起飞,	Listo para Despegar,Подготовка к взлёту
 HYPERDRIVE,Hyperdrive,Hiperdrive,	超空间引擎,	Hiperimpulsor,Гипердвигатель
 FUEL,Fuel,Combustível,燃料,	Combustible,	Топливо
@@ -42,7 +42,7 @@ CONS_MINER_DES,Collect Metal,Encontra Metal no Ambiente,	在环境中探测金�
 CONS_HIDROPONIC_DES,Generate Food,Gera Orgânicos e Alimentos,	生成有机物和食物,Generar Alimentos y Orgánicos,Извлечение воды из воздуха
 CONS_SYNTETITOR_DES,Convert Resources,Converte Recursos em outros,	转换资源,	Convertir Recursos,Преобразовать ресурсы
 CONS_WATER_COND_DES,Generate Water from Air,Gera Água a partir do Ar,从空气中提取水,	Generar Agua del Aire,Извлечение воды из воздуха
-CONS_SOLAR_PANEL,Generate Energy,Gera Energia,	产生能量,	Generar Energía,Генерация энергии
+CONS_SOLAR_PANEL_DES,Generate Energy,Gera Energia,	产生能量,	Generar Energía,Генерация энергии
 LAST_TIME_PLAY,Last Time Played,Partida Anterior,上一局,	Última Partida,Последняя игра
 OXIGEN,Oxigen,Oxigênio,	氧气,Oxígeno,	Кислород
 HIDROGEN,Hidrogen,Hidrogênio,	氢气,	Hidrógeno,	Водород
@@ -65,3 +65,16 @@ LOADING_THE_GAME,Loading Game,Carregando o Jogo,正在加载游戏,Cargando el j
 LOAD_SUCESS,Loaded,Carregado com sucesso!,游戏加载成功！,¡Juego cargado con éxito!,Игра успешно загружена!
 CONFIRM_THE_ACTION,Confirm Action,Confirmar a Ação,确认操作,Confirmar acción,Подтвердить действие
 WRITE_FILE,Overwrite the file?,Deseja sobreescrever o arquivo?,是否要覆盖该文件？,¿Deseas sobrescribir el archivo?,Вы хотите перезаписать файл?
+GAME_OVER_TITLE,Game Over,Fim de Jogo,游戏结束,Fin del Juego,Игра окончена
+VICTORY_TITLE,Liftoff! You escaped Mars!,Decolagem! Você escapou de Marte!,起飞！你逃离了火星！,¡Despegue! ¡Escapaste de Marte!,Взлёт! Вы покинули Марс!
+DAYS_SURVIVED,Days on Mars: {days},Dias em Marte: {days},在火星的天数：{days},Días en Marte: {days},Дней на Марсе: {days}
+DEATH_HUNGER,Barry starved to death.,Barry morreu de fome.,巴里饿死了。,Barry murió de hambre.,Барри умер от голода.
+DEATH_THIRST,Barry died of thirst.,Barry morreu de sede.,巴里渴死了。,Barry murió de sed.,Барри умер от жажды.
+DEATH_SLEEP,Barry collapsed from exhaustion.,Barry desmaiou de exaustão.,巴里因疲劳过度倒下了。,Barry colapsó de agotamiento.,Барри свалился от истощения.
+DEATH_OXYGEN,Barry ran out of oxygen.,Barry ficou sem oxigênio.,巴里的氧气耗尽了。,Barry se quedó sin oxígeno.,У Барри закончился кислород.
+DEATH_SANITY,Barry lost his mind.,Barry enlouqueceu.,巴里失去了理智。,Barry perdió la cordura.,Барри сошёл с ума.
+NOZZLE,Rocket Nozzle,Bico do Foguete,火箭喷嘴,Tobera del Cohete,Сопло ракеты
+REACTOR,Reactor (Hyperdrive),Reator (Hyperdrive),反应堆（超空间引擎）,Reactor (Hiperimpulsor),Реактор (гипердвигатель)
+DEPOSIT,Deposit,Depositar,存入,Depositar,Внести
+MAX_LEVEL,Max level,Nível máximo,最高等级,Nivel máximo,Макс. уровень
+MIN_OF, min of , min de ,分钟, min de , мин 

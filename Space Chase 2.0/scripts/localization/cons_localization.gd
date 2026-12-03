@@ -39,6 +39,6 @@ func _process(delta: float) -> void:
 	sint_description.text = tr("CONS_SYNTETITOR_DES")
 	
 	solar_title_label.text = tr("CONS_SOLAR_PANEL")
-	solar_description.text = tr("CONS_SOLAR_PANEL")
+	solar_description.text = tr("CONS_SOLAR_PANEL_DES")
 	
 	
