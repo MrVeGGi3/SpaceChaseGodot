@@ -9,9 +9,35 @@ extends Control
 
 @export var buttons : MenuButtons
 
-# Called when the node enters the scene tree for the first time.
+## "Finais: n/3" com os nomes dos já vistos; escondido se nenhum.
+var endings_label : Label
+
 func _ready() -> void:
 	hide_ui()
+	_build_endings_label()
+	refresh_endings()
+
+func _build_endings_label() -> void:
+	endings_label = Label.new()
+	endings_label.name = "EndingsLabel"
+	endings_label.position = Vector2(34, 560)
+	endings_label.size = Vector2(1091, 40)
+	endings_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	endings_label.add_theme_font_size_override("font_size", 20)
+	endings_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	endings_label.add_theme_constant_override("outline_size", 6)
+	menu_buttons.add_child(endings_label)
+
+func refresh_endings() -> void:
+	var unlocked := SaveSystem.unlocked_endings()
+	var names : PackedStringArray = []
+	for id in EndScreen.ENDING_KEYS:
+		if id in unlocked:
+			names.append(tr(EndScreen.key(id, "NAME")))
+	endings_label.visible = not names.is_empty()
+	endings_label.text = "%s — %s" % [
+		tr("ENDINGS_UNLOCKED").format({"count": names.size(), "total": EndScreen.ENDING_KEYS.size()}),
+		", ".join(names)]
 
 func _exit_game():
 	_play_button_sound()

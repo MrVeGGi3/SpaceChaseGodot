@@ -13,6 +13,9 @@ const SAVE_DIR := "user://saves"
 const SLOT_COUNT := 3
 const PERSIST_GROUP := &"persist"
 const WORLD_GROUP := &"world"
+## Finais já vistos: fora dos slots, valem para o jogo todo (ConfigFile).
+const ENDINGS_SECTION := "endings"
+var endings_path := "user://endings.cfg"
 
 func slot_path(slot : int) -> String:
 	return "%s/slot_%d.json" % [SAVE_DIR, slot + 1]
@@ -64,6 +67,26 @@ func read(slot : int) -> Dictionary:
 
 func delete(slot : int) -> void:
 	DirAccess.remove_absolute(slot_path(slot))
+
+# ---------------------------------------------------------------- finais
+
+## Marca um final como visto. Falso se não conseguiu gravar.
+func unlock_ending(id : StringName) -> bool:
+	var cfg := ConfigFile.new()
+	cfg.load(endings_path)
+	cfg.set_value(ENDINGS_SECTION, String(id), true)
+	return cfg.save(endings_path) == OK
+
+## Ids dos finais já vistos (vazio se nenhum ou se o arquivo não existe).
+func unlocked_endings() -> Array[StringName]:
+	var out : Array[StringName] = []
+	var cfg := ConfigFile.new()
+	if cfg.load(endings_path) != OK or not cfg.has_section(ENDINGS_SECTION):
+		return out
+	for key in cfg.get_section_keys(ENDINGS_SECTION):
+		if cfg.get_value(ENDINGS_SECTION, key, false):
+			out.append(StringName(key))
+	return out
 
 # ---------------------------------------------------------------- montagem
 

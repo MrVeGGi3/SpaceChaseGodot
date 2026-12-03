@@ -55,7 +55,7 @@ atualizado: 2026-12-02
 - [[Glossário]]
 - Templates em `99 - Templates/`
 
-## 📌 Estado atual (Fase 3 em andamento, dez/2026)
+## 📌 Estado atual (Fase 3 implementada, dez/2026 — falta jogar os roteiros C–H)
 
 | Área | Estado |
 |---|---|
@@ -65,9 +65,12 @@ atualizado: 2026-12-02
 | Estudos | ✅ 5 níveis do GDD |
 | Save / Load | ✅ `user://saves/`, sem duplicação |
 | Game Over | ✅ 5 causas, tela de fim |
-| Vitória | ✅ 4 condições com depósito na cabine |
+| Vitória | ✅ 4 condições com depósito na cabine; decolagem 3-2-1 |
+| Finais | ✅ Normal, Verdadeiro, Bônus com epílogo; finais vistos no menu |
 | Dificuldade | ✅ 4 perfis, escolha no Novo Jogo |
 | Imprevistos (tempestades etc.) | ✅ 4 eventos conforme a dificuldade, aviso no HUD |
+| Robôs de conserto | ✅ designados por obra, trabalham sozinhos |
+| Energia | ✅ condensador, noite e sono |
 | HUD | ✅ cores por faixa, contagem até a morte, cards com estados |
 
 Detalhes em [[Bugs Conhecidos]].

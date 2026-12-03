@@ -60,7 +60,10 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 - [x] Robôs de conserto trabalhando sozinhos — o jogador designa robôs por obra/conserto; 1× cada. *(ver [[Construções#Robô de Conserto / Manutenção]])*
 - [x] Consumo de energia (condensador, noite, dormir). *(ver [[Tabela de Balanceamento#Energia da nave]])*
 - [x] HUD com cores por faixa de status; cards de construção com status/% (fig. 2.7). *(ver [[Interfaces#Feito na Fase 3]])*
-- [ ] Feedback de decolagem (fig. 2.12) e finais.
+- [x] Feedback de decolagem (fig. 2.12) e finais. *(ver [[Condições de Vitória e Derrota#Decolagem (fig. 2.12, Fase 3)]] e [[Finais]])*
+
+> [!success] Itens da Fase 3 implementados em 2026-12-03
+> 118 testes headless passando. Falta jogar no editor os roteiros C a H e revisar os textos dos epílogos ([[Finais]]).
 
 ## Fase 4 — Polimento
 - [ ] Arte e animações do personagem (README: "o que falta").
@@ -114,6 +117,13 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 3. Noite sem energia: aparece "⚠ Sem energia…" e o número da energia fica vermelho; some às 6h.
 4. Painel de construções com painéis prontos, um em obra e um quebrado: três linhas coloridas no card, a % da obra sobe com o painel aberto.
 5. Conferir que o resumo não cobre a descrição nem o botão Construir (posição criada em código).
+
+### Roteiro H — decolagem e finais
+1. Cabine sem as metas → Decolar: janela "Ainda não dá para decolar" com ✘ e progresso; OK e ESC fecham.
+2. Cumprir as metas (save com metal/H₂ e 10 robôs) → Decolar: 3-2-1 com a cabine tremendo, "Decolagem!", fade.
+3. Epílogo: 3 telas com Continuar, depois resumo com dias, dificuldade, imprevistos e construções.
+4. Repetir em **Realístico** (Volta para Casa) e **Interestelar** (A Pane).
+5. Voltar ao menu: aparece "Finais: n/3" com os nomes; trocar o idioma e conferir.
 
 ### Roteiro E — robôs de conserto
 1. Construir 2 robôs de conserto (carregar um save com metal sobrando ajuda).

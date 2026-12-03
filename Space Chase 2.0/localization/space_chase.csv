@@ -122,3 +122,4 @@ ENDING_BONUS_3,"Barry read it twice, put the envelope away and looked up at the 
 ENDING_STATS_DIFFICULTY,Difficulty: {difficulty},Dificuldade: {difficulty},难度：{difficulty},Dificultad: {difficulty},Сложность: {difficulty}
 ENDING_STATS_EVENTS,Unexpected events faced: {count},Imprevistos enfrentados: {count},遭遇的意外事件：{count},Imprevistos enfrentados: {count},Пережито непредвиденных событий: {count}
 ENDING_STATS_BUILT,Constructions completed: {count},Construções concluídas: {count},完成的建筑：{count},Construcciones terminadas: {count},Завершено построек: {count}
+ENDINGS_UNLOCKED,Endings: {count}/{total},Finais: {count}/{total},结局：{count}/{total},Finales: {count}/{total},Концовки: {count}/{total}

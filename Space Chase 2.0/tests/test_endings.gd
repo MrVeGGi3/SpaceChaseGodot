@@ -6,13 +6,23 @@ var level : Node
 var gm : Node
 var store : Node
 
+var saves : Node
+var _real_endings_path : String
+
 func before_each() -> void:
 	gm = tree.root.get_node("GameManager")
+	saves = tree.root.get_node("SaveSystem")
+	_real_endings_path = saves.endings_path
+	saves.endings_path = "user://test_endings.cfg"
+	DirAccess.remove_absolute(saves.endings_path)
 	store = tree.root.get_node("ResourceStore")
 	level = await load_level(true)
 	tree.root.get_node("TimeManager").paused = true
 
 func after_each() -> void:
+	DirAccess.remove_absolute(saves.endings_path)
+	saves.endings_path = _real_endings_path
+	tree.paused = false
 	gm.difficulty = "moderate"
 	gm.is_game_over = false
 	gm.reset_ship_repairs()
@@ -92,9 +102,31 @@ func test_stats_count_events_and_builds() -> void:
 	var c = add_construction(level, &"hydroponics", Construction.State.BUILDING)
 	c.simulate(c.get_build_time())
 	assert_eq(gm.stats.constructions_built, 1, "obra concluída conta")
-	var saves = tree.root.get_node("SaveSystem")
 	assert_true(saves.save(2))
 	gm.reset_stats()
 	assert_true(saves.load_slot(2))
 	assert_eq([gm.stats.events_faced, gm.stats.constructions_built], [1, 1], "voltam do save")
 	saves.delete(2)
+
+func test_unlocked_endings_are_remembered() -> void:
+	assert_eq(saves.unlocked_endings().size(), 0, "nenhum final visto")
+	gm.difficulty = "interstellar"
+	level.end_screen.show_victory(10)
+	tree.paused = false
+	assert_eq(saves.unlocked_endings(), [&"bonus_ending"] as Array[StringName])
+	assert_true(saves.unlock_ending(&"normal"))
+	assert_true(saves.unlock_ending(&"normal"), "repetir não duplica")
+	assert_eq(saves.unlocked_endings().size(), 2)
+
+func test_main_menu_shows_unlocked_endings() -> void:
+	var menu = load("res://ui/menus/main_menu/main_menu.tscn").instantiate()
+	tree.root.add_child(menu)
+	await wait_frames(1)
+	assert_false(menu.endings_label.visible, "sem finais, escondido")
+	saves.unlock_ending(&"true_ending")
+	menu.refresh_endings()
+	assert_true(menu.endings_label.visible)
+	assert_true(menu.endings_label.text.contains("1/3"), "1 de 3")
+	assert_true(menu.endings_label.text.contains(menu.tr("ENDING_TRUE_NAME")))
+	menu.free()
+	await wait_frames(1)

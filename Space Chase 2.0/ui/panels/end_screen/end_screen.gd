@@ -44,6 +44,7 @@ func show_game_over(reason : StringName, days : int) -> void:
 ## Vitória: começa o epílogo do final da partida.
 func show_victory(days : int) -> void:
 	ending = GameManager.ending_id()
+	SaveSystem.unlock_ending(ending)
 	_days = days
 	page = 1
 	_show_page()

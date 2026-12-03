@@ -41,7 +41,7 @@ Fase 3.
 - [x] Imprevistos
 - [x] Robôs autônomos
 - [x] HUD com cores e cards de construção
-- [ ] Finais (normal, verdadeiro, bônus)
+- [x] Finais (normal, verdadeiro, bônus)
 
 ## 🎨 M4 — Lançamento
 Fase 4.

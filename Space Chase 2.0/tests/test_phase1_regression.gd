@@ -52,6 +52,9 @@ func test_victory_deposits() -> void:
 	assert_false(gm.get_win_game_status(), "sem robôs não vence")
 
 func test_victory_screen() -> void:
+	var saves = tree.root.get_node("SaveSystem")
+	var real_path : String = saves.endings_path
+	saves.endings_path = "user://test_endings.cfg"
 	for i in 10:
 		_add(&"repair_robot", true)
 	ResourceStore.set_all({&"metal": 4000, &"hydrogen": 5000})
@@ -64,6 +67,8 @@ func test_victory_screen() -> void:
 	level.cockpit.finish_launch()
 	assert_true(level.end_screen.visible, "tela de vitória")
 	assert_eq(level.end_screen.title_label.text, tr("ENDING_NORMAL_TITLE"), "epílogo do final normal")
+	DirAccess.remove_absolute(saves.endings_path)
+	saves.endings_path = real_path
 
 func test_construction_counts_and_collect() -> void:
 	_add(&"repair_robot", true)

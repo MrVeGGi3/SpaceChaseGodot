@@ -14,6 +14,8 @@ Ao decolar (ver [[Condições de Vitória e Derrota#Decolagem (fig. 2.12, Fase 3
 | **Verdadeiro** — *Volta para Casa* | Realístico | `ENDING_TRUE_*` |
 | **Bônus** — *A Pane* | Interestelar | `ENDING_BONUS_*` |
 
+Os finais já vistos ficam em `user://endings.cfg` (fora dos slots: valem para o jogo todo) e o menu principal mostra **Finais: n/3** com os nomes. `SaveSystem.unlock_ending()` / `unlocked_endings()`.
+
 O final vem de `DifficultyProfile.extra_ending` (`GameManager.ending_id()`). Cada final tem `_NAME`, `_TITLE` e `_1`..`_3`; para mudar o número de telas, ajustar `EndScreen.ENDING_PAGES`.
 
 > [!todo] Revisar

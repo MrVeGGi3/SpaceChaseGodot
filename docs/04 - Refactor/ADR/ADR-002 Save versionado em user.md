@@ -29,7 +29,7 @@ O save atual escreve em `res://Data/` (somente leitura em builds), usa arrays pa
   "stats": { "events_faced": 3, "constructions_built": 12 }
 }
 ```
-> `stats` (Fase 3.6) segue a mesma regra. `events` entrou na Fase 3.2 (imprevistos ativos e minutos restantes). Campo novo e opcional: saves sem ele carregam sem eventos, sem subir a versão.
+> `stats` (Fase 3.6) segue a mesma regra. Os finais vistos ficam fora dos slots, em `user://endings.cfg` (`ConfigFile`, seção `endings`). `events` entrou na Fase 3.2 (imprevistos ativos e minutos restantes). Campo novo e opcional: saves sem ele carregam sem eventos, sem subir a versão.
 4. Cada entidade implementa `to_dict()` / `from_dict()`. `SaveSystem` só agrega.
 5. `migrate(data)` sobe versões antigas para a atual.
 6. Arquivo ausente/corrompido → slot "vazio" sem crash.
