@@ -9,16 +9,11 @@ extends Control
 @onready var solar_quantity_label: Label = $SolarPanelContainer/SolarPanel/SolarQuantityLabel
 
 func _ready() -> void:
+	UIStack.register(self)
 	ConstructionSystem.registry_changed.connect(refresh)
 	visibility_changed.connect(refresh)
 	refresh()
 
-func _unhandled_input(event: InputEvent) -> void:
-	if visible:
-		if event is InputEventKey:
-			if event.keycode == KEY_ESCAPE and event.pressed:
-				get_viewport().set_input_as_handled()
-				hide()
 
 func refresh() -> void:
 	construct_quantity_label.text = _quantity(&"repair_robot")

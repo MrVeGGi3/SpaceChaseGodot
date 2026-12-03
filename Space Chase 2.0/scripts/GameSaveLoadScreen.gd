@@ -23,16 +23,21 @@ var index_to_save : int
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	save_load_window.hide()
+	UIStack.register(self, _back_to_pause)
+	UIStack.watch_window(save_load_window)
 
-
-func _unhandled_input(event: InputEvent) -> void:
-	if visible:
-		if event is InputEventKey:
-			if event.keycode == KEY_ESCAPE and event.pressed:
-				get_viewport().set_input_as_handled()
-				pause_menu.show()
-				activate_save_button()
-				hide()
+## ESC: fecha a confirmação; com ela fechada, volta para a pausa.
+## Durante o salvar/carregar (sem botões na janela) o ESC é ignorado.
+func _back_to_pause() -> void:
+	if save_load_window.visible:
+		if confirm.visible:
+			_on_cancel_pressed()
+		elif ok_button.visible:
+			_on_ok_pressed()
+		return
+	activate_save_button()
+	pause_menu.show()
+	hide()
 
 
 func _show_data():

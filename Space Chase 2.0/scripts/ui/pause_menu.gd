@@ -15,26 +15,27 @@ class_name PauseMenu
 
 
 @export var button_effect : AudioStreamPlayer
-## Painéis que tratam o próprio ESC: enquanto algum estiver aberto,
-## o ESC fecha o painel em vez de abrir a pausa.
-@export var build_placer : BuildPlacer
-@export var blocking_panels : Array[CanvasItem] = []
-
-var no_ui_open = true
 const MENU = "res://scenes/menu/menu.tscn"
 	
 
 func _ready() -> void:
 	go_main_menu_window.hide()
 	hide()
+	UIStack.register(self, _close)
+	UIStack.watch_window(go_main_menu_window)
+	UIStack.cancel_on_empty.connect(_on_cancel_on_empty)
 
+## ESC com a pausa aberta: fecha a confirmação de sair; senão volta ao jogo.
+func _close() -> void:
+	if go_main_menu_window.visible:
+		go_main_menu_window.hide()
+	else:
+		set_paused(false)
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.keycode == KEY_ESCAPE and event.pressed and not event.echo:
-		if GameManager.is_game_over or _is_any_panel_open():
-			return
-		get_viewport().set_input_as_handled()
-		set_paused(not GameManager.is_paused)
+## ESC sem nenhum painel aberto abre a pausa (com ela aberta, o ESC a fecha via UIStack).
+func _on_cancel_on_empty() -> void:
+	if not GameManager.is_game_over:
+		set_paused(true)
 
 ## Único lugar que abre/fecha a pausa do menu (não mexe no Pause do HUD).
 func set_paused(value : bool) -> void:
@@ -44,14 +45,6 @@ func set_paused(value : bool) -> void:
 	get_tree().paused = value
 	if not value:
 		go_main_menu_window.hide()
-
-func _is_any_panel_open() -> bool:
-	if (build_placer and build_placer.is_placing()):
-		return true
-	for panel in blocking_panels:
-		if panel and panel.visible:
-			return true
-	return false
 
 func _process(_delta: float) -> void:
 	save_game.text = tr("SAVE_GAME")

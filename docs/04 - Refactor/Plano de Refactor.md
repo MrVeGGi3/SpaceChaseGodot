@@ -42,7 +42,7 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 4. [x] **Vitals** — status do jogador com clamp e sinais; `SurvivalSystem` aplica perdas e contagens de morte.
 5. [x] **Construction** genérica com `enum State` e `ConstructionData`; produção via componente `Producer`.
 6. [x] **SaveSystem** com `to_dict/from_dict` e versão ([[ADR-002 Save versionado em user]]).
-7. [ ] **UIStack** — ESC e pausa centralizados ([[Bugs Conhecidos#B15]], [[Bugs Conhecidos#B16]]).
+7. [x] **UIStack** — ESC e pausa centralizados ([[Bugs Conhecidos#B15]], [[Bugs Conhecidos#B16]]).
 8. [ ] Localização por chave no nó; apagar `scripts/localization/*` ([[Localização]]).
 9. [ ] Renomeações ([[Convenções de Código]]) e nova estrutura de pastas.
 

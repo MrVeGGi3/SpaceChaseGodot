@@ -1323,7 +1323,7 @@ theme_override_fonts/font = ExtResource("7_urreh")
 theme_override_font_sizes/font_size = 25
 text = "Voltar"
 
-[node name="PauseMenu" parent="." node_paths=PackedStringArray("save_manager", "constructions_build", "status_ui", "button_effect", "blocking_panels", "build_placer") instance=ExtResource("31_dfkow")]
+[node name="PauseMenu" parent="." node_paths=PackedStringArray("save_manager", "constructions_build", "status_ui", "button_effect") instance=ExtResource("31_dfkow")]
 visible = false
 z_index = 8
 offset_left = -52.0
@@ -1334,8 +1334,6 @@ save_manager = NodePath("../SaveLoadScreen")
 constructions_build = NodePath("../Constructions")
 status_ui = NodePath("../StatusControl")
 button_effect = NodePath("../AudioManager/ButtonPressed")
-build_placer = NodePath("../BuildPlacer")
-blocking_panels = [NodePath("../Constructions"), NodePath("../Studies"), NodePath("../BotanicsInterface"), NodePath("../MechanicsInterface"), NodePath("../ElectronicInterface"), NodePath("../SintetyzerInterface"), NodePath("../RadarConditionsList"), NodePath("../SaveLoadScreen")]
 
 [node name="SaveLoadScreen" type="Node2D" parent="." node_paths=PackedStringArray("pause_menu")]
 process_mode = 3

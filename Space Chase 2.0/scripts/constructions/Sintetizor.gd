@@ -74,6 +74,18 @@ func _on_confirm_pressed() -> void:
 func _on_apagar_pressed() -> void:
 	confirm_erase_window.show()
 
+func _enter_tree() -> void:
+	UIStack.register(self, _close)
+
+func _ready() -> void:
+	UIStack.watch_window(confirm_erase_window)
+
+func _close() -> void:
+	if confirm_erase_window.visible:
+		confirm_erase_window.hide()
+	else:
+		_on_voltar_pressed()
+
 func _on_voltar_pressed() -> void:
 	GameManager.can_activate_sint_ui = false
 	hide()

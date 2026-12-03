@@ -102,7 +102,7 @@ Uma **única cena base** `construction.tscn` (sprite, área, barra, botões) + `
 | `VictoryTracker` | Estado das condições de vitória; sinal para o radar |
 
 ## UI
-- `UIStack` (autoload ou nó no HUD): `push(panel)`, `pop()`; ESC = `pop()` ou abre pausa se vazio.
+- `UIStack` (autoload, `process_mode = ALWAYS`): painéis chamam `UIStack.register(self, close)` uma vez; a pilha segue a visibilidade (aparecer = topo, sumir = sai). ESC chama o `close` do topo; com a pilha vazia emite `cancel_on_empty` (o `PauseMenu` abre a pausa). `watch_window(w)` repassa o ESC de janelas embutidas. Modos que precisam do ESC antes (o `BuildPlacer`) o consomem no próprio `_unhandled_input`, que roda antes do autoload.
 - Painéis escutam sinais (`ResourceStore.changed`, `Vitals.changed`) em vez de `_process`.
 - Textos por chave de tradução no próprio nó.
 

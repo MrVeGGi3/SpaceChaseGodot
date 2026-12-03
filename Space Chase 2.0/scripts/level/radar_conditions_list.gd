@@ -10,6 +10,7 @@ extends Node2D
 var _rows := {}
 
 func _ready() -> void:
+	UIStack.register(self, _close)
 	_add_row(&"nozzle", "NOZZLE", true)
 	_add_row(&"reactor", "REACTOR", true)
 	_add_row(&"fuel", "FUEL", true)
@@ -29,13 +30,9 @@ func _add_row(kind : StringName, name_key : String, can_deposit : bool) -> void:
 		conditions.add_child(Control.new()) # célula vazia da grade
 	_rows[kind] = {"name_key": name_key, "name": name_label, "progress": progress_label, "button": button}
 
-func _unhandled_input(event: InputEvent) -> void:
-	if visible:
-		if event is InputEventKey:
-			if event.keycode == KEY_ESCAPE and event.pressed:
-				get_viewport().set_input_as_handled()
-				radar_closed.play()
-				hide()
+func _close() -> void:
+	radar_closed.play()
+	hide()
 
 func _process(_delta: float) -> void:
 	if not visible:

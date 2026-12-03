@@ -129,6 +129,7 @@ func adjust_focus_bar(_delta : float):
 
 func _enter_tree() -> void:
 	add_to_group(SaveSystem.PERSIST_GROUP)
+	UIStack.register(self, Callable(self, &"_on_voltar_pressed"))
 	if not TimeManager.tick.is_connected(_on_time_tick):
 		TimeManager.tick.connect(_on_time_tick)
 

@@ -44,6 +44,7 @@ Levantados por leitura do código (não por execução). Caminhos relativos a `S
 | [[#B26]] | ⚪ | Clique-para-andar usa coordenada de tela | `scripts/characther/player.gd:34` | 3 |
 | ✅ [[#B27]] | 🔴 | Sintetizador com sinal do H₂ invertido (energia infinita) | `scripts/constructions/Sintetizor.gd:87` | 2 |
 | ✅ [[#B28]] | 🔴 | Construção quebrada segue produzindo e o conserto nunca avança | `scripts/constructions/*.gd` (`simulate`) | 2 |
+| ✅ [[#B29]] | 🟡 | ESC não faz nada em sub-painéis de estudo, sintetizador e janelas de confirmação | `pause_menu.gd` (`blocking_panels`) | 2 |
 
 ---
 
@@ -119,7 +120,7 @@ Ver lista S1–S11 em [[Sistema de Save#Bugs do save (resumo)]]. O mais grave: a
 **Correção:** aplicar só a robôs, `maxf(min_time, base − bônus)`, e calcular dinamicamente (não no `_ready`).
 
 ### B15
-**ESC disputado** · 🟠
+**ESC disputado** · 🟠 ✅ *Fase 2 (`UIStack`; antes, remendo com `blocking_panels` na Fase 1)*
 `pause_menu.gd:27-30` alterna `is_paused` em qualquer ESC. Ao mesmo tempo, `constructionsUI.gd:16-20`, `StudiesInterface.gd:12-17`, `radar_conditions_list.gd:13-18`, `GameSaveLoadScreen.gd:28-35` e o placement também tratam ESC. Fechar uma janela liga/desliga a pausa.
 **Correção:** pilha de UI (`UIStack`): ESC fecha o topo; só abre pausa se a pilha estiver vazia. Consumir o evento com `get_viewport().set_input_as_handled()`.
 
@@ -182,3 +183,7 @@ Ver lista S1–S11 em [[Sistema de Save#Bugs do save (resumo)]]. O mais grave: a
 ### B28
 **Construção quebrada produz e não conserta** · 🔴 ✅ *Fase 2 (Construction com `enum State`)*
 Ao quebrar, `is_constructed` continuava `true`, então o ramo `elif is_constructed` sempre ganhava do `elif is_broken`: a máquina quebrada seguia produzindo e o progresso de conserto nunca avançava. Agora `BROKEN` não produz e `REPAIRING` avança com o boost; coberto por `tests/test_constructions.gd`.
+
+### B29
+**ESC morto em painéis e confirmações** · 🟡 ✅ *Fase 2 (`UIStack`)*
+O remendo de [[#B15]] fazia a pausa ignorar o ESC com qualquer painel de `blocking_panels` aberto, mas botânica/mecânica/eletrônica e o sintetizador não tratavam ESC, então ele não fazia nada. Janelas (`Window`) de confirmação recebem o teclado e o ESC nunca chegava à raiz. Agora cada painel registra seu `close` no `UIStack` e as janelas repassam o ESC com `watch_window`; coberto por `tests/test_ui_stack.gd`.

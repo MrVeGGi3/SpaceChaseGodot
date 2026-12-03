@@ -16,6 +16,7 @@ extends Node2D
 @onready var status_control: Control = $StatusControl
 @onready var end_screen: EndScreen = $EndScreen
 @onready var survival_system: SurvivalSystem = $SurvivalSystem
+@onready var pause_menu: PauseMenu = $PauseMenu
 
 
 @export_category("Manutence Ratio Adjustment")

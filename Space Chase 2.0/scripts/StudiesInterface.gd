@@ -9,12 +9,8 @@ extends Control
 @onready var studies_label: Label = $StudiesLabel
 @onready var voltar: Button = $Voltar
 
-func _unhandled_input(event: InputEvent) -> void:
-	if visible:
-		if event is InputEventKey:
-			if event.keycode == KEY_ESCAPE and event.pressed:
-				get_viewport().set_input_as_handled()
-				hide()
+func _ready() -> void:
+	UIStack.register(self)
 
 func _process(delta: float) -> void:
 	studies_label.text = tr("STUDIES_TITLE")

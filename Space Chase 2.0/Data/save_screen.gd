@@ -26,6 +26,9 @@ var LoadingScreen = "res://scenes/menu/LoadingScreen.tscn"
 func _ready() -> void:
 	new_game_window.hide()
 	continue_game_window.hide()
+	UIStack.register(self, _close)
+	UIStack.watch_window(new_game_window)
+	UIStack.watch_window(continue_game_window)
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -37,16 +40,16 @@ func _process(delta: float) -> void:
 	continue_text.text = tr("I_LOAD_GAME")
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey:
-		if event.keycode == KEY_ESCAPE and event.pressed:
-			if visible:
-				buttons.show()
-				buttons.activate_options_buttons()
-				hide()
-			elif new_game_window.visible or continue_game_window.visible:
-				new_game_window.hide()
-				continue_game_window.hide()
+## ESC: fecha a confirmação aberta; senão volta aos botões do menu.
+func _close() -> void:
+	if new_game_window.visible or continue_game_window.visible:
+		new_game_window.hide()
+		continue_game_window.hide()
+		activate_save_button()
+		return
+	buttons.show()
+	buttons.activate_options_buttons()
+	hide()
 func _show_data():
 	save_manager_1.show_slot(0)
 	save_manager_2.show_slot(1)

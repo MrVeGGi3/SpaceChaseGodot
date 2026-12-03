@@ -14,9 +14,6 @@ extends Control
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	hide_UI()
-func _process(_delta: float) -> void:
-	if save_load_screen.visible and Input.is_action_just_pressed("ui_cancel"):
-		save_load_screen.hide()
 
 func _options():
 	pass
