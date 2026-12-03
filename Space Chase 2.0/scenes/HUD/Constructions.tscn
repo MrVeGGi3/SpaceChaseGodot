@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://4h42ngd7gsgq"]
+[gd_scene load_steps=14 format=3 uid="uid://4h42ngd7gsgq"]
 
 [ext_resource type="Theme" uid="uid://cmymbciinwmw0" path="res://themes/UITitleLabel.tres" id="1_ddu35"]
 [ext_resource type="Script" uid="uid://db0uqfobvtebf" path="res://scripts/ui/constructionsUI.gd" id="1_rlfvj"]
@@ -13,8 +13,6 @@
 [ext_resource type="Texture2D" uid="uid://cq32wcmejxgh6" path="res://Assets/images/constructions/Sintetizador.png" id="8_wjnxh"]
 [ext_resource type="Texture2D" uid="uid://x3pmo6q4jxow" path="res://Assets/images/constructions/Painel Solar.png" id="9_tjown"]
 [ext_resource type="Script" uid="uid://cs1onqvucn3bq" path="res://scripts/constructions/SpawnButton.gd" id="13_15e8u"]
-[ext_resource type="Script" uid="uid://das14f0gj0itx" path="res://scripts/localization/cons_localization.gd" id="14_jnwqu"]
-
 [node name="Constructions" type="Control"]
 layout_mode = 3
 anchors_preset = 0
@@ -33,7 +31,7 @@ offset_top = 7.0
 offset_right = 910.0
 offset_bottom = 83.0
 theme = ExtResource("1_ddu35")
-text = "Construções"
+text = "CONS_TITLE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -68,8 +66,7 @@ offset_top = 141.642
 offset_right = 592.949
 offset_bottom = 254.642
 theme_override_font_sizes/font_size = 40
-text = "Aceleração de Construções
- e Manutenção Automática."
+text = "FIX_ROBOT_DESCRIPTION"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -90,7 +87,7 @@ offset_top = 42.7599
 offset_right = 628.277
 offset_bottom = 118.76
 theme = ExtResource("5_tukpp")
-text = "Robô de Construção"
+text = "CONS_FIX_ROBOT"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -136,7 +133,7 @@ offset_top = 40.0874
 offset_right = 592.639
 offset_bottom = 116.087
 theme = ExtResource("5_tukpp")
-text = "Robô de Mineração"
+text = "CONS_MINER_ROBOT"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -147,7 +144,7 @@ offset_top = 155.005
 offset_right = 609.604
 offset_bottom = 210.005
 theme_override_font_sizes/font_size = 40
-text = "Encontra Metal no Ambiente"
+text = "CONS_MINER_DES"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -192,7 +189,7 @@ offset_top = 34.7425
 offset_right = 632.569
 offset_bottom = 110.742
 theme = ExtResource("5_tukpp")
-text = "Condensador de Água"
+text = "CONS_WATER_CONDENSER"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -203,7 +200,7 @@ offset_top = 157.677
 offset_right = 630.897
 offset_bottom = 212.677
 theme_override_font_sizes/font_size = 40
-text = "Gerador de Água através do Ar"
+text = "CONS_WATER_COND_DES"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -249,7 +246,7 @@ offset_top = 48.1049
 offset_right = 643.259
 offset_bottom = 124.105
 theme = ExtResource("5_tukpp")
-text = "Hidropônica"
+text = "CONS_HIDROPONIC"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -260,7 +257,7 @@ offset_top = 149.66
 offset_right = 652.277
 offset_bottom = 204.66
 theme_override_font_sizes/font_size = 40
-text = "Gera Orgânicos e Alimentos"
+text = "CONS_HIDROPONIC_DES"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -305,7 +302,7 @@ offset_top = 48.105
 offset_right = 653.949
 offset_bottom = 124.105
 theme = ExtResource("5_tukpp")
-text = "Sintetizador"
+text = "CONS_SYNTETIZOR"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -316,7 +313,7 @@ offset_top = 141.642
 offset_right = 633.569
 offset_bottom = 196.642
 theme_override_font_sizes/font_size = 40
-text = "Converte Recursos em outros"
+text = "CONS_SYNTETITOR_DES"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -362,7 +359,7 @@ offset_top = 29.3975
 offset_right = 643.259
 offset_bottom = 105.397
 theme = ExtResource("5_tukpp")
-text = "Painel Solar"
+text = "CONS_SOLAR_PANEL"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -373,7 +370,7 @@ offset_top = 128.28
 offset_right = 641.587
 offset_bottom = 183.28
 theme_override_font_sizes/font_size = 40
-text = "Gera Energia "
+text = "CONS_SOLAR_PANEL_DES"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -436,12 +433,6 @@ offset_right = 853.0
 offset_bottom = 617.0
 text = "Build"
 icon_alignment = 1
-
-[node name="Localization" type="Control" parent="."]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("14_jnwqu")
 
 [connection signal="pressed" from="ConstructButtons/ConsRobotBuild" to="ConstructButtons" method="_on_cons_robot_build_pressed"]
 [connection signal="pressed" from="ConstructButtons/MinerRobotBuild" to="ConstructButtons" method="_on_miner_robot_build_pressed"]

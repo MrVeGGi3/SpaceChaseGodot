@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://hnkjtjexbsdd"]
+[gd_scene load_steps=13 format=3 uid="uid://hnkjtjexbsdd"]
 
 [ext_resource type="Theme" uid="uid://6ygqf7ni8mc4" path="res://themes/button.tres" id="1_0qpd4"]
 [ext_resource type="Script" uid="uid://ck8gpyfh3a5cd" path="res://scripts/menu/menu.gd" id="1_puhc7"]
@@ -10,7 +10,6 @@
 [ext_resource type="Script" uid="uid://ki35qqx2icp3" path="res://scripts/buttons_manager.gd" id="7_kaijy"]
 [ext_resource type="Theme" uid="uid://22q8k4bxvtt8" path="res://themes/quit_button.tres" id="8_fpyja"]
 [ext_resource type="PackedScene" uid="uid://bvvxr3j4ck2q3" path="res://scenes/SaveLoad/SaveLoadScreen.tscn" id="9_bbiu0"]
-[ext_resource type="Script" uid="uid://dsgcnrwugntql" path="res://scripts/localization/exit_window_loc.gd" id="9_y4i35"]
 [ext_resource type="AudioStream" uid="uid://dbobwgolq67k2" path="res://Assets/sounds/button_sound.wav" id="10_k48pe"]
 [ext_resource type="PackedScene" uid="uid://83moq0y8c0do" path="res://scenes/HUD/OptionsMenu.tscn" id="11_f2fum"]
 
@@ -82,7 +81,7 @@ offset_top = 413.0
 offset_right = 434.0
 offset_bottom = 453.0
 theme = ExtResource("1_0qpd4")
-text = "New Game"
+text = "NEW_GAME_BUTTON"
 
 [node name="ContinueGame" type="Button" parent="Buttons"]
 layout_mode = 2
@@ -91,7 +90,7 @@ offset_top = 412.0
 offset_right = 1124.0
 offset_bottom = 452.0
 theme = ExtResource("1_0qpd4")
-text = "Continue"
+text = "CONTINUE_BUTTON"
 
 [node name="Options" type="Button" parent="Buttons"]
 layout_mode = 2
@@ -100,7 +99,7 @@ offset_top = 498.0
 offset_right = 434.0
 offset_bottom = 538.0
 theme = ExtResource("1_0qpd4")
-text = "Options"
+text = "OPTIONS_BUTTON"
 
 [node name="ExitGame" type="Button" parent="Buttons"]
 layout_mode = 0
@@ -109,13 +108,12 @@ offset_top = 496.0
 offset_right = 1125.0
 offset_bottom = 536.0
 theme = ExtResource("1_0qpd4")
-text = "Exit"
+text = "EXIT_BUTTON"
 
 [node name="ExitWindow" type="Window" parent="."]
-title = "Sair do Jogo"
+title = "EXIT_WINDOW_TITLE"
 position = Vector2i(430, 286)
 size = Vector2i(300, 100)
-script = ExtResource("9_y4i35")
 
 [node name="Label" type="Label" parent="ExitWindow"]
 anchors_preset = 5
@@ -125,7 +123,7 @@ offset_left = -18.5
 offset_right = 18.5
 offset_bottom = 23.0
 grow_horizontal = 2
-text = "Sair?"
+text = "EXIT_WINDOW_TEXT"
 
 [node name="Confirm" type="Button" parent="ExitWindow"]
 anchors_preset = 2
@@ -135,7 +133,7 @@ offset_top = -31.0
 offset_right = 37.0
 grow_vertical = 0
 theme = ExtResource("8_fpyja")
-text = "SIM"
+text = "YES_WINDOW_CONFIRM"
 
 [node name="Cancel" type="Button" parent="ExitWindow"]
 anchors_preset = 3
@@ -148,7 +146,7 @@ offset_top = -31.0
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("8_fpyja")
-text = "NÃO"
+text = "NO_WINDOW_CONFIRM"
 
 [node name="SaveLoadScreen" parent="." node_paths=PackedStringArray("buttons") instance=ExtResource("9_bbiu0")]
 visible = false

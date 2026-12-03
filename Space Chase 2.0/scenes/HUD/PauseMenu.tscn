@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://cjfvruhxlnppn"]
+[gd_scene load_steps=17 format=3 uid="uid://cjfvruhxlnppn"]
 
 [ext_resource type="Texture2D" uid="uid://c4m2bdn4fuyeg" path="res://Assets/images/UI/PlayerStatusBackground.png" id="1_0ssw5"]
 [ext_resource type="Script" uid="uid://ccfy2i0wkxbus" path="res://scripts/ui/pause_menu.gd" id="1_g1alh"]
@@ -16,8 +16,6 @@
 [ext_resource type="Script" uid="uid://ccwbj1bybp8vd" path="res://scripts/languages_control.gd" id="11_ioki4"]
 [ext_resource type="Texture2D" uid="uid://cgsyca0oue1gh" path="res://Assets/icons/languages/espanha (1).png" id="11_o0trb"]
 [ext_resource type="Texture2D" uid="uid://wamaybmg7wy6" path="res://Assets/icons/languages/russia.png" id="16_ppg8d"]
-[ext_resource type="Script" uid="uid://bli07nm2584qg" path="res://scripts/localization/go_main_menu_loc.gd" id="17_3j3d8"]
-
 [node name="PauseMenu" type="Control"]
 process_mode = 3
 layout_mode = 3
@@ -48,7 +46,7 @@ offset_right = 855.275
 offset_bottom = 237.705
 theme_override_fonts/font = ExtResource("2_othrb")
 theme_override_font_sizes/font_size = 40
-text = "Pausa"
+text = "PAUSE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -70,7 +68,7 @@ offset_bottom = 124.173
 [node name="AudioLabel" type="Label" parent="AudioControl/SoundContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_hqi60")
-text = "Ajuste de Áudio"
+text = "AUDIO_ADJUST_TITLE"
 horizontal_alignment = 1
 
 [node name="SFXContainer" type="VBoxContainer" parent="AudioControl/SoundContainer"]
@@ -84,7 +82,7 @@ step = 1.0
 [node name="SFXLabel" type="Label" parent="AudioControl/SoundContainer/SFXContainer"]
 layout_mode = 2
 size_flags_vertical = 1
-text = "SFX"
+text = "SFX_NAME"
 horizontal_alignment = 1
 vertical_alignment = 2
 
@@ -98,8 +96,7 @@ step = 1.0
 
 [node name="BGMLabel" type="Label" parent="AudioControl/SoundContainer/BGMContainer"]
 layout_mode = 2
-text = "BGM
-"
+text = "BGM_NAME"
 horizontal_alignment = 1
 vertical_alignment = 2
 
@@ -119,7 +116,7 @@ offset_right = 891.702
 offset_bottom = 271.651
 theme_override_fonts/font = ExtResource("3_hqi60")
 theme_override_font_sizes/font_size = 20
-text = "Resolução de Tela"
+text = "SCREEN_MODE"
 horizontal_alignment = 1
 
 [node name="ScreenTypeContainer" type="HBoxContainer" parent="WindowControl"]
@@ -173,8 +170,7 @@ offset_top = 330.292
 offset_right = 676.479
 offset_bottom = 379.292
 theme_override_fonts/font = ExtResource("3_hqi60")
-text = "Linguagens
-"
+text = "LANGUAGES_TITLE"
 horizontal_alignment = 1
 
 [node name="LanguagesContainer" type="HBoxContainer" parent="LanguagesControl"]
@@ -211,7 +207,7 @@ offset_left = 531.499
 offset_top = 247.844
 offset_right = 681.499
 offset_bottom = 278.844
-text = "Salvar Jogo"
+text = "SAVE_GAME"
 
 [node name="LoadGame" type="Button" parent="."]
 layout_mode = 0
@@ -219,7 +215,7 @@ offset_left = 532.441
 offset_top = 281.77
 offset_right = 682.441
 offset_bottom = 312.77
-text = "Carregar Jogo"
+text = "LOAD_GAME"
 icon_alignment = 1
 
 [node name="MainMenu" type="Button" parent="."]
@@ -230,7 +226,7 @@ offset_right = 544.963
 offset_bottom = 430.316
 theme_override_fonts/font = ExtResource("3_hqi60")
 theme_override_font_sizes/font_size = 25
-text = "Menu Principal"
+text = "MAIN_MENU"
 icon_alignment = 1
 
 [node name="BackGame" type="Button" parent="."]
@@ -241,21 +237,20 @@ offset_right = 946.414
 offset_bottom = 430.316
 theme_override_fonts/font = ExtResource("3_hqi60")
 theme_override_font_sizes/font_size = 25
-text = "Voltar ao Jogo"
+text = "BACK_GAME"
 
 [node name="GoMainMenuWindow" type="Window" parent="."]
-title = "Sair para o Menu Principal"
+title = "GO_TO_MAIN_MENU"
 initial_position = 1
 size = Vector2i(300, 100)
 visible = false
-script = ExtResource("17_3j3d8")
 
 [node name="CloseWindow" type="Label" parent="GoMainMenuWindow"]
 offset_left = 48.0
 offset_top = 32.0
 offset_right = 251.0
 offset_bottom = 55.0
-text = "Tem certeza que seja sair?"
+text = "EXIT_WINDOW_TEXT"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -264,15 +259,14 @@ offset_left = 1.0
 offset_top = 67.0
 offset_right = 38.0
 offset_bottom = 98.0
-text = "Sim
-"
+text = "YES_WINDOW_CONFIRM"
 
 [node name="No" type="Button" parent="GoMainMenuWindow"]
 offset_left = 257.0
 offset_top = 68.0
 offset_right = 297.0
 offset_bottom = 99.0
-text = "Não"
+text = "NO_WINDOW_CONFIRM"
 
 [connection signal="value_changed" from="AudioControl/SoundContainer/SFXContainer/SFXBar" to="AudioControl" method="_on_sfx_bar_value_changed"]
 [connection signal="value_changed" from="AudioControl/SoundContainer/BGMContainer/BGMBar" to="AudioControl" method="_on_bgm_bar_value_changed"]

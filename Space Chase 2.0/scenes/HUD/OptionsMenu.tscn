@@ -38,7 +38,7 @@ offset_right = 642.0
 offset_bottom = 206.0
 theme_override_fonts/font = ExtResource("2_ptyri")
 theme_override_font_sizes/font_size = 40
-text = "Opções"
+text = "OPTIONS_BUTTON"
 horizontal_alignment = 1
 
 [node name="AudioControl" type="Control" parent="."]
@@ -61,7 +61,7 @@ offset_bottom = 326.0
 [node name="AudioLabel" type="Label" parent="AudioControl/SoundContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_y3aat")
-text = "Ajuste de Áudio"
+text = "AUDIO_ADJUST_TITLE"
 horizontal_alignment = 1
 
 [node name="SFXContainer" type="VBoxContainer" parent="AudioControl/SoundContainer"]
@@ -75,7 +75,7 @@ step = 1.0
 [node name="SFXLabel" type="Label" parent="AudioControl/SoundContainer/SFXContainer"]
 layout_mode = 2
 size_flags_vertical = 1
-text = "SFX"
+text = "SFX_NAME"
 horizontal_alignment = 1
 vertical_alignment = 2
 
@@ -89,8 +89,7 @@ step = 1.0
 
 [node name="BGMLabel" type="Label" parent="AudioControl/SoundContainer/BGMContainer"]
 layout_mode = 2
-text = "BGM
-"
+text = "BGM_NAME"
 horizontal_alignment = 1
 vertical_alignment = 2
 
@@ -112,7 +111,7 @@ offset_right = 889.33
 offset_bottom = 273.826
 theme_override_fonts/font = ExtResource("4_y3aat")
 theme_override_font_sizes/font_size = 20
-text = "Resolução de Tela"
+text = "SCREEN_MODE"
 horizontal_alignment = 1
 
 [node name="ScreenTypeContainer" type="HBoxContainer" parent="WindowControl"]
@@ -168,8 +167,7 @@ offset_top = 365.106
 offset_right = 486.605
 offset_bottom = 414.106
 theme_override_fonts/font = ExtResource("4_y3aat")
-text = "Linguagens
-"
+text = "LANGUAGES_TITLE"
 horizontal_alignment = 1
 
 [node name="LanguagesContainer" type="HBoxContainer" parent="LanguagesControl"]
@@ -208,7 +206,7 @@ offset_right = 662.0
 offset_bottom = 461.0
 theme_override_fonts/font = ExtResource("4_y3aat")
 theme_override_font_sizes/font_size = 25
-text = "Voltar ao Jogo"
+text = "BACK_HIDE"
 
 [connection signal="value_changed" from="AudioControl/SoundContainer/SFXContainer/SFXBar" to="AudioControl" method="_on_sfx_bar_value_changed"]
 [connection signal="value_changed" from="AudioControl/SoundContainer/BGMContainer/BGMBar" to="AudioControl" method="_on_bgm_bar_value_changed"]

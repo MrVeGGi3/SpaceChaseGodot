@@ -7,13 +7,6 @@ class_name PauseMenu
 @export var constructions_build : Control
 @export var status_ui : Control
 
-@onready var save_game: Button = $SaveGame
-@onready var load_game: Button = $LoadGame
-@onready var main_menu: Button = $MainMenu
-@onready var back_game: Button = $BackGame
-@onready var pause_title_label: Label = $PauseTitleLabel
-
-
 @export var button_effect : AudioStreamPlayer
 const MENU = "res://scenes/menu/menu.tscn"
 	
@@ -46,13 +39,6 @@ func set_paused(value : bool) -> void:
 	if not value:
 		go_main_menu_window.hide()
 
-func _process(_delta: float) -> void:
-	save_game.text = tr("SAVE_GAME")
-	load_game.text = tr("LOAD_GAME")
-	main_menu.text = tr("MAIN_MENU")
-	back_game.text = tr("BACK_GAME")
-	pause_title_label.text = tr("PAUSE")
-
 func _on_back_game_pressed() -> void:
 	set_paused(false)
 
@@ -63,7 +49,6 @@ func _on_main_menu_pressed() -> void:
 func _on_no_pressed() -> void:
 	_play_button_sound()
 	go_main_menu_window.hide()
-
 
 func _on_save_game_pressed() -> void:
 	_play_button_sound()
@@ -83,7 +68,6 @@ func _on_yes_pressed() -> void:
 	TimeManager.reset_flow()
 	GameManager.is_paused = false
 	get_tree().change_scene_to_file(MENU)
-
 
 func _play_button_sound():
 	button_effect.play()

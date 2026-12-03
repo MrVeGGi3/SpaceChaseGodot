@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://bvvxr3j4ck2q3"]
+[gd_scene load_steps=24 format=3 uid="uid://bvvxr3j4ck2q3"]
 
 [ext_resource type="Script" uid="uid://cy55rivqtb3a1" path="res://Data/save_screen.gd" id="1_ef01h"]
 [ext_resource type="FontFile" uid="uid://85of40xamnwn" path="res://Assets/fonts/SPACE.ttf" id="1_wugry"]
@@ -18,8 +18,6 @@
 [ext_resource type="PackedScene" uid="uid://egtw8jclboos" path="res://scenes/SaveLoad/SaveManager.tscn" id="15_gsdy1"]
 [ext_resource type="Theme" uid="uid://22q8k4bxvtt8" path="res://themes/quit_button.tres" id="17_rcc8e"]
 [ext_resource type="AudioStream" uid="uid://dbobwgolq67k2" path="res://Assets/sounds/button_sound.wav" id="18_buxhw"]
-[ext_resource type="Script" uid="uid://ci33hb37lhg7c" path="res://scripts/localization/menu_new_load_loc.gd" id="19_ouvoe"]
-
 [sub_resource type="Theme" id="Theme_6yx32"]
 Label/colors/font_color = Color(0.933333, 1, 0, 1)
 Label/font_sizes/font_size = 50
@@ -68,7 +66,7 @@ offset_bottom = 59.0
 [node name="LastTime Played" type="Label" parent="Save1/LastTimeContainer"]
 layout_mode = 2
 theme = SubResource("Theme_hj82k")
-text = "Last Time Played: "
+text = "LAST_TIME_PLAY"
 horizontal_alignment = 1
 
 [node name="LastDateTimeSaved" type="Label" parent="Save1/LastTimeContainer"]
@@ -186,7 +184,7 @@ offset_top = 15.0
 offset_right = 520.0
 offset_bottom = 85.0
 theme = SubResource("Theme_cqxda")
-text = "Select Slot"
+text = "SELECT_SLOT"
 horizontal_alignment = 1
 
 [node name="Save2" type="Button" parent="."]
@@ -215,7 +213,7 @@ offset_bottom = 59.0
 [node name="LastTime Played" type="Label" parent="Save2/LastTimeContainer"]
 layout_mode = 2
 theme = SubResource("Theme_hj82k")
-text = "Last Time Played: "
+text = "LAST_TIME_PLAY"
 horizontal_alignment = 1
 
 [node name="LastDateTimeSaved" type="Label" parent="Save2/LastTimeContainer"]
@@ -353,7 +351,7 @@ offset_bottom = 59.0
 [node name="LastTime Played" type="Label" parent="Save3/LastTimeContainer"]
 layout_mode = 2
 theme = SubResource("Theme_hj82k")
-text = "Last Time Played: "
+text = "LAST_TIME_PLAY"
 vertical_alignment = 1
 
 [node name="LastDateTimeSaved" type="Label" parent="Save3/LastTimeContainer"]
@@ -513,7 +511,7 @@ grow_vertical = 2
 theme = SubResource("Theme_atach")
 
 [node name="NewGameWindow" type="Window" parent="."]
-title = "Começar Novo Jogo"
+title = "NEW_GAME_BUTTON"
 position = Vector2i(320, 285)
 size = Vector2i(395, 150)
 visible = false
@@ -526,7 +524,7 @@ offset_left = -81.0
 offset_right = 81.0
 offset_bottom = 23.0
 grow_horizontal = 2
-text = "Confirma Novo Jogo?"
+text = "CONFIRM_NEW_GAME"
 horizontal_alignment = 1
 
 [node name="Confirm" type="Button" parent="NewGameWindow"]
@@ -538,7 +536,7 @@ offset_right = 65.64
 offset_bottom = -0.904999
 grow_vertical = 0
 theme = ExtResource("17_rcc8e")
-text = "SIM"
+text = "YES_WINDOW_CONFIRM"
 icon_alignment = 1
 
 [node name="Cancel" type="Button" parent="NewGameWindow"]
@@ -554,11 +552,11 @@ offset_bottom = -0.170013
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("17_rcc8e")
-text = "NÃO"
+text = "NO_WINDOW_CONFIRM"
 
 [node name="ContinueGameWindow" type="Window" parent="."]
 auto_translate_mode = 1
-title = "Carregar"
+title = "LOAD_GAME"
 position = Vector2i(340, 275)
 size = Vector2i(395, 150)
 visible = false
@@ -571,7 +569,7 @@ offset_left = -81.0
 offset_right = 81.0
 offset_bottom = 23.0
 grow_horizontal = 2
-text = "Carregar Jogo Salvo?"
+text = "I_LOAD_GAME"
 horizontal_alignment = 1
 
 [node name="Confirm" type="Button" parent="ContinueGameWindow"]
@@ -583,7 +581,7 @@ offset_right = 65.64
 offset_bottom = -0.904999
 grow_vertical = 0
 theme = ExtResource("17_rcc8e")
-text = "SIM"
+text = "YES_WINDOW_CONFIRM"
 icon_alignment = 1
 
 [node name="Cancel" type="Button" parent="ContinueGameWindow"]
@@ -599,17 +597,10 @@ offset_bottom = -0.26001
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("17_rcc8e")
-text = "NÃO"
+text = "NO_WINDOW_CONFIRM"
 
 [node name="ButtonSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("18_buxhw")
-
-[node name="Localization" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("19_ouvoe")
 
 [connection signal="pressed" from="Save1" to="." method="_on_save_1_pressed"]
 [connection signal="pressed" from="Save2" to="." method="_on_save_2_pressed"]

@@ -11,6 +11,11 @@ tags: [arquitetura, i18n]
   - ⚠️ A lista de suportados não inclui `ru`, então russo cai para inglês.
 
 ## Como os textos são aplicados hoje
+> [!success] Fase 2.8 (2026-12-03)
+> Textos fixos das cenas agora são a **chave** no próprio nó (`text`/`title`); o Godot traduz e reage à troca de idioma. `scripts/localization/` foi apagado e os `_process` que só faziam `tr()` saíram de 10 scripts. `tests/test_localization.gd` varre todas as cenas e falha se uma chave faltar em algum idioma ou se o nó estiver com tradução desligada.
+> Textos montados em código (status, estudos, janelas de salvar) continuam com `tr()` no momento em que são mostrados.
+
+### Antes
 Scripts dedicados (`scripts/localization/*.gd`) e vários outros fazem, **em todo frame**:
 ```gdscript
 func _process(delta):
@@ -28,7 +33,7 @@ func _process(delta):
 - Curiosidade incorreta: "O primeiro homem a pisar na Lua: Yuri Gagarin em 1961" — Gagarin foi o primeiro humano **no espaço** (1961); o primeiro na Lua foi Neil Armstrong (1969).
 
 ## Proposta
-1. Colocar as chaves direto nos nós e remover os scripts de `scripts/localization/`.
+1. ~~Colocar as chaves direto nos nós e remover os scripts de `scripts/localization/`.~~ ✅ Fase 2.8
 2. Mover curiosidades e textos hardcoded para o CSV.
 3. Usar `tr("KEY").format({...})` com placeholders nomeados.
 4. Persistir o idioma escolhido em `user://settings.cfg`.

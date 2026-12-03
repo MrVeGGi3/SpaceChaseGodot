@@ -232,7 +232,7 @@ theme_override_fonts/font = ExtResource("4_uxtjb")
 theme_override_font_sizes/font_size = 40
 theme_override_styles/pressed = SubResource("StyleBoxFlat_b4gwy")
 theme_override_styles/normal = SubResource("StyleBoxFlat_brld4")
-text = "Voltar"
+text = "BACK_HIDE"
 
 [node name="CockpitAnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -256,7 +256,7 @@ offset_bottom = 406.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("4_uxtjb")
 theme_override_font_sizes/font_size = 20
-text = "Itens pendentes!!"
+text = "NO_ITEMS_TO_FLIGHT"
 
 [node name="AudioManager" type="Node" parent="."]
 

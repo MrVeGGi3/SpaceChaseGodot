@@ -1,4 +1,4 @@
-[gd_scene load_steps=105 format=3 uid="uid://fq3h44myryer"]
+[gd_scene load_steps=102 format=3 uid="uid://fq3h44myryer"]
 
 [ext_resource type="Script" uid="uid://dcpwvi02ossnq" path="res://scripts/level/main_level.gd" id="1_0ohvt"]
 [ext_resource type="PackedScene" uid="uid://dx4ckn55atgno" path="res://scenes/Player/Player.tscn" id="3_lyp37"]
@@ -51,7 +51,6 @@
 [ext_resource type="Texture2D" uid="uid://c74nxjdu7j7so" path="res://Assets/icons/studies/GearIcon.png" id="31_4mgjs"]
 [ext_resource type="Texture2D" uid="uid://ni2enu11sd3v" path="res://Assets/icons/studies/BotanicsIcon.png" id="31_aw8ai"]
 [ext_resource type="PackedScene" uid="uid://cjfvruhxlnppn" path="res://scenes/HUD/PauseMenu.tscn" id="31_dfkow"]
-[ext_resource type="Script" uid="uid://oqih52l3vynh" path="res://scripts/localization/status_loc.gd" id="31_fwx71"]
 [ext_resource type="Texture2D" uid="uid://c4ye828xakky8" path="res://Assets/images/UI/constructions/ConstructionDescription.png" id="31_s25i6"]
 [ext_resource type="Script" uid="uid://cr2s4vc4tp8xl" path="res://scripts/GameSaveLoadScreen.gd" id="32_dfkow"]
 [ext_resource type="Texture2D" uid="uid://dp4efbb57gtt7" path="res://Assets/images/constructions/Hidropônica.png" id="34_q4n8g"]
@@ -64,8 +63,6 @@
 [ext_resource type="Texture2D" uid="uid://x3pmo6q4jxow" path="res://Assets/images/constructions/Painel Solar.png" id="42_5uv7o"]
 [ext_resource type="Texture2D" uid="uid://cq32wcmejxgh6" path="res://Assets/images/constructions/Sintetizador.png" id="43_g5vla"]
 [ext_resource type="Texture2D" uid="uid://bu160wjoed6e5" path="res://Assets/images/constructions/Condensador de Água.png" id="44_5o2ny"]
-[ext_resource type="Script" uid="uid://1pmwrsskwikc" path="res://scripts/localization/interfaces_localization.gd" id="46_5uv7o"]
-[ext_resource type="Script" uid="uid://dcbxmq41lqifo" path="res://scripts/localization/save_localization.gd" id="46_g5vla"]
 [ext_resource type="AudioStream" uid="uid://3rgchrai7678" path="res://Assets/sounds/studies/studies_button.wav" id="48_5o2ny"]
 [ext_resource type="AudioStream" uid="uid://cemyebp5swc0n" path="res://Assets/sounds/Cons/cons_sound.wav" id="49_5n4ke"]
 [ext_resource type="AudioStream" uid="uid://co1xvluioe0ao" path="res://Assets/sounds/cockpit_button_pressed.wav" id="50_ogag5"]
@@ -602,7 +599,7 @@ offset_right = 98.0
 offset_bottom = 57.0
 theme_override_fonts/font = ExtResource("19_0x7jq")
 theme_override_font_sizes/font_size = 30
-text = "Build"
+text = "BUILD_BUTTON"
 horizontal_alignment = 1
 
 [node name="StudiesButton" type="Button" parent="StatusControl/ToolsControl"]
@@ -630,14 +627,8 @@ offset_right = 700.0
 offset_bottom = 51.0
 theme_override_fonts/font = ExtResource("19_0x7jq")
 theme_override_font_sizes/font_size = 25
-text = "Studies"
+text = "STUDIES_TITLE"
 horizontal_alignment = 1
-
-[node name="Localization" type="Control" parent="StatusControl"]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("31_fwx71")
 
 [node name="StatusAnimation" type="AnimationPlayer" parent="StatusControl"]
 libraries = {
@@ -775,7 +766,7 @@ offset_right = 708.972
 offset_bottom = 124.92
 theme_override_fonts/font = ExtResource("19_0x7jq")
 theme_override_font_sizes/font_size = 40
-text = "Melhorias Atuais:"
+text = "ACTUAL_UPGRADE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -823,7 +814,7 @@ offset_right = 608.055
 offset_bottom = 107.758
 theme_override_fonts/font = ExtResource("19_0x7jq")
 theme_override_font_sizes/font_size = 45
-text = "Proximo Nível:"
+text = "NEXT_LVL_UPGRADE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -853,7 +844,7 @@ offset_right = 661.0
 offset_bottom = 405.0
 theme_override_fonts/font = ExtResource("7_urreh")
 theme_override_font_sizes/font_size = 25
-text = "Voltar"
+text = "BACK_HIDE"
 
 [node name="MechanicsInterface" type="Control" parent="." node_paths=PackedStringArray("studies_ui")]
 visible = false
@@ -957,7 +948,7 @@ offset_right = 774.19
 offset_bottom = 124.92
 theme_override_fonts/font = ExtResource("19_0x7jq")
 theme_override_font_sizes/font_size = 40
-text = "Melhorias Atuais:"
+text = "ACTUAL_UPGRADE"
 horizontal_alignment = 1
 
 [node name="ActualUpgrade" type="RichTextLabel" parent="MechanicsInterface/ActualLevelEffects"]
@@ -1004,7 +995,7 @@ offset_right = 632.083
 offset_bottom = 107.758
 theme_override_fonts/font = ExtResource("19_0x7jq")
 theme_override_font_sizes/font_size = 45
-text = "Proximo Nível:"
+text = "NEXT_LVL_UPGRADE"
 horizontal_alignment = 1
 
 [node name="NextUpgrade" type="RichTextLabel" parent="MechanicsInterface/LevelEffects"]
@@ -1042,7 +1033,7 @@ offset_right = 661.0
 offset_bottom = 405.0
 theme_override_fonts/font = ExtResource("7_urreh")
 theme_override_font_sizes/font_size = 25
-text = "Voltar"
+text = "BACK_HIDE"
 
 [node name="ElectronicInterface" type="Control" parent="." node_paths=PackedStringArray("studies_ui")]
 visible = false
@@ -1146,7 +1137,7 @@ offset_right = 774.19
 offset_bottom = 124.92
 theme_override_fonts/font = ExtResource("19_0x7jq")
 theme_override_font_sizes/font_size = 40
-text = "Melhorias Atuais:"
+text = "ACTUAL_UPGRADE"
 horizontal_alignment = 1
 
 [node name="ActualUpgrade" type="RichTextLabel" parent="ElectronicInterface/ActualLevelEffects"]
@@ -1238,7 +1229,7 @@ offset_right = 632.083
 offset_bottom = 107.758
 theme_override_fonts/font = ExtResource("19_0x7jq")
 theme_override_font_sizes/font_size = 45
-text = "Proximo Nível:"
+text = "NEXT_LVL_UPGRADE"
 horizontal_alignment = 1
 
 [node name="NextUpgrade" type="RichTextLabel" parent="ElectronicInterface/LevelEffects"]
@@ -1321,7 +1312,7 @@ offset_right = 661.0
 offset_bottom = 405.0
 theme_override_fonts/font = ExtResource("7_urreh")
 theme_override_font_sizes/font_size = 25
-text = "Voltar"
+text = "BACK_HIDE"
 
 [node name="PauseMenu" parent="." node_paths=PackedStringArray("save_manager", "constructions_build", "status_ui", "button_effect") instance=ExtResource("31_dfkow")]
 visible = false
@@ -1369,7 +1360,7 @@ offset_bottom = 59.0
 [node name="LastTime Played" type="Label" parent="SaveLoadScreen/Save1/LastTimeContainer"]
 layout_mode = 2
 theme = SubResource("Theme_hj82k")
-text = "Last Time Played: "
+text = "LAST_TIME_PLAY"
 horizontal_alignment = 1
 
 [node name="LastDateTimeSaved" type="Label" parent="SaveLoadScreen/Save1/LastTimeContainer"]
@@ -1515,7 +1506,7 @@ offset_bottom = 59.0
 [node name="LastTime Played" type="Label" parent="SaveLoadScreen/Save2/LastTimeContainer"]
 layout_mode = 2
 theme = SubResource("Theme_hj82k")
-text = "Last Time Played: "
+text = "LAST_TIME_PLAY"
 horizontal_alignment = 1
 
 [node name="LastDateTimeSaved" type="Label" parent="SaveLoadScreen/Save2/LastTimeContainer"]
@@ -1653,7 +1644,7 @@ offset_bottom = 59.0
 [node name="LastTime Played" type="Label" parent="SaveLoadScreen/Save3/LastTimeContainer"]
 layout_mode = 2
 theme = SubResource("Theme_hj82k")
-text = "Last Time Played: "
+text = "LAST_TIME_PLAY"
 horizontal_alignment = 1
 
 [node name="LastDateTimeSaved" type="Label" parent="SaveLoadScreen/Save3/LastTimeContainer"]
@@ -1840,7 +1831,7 @@ offset_right = 65.64
 offset_bottom = -0.904999
 grow_vertical = 0
 theme = ExtResource("21_l44ek")
-text = "SIM"
+text = "YES_WINDOW_CONFIRM"
 icon_alignment = 1
 
 [node name="Cancel" type="Button" parent="SaveLoadScreen/SaveLoadWindow"]
@@ -1856,7 +1847,7 @@ offset_bottom = -0.170013
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("21_l44ek")
-text = "NÃO"
+text = "NO_WINDOW_CONFIRM"
 
 [node name="OK" type="Button" parent="SaveLoadScreen/SaveLoadWindow"]
 visible = false
@@ -1868,21 +1859,6 @@ text = "OK"
 
 [node name="ButtonSound" type="AudioStreamPlayer" parent="SaveLoadScreen"]
 stream = ExtResource("24_q4n8g")
-
-[node name="Localization" type="Control" parent="SaveLoadScreen"]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("46_g5vla")
-
-[node name="Localization" type="Control" parent="."]
-visible = false
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("46_5uv7o")
 
 [node name="AudioManager" type="Node" parent="."]
 

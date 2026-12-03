@@ -43,7 +43,7 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 5. [x] **Construction** genérica com `enum State` e `ConstructionData`; produção via componente `Producer`.
 6. [x] **SaveSystem** com `to_dict/from_dict` e versão ([[ADR-002 Save versionado em user]]).
 7. [x] **UIStack** — ESC e pausa centralizados ([[Bugs Conhecidos#B15]], [[Bugs Conhecidos#B16]]).
-8. [ ] Localização por chave no nó; apagar `scripts/localization/*` ([[Localização]]).
+8. [x] Localização por chave no nó; apagar `scripts/localization/*` ([[Localização]]).
 9. [ ] Renomeações ([[Convenções de Código]]) e nova estrutura de pastas.
 
 **Ordem importa:** 1 → 2 → 3 → 4 → 5 → 6. O save deve ser reescrito **depois** que as entidades tiverem `to_dict`.
