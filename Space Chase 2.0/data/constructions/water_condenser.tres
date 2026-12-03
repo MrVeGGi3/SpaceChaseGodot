@@ -11,6 +11,9 @@ rate_min = 0.007
 rate_max = 0.007
 min_collect = 5.0
 max_storage = 20.0
+consumption = Dictionary[StringName, float]({
+&"energy": 0.0016666667
+})
 
 [resource]
 script = ExtResource("3_2gw8g")

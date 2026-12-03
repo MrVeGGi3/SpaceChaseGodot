@@ -29,7 +29,7 @@ Unidade de tempo: **minutos de jogo** (= segundos reais a 1×). Coluna **Final**
 | | construção | 7200 | 7200 | 7200 (GDD) |
 | | manutenção / conserto | — | 14000 / 100 | |
 | | produção (L/min) | — | 0,007 | |
-| | consumo energia | 0,1 A/h | 0 | 0,1 A/h (GDD; implementar no item de energia) |
+| | consumo energia | 0,1 A/h | 0,1 A/h por hora | 0,1 A/h por hora (GDD) |
 | | mín. / máx. | — | 5 / 20 | |
 | | máximo | 1 | 1 (não aplicado) | |
 | Hidropônica | custo | 20 | 20 | 20 (GDD) |

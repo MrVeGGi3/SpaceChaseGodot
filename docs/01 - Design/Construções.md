@@ -46,7 +46,7 @@ Recursos acumulam **dentro** da construção até um máximo; o jogador clica em
 |---|---|---|---|
 | Hidropônica | 0,003 kg | 2 | 14 (+ bônus Botânica) |
 | Robô de Mineração | aleatório 0,15–1,66 kg (sorteado por instância) | 5 | 20 (+ bônus Metalurgia) |
-| Condensador | 0,007 L | 5 | 20 |
+| Condensador | 0,007 L, gastando 0,1 A/h de energia por hora (sem energia ou cheio, para) | 5 | 20 |
 | Painel Solar | 0,15 A/h direto no estoque, das 06h às 18h | — | — |
 
 ## Robô de Conserto / Manutenção

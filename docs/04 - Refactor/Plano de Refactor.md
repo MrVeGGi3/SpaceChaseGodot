@@ -58,7 +58,7 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 - [x] [[Dificuldade]] — 4 perfis, seleção no novo jogo. *(multiplicadores aplicados; imprevistos e finais extras usam os campos nos itens seguintes)*
 - [x] Imprevistos (`EventDirector`) — 4 eventos do GDD em `data/events/`, aviso no HUD, save. *(ver [[Dificuldade#Imprevistos]])*
 - [x] Robôs de conserto trabalhando sozinhos — o jogador designa robôs por obra/conserto; 1× cada. *(ver [[Construções#Robô de Conserto / Manutenção]])*
-- [ ] Consumo de energia (condensador, noite, dormir).
+- [ ] Consumo de energia (condensador, noite, dormir). *(condensador feito: `ProductionData.consumption`; falta definir noite e dormir)*
 - [ ] HUD com cores por faixa de status; cards de construção com status/% (fig. 2.7).
 - [ ] Feedback de decolagem (fig. 2.12) e finais.
 

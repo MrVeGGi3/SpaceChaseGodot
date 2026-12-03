@@ -11,7 +11,7 @@ Seis recursos no GDD (+ combustível, que aparece só no código). Todos vivem e
 |---|---|---|---|---|---|
 | Oxigênio | L | `oxigen` | [[Sintetizador]] | 5000 | Respirar dentro da nave |
 | Hidrogênio | L | `hidrogen` | [[Sintetizador]] | 300 | Sintetizador; combustível (vitória) |
-| Energia | A/h | `energy` | Painel Solar, Sintetizador | 20 | Sintetizador; dormir (taxa = 0, ver bug) |
+| Energia | A/h | `energy` | Painel Solar, Sintetizador | 20 | Sintetizador; Condensador (0,1 A/h por hora); dormir (taxa = 0, ver bug) |
 | Orgânicos | kg | `organics` | Hidropônica | 200 | Comer |
 | Metal | kg | `metal` | Robô de Mineração | 500 | Construir; consertar a nave (vitória) |
 | Água | L | `water` | Condensador de Água, Sintetizador | 2800 | Beber; Sintetizador |

@@ -13,6 +13,9 @@ extends Resource
 @export var max_storage : float = 0.0
 ## Se verdadeiro, vai direto para o estoque (sem coleta manual).
 @export var auto_deposit : bool = false
+## Gasto por minuto de jogo enquanto produz (id do ResourceStore -> quantidade).
+## Sem estoque para o gasto do tick, não produz nesse tick.
+@export var consumption : Dictionary[StringName, float] = {}
 ## Horas em que produz: [início, fim). Vector2i(0, 24) = o dia todo.
 @export var active_hours : Vector2i = Vector2i(0, 24)
 ## Estudo cujo bônus soma ao teto acumulado (vazio = nenhum).

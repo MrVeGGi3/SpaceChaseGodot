@@ -171,6 +171,15 @@ func _produce(minutes : float) -> void:
 	var production := data.production
 	if production == null or halted or not production.is_active_at(TimeManager.hour):
 		return
+	# Cheia: não produz nem gasta.
+	if not production.auto_deposit and stored >= max_storage():
+		return
+	if not production.consumption.is_empty():
+		var cost := {}
+		for id in production.consumption:
+			cost[id] = production.consumption[id] * minutes
+		if not ResourceStore.try_spend(cost):
+			return
 	var amount := production_rate * rate_multiplier() * minutes
 	if production.auto_deposit:
 		ResourceStore.add(production.resource_id, amount)

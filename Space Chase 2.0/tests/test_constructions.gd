@@ -71,6 +71,21 @@ func test_botany_bonus_speeds_up_hydroponics() -> void:
 	gm.metallurgy_bonus = 4.0
 	assert_eq(miner.rate_multiplier(), 1.0, "Metalurgia só sobe o teto")
 
+func test_condenser_uses_energy() -> void:
+	var condenser := add_construction(level, &"water_condenser", S.ACTIVE)
+	ResourceStore.set_amount(&"energy", 1.0)
+	clock.advance(60.0)
+	assert_almost(ResourceStore.amount(&"energy"), 0.9, "0,1 A/h por hora")
+	assert_almost(condenser.stored, 0.007 * 60.0, "produz com energia")
+	ResourceStore.set_amount(&"energy", 0.0)
+	var before : float = condenser.stored
+	clock.advance(60.0)
+	assert_eq(condenser.stored, before, "sem energia, para")
+	ResourceStore.set_amount(&"energy", 10.0)
+	condenser.stored = condenser.max_storage()
+	clock.advance(60.0)
+	assert_eq(ResourceStore.amount(&"energy"), 10.0, "cheio não gasta")
+
 func test_solar_panel_only_by_day() -> void:
 	var panel := add_construction(level, &"solar_panel", S.ACTIVE)
 	ResourceStore.set_amount(&"energy", 0)
