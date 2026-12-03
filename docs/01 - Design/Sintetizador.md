@@ -1,6 +1,6 @@
 ---
 tags: [design, gdd, construcoes]
-codigo: res://scripts/constructions/Sintetizor.gd, res://scripts/constructions/SintetyzorCons.gd
+codigo: res://ui/panels/synthesizer/synthesizer_panel.gd, res://data/synthesis/
 ---
 
 # Sintetizador (Estação de Síntese)

@@ -4,19 +4,21 @@ tags: [arquitetura, cenas]
 
 # Fluxo de Cenas
 
+> Nomes de cena e nó depois da Fase 2 (ver [[Mapa de Scripts]]).
+
 ```mermaid
 flowchart TD
-    I[Introduction.tscn<br/>logo + detecção de idioma] -->|Timer| M[menu.tscn]
-    M -->|Novo Jogo| S1[SaveLoadScreen<br/>is_new_game = true]
-    M -->|Continuar| S2[SaveLoadScreen<br/>is_new_game = false]
+    I[ui/menus/intro/introduction.tscn<br/>logo + detecção de idioma] -->|Timer| M[main_menu.tscn]
+    M -->|Novo Jogo| S1[SlotSelectScreen<br/>is_new_game = true]
+    M -->|Continuar| S2[SlotSelectScreen<br/>is_new_game = false]
     M -->|Opções| O[OptionsMenu]
     M -->|Sair| Q((quit))
-    S1 -->|slot + confirmar| L[LoadingScreen.tscn<br/>timer fixo]
+    S1 -->|slot + confirmar| L[loading_screen.tscn<br/>timer fixo]
     S2 -->|slot + confirmar| L
-    L -->|change_scene| ML[MainLevel.tscn]
+    L -->|change_scene| ML[levels/main_level.tscn]
     ML -->|ESC| PM[PauseMenu]
     PM -->|Menu Principal| M
-    PM -->|Salvar/Carregar| SL[SaveLoadScreen in-game]
+    PM -->|Salvar/Carregar| SL[SaveLoadPanel]
 ```
 
 ## Dentro do MainLevel (troca por visibilidade)

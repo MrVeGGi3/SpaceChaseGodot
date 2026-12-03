@@ -23,6 +23,8 @@ Base: [GDScript style guide oficial](https://docs.godotengine.org/en/stable/tuto
 Idioma dos identificadores: ver [[ADR-003 Identificadores em inglês]].
 
 ## Glossário de renomeação
+> [!success] Aplicado na Fase 2.9 ([[ADR-003 Identificadores em inglês]]). Mantido como referência para ler código e saves antigos.
+
 | Atual | Novo |
 |---|---|
 | `oxigen`, `oxigen_tank` | `oxygen`, `oxygen_tank` |
@@ -39,6 +41,12 @@ Idioma dos identificadores: ver [[ADR-003 Identificadores em inglês]].
 | `iron_earnt`, `organics_earnt`, `water_earnt` | `stored` (no `Producer`) |
 | `characther/` | `player/` |
 | `Mechnics`, `Metalurgic` | `Metallurgy` |
+| `Voltar`, `Apagar` (nós) | `BackButton`, `ClearButton` |
+| `StudiesUI`, `*StudiesUI`, `interface_type` | `StudyPanel`, `*Panel`, `study: StringName` |
+| `Sintetizor` (painel) | `SynthesizerPanel` |
+| `DataManipulator`, `SaveLoadMainGame` | `SaveSlotView`, `SaveLoadPanel` |
+| `game_type`, `can_activate_sint_ui` | `difficulty`, `synthesizer_requested` |
+| `bonus_metal_increase` etc. | `metallurgy_bonus`, `botany_bonus`, `electronics_bonus` |
 
 ## Regras
 - **Tipagem estática** em tudo (`var x: float`, `func f() -> void`). Ligar `untyped_declaration` como warning em *Project Settings → Debug → GDScript*.

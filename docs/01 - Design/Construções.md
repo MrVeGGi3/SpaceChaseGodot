@@ -1,6 +1,6 @@
 ---
 tags: [design, gdd, construcoes]
-codigo: res://scripts/constructions/
+codigo: res://entities/constructions/, res://autoload/construction_system.gd, res://data/constructions/
 ---
 
 # Construções

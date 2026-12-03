@@ -1,6 +1,6 @@
 ---
 tags: [design, gdd, vitoria, derrota]
-codigo: res://scripts/check_box_win_condition.gd, res://scripts/Storage/cockpit.gd, res://scripts/level/main_level.gd
+codigo: res://autoload/game_manager.gd, res://levels/radar_conditions_list.gd, res://levels/cockpit.gd, res://systems/survival_system.gd
 ---
 
 # Condições de Vitória e Derrota

@@ -1,6 +1,6 @@
 ---
 tags: [arquitetura, save]
-codigo: res://Data/save.gd
+codigo: res://autoload/save_system.gd
 ---
 
 # Sistema de Save (estado atual)

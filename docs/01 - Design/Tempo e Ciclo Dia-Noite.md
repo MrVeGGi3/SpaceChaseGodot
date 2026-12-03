@@ -1,6 +1,6 @@
 ---
 tags: [design, tempo]
-codigo: res://scripts/level/main_level.gd, res://scripts/ui/StatusControl.gd
+codigo: res://autoload/time_manager.gd, res://ui/hud/status_hud.gd
 ---
 
 # Tempo e Ciclo Dia-Noite

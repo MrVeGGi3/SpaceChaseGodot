@@ -106,7 +106,8 @@ Uma **única cena base** `construction.tscn` (sprite, área, barra, botões) + `
 - Painéis escutam sinais (`ResourceStore.changed`, `Vitals.changed`) em vez de `_process`.
 - Textos por chave de tradução no próprio nó.
 
-## Estrutura de pastas proposta
+## Estrutura de pastas
+> [!success] Implementada na Fase 2.9 — detalhe por arquivo em [[Mapa de Scripts]]. `game_session.gd` ainda é `game_manager.gd`; `assets/` usa `snake_case` (exceto arquivos de modelos 3D).
 
 ```
 res://

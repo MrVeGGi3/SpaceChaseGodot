@@ -1,6 +1,6 @@
 ---
 tags: [design, gdd, estudos]
-codigo: res://scripts/studies/
+codigo: res://ui/panels/studies/, res://data/studies/
 ---
 
 # Estudos

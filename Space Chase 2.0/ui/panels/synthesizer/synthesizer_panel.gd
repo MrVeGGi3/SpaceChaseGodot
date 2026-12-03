@@ -1,6 +1,6 @@
 class_name SynthesizerPanel
 extends Node2D
-## Interface do Sintetizador (a construção no mapa é SintetyzorCons).
+## Painel do Sintetizador: abre quando a construção pede (GameManager.synthesizer_requested).
 
 @onready var hydrogen_input: LineEdit = $HydrogenToEnergy/HydrogenInput
 @onready var water_input: LineEdit = $WaterToHydrogenOxygen/WaterInput

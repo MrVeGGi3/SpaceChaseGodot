@@ -12,7 +12,7 @@ status: proposta
 - [x] Remover `space-chase-2.0-(4.4)/` do repositório (fica no histórico).
 - [x] Remover `.rar` e `.png~`; `*~` e `*.rar` no `.gitignore`. (`Data/slot_*.json` mantidos por decisão; o jogo agora salva em `user://saves/`.)
 - [ ] Avaliar Git LFS para `mp4/fbx/glb/obj`.
-- [ ] Decidir [[ADR-003 Identificadores em inglês]] (afeta todas as fases seguintes).
+- [x] Decidir [[ADR-003 Identificadores em inglês]] (afeta todas as fases seguintes) — inglês.
 - [ ] Preencher a coluna *Decisão* em [[Divergências GDD x Código]].
 - [ ] Instalar **GUT** ou **gdUnit4** para testes de lógica pura.
 
@@ -44,10 +44,13 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 6. [x] **SaveSystem** com `to_dict/from_dict` e versão ([[ADR-002 Save versionado em user]]).
 7. [x] **UIStack** — ESC e pausa centralizados ([[Bugs Conhecidos#B15]], [[Bugs Conhecidos#B16]]).
 8. [x] Localização por chave no nó; apagar `scripts/localization/*` ([[Localização]]).
-9. [ ] Renomeações ([[Convenções de Código]]) e nova estrutura de pastas.
+9. [x] Renomeações ([[Convenções de Código]]) e nova estrutura de pastas.
 
 **Ordem importa:** 1 → 2 → 3 → 4 → 5 → 6. O save deve ser reescrito **depois** que as entidades tiverem `to_dict`.
 **Pronto quando:** roteiro A passa de novo + testes unitários de TimeManager, ResourceStore, Vitals e receitas do sintetizador.
+
+> [!success] Itens 1–9 concluídos em 2026-12-03
+> 66 testes headless passando (tempo, recursos, vitals, construções, save v1 + migração v0, UIStack, localização). Falta rodar o roteiro A no editor.
 
 ## Fase 3 — Completar o GDD
 - [ ] [[Dificuldade]] — 4 perfis, seleção no novo jogo.

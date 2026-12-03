@@ -1,4 +1,4 @@
-class_name  SaveLoadPanel
+class_name SaveLoadPanel
 extends Node2D
 
 @onready var slot_view_1: SaveSlotView = $SlotView1

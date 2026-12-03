@@ -1,7 +1,7 @@
 ---
 tags: [design, gdd, status]
 fonte: GDD cap. 2 — Mecânica
-codigo: res://scripts/characther/player.gd, res://scripts/level/main_level.gd
+codigo: res://entities/player/vitals.gd, res://systems/survival_system.gd
 ---
 
 # Status do Jogador

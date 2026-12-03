@@ -2,7 +2,10 @@
 tags: [arquitetura, estado-atual]
 ---
 
-# Visão Geral da Arquitetura (estado atual)
+# Visão Geral da Arquitetura (antes do refactor)
+
+> [!warning] Retrato histórico
+> Esta nota descreve o código **antes** da Fase 2. A estrutura atual está em [[Mapa de Scripts]] e [[Arquitetura Alvo]]; os caminhos citados aqui (`scripts/`, `scenes/`, `Data/`) não existem mais.
 
 > [!info] Escopo
 > Descreve o código como está no commit `d5c822e`. O projeto ativo é `Space Chase 2.0/` (Godot 4.5 na época; migrado para 4.7 depois). A pasta `space-chase-2.0-(4.4)/` era uma **cópia antiga versionada** (477 arquivos, removida na Fase 0) — ver [[Dívida Técnica#Higiene do repositório]].

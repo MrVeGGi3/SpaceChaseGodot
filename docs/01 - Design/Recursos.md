@@ -1,6 +1,6 @@
 ---
 tags: [design, gdd, recursos]
-codigo: res://scripts/Global/GameManager.gd
+codigo: res://autoload/resource_store.gd, res://data/balance/game_start.tres
 ---
 
 # Recursos

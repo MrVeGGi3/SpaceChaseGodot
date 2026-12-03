@@ -1,78 +1,65 @@
 ---
 tags: [arquitetura, referencia]
+atualizado: 2026-12-03
 ---
 
 # Mapa de Scripts
 
-Caminhos relativos a `Space Chase 2.0/` (`res://`). **Linhas** aproximadas. Coluna *Refactor* indica o destino proposto em [[Arquitetura Alvo]].
+Caminhos relativos a `Space Chase 2.0/` (`res://`), depois da Fase 2 ([[ADR-003 Identificadores em inglês]]). Cena e script ficam lado a lado (`x.tscn` + `x.gd`). O mapa anterior ao refactor está no histórico do git (commit `d5c822e`) e em [[Visão Geral da Arquitetura]].
 
-## Núcleo
-| Script | Linhas | Responsabilidade | Refactor |
-|---|---|---|---|
-| `scripts/Global/GameManager.gd` | 118 | Recursos, relógio, contagem de construções, bônus, flags de UI, vitória | Quebrar em `GameState`, `TimeManager`, `ResourceStore` |
-| `scripts/Global/InstantiateConstructionsManager.gd` | 99 | Placement de construções | `BuildPlacer` (nó no nível, não autoload) |
-| `scripts/level/main_level.gd` | 211 | Relógio, perda de status, O₂, contagem de morte, init/load | `TimeManager` + `SurvivalSystem` |
-| `scripts/characther/player.gd` | 113 | Movimento por clique, valores de status, limites | `Player` (movimento) + `Vitals` (Resource/componente) |
+## Autoloads
+| Autoload | Script | Papel |
+|---|---|---|
+| `TimeManager` | `autoload/time_manager.gd` | Relógio (1 s real = 1 min de jogo), velocidades 1/2/4/8×, pausa; sinal `tick(minutes)` |
+| `ResourceStore` | `autoload/resource_store.gd` | Estoque de recursos; `try_spend`, `try_exchange`; sinal `changed` |
+| `ConstructionSystem` | `autoload/construction_system.gd` | Catálogo (`data/constructions/*.tres`), registro das colocadas, limites, boost |
+| `GameManager` | `autoload/game_manager.gd` | Dados da partida: slot, novo jogo, dificuldade, bônus de estudo, consertos da nave |
+| `SaveSystem` | `autoload/save_system.gd` | Save versionado com migração ([[ADR-002 Save versionado em user]]) |
+| `UIStack` | `autoload/ui_stack.gd` | Dono do ESC: fecha o painel do topo ou abre a pausa |
 
-## Níveis / espaços
-| Script | Responsabilidade |
+## Dados (`data/`)
+`ConstructionData`, `ProductionData`, `StudyData`, `SynthesisRecipe`, `VitalsConfig`, `VictoryConfig`, `GameStartConfig` — scripts de Resource; os valores ficam nos `.tres` de `data/constructions/`, `data/studies/`, `data/synthesis/` e `data/balance/` ([[ADR-001 Dados de balanceamento em Resources]]).
+
+## Entidades (`entities/`)
+| Script | Classe | Papel |
+|---|---|---|
+| `player/player.gd` | `Player` | Movimento por clique; dono dos `Vitals`; salva posição e status |
+| `player/vitals.gd` | `Vitals` | Status 0–100 com clamp, contagem de minutos zerados, sinal `changed` |
+| `constructions/construction.gd` | `Construction` | Construção genérica (`enum State`), obra, manutenção, produção, coleta |
+| `constructions/*.tscn` | — | Visual de cada tipo (hidropônica, minerador, robô de conserto, painel, sintetizador, condensador) |
+| `ship/space_shuttle.gd` | — | Nave no mapa: área de entrada |
+
+## Sistemas (`systems/`)
+| Script | Classe | Papel |
+|---|---|---|
+| `survival_system.gd` | `SurvivalSystem` | Perdas de status por tick, O₂ dentro/fora, ações (comer, beber, dormir, música), Game Over |
+| `build_placer.gd` | `BuildPlacer` | Modo de colocação com o mouse (grade de 32 px), ESC cancela |
+
+## Níveis (`levels/`)
+| Script | Papel |
 |---|---|
-| `scripts/level/inside_space_shuttle.gd` | Ações comer/beber/dormir/música, sons |
-| `scripts/objects/SpaceShuttle.gd` | Área de entrada na nave |
-| `scripts/Storage/cockpit.gd` | Cabine, botão decolar |
-| `scripts/level/radar_conditions_list.gd` | Radar (abrir/fechar, contador de robôs) |
-| `scripts/check_box_win_condition.gd` | Checkboxes de vitória, seta flags no GameManager |
-| `scripts/Storage/important_nodes_storage.gd` | Injeta nós no autoload de construções |
+| `main_level.gd` | Monta a partida (novo jogo ou carregar), liga sistemas, trata Game Over |
+| `inside_space_shuttle.gd` | Interior da nave: comer, beber, dormir, música |
+| `cockpit.gd` | Cabine: abrir radar, decolar |
+| `radar_conditions_list.gd` | Condições de vitória e depósitos de metal/H₂ |
 
-## Construções
-| Script | Responsabilidade |
-|---|---|
-| `scripts/constructions/Constructions.gd` | Classe base `Construction`: tempos, flags, botões |
-| `ConstructRobot.gd` · `MinerRobot.gd` · `Hidroponics.gd` · `SolarPanel.gd` · `WaterCondenser.gd` · `SintetyzorCons.gd` | Subclasses; `_process` quase idêntico em todas |
-| `scripts/constructions/Sintetizor.gd` | UI do sintetizador (herda `Construction` sem motivo) |
-| `scripts/constructions/SpawnButton.gd` | Botões "Construir" e limites |
-| `scripts/constructions/time_cons_audio_set.gd` | Pausa/retoma som de obra ao pausar o tempo |
-| `scripts/constructions/ProgressBar/*.gd` (7) | Barra de progresso por construção; só o robô troca sprite |
+## UI (`ui/`)
+| Pasta | Scripts | Papel |
+|---|---|---|
+| `hud/` | `status_hud.gd`, `status_background_effect.gd` | Status, recursos, relógio e controles de tempo |
+| `panels/constructions/` | `constructions_panel.gd`, `build_buttons.gd` | Lista de construções, contagem e botões "Construir" |
+| `panels/studies/` | `studies_panel.gd`, `study_panel.gd` (`StudyPanel`), `botany_panel.gd`, `metallurgy_panel.gd`, `electronics_panel.gd` | Estudos: lista e um painel por área (`study: StringName`) |
+| `panels/synthesizer/` | `synthesizer_panel.gd` (`SynthesizerPanel`) | Conversões do sintetizador |
+| `panels/save_load/` | `save_load_panel.gd` (`SaveLoadPanel`), `save_slot_view.gd` (`SaveSlotView`) | Salvar/carregar dentro do jogo; prévia de slot |
+| `panels/pause/` | `pause_menu.gd` (`PauseMenu`) | Pausa |
+| `panels/options/` | `options_menu.gd`, `audio_control.gd`, `resolution_control.gd`, `language_control.gd` | Opções (usadas no menu e na pausa) |
+| `panels/end_screen/` | `end_screen.gd` (`EndScreen`) | Game Over / Vitória |
+| `menus/intro/` | `introduction.gd` | Logo e idioma inicial |
+| `menus/main_menu/` | `main_menu.gd` (`MainMenu`), `menu_buttons.gd`, `slot_select_screen.gd`, `planet_rotation.gd` | Menu principal e escolha de slot |
+| `menus/loading/` | `loading_screen.gd`, `rover_rotation.gd` | Tela de carregamento |
+| `themes/` | — | Temas `.tres` da UI |
 
-## Estudos
-| Script | Responsabilidade |
-|---|---|
-| `scripts/studies/studies.gd` | Base `StudiesUI`: XP, foco, níveis, textos |
-| `studies/Botanics/botanics_interface.gd` · `Electronics/electronic_interface.gd` · `Mechanics/mechanics_studies_ui.gd` | Subclasses quase idênticas |
-| `scripts/StudiesInterface.gd` | Tela-menu dos estudos |
-
-## UI / menus
-| Script | Responsabilidade |
-|---|---|
-| `scripts/ui/StatusControl.gd` | HUD, controle de tempo |
-| `scripts/ui/constructionsUI.gd` | Painel de construções (quantidades) |
-| `scripts/ui/pause_menu.gd` | Pausa |
-| `scripts/ui/options_menu.gd` · `resolution_control.gd` · `SoundControl/audio_control.gd` · `languages_control.gd` | Opções |
-| `scripts/menu/menu.gd` · `buttons_manager.gd` | Menu principal |
-| `scripts/screen/introduction.gd` | Splash + idioma |
-| `scripts/loading/loading_screen.gd` | Loading com curiosidades |
-| `scripts/ui/Mouse.gd` · `MouseCursor.gd` | Tutorial de mouse / cursor (praticamente vazios) |
-| `scripts/effects/status_background_effect.gd` | Vazio |
-
-## Save
-| Script | Responsabilidade |
-|---|---|
-| `Data/save.gd` (`DataManipulator`) | Serializa/desserializa tudo; preview de slot |
-| `Data/save_screen.gd` | Seleção de slot no menu |
-| `scripts/GameSaveLoadScreen.gd` (`SaveLoadMainGame`) | Salvar/carregar dentro do jogo |
-
-## Localização
-`scripts/localization/*.gd` (9 scripts) — cada um seta `label.text = tr("KEY")` **todo frame**. Ver [[Localização]].
-
-## Diversos
-| Script | Responsabilidade |
-|---|---|
-| `scripts/planets/planet_rotation.gd` | Rotação de planeta no menu |
-| `Assets/models/loading/rover_rotation.gd` | Rotação do rover 3D no loading (script dentro de Assets) |
-
-## Scripts vazios ou mortos (candidatos a remoção)
-- `scripts/effects/status_background_effect.gd` (só `extends`)
-- `scripts/ui/MouseCursor.gd`
-- `GameManager.set_construction_status()` — atribui ao parâmetro, não faz nada
-- `InstantiateConstructionsManager._add_game_manager_number()` — nunca chamado
-- `inside_space_shuttle._set_add_status_per_action()` — nunca chamado
+## Outros
+- `localization/space_chase.csv` (+ `.xlsx` fonte) → `.translation` por idioma ([[Localização]]).
+- `assets/` — arte, áudio, fontes, modelos; sem scripts.
+- `tests/` — suíte headless (`tools/run_tests.sh`); `tests/fixtures/legacy_saves/` guarda saves v0.
