@@ -79,12 +79,31 @@ Only change: {O QUE MUDA}. Everything else must be pixel-identical.
 > [!tip] Consistência entre quadros
 > A IA quase nunca mantém o enquadramento idêntico. Gere o quadro completo primeiro e **edite para trás** ("remove the outer panels", "show only the foundation") em vez de pedir quadros do zero. Depois alinhe as camadas no GIMP antes de exportar.
 
+### Construção quebrada (mesma conversa da construção) — *nova*
+Desde a Fase 3 as construções quebram mais (manutenção, rajada de vento, tempestade de areia). Gere a versão quebrada **editando a imagem pronta**, nunca do zero:
+```
+Using the attached image, draw the same object in exactly the same position, size, angle and framing, but broken and needing repair:
+{DANO}. A thin wisp of dark smoke and a few small orange sparks. Keep the same style, outline and palette; everything else identical.
+```
+| Arquivo (`images/constructions/broken/`) | {DANO} |
+|---|---|
+| `hydroponics` | the dome is cracked, plants are wilted and brown, grow lights off |
+| `solar_panel` | two panels cracked and covered in red dust, frame slightly bent |
+| `rassor` | one digging drum detached and lying on its side, body dented |
+| `repair_robot` | one arm hanging limp, a panel open with loose cables |
+| `synthesizer` | one tank dented and leaking vapor, control screen dark |
+| `water_condenser` | cooling fins bent, gauge glass cracked, a small puddle stain at the base |
+
+> [!note] O código ainda não usa estes arquivos
+> Hoje a quebra aparece só na barra de progresso. Quando as imagens existirem, me avise: a troca de sprite no estado `BROKEN` é pequena.
+
 ### Ícones
 ```
 [BLOCO DE ESTILO]
 Subject: a simple game UI icon of {OBJETO}. Very readable silhouette at small size (40 pixels),
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
+
 | Arquivo | {OBJETO} |
 |---|---|
 | `resources/energy` | a lightning bolt inside a battery |
@@ -104,6 +123,13 @@ thick outline, at most three colors, slight 3/4 angle. Square composition with e
 | `studies/book` | an open book |
 | `studies/clock` | a round clock |
 | `tools/hammer` | a hammer and a wrench crossed |
+| `tools/repair_robot` *(nova)* | the head of a small boxy repair robot with one cyan eye (usado na linha "Robôs" das obras) |
+| `events/wind_gust` *(nova)* | three curved wind lines blowing small pebbles |
+| `events/power_outage` *(nova)* | a lightning bolt crossed out, dark red |
+| `events/sandstorm` *(nova)* | a swirling orange dust cloud over a small sun |
+| `events/oxygen_leak` *(nova)* | an oxygen tank with a crack and white gas escaping |
+
+Os ícones de imprevistos (`icons/events/`) vão no aviso do HUD; hoje o aviso é só texto com ⚠.
 
 ### Interior da nave (objetos clicáveis, `normal` + `hovered`)
 ```
@@ -111,6 +137,7 @@ thick outline, at most three colors, slight 3/4 angle. Square composition with e
 Subject: {OBJETO} inside a spaceship cabin, seen from the same angle as the attached cabin image.
 ```
 Gerar `normal` primeiro; o `hovered` é a mesma imagem com contorno ciano brilhante — **faça no editor de imagem** (contorno/brilho externo), não regere.
+
 | Arquivo | {OBJETO} |
 |---|---|
 | `objects/*/eat` | a food dispenser with a tray of space food |
@@ -123,6 +150,7 @@ Gerar `normal` primeiro; o `hovered` é a mesma imagem com contorno ciano brilha
 Wide 16:9 background for a 2D Mars survival game, same illustrated style as the attached image,
 {CENA}. Leave the {ÁREA} calm and low-detail so UI can sit on top. No text.
 ```
+
 | Arquivo | {CENA} | {ÁREA} |
 |---|---|---|
 | `backgrounds/space_background` (menu) | Mars seen from orbit, stars, a thin atmosphere glow | left third |
@@ -130,6 +158,31 @@ Wide 16:9 background for a 2D Mars survival game, same illustrated style as the 
 | `cockpit/cockpit` | spaceship cockpit with a large window showing the Martian surface and control panels | bottom third |
 | `backgrounds/mars_i`, `mars_ii` (carregamento) | Martian landscape with a small rover in the distance | bottom quarter |
 | `radar/radar` | circular green radar screen, empty, with grid rings | center |
+
+### Chão de Marte (mapa) — *novo*
+O mapa não tem fundo. Uma textura que repete sem emenda resolve:
+```
+Seamless tileable texture of red Martian ground seen from directly above (top-down), for a 2D game map.
+Fine reddish-orange sand with scattered small pebbles, a few darker rocks and very subtle shallow craters.
+Same illustrated style as the attached image: flat colors, soft cel shading, light from the top-left.
+Low contrast so buildings stand out on top. No objects, no text, square image, edges must tile seamlessly.
+```
+Exportar 1024×1024 e conferir a emenda no GIMP (Filtros → Mapa → Ladrilho sem costura) antes de usar. Arquivo: `images/backgrounds/mars_ground.png`.
+
+### Jogador (Barry) — *novo*
+```
+[BLOCO DE ESTILO]
+Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack
+oxygen tank with cyan lights. Friendly proportions, slightly large helmet. {POSE}.
+```
+| Arquivo (`sprites/player/`) | {POSE} |
+|---|---|
+| `idle_down` | standing still, facing the camera |
+| `idle_up` | standing still, back to the camera |
+| `idle_side` | standing still, facing right (a esquerda é o espelho) |
+| `walk_{down,up,side}_1..4` | walk cycle frame N of 4, same framing as the idle image |
+
+Gerar o `idle_down` primeiro e usar como referência dos outros. Os quadros de caminhada seguem a dica de consistência acima.
 
 ## 5. Checklist
 
@@ -193,10 +246,14 @@ Legenda de "Ajustar cena": proporção mudou → as escalas/colisões dessa cena
 ### Sem uso (apagados em 2026-12-03; recuperáveis pelo git)
 `icons/mouse/*` (3), `images/backgrounds/cabin_space_shuttle.png`, `images/backgrounds/mars_desert.jpg`, `images/buttons/interact/base_button.png`, `images/ui/constructions/construction_icon_hover.png`, `sprites/repair_robot/repair_robot_5.png`, `videos/*.mp4`.
 
-### Faltando (o jogo não tem)
-- [ ] **Chão de Marte no mapa** — hoje o mapa não tem fundo nenhum. Sugestão: um *tileset* de 32 px (areia, pedras, crateras) ou uma textura de 1920×1080 que repete sem emenda ("seamless tileable texture of red Martian sand, top-down").
-- [ ] **Sprite do jogador de verdade** (o atual está em `images/test/`), com quadros de caminhada nas 4 direções.
-- [ ] **Estado "quebrada"** de cada construção (para manutenção/imprevistos da Fase 3).
+### Faltando (o jogo não tem) — prompts na seção 4
+| ✓ | Arquivo | Prompt | Precisa de código |
+|---|---|---|---|
+| [ ] | `images/backgrounds/mars_ground.png` | Chão de Marte | sim (fundo do mapa) |
+| [ ] | `sprites/player/idle_*`, `walk_*` | Jogador (Barry) | sim (animações) |
+| [ ] | `images/constructions/broken/*` (6) | Construção quebrada | sim (sprite no `BROKEN`) |
+| [ ] | `icons/events/*` (4) | Ícones | sim (aviso do HUD) |
+| [ ] | `icons/tools/repair_robot.png` | Ícones | sim (linha de robôs) |
 
 ## 6. Licença
 Antes de publicar ou vender, conferir os termos de uso do Gemini para imagens geradas e guardar os prompts usados (esta nota já serve de registro).
