@@ -24,6 +24,10 @@ extends Node2D
 @onready var musics = [mozart, chopin, marriage, liszt]
 
 	
+func _on_eat_button_pressed() -> void:
+	_play_eat_sound()
+	main_level.survival_system.eat()
+
 func _on_drink_button_pressed() -> void:
 	_play_drink_sound()
 	main_level.survival_system.drink()
