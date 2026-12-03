@@ -39,7 +39,7 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey:
-		if event.keycode == KEY_ESCAPE and event.is_pressed:
+		if event.keycode == KEY_ESCAPE and event.pressed:
 			if visible:
 				buttons.show()
 				buttons.activate_options_buttons()

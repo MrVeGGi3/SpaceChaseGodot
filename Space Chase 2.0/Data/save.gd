@@ -21,10 +21,9 @@ extends Node
 var labels = [DateLabel, HourLabel, o2Label, H2Label, EnergyLabel, MetalLabel, OrganicsLabel, WaterLabel, GameDateTimeLabel, GameHourTimeLabel]
  
 
-var slot_1 = "res://Data/slot_1.json"
-var slot_2 = "res://Data/slot_2.json"
-var slot_3 = "res://Data/slot_3.json"
-var slots = [slot_1, slot_2, slot_3]
+# Saves ficam em user:// (res:// é somente leitura em builds exportados).
+const SAVE_DIR = "user://saves"
+var slots = [SAVE_DIR + "/slot_1.json", SAVE_DIR + "/slot_2.json", SAVE_DIR + "/slot_3.json"]
 
 @export_category("Fix Robots Stats")
 var fix_robots_pos = []
@@ -92,6 +91,7 @@ var wcondenser_is_broken : bool
 @export var main_level : Node2D
 
 func _save(index):
+	clear_construction_data()
 	get_construction_data()
 	var current_time = Time.get_datetime_dict_from_system()
 	var data = {
@@ -109,7 +109,6 @@ func _save(index):
 			"oxygen": GameManager.oxigen,
 			"hidrogen":GameManager.hidrogen,
 			"energy": GameManager.energy,
-			"fuel": GameManager.fuel,
 			"metal": GameManager.metal,
 			"water": GameManager.water,
 			"organics": GameManager.organics
@@ -138,6 +137,11 @@ func _save(index):
 			"hidroponics_number" : GameManager.hidroponics,
 			"miner_number" : GameManager.miner_robots,
 			"solar_panel_number" : GameManager.solar_panel
+		},
+		"ship":{
+			"nozzle_metal" : GameManager.nozzle_metal,
+			"reactor_metal" : GameManager.reactor_metal,
+			"fuel_h2" : GameManager.fuel_h2
 		},
 		"studies_misc":{
 			"metal_bonus" : GameManager.bonus_metal_increase,
@@ -198,44 +202,64 @@ func _save(index):
 			"time_to_manutence" : wcondenser_time_to_man,
 			"is_constructed" : wcondenser_is_constructed,
 			"is_in_construction" : wcondenser_is_in_construction,
-			"is_broken" : wcondenser_is_in_construction,
+			"is_broken" : wcondenser_is_broken,
 			"water_earnt" : wcondenser_water_earnt
 		},
 		"botanics_studies" :{
 			"actual_level" : botanics_studies.actual_level,
 			"actual_experience" : botanics_studies.actual_experience,
 			"level_experience_to_upgrade" : botanics_studies.level_experience_upgrade,
-			"current_time_focus" : botanics_studies.current_time_focus
+			"current_time_focus" : botanics_studies.current_time_focus,
+			"current_bonus" : botanics_studies.current_bonus
 		},
 		"electronics_studies" :{
 			"actual_level" : electronics_studies.actual_level,
 			"actual_experience" : electronics_studies.actual_experience,
 			"level_experience_to_upgrade" : electronics_studies.level_experience_upgrade,
-			"current_time_focus" : electronics_studies.current_time_focus
+			"current_time_focus" : electronics_studies.current_time_focus,
+			"current_bonus" : electronics_studies.current_bonus
 		},
 		"mechanics_studies" : {
 			"actual_level" : mechanics_studies.actual_level,
 			"actual_experience" : mechanics_studies.actual_experience,
 			"level_experience_to_upgrade" : mechanics_studies.level_experience_upgrade,
-			"current_time_focus" : mechanics_studies.current_time_focus
+			"current_time_focus" : mechanics_studies.current_time_focus,
+			"current_bonus" : mechanics_studies.current_bonus
 		} 
 		}
 		
 		
 
-	var jsonData = JSON.stringify(data)
+	DirAccess.make_dir_recursive_absolute(SAVE_DIR)
 	var jsonFile = FileAccess.open(slots[index], FileAccess.WRITE)
-	
-	jsonFile.store_line(jsonData)
-	
+	if jsonFile == null:
+		push_error("Não foi possível salvar em %s: %s" % [slots[index], error_string(FileAccess.get_open_error())])
+		return
+	jsonFile.store_line(JSON.stringify(data))
 	jsonFile.close()
 
-func _load(index):
-	destroy_constructions_before_load()
+## Lê o slot; retorna null se o arquivo não existir ou estiver corrompido.
+func read_slot(index) -> Variant:
+	if not FileAccess.file_exists(slots[index]):
+		return null
 	var jsonFile = FileAccess.open(slots[index], FileAccess.READ)
-	var jsonData = jsonFile.get_as_text()
+	if jsonFile == null:
+		push_warning("Não foi possível abrir %s" % slots[index])
+		return null
+	var data = JSON.parse_string(jsonFile.get_as_text())
 	jsonFile.close()
-	var data = JSON.parse_string(jsonData)
+	if not data is Dictionary:
+		push_warning("Save inválido em %s" % slots[index])
+		return null
+	return data
+
+func _load(index):
+	var data = read_slot(index)
+	if data == null:
+		push_warning("Slot %d vazio ou inválido; nada carregado." % (index + 1))
+		return
+	destroy_constructions_before_load()
+	clear_construction_data()
 	decrypt_data(data)
 	load_constructions_to_level()
 	
@@ -286,10 +310,10 @@ func load_hidroponics():
 				hidroponics_instance.time_constructed = float(hidroponics_time_cons[i])
 				hidroponics_instance.time_to_fix = float(hidroponics_time_to_fix[i])
 				hidroponics_instance.time_to_go_manutence = float(hidroponics_time_to_man[i])
-				hidroponics_instance.is_constructed = float(hidroponics_is_constructed[i])
+				hidroponics_instance.is_constructed = bool(hidroponics_is_constructed[i])
 				hidroponics_instance.is_in_construction = bool(hidroponics_is_in_construction[i])
 				hidroponics_instance.is_broken = bool(hidroponics_is_broken[i])
-				hidroponics_instance.water_earnt = bool(hidroponics_organics_earnt[i])
+				hidroponics_instance.organics_earnt = float(hidroponics_organics_earnt[i])
 				hidroponics_instance.is_instancied = true
 func load_fix_robots():
 	for i in range(fix_robots_pos.size()):
@@ -297,7 +321,7 @@ func load_fix_robots():
 		main_level.add_child(fix_robot_instance)
 		if fix_robot_instance.is_inside_tree():
 			fix_robot_instance.position = Vector2(fix_robots_pos[i][0], fix_robots_pos[i][1])
-			fix_robot_instance.time_constructed = bool(fix_robot_time_cons[i])
+			fix_robot_instance.time_constructed = float(fix_robot_time_cons[i])
 			fix_robot_instance.time_to_fix = float(fix_robot_time_to_fix[i])
 			fix_robot_instance.time_to_go_manutence = float(fix_robot_time_to_man[i])
 			fix_robot_instance.is_constructed = bool(fix_robot_is_constructed[i])
@@ -311,7 +335,9 @@ func decrypt_data(data):
 	load_level_time(data)
 	load_constructions_stats(data)
 	load_construction_numbers(data)
-	
+	load_ship_repairs(data)
+	load_studies_stats(data)
+
 func load_player_stats(data):
 	player.position = Vector2(data.player.position.x, data.player.position.y)
 	player.thirsty = float(data.player.thirsty)
@@ -322,6 +348,12 @@ func load_player_stats(data):
 	GameManager.is_player_outside = bool(data.player.outside)
 	player.speed = float(data.player.speed)
 	
+func load_ship_repairs(data):
+	var ship : Dictionary = data.get("ship", {})
+	GameManager.nozzle_metal = float(ship.get("nozzle_metal", 0.0))
+	GameManager.reactor_metal = float(ship.get("reactor_metal", 0.0))
+	GameManager.fuel_h2 = float(ship.get("fuel_h2", 0.0))
+
 func load_level_resources(data):
 	GameManager.oxigen = float(data.resources.oxygen)
 	GameManager.hidrogen = float(data.resources.hidrogen)
@@ -390,10 +422,18 @@ func load_constructions_stats(data):
 	wcondenser_time_cons = float(data.water_condenser.time_constructed)
 	wcondenser_time_to_fix = float(data.water_condenser.time_to_fix)
 	wcondenser_time_to_man = float(data.water_condenser.time_to_manutence)
-	wcondenser_is_constructed = float(data.water_condenser.is_constructed)
+	wcondenser_is_constructed = bool(data.water_condenser.is_constructed)
 	wcondenser_is_in_construction = bool(data.water_condenser.is_in_construction)
 	wcondenser_is_broken = bool(data.water_condenser.is_broken)
-	wcondenser_water_earnt = bool(data.water_condenser.water_earnt)
+	wcondenser_water_earnt = float(data.water_condenser.water_earnt)
+
+	syntetizor_pos = Vector2(data.syntetizor_stats.position.x, data.syntetizor_stats.position.y)
+	syntetizor_time_cons = float(data.syntetizor_stats.time_constructed)
+	syntetizor_time_to_fix = float(data.syntetizor_stats.time_to_fix)
+	syntetizor_time_to_man = float(data.syntetizor_stats.time_to_manutence)
+	syntetizor_is_constructed = bool(data.syntetizor_stats.is_constructed)
+	syntetizor_is_in_construction = bool(data.syntetizor_stats.is_in_construction)
+	syntetizor_is_broken = bool(data.syntetizor_stats.is_broken)
 
 func load_syntetizor():
 	if GameManager.has_sint:
@@ -401,7 +441,7 @@ func load_syntetizor():
 		main_level.add_child(sint_instance)
 		if sint_instance.is_inside_tree():
 			sint_instance.position = Vector2(syntetizor_pos.x, syntetizor_pos.y)
-			sint_instance.time_constructed = float(syntetizor_is_constructed)
+			sint_instance.time_constructed = float(syntetizor_time_cons)
 			sint_instance.time_to_fix = float(syntetizor_time_to_fix)
 			sint_instance.time_to_go_manutence = float(syntetizor_time_to_man)
 			sint_instance.is_constructed = bool(syntetizor_is_constructed)
@@ -415,7 +455,7 @@ func load_wcondenser():
 		main_level.add_child(wcond_instance)
 		if wcond_instance.is_inside_tree():
 			wcond_instance.position = Vector2(wcondenser_pos.x, wcondenser_pos.y)
-			wcond_instance.time_constructed = float(wcondenser_is_constructed)
+			wcond_instance.time_constructed = float(wcondenser_time_cons)
 			wcond_instance.time_to_fix = float(wcondenser_time_to_fix)
 			wcond_instance.time_to_go_manutence = float(wcondenser_time_to_man)
 			wcond_instance.is_constructed = bool(wcondenser_is_constructed)
@@ -425,27 +465,19 @@ func load_wcondenser():
 			wcond_instance.is_instancied = true
 			
 func load_studies_stats(data):
-	botanics_studies.actual_level = int(data.botanics_studies.actual_level)
-	botanics_studies.actual_experience = float(data.botanics_studies.actual_experience)
-	botanics_studies.level_experience_upgrade = float(data.botanics_studies.level_experience_upgrade)
-	botanics_studies.current_time_focus = float(data.botanics_studies.current_time_focus)
-	
-	electronics_studies.actual_level = int(data.electronics_studies.actual_level)
-	electronics_studies.actual_experience = float(data.electronics_studies.actual_experience)
-	electronics_studies.level_experience_upgrade = float(data.electronics_studies.level_experience_upgrade)
-	electronics_studies.current_time_focus = float(data.electronics_studies.current_time_focus)
-	
-	electronics_studies.actual_level = int(data.electronics_studies.actual_level)
-	electronics_studies.actual_experience = float(data.electronics_studies.actual_experience)
-	electronics_studies.level_experience_upgrade = float(data.electronics_studies.level_experience_upgrade)
-	electronics_studies.current_time_focus = float(data.electronics_studies.current_time_focus)
-	
+	_load_study(botanics_studies, data.get("botanics_studies", {}))
+	_load_study(electronics_studies, data.get("electronics_studies", {}))
+	_load_study(mechanics_studies, data.get("mechanics_studies", {}))
+
+func _load_study(study : StudiesUI, study_data : Dictionary):
+	study.actual_level = int(study_data.get("actual_level", 0))
+	study.actual_experience = float(study_data.get("actual_experience", 0.0))
+	study.level_experience_upgrade = float(study_data.get("level_experience_to_upgrade", StudiesUI.XP_PER_LEVEL[0]))
+	study.current_time_focus = float(study_data.get("current_time_focus", 0.0))
+	study.current_bonus = float(study_data.get("current_bonus", 0.0))
+
 func _showSlot(index):
-	var jsonFile = FileAccess.open(slots[index], FileAccess.READ)
-	var jsonData = jsonFile.get_as_text()
-	jsonFile.close()
-	var data = JSON.parse_string(jsonData)
-	
+	var data = read_slot(index)
 	if data == null:
 		_clear_labels()
 		return
@@ -467,6 +499,17 @@ func _clear_labels():
 		label.text = "0"
 	GameTypeLabel.text = "Não Criado"	
 	
+func clear_construction_data():
+	for list in [fix_robots_pos, fix_robot_time_cons, fix_robot_time_to_fix, fix_robot_time_to_man,
+			fix_robot_is_constructed, fix_robot_is_in_construction, fix_robot_is_broken,
+			hidroponics_pos, hidroponics_time_cons, hidroponics_time_to_fix, hidroponics_time_to_man,
+			hidroponics_is_constructed, hidroponics_is_in_construction, hidroponics_is_broken, hidroponics_organics_earnt,
+			miner_robot_pos, miner_robot_time_cons, miner_robot_time_to_fix, miner_robot_time_to_man,
+			miner_robot_is_constructed, miner_robot_is_in_construction, miner_robot_is_broken, miner_robot_iron_earnt,
+			solar_panel_pos, solar_panel_time_cons, solar_panel_time_to_fix, solar_panel_time_to_man,
+			solar_panel_is_constructed, solar_panel_is_in_construction, solar_panel_is_broken]:
+		list.clear()
+
 func get_construction_data():
 	get_fix_robot_data()
 	get_hidroponics_data()
