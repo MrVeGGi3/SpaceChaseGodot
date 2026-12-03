@@ -97,3 +97,7 @@ EVENT_OXYGEN_LEAK,Oxygen leak,Vazamento de O₂,氧气泄漏,Fuga de O₂,Уте
 CONS_ROBOTS_ASSIGNED,Robots: %d (free: %d),Robôs: %d (livres: %d),机器人：%d（空闲：%d）,Robots: %d (libres: %d),Роботы: %d (свободно: %d)
 EVENT_REPAIR_LEAK,Fix leak (%d kg),Consertar vazamento (%d kg),修复泄漏（%d 公斤）,Reparar fuga (%d kg),Заделать утечку (%d кг)
 EVENT_OXYGEN_LEAK_DES,The ship is losing oxygen fast. Fix it inside the ship.,A nave está perdendo oxigênio rápido. Conserte dentro da nave.,飞船正在快速流失氧气。请在飞船内修复。,La nave está perdiendo oxígeno rápido. Repárala dentro de la nave.,Корабль быстро теряет кислород. Почините утечку внутри корабля.
+CONS_STATUS_READY,Ready: %d,Prontas: %d,完成：%d,Listas: %d,Готово: %d
+CONS_STATUS_BUILDING,Under construction: %d (%d%%),Em construção: %d (%d%%),建造中：%d（%d%%）,En construcción: %d (%d%%),Строится: %d (%d%%)
+CONS_STATUS_BROKEN,Broken: %d (%d%% fixed),Quebradas: %d (%d%% consertado),损坏：%d（已修复 %d%%）,Rotas: %d (%d%% reparado),Сломано: %d (починено %d%%)
+WARNING_NO_POWER,No power: the ship is cold and dark (sanity drops faster).,Sem energia: a nave está fria e escura (a sanidade cai mais rápido).,没有电力：飞船又冷又暗（理智下降更快）。,Sin energía: la nave está fría y oscura (la cordura baja más rápido).,Нет энергии: в корабле холодно и темно (рассудок падает быстрее).

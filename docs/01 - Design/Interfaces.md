@@ -33,9 +33,12 @@ tags: [design, ui]
 > [!bug] ESC disputado
 > O menu de pausa alterna `is_paused` em **todo** ESC, enquanto Construções, Estudos, Radar e Save também fecham com ESC ao mesmo tempo. Resultado: fechar uma janela abre a pausa. Ver [[Bugs Conhecidos#B15]].
 
+## Feito na Fase 3
+- Barras de status com cores e contagem até a morte ([[Status do Jogador]]).
+- Cards de construção com resumo por estado: ● Prontas (verde) · ● Em construção n (x%) (amarelo, maior %) · ● Quebradas n (x% consertado) (vermelho). Atualiza a cada 0,5 s com o painel aberto.
+- Aviso no HUD (abaixo do relógio): imprevistos ativos e **nave sem energia** à noite (o número da energia fica vermelho).
+
 ## Conceitos do GDD ainda não feitos
-- Barras de status com cores (verde/amarelo/vermelho/preto).
-- Card de construção com status colorido e % (fig. 2.7).
 - Tooltip de estudos "melhorias já realizadas / próximo level" (fig. 2.10) — parcialmente feito.
 - Tela de feedback de decolagem (fig. 2.12).
 

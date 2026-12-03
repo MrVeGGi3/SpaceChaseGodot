@@ -59,7 +59,7 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 - [x] Imprevistos (`EventDirector`) — 4 eventos do GDD em `data/events/`, aviso no HUD, save. *(ver [[Dificuldade#Imprevistos]])*
 - [x] Robôs de conserto trabalhando sozinhos — o jogador designa robôs por obra/conserto; 1× cada. *(ver [[Construções#Robô de Conserto / Manutenção]])*
 - [x] Consumo de energia (condensador, noite, dormir). *(ver [[Tabela de Balanceamento#Energia da nave]])*
-- [ ] HUD com cores por faixa de status; cards de construção com status/% (fig. 2.7).
+- [x] HUD com cores por faixa de status; cards de construção com status/% (fig. 2.7). *(ver [[Interfaces#Feito na Fase 3]])*
 - [ ] Feedback de decolagem (fig. 2.12) e finais.
 
 ## Fase 4 — Polimento
@@ -107,6 +107,13 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 3. Dormir com energia: o descanso vai a 100 e a energia cai um pouco.
 4. Dormir sem energia: o descanso para em 50.
 5. Condensador pronto e sem energia: a água para de acumular.
+
+### Roteiro G — HUD e cards
+1. Deixar a sede cair: barra verde → amarela em 50 → vermelha abaixo de 25 → preta em 0, piscando com o tempo restante ao lado.
+2. Beber: a barra volta à cor certa e o tempo some.
+3. Noite sem energia: aparece "⚠ Sem energia…" e o número da energia fica vermelho; some às 6h.
+4. Painel de construções com painéis prontos, um em obra e um quebrado: três linhas coloridas no card, a % da obra sobe com o painel aberto.
+5. Conferir que o resumo não cobre a descrição nem o botão Construir (posição criada em código).
 
 ### Roteiro E — robôs de conserto
 1. Construir 2 robôs de conserto (carregar um save com metal sobrando ajuda).

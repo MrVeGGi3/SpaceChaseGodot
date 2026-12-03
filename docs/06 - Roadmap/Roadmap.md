@@ -40,7 +40,7 @@ Fase 3.
 - [x] 4 níveis de [[Dificuldade]]
 - [x] Imprevistos
 - [x] Robôs autônomos
-- [ ] HUD com cores e cards de construção
+- [x] HUD com cores e cards de construção
 - [ ] Finais (normal, verdadeiro, bônus)
 
 ## 🎨 M4 — Lançamento

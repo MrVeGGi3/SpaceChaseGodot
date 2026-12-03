@@ -56,6 +56,13 @@ Quando um status chega a **0**, inicia uma contagem. Se ficar em 0 por mais temp
 > - `GameOver()` está vazio — ninguém morre. Ver [[Bugs Conhecidos#B01]].
 
 ## Feedback visual planejado (comentário em `StatusControl.gd`)
-Barras em 4 cores: **Verde** ok · **Amarelo** atenção · **Vermelho** risco · **Preto** prestes ao Game Over. Não implementado.
+Barras em 4 cores (Fase 3, `ui/hud/status_hud.gd`):
+
+| Cor | Faixa |
+|---|---|
+| Verde | acima de 50 |
+| Amarelo | 25 a 50 |
+| Vermelho | abaixo de 25 |
+| Preto | em 0: a contagem até a morte está correndo. A barra pisca e mostra o tempo restante ao lado ("2d 14h", "5h 20min", "7 min") |
 
 Relacionado: [[Condições de Vitória e Derrota]], [[Tempo e Ciclo Dia-Noite]].

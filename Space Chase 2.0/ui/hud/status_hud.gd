@@ -1,4 +1,17 @@
 extends Control
+## HUD: status com cores por faixa (GDD: verde/amarelo/vermelho/preto), contagem até a
+## morte na barra preta, recursos, relógio e avisos (imprevistos, nave sem energia).
+
+## Faixas das barras de status (decididas em 2026-12-03).
+const WARNING_BELOW := 50.0
+const DANGER_BELOW := 25.0
+const BAND_COLORS : Dictionary[StringName, Color] = {
+	&"ok": Color(0.30, 0.78, 0.35),
+	&"warning": Color(0.95, 0.80, 0.20),
+	&"danger": Color(0.90, 0.25, 0.20),
+	&"critical": Color(0.05, 0.05, 0.05),
+}
+const NO_POWER_COLOR := Color(0.90, 0.25, 0.20)
 
 @onready var player : Player = get_tree().get_first_node_in_group("player")
 @onready var hour_label = $HourLabel
@@ -20,6 +33,16 @@ extends Control
 @onready var time_scale_label: Label = $TimeScaleLabel
 ## Imprevistos em andamento (EventDirector).
 @onready var event_label: Label = $EventLabel
+@onready var survival : SurvivalSystem = $"../SurvivalSystem"
+## Barras por id de status (Vitals.IDS) e o rótulo de tempo restante de cada uma.
+@onready var bars : Dictionary[StringName, ProgressBar] = {
+	&"hydration": hydration_bar, &"satiety": satiety_bar, &"oxygen_tank": oxygen_bar,
+	&"rest": rest_bar, &"sanity": sanity_bar,
+}
+var _countdown_labels : Dictionary[StringName, Label] = {}
+var _bands : Dictionary[StringName, StringName] = {}
+var _events : Array[GameEventData] = []
+var _without_power := false
 
 @onready var play_time_button: Button = $GameTimeDisplayBackground/TimeDisplay/PlayTime
 @onready var pause_time_button: Button = $GameTimeDisplayBackground/TimeDisplay/PauseTime
@@ -34,6 +57,9 @@ extends Control
 @export var time_sound : AudioStreamPlayer
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	for id in bars:
+		_setup_bar(id)
+	survival.power_changed.connect(show_no_power)
 	ResourceStore.changed.connect(_on_resource_changed)
 	player.vitals.changed.connect(_on_vital_changed)
 	for id in Vitals.IDS:
@@ -42,17 +68,98 @@ func _ready():
 		_on_resource_changed(id, ResourceStore.amount(id))
 
 func _on_vital_changed(id : StringName, value : float) -> void:
-	match id:
-		&"hydration": hydration_bar.value = floori(value)
-		&"satiety": satiety_bar.value = floori(value)
-		&"oxygen_tank": oxygen_bar.value = floori(value)
-		&"rest": rest_bar.value = floori(value)
-		&"sanity": sanity_bar.value = floori(value)
+	if not bars.has(id):
+		return
+	bars[id].value = floori(value)
+	_set_band(id, band(value))
 
-## Mostra os imprevistos em andamento; some quando não há nenhum.
+## Faixa de cor de um status: ok > 50, warning 25–50, danger abaixo de 25, critical em 0
+## (a contagem até a morte está correndo).
+static func band(value : float) -> StringName:
+	if value <= 0.0:
+		return &"critical"
+	if value < DANGER_BELOW:
+		return &"danger"
+	if value <= WARNING_BELOW:
+		return &"warning"
+	return &"ok"
+
+## Tempo restante legível: "2d 14h", "5h 20min", "7 min".
+static func format_remaining(minutes : float) -> String:
+	var total := maxi(ceili(minutes), 0)
+	var days := total / 1440
+	var hours := (total % 1440) / 60
+	var mins := total % 60
+	if days > 0:
+		return "%dd %dh" % [days, hours]
+	if hours > 0:
+		return "%dh %dmin" % [hours, mins]
+	return "%d min" % mins
+
+func _setup_bar(id : StringName) -> void:
+	var bar := bars[id]
+	for style_name in ["fill", "background"]:
+		var style := bar.get_theme_stylebox(style_name)
+		var flat := style.duplicate() if style is StyleBoxFlat else StyleBoxFlat.new()
+		bar.add_theme_stylebox_override(style_name, flat)
+	var label := Label.new()
+	label.name = "Countdown"
+	label.add_theme_color_override("font_color", Color.WHITE)
+	label.add_theme_color_override("font_outline_color", Color.BLACK)
+	label.add_theme_constant_override("outline_size", 4)
+	label.position = Vector2(bar.size.x + 6, -2)
+	label.hide()
+	bar.add_child(label)
+	_countdown_labels[id] = label
+
+func _set_band(id : StringName, new_band : StringName) -> void:
+	if _bands.get(id) == new_band:
+		return
+	_bands[id] = new_band
+	var bar := bars[id]
+	(bar.get_theme_stylebox("fill") as StyleBoxFlat).bg_color = BAND_COLORS[new_band]
+	var background := bar.get_theme_stylebox("background") as StyleBoxFlat
+	background.bg_color = BAND_COLORS[&"critical"] if new_band == &"critical" else Color(0.6, 0.6, 0.6, 0.35)
+	bar.add_theme_color_override("font_color", Color.WHITE if new_band == &"critical" else Color.BLACK)
+	_countdown_labels[id].visible = new_band == &"critical"
+	if new_band != &"critical":
+		bar.modulate.a = 1.0
+
+func bar_band(id : StringName) -> StringName:
+	return _bands.get(id, &"ok")
+
+## Barra preta: tempo até a morte e piscar.
+func _update_countdowns() -> void:
+	if survival.vitals == null:
+		return
+	var blink := 0.55 + 0.45 * absf(sin(Time.get_ticks_msec() / 300.0))
+	for id in _countdown_labels:
+		var label := _countdown_labels[id]
+		if not label.visible:
+			continue
+		var left : float = survival.death_minutes(id) - survival.vitals.depleted_minutes.get(id, 0.0)
+		label.text = format_remaining(left)
+		bars[id].modulate.a = blink
+
+## Mostra os imprevistos em andamento; some quando não há nenhum aviso.
 func show_events(events : Array[GameEventData]) -> void:
+	_events = events
+	_update_warnings()
+
+## Nave sem energia à noite: aviso e energia em vermelho.
+func show_no_power(without_power : bool) -> void:
+	_without_power = without_power
+	if without_power:
+		energy_label.add_theme_color_override("font_color", NO_POWER_COLOR)
+	else:
+		energy_label.remove_theme_color_override("font_color")
+	_update_warnings()
+
+func _update_warnings() -> void:
 	var lines : PackedStringArray = []
-	for event in events:
+	if _without_power:
+		lines.append("⚠ %s" % tr("WARNING_NO_POWER"))
+	for event in _events:
 		lines.append("⚠ %s: %s" % [tr(event.name_key), tr(event.description_key)])
 	event_label.text = "\n".join(lines)
 	event_label.visible = not lines.is_empty()
@@ -74,14 +181,7 @@ func _process(_delta):
 	
 	
 	time_scale_label.text = tr("TIME_SCALE") + ("0 x" if TimeManager.paused else "%d x" % TimeManager.speed)
-	#A amostra dos status do player serão mostrados em 4 cores diferentes:
-	#Verde = Ok, Amarelo = Mais ou Menos, Vermelho = Risco, Preto = Prestes ao Game Over
-	#Condições de Game Over:
-	#Thirsty em Preto com mais de 3 dias
-	#Hungry com mais de 7 dias
-	#Oxigen com mais de 5 minutos
-	#Crazyness com mais de 14 dias
-	#Sleepy com mais de 10 dias
+	_update_countdowns()
 
 	
 

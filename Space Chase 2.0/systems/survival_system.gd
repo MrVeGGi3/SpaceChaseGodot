@@ -5,6 +5,8 @@ extends Node
 ## e contagem de tempo em zero até o Game Over.
 
 signal game_over(reason : StringName)
+## A nave ficou sem energia à noite (ou voltou a ter).
+signal power_changed(without_power : bool)
 
 ## Ordem de checagem da morte e motivo mostrado na tela de fim.
 const DEATH_REASONS : Dictionary[StringName, StringName] = {
@@ -47,13 +49,15 @@ func simulate(minutes : float) -> void:
 
 ## À noite a nave gasta energia; se não houver, fica sem energia até amanhecer.
 func _simulate_night_power(minutes : float) -> void:
-	if not config.is_night(TimeManager.hour):
-		is_without_power = false
-		return
-	var use := config.night_energy_use * GameManager.difficulty_profile().resource_use * minutes
-	is_without_power = not ResourceStore.try_spend({&"energy": use})
-	if is_without_power:
-		ResourceStore.set_amount(&"energy", 0.0)
+	var without := false
+	if config.is_night(TimeManager.hour):
+		var use := config.night_energy_use * GameManager.difficulty_profile().resource_use * minutes
+		without = not ResourceStore.try_spend({&"energy": use})
+		if without:
+			ResourceStore.set_amount(&"energy", 0.0)
+	if without != is_without_power:
+		is_without_power = without
+		power_changed.emit(is_without_power)
 
 func _simulate_oxygen(minutes : float) -> void:
 	if GameManager.is_player_outside:

@@ -67,5 +67,6 @@ atualizado: 2026-12-02
 | Vitória | ✅ 4 condições com depósito na cabine |
 | Dificuldade | ✅ 4 perfis, escolha no Novo Jogo |
 | Imprevistos (tempestades etc.) | ✅ 4 eventos conforme a dificuldade, aviso no HUD |
+| HUD | ✅ cores por faixa, contagem até a morte, cards com estados |
 
 Detalhes em [[Bugs Conhecidos]].
