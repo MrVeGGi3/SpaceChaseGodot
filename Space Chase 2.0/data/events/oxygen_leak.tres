@@ -15,5 +15,5 @@ repair_cost = Dictionary[StringName, float]({
 })
 repair_minutes = 60.0
 resource_drain = Dictionary[StringName, float]({
-&"oxygen": 2.0
+&"oxygen": 1.0
 })

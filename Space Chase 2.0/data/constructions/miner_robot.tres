@@ -20,7 +20,7 @@ name_key = "CONS_MINER_ROBOT"
 description_key = "CONS_MINER_DES"
 scene = ExtResource("2_buqer")
 cost = Dictionary[StringName, float]({
-&"metal": 100.0
+&"metal": 50.0
 })
 build_minutes = 1440.0
 maintenance_interval = 20000.0

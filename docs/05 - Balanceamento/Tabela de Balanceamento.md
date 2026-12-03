@@ -14,7 +14,7 @@ Unidade de tempo: **minutos de jogo** (= segundos reais a 1×). Coluna **Final**
 | | intervalo de manutenção | — | 8000 | |
 | | tempo de conserto | — | 100 | |
 | | máximo | 10 (vitória) | 5 | 10 |
-| Robô de Mineração | custo | 100 | 100 | |
+| Robô de Mineração | custo | 100 | 100 | 🤖 50 (evita a armadilha de metal) |
 | | construção | 7200 | 7200 | 🤖 1440 − Eletrônica (mín. 360) |
 | | manutenção / conserto | — | 20000 / 500 | |
 | | produção (kg/min) | — | 0,15–1,66 aleatório | 🤖 0,05–0,15 aleatório |
@@ -123,24 +123,26 @@ Multiplicadores sobre todos os números acima (**Moderado = 1**). Espelha `data/
 | Imprevistos por dia | 0 | 0,3 | 0,6 | 1,2 |
 | Gravidade máxima | 0 | 1 | 2 | 3 |
 
-Eventos (`data/events/*.tres`): rajada 30 min / 50% / máx. 1 quebra; pane 6 h; tempestade 8 h / 25% por painel; vazamento até consertar (20 kg de metal, 1 h) / 2 L/min de O₂. Carência: 2 dias. Detalhes em [[Dificuldade#Imprevistos]].
+Eventos (`data/events/*.tres`): rajada 30 min / 50% / máx. 1 quebra; pane 6 h; tempestade 8 h / 25% por painel; vazamento até consertar (20 kg de metal, 1 h) / 🤖 1 L/min de O₂. Carência: 2 dias. Detalhes em [[Dificuldade#Imprevistos]].
 
 ## Simulação (Fase 4)
 `tools/simulate.sh [dificuldades] [sementes] [dias]` roda um bot que joga a partida real em headless (`tools/balance_bot.gd`) e imprime uma tabela por dificuldade com o resultado e os recursos nos dias 5, 10, 20, 30, 45, 60, 90 e 120.
 
 **Estratégia do bot:** come/bebe/música abaixo de 50, dorme com descanso < 25, segue uma ordem fixa de obras (estufas extras se o O₂ ficar para < 4 dias), trabalha fora em blocos de até 4 h, designa todos os robôs livres, coleta tudo, faz eletrólise com a sobra, deposita metal (com 2 mineradores prontos) e H₂ na nave, conserta o vazamento na hora e guarda 20 kg de metal para isso no Interestelar. Não estuda.
 
+**Perfis** (4º argumento): `perfeito` (acima) e `medio`, que imita um jogador comum: nota o vazamento 2–10 h depois, não guarda metal para ele, só reage ao O₂ acabando com 2 dias de folga, esquece robôs livres metade das vezes, fica à toa 1–3 h em 15% das decisões e cuida das necessidades só abaixo de 35. **A escada de dificuldade é calibrada contra o `medio`.**
+
 **Meta (decidida em 2026-12-03):** Moderado vence em ~30 dias; escada de dificuldade (Relax e Moderado sempre, Realístico na maioria, Interestelar só às vezes).
 
-| Dificuldade | Vitórias (20 sementes) | Dia da vitória (mín/média/máx) | Derrotas |
-|---|---|---|---|
-| Relax | 20/20 | 24 / 24,1 / 25 | — |
-| Moderado | 20/20 | 27 / 27,9 / 28 | — |
-| Realístico | 20/20 | 35 / 35,9 / 37 | — |
-| Interestelar | 19/20 | 50 / 50,8 / 55 | O₂ no dia 4 (vazamento logo após a carência) |
+| Dificuldade | Perfeito (20 sementes) | Médio (20 sementes) |
+|---|---|---|
+| Relax | 20/20, dia 24 | 20/20, dia ~25 |
+| Moderado | 20/20, dia ~28 | 20/20, dia ~29,5 |
+| Realístico | 20/20, dia ~35,5 | 20/20, dia ~37 |
+| Interestelar | 20/20, dia ~50 | **4/20**, dia ~53 (16 mortes por O₂, dias 3–7) |
 
 > [!warning] Achados do bot
 > - **O₂ era infinito** (tanque enchia com o estoque em 0) → [[Bugs Conhecidos#B33]]. Corrigido, o consumo (~350 L/dia) não tinha reposição viável: a eletrólise pedia ~28 mil A/h por dia. Decisão: **hidropônica libera O₂** (fotossíntese).
-> - **Armadilha de metal:** com metal < 100 kg e nenhum minerador, não há como ganhar metal; a partida fica perdida sem aviso até o O₂ acabar. No Interestelar com recursos iniciais 0,45 (em vez de 0,5) o bot cai nela em todas as sementes. *Pendente de decisão.*
-> - **Interestelar não separa por sorte:** o bot, que joga perfeito, vence 19/20; recursos iniciais formam um precipício (0,45 → 0/16; 0,5 → 15/16), e mais imprevistos ou vazamento mais forte não mudam nada porque ele conserta na hora. A escada vale para jogadores humanos (que reagem mais tarde), não para o bot. *Pendente: decidir se o bot precisa de um perfil "jogador médio".*
-
+> - **Armadilha de metal:** sem minerador e com menos metal que o custo dele, não há como ganhar metal. Decisão (2026-12-03): **minerador custa 50 kg**. O bot perfeito só cai nela com recursos iniciais ≤ 0,3 (antes: 0,45).
+> - **Vazamento de O₂ 2 → 1 L/min:** com 2, o jogador médio perdia todas as partidas no Interestelar; com 1 vence 20%.
+> - **Realístico não perde:** imprevistos de gravidade ≤ 2 não matam, e nem menos recursos (0,55), mais gasto (1,5), mais imprevistos (1,2/dia) ou liberar o vazamento fazem o jogador médio perder — a partida só fica mais longa (até ~45 dias). A diferença do Realístico é ritmo, não risco. *Se quiser risco real, precisa de um imprevisto letal de gravidade 2.*

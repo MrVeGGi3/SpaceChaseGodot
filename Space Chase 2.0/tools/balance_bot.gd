@@ -13,6 +13,11 @@ extends RefCounted
 ## - coleta tudo, deposita metal (acima da reserva) no bico/reator e H₂ no combustível;
 ## - eletrólise com a energia e a água acima das reservas;
 ## - conserta o vazamento de O₂ assim que tiver metal; estufas primeiro se o O₂ acabar.
+##
+## Perfis (4º argumento): "perfeito" faz tudo acima na hora; "medio" imita um jogador
+## comum — demora 2–10 h para notar o vazamento, não guarda metal para ele, só
+## percebe o O₂ acabando com 2 dias de folga, esquece robôs livres metade das vezes,
+## às vezes fica à toa 1–3 h e cuida das necessidades só abaixo de 35.
 
 const LEVEL := "res://levels/main_level.tscn"
 const BUILD_ORDER : Array[StringName] = [
@@ -45,6 +50,10 @@ var _death_reason := &""
 var _electrolysis : SynthesisRecipe = load("res://data/synthesis/electrolysis.tres")
 
 var tree : SceneTree
+var average := false
+var rng := RandomNumberGenerator.new()
+## Minutos de jogo (relógio do EventDirector) em que o jogador médio nota o vazamento.
+var _leak_noticed_at := -1.0
 
 ## Chamado por tools/balance_runner.gd depois que os autoloads existem.
 func run(scene_tree : SceneTree) -> void:
@@ -58,7 +67,8 @@ func run(scene_tree : SceneTree) -> void:
 	var difficulties := (args[0] if args.size() > 0 and args[0] != "" else "relax,moderate,realistic,interstellar").split(",")
 	var seeds := int(args[1]) if args.size() > 1 else 3
 	var max_days := int(args[2]) if args.size() > 2 else 120
-	print("# Simulação de balanceamento — %d sementes, até %d dias\n" % [seeds, max_days])
+	average = args.size() > 3 and args[3] == "medio"
+	print("# Simulação de balanceamento — jogador %s, %d sementes, até %d dias\n" % ["médio" if average else "perfeito", seeds, max_days])
 	for difficulty in difficulties:
 		print("## %s\n" % difficulty)
 		print("| semente | resultado | dia | metal | água | energia | H₂ | orgânicos | O₂ | robôs | bico | reator | combustível |")
@@ -69,6 +79,8 @@ func run(scene_tree : SceneTree) -> void:
 
 func _play(difficulty : String, run_seed : int, max_days : int) -> void:
 	seed(run_seed)
+	rng.seed = run_seed * 7919
+	_leak_noticed_at = -1.0
 	gm.difficulty = difficulty
 	gm.is_new_game = true
 	level = load(LEVEL).instantiate()
@@ -112,6 +124,9 @@ func _step() -> void:
 		survival.sleep()
 		return
 	_manage_base()
+	if average and rng.randf() < 0.15:
+		clock.advance(rng.randf_range(60.0, 180.0))
+		return
 	var target := _pick_work()
 	if target == null:
 		clock.advance(60.0)
@@ -124,18 +139,24 @@ func _go_inside() -> void:
 		clock.advance(20.0)
 
 func _take_care() -> void:
+	var low := 35.0 if average else 50.0
 	for i in 2:
-		if vitals.value(&"hydration") < 50.0:
+		if vitals.value(&"hydration") < low:
 			survival.drink()
-		if vitals.value(&"satiety") < 50.0:
+		if vitals.value(&"satiety") < low:
 			survival.eat()
-	if vitals.value(&"sanity") < 50.0:
+	if vitals.value(&"sanity") < low:
 		survival.play_music()
 
 func _manage_base() -> void:
 	# Vazamento de O₂ só acaba com conserto (20 kg de metal).
-	if level.event_director.can_repair(&"oxygen_leak"):
-		level.event_director.repair(&"oxygen_leak")
+	var director : EventDirector = level.event_director
+	if not director.is_active(&"oxygen_leak"):
+		_leak_noticed_at = -1.0
+	elif _leak_noticed_at < 0.0:
+		_leak_noticed_at = director.elapsed_minutes + (rng.randf_range(120.0, 600.0) if average else 0.0)
+	if director.elapsed_minutes >= _leak_noticed_at and director.can_repair(&"oxygen_leak"):
+		director.repair(&"oxygen_leak")
 	for c in cs.placed():
 		if c.data.production and not c.data.production.auto_deposit and c.stored > 0.0:
 			c.collect()
@@ -147,7 +168,7 @@ func _manage_base() -> void:
 func _place_next() -> void:
 	var open : int = cs.placed().filter(func(c): return c.state in [Construction.State.PENDING, Construction.State.BUILDING]).size()
 	# O₂ para menos de 4 dias: estufas antes de tudo (até o limite).
-	if _oxygen_days() < 4.0 and _can_build(&"hydroponics") and open < MAX_OPEN_WORKS + 1:
+	if _oxygen_days() < (2.0 if average else 4.0) and _can_build(&"hydroponics") and open < MAX_OPEN_WORKS + 1:
 		_place(&"hydroponics")
 		open += 1
 	# Lista acabou: completa os robôs de conserto da vitória.
@@ -170,7 +191,7 @@ func _place_next() -> void:
 func _can_build(id : StringName) -> bool:
 	if not cs.can_build(id):
 		return false
-	var keep := LEAK_RESERVE if gm.difficulty_profile().max_event_severity >= 3 else 0.0
+	var keep := LEAK_RESERVE if gm.difficulty_profile().max_event_severity >= 3 and not average else 0.0
 	return store.amount(&"metal") - cs.data(id).cost.get(&"metal", 0.0) >= keep
 
 func _place(id : StringName) -> void:
@@ -190,6 +211,8 @@ func _needs_work() -> Array:
 	return list
 
 func _assign_robots() -> void:
+	if average and rng.randf() < 0.5:
+		return
 	var works := _needs_work()
 	var i := 0
 	while cs.free_robots() > 0 and not works.is_empty():

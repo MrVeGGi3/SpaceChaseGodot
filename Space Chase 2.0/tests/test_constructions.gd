@@ -185,8 +185,8 @@ func test_limits_and_cost() -> void:
 	add_construction(level, &"water_condenser")
 	assert_true(ConstructionSystem.is_at_limit(&"water_condenser"), "só 1 condensador")
 	assert_false(ConstructionSystem.can_build(&"water_condenser"))
-	ResourceStore.set_amount(&"metal", 50)
-	assert_false(ConstructionSystem.can_build(&"miner_robot"), "custa 100 kg")
+	ResourceStore.set_amount(&"metal", 40)
+	assert_false(ConstructionSystem.can_build(&"miner_robot"), "custa 50 kg")
 
 func test_place_spends_cost_and_registers() -> void:
 	ResourceStore.set_amount(&"metal", 500)
@@ -196,7 +196,7 @@ func test_place_spends_cost_and_registers() -> void:
 	placer.current.place()
 	placer._finish()
 	assert_eq(ConstructionSystem.count(&"miner_robot"), 1)
-	assert_eq(ResourceStore.amount(&"metal"), 400.0)
+	assert_eq(ResourceStore.amount(&"metal"), 450.0)
 
 func test_placer_cancel() -> void:
 	var placer : BuildPlacer = tree.get_first_node_in_group(&"build_placer")

@@ -4,7 +4,7 @@ extends TestCase
 const CONSTRUCTIONS := {
 	# id: [metal, build, maintenance, repair, max, is_robot]
 	&"repair_robot": [100.0, 1440.0, 8000.0, 100.0, 10, true],
-	&"miner_robot": [100.0, 1440.0, 20000.0, 500.0, 5, true],
+	&"miner_robot": [50.0, 1440.0, 20000.0, 500.0, 5, true],
 	&"solar_panel": [22.0, 360.0, 10000.0, 100.0, 5, false],
 	&"water_condenser": [20.0, 1440.0, 14000.0, 100.0, 1, false],
 	&"hydroponics": [20.0, 60.0, 20000.0, 20.0, 5, false],

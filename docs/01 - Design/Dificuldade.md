@@ -44,7 +44,7 @@ Fase 3.2. **Carência:** nenhum imprevisto nos 2 primeiros dias de partida. Depo
 | **Rajada de vento** | 1 | 30 min | 50% de chance por construção pronta de quebrar, no máximo 1 | Moderado+ |
 | **Pane elétrica** | 1 | 6 h | sintetizador não abre | Moderado+ |
 | **Tempestade de areia** | 2 | 8 h | painéis solares param; 25% de chance de cada um quebrar | Realístico+ |
-| **Vazamento de O₂** | 3 | até consertar | nave perde 2 L/min de O₂ (× `resource_use`); botão na nave conserta com 20 kg de metal e 1 h | Interestelar |
+| **Vazamento de O₂** | 3 | até consertar | nave perde 1 L/min de O₂ (× `resource_use`; 🤖 Fase 4, era 2); botão na nave conserta com 20 kg de metal e 1 h | Interestelar |
 
 - Dados em `data/events/*.tres` (`GameEventData`): alvos, chance e limite de quebras, `halts_targets`, `resource_drain`. Evento novo = um `.tres` + entrada no `CATALOG` do `EventDirector` + 2 chaves de tradução.
 - Construção quebrada pelo evento vai para `BROKEN` (conserto normal). Parada (`Construction.halted`) não produz nem abre; o diretor reaplica a cada tick, então vale para construções colocadas ou carregadas durante o evento.

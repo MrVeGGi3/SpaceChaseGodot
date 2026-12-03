@@ -34,6 +34,7 @@ Onde o GDD e o código discordam. Cada linha precisa de uma **decisão**: alinha
 | Morte — tempos (comentário em `StatusControl.gd`) | sede 3d, fome 7d, O₂ 5 min, loucura 14d, sono 10d | valores diferentes em `main_level.gd` | ✅ Código: sono 480, loucura 10080 (comentário antigo descartado) |
 
 | Fonte de O₂ | eletrólise | eletrólise (inviável: ~28 mil A/h por dia) | 🤖 Fase 4: hidropônica libera O₂ (0,1 L/min) |
+| Custo do Robô de Mineração | 100 kg | 100 kg | 🤖 Fase 4: 50 kg (sem minerador e com pouco metal, a partida travava) |
 | Tempos de obra (robôs, sintetizador) | 5–7 dias | 5–7 dias | 🤖 Fase 4: 1–2 dias (10 robôs somavam 50 dias de obra; meta é vencer o Moderado em ~30) |
 
 > [!tip] Como usar

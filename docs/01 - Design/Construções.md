@@ -12,7 +12,7 @@ Toda construção custa **Metal + Tempo Útil de Construção**. *Tempo útil* �
 | Construção | Produz | Custo (GDD) | Tempo (GDD) | Limite | Script |
 |---|---|---|---|---|---|
 | Robô de Conserto | acelera construção/conserto | 100 kg | 1 dia (1440) — GDD: 5 dias | 5 (código) · 10 (vitória GDD) | `ConstructRobot.gd` |
-| Robô de Mineração | Metal | 100 kg | 1 dia (1440) — GDD: 5 dias | 5 | `MinerRobot.gd` |
+| Robô de Mineração | Metal | 50 kg (GDD: 100) | 1 dia (1440) — GDD: 5 dias | 5 | `MinerRobot.gd` |
 | Painel Solar | Energia (só de dia) | 22 kg | 6 h (360 s) | 5 | `SolarPanel.gd` |
 | Condensador de Água | Água (consome 0,1 A/h) | 20 kg | 1 dia (1440) — GDD: 5 dias | 1 | `WaterCondenser.gd` |
 | Hidropônica | Orgânicos | 20 kg | 1 h (60 s) | 5 | `Hidroponics.gd` |
