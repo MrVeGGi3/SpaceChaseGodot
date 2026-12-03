@@ -15,7 +15,7 @@ death_minutes = Dictionary[StringName, float]({
 &"oxygen_tank": 10.0,
 &"rest": 480.0,
 &"sanity": 10080.0,
-&"satiety": 8040.0
+&"satiety": 10080.0
 })
 eat_cost = Dictionary[StringName, float]({
 &"organics": 0.5

@@ -12,7 +12,7 @@ O jogador pode estudar para melhorar produção e construção. Três áreas.
 | Conhecimento | Efeito | LVL1 | LVL2 | LVL3 | LVL4 | LVL5 |
 |---|---|---|---|---|---|---|
 | Metalurgia | + metal dos robôs | 2–4 kg | 5–7 kg | 8–10 kg | 11–13 kg | 14–18 kg |
-| Botânica | + orgânicos | 1–2 kg | 3–5 kg | 7–9 kg | 11–13 kg | 15 kg |
+| Botânica | + orgânicos (teto e produção) | 1–2 kg | 3–5 kg | 7–9 kg | 11–13 kg | 15 kg |
 | Eletrônica | − tempo de construção de robôs | 400 s | 800 s | 1000 s | 1200 s | 1440 s |
 | **XP p/ nível** (s reais) | | 1440 | 2000 | 2100 | 2300 | 2500 |
 
@@ -30,8 +30,9 @@ O jogador pode estudar para melhorar produção e construção. Três áreas.
 > - Load de estudos (`load_studies_stats`) nunca é chamado; e carrega Eletrônica duas vezes, Mecânica nunca.
 > - Mecânica é chamada de "Mechnics" internamente e "Metalurgia" no GDD.
 
-## Decisões em aberto
-- [ ] Estudar deveria consumir tempo do personagem (impedindo outras ações) ou só exigir a tela aberta?
-- [ ] Valores fixos por nível ou faixa aleatória? Se aleatória, sortear **na subida de nível** e salvar.
+## Decisões
+- [x] Estudar **só exige a tela aberta** (não ocupa o personagem como dormir): o custo é o tempo em que o jogador não está construindo nem coletando. *(2026-12-03)*
+- [x] Faixa aleatória, sorteada **na subida de nível** e salva (Fase 1).
+- [x] Botânica **aumenta a produção** da hidropônica na mesma proporção do teto: teto 14 + bônus 7 → produz 1,5× (`ProductionData.bonus_boosts_rate`). Metalurgia continua só no teto. *(2026-12-03)*
 
 Relacionado: [[Construções]], [[Tabela de Balanceamento]].

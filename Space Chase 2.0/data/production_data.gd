@@ -17,6 +17,9 @@ extends Resource
 @export var active_hours : Vector2i = Vector2i(0, 24)
 ## Estudo cujo bônus soma ao teto acumulado (vazio = nenhum).
 @export var bonus_study : StringName
+## O bônus do estudo também acelera a produção, na mesma proporção em que sobe o teto
+## (Botânica, GDD: "aumenta a geração"). Ex.: teto 14 + bônus 7 → produz 1,5×.
+@export var bonus_boosts_rate : bool = false
 
 func roll_rate() -> float:
 	if rate_max > rate_min:

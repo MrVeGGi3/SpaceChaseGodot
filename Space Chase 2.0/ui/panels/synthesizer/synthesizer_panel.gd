@@ -14,7 +14,7 @@ extends Node2D
 @onready var water_output: LineEdit = $HydrogenOxygenToWater/WaterOutput
 
 const  HYDROGEN_TO_OXYGEN_RATIO = 0.5
-const HYDROGEN_TO_ENERGY_RATE = 64.75
+const HYDROGEN_TO_ENERGY_RATE = 64.6
 const WATER_TO_ENERGY_RATE = 41.6
 
 @onready var energy_conversion : float

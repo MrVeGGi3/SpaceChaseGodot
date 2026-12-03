@@ -12,6 +12,7 @@ rate_max = 0.003
 min_collect = 2.0
 max_storage = 14.0
 bonus_study = &"botany"
+bonus_boosts_rate = true
 
 [resource]
 script = ExtResource("3_gkfav")
@@ -20,7 +21,7 @@ name_key = "CONS_HYDROPONICS"
 description_key = "CONS_HYDROPONICS_DES"
 scene = ExtResource("2_iv38x")
 cost = Dictionary[StringName, float]({
-&"metal": 10.0
+&"metal": 20.0
 })
 maintenance_interval = 20000.0
 repair_minutes = 20.0

@@ -26,13 +26,13 @@ Unidade de tempo: **minutos de jogo** (= segundos reais a 1×). Coluna **Final**
 | | produção (A/h por min) | — | 0,15 (06h–18h) | |
 | | máximo | — | 5 | |
 | Condensador de Água | custo | 20 | 20 | |
-| | construção | 7200 | 3200 | |
+| | construção | 7200 | 7200 | 7200 (GDD) |
 | | manutenção / conserto | — | 14000 / 100 | |
 | | produção (L/min) | — | 0,007 | |
-| | consumo energia | 0,1 A/h | 0 | |
+| | consumo energia | 0,1 A/h | 0 | 0,1 A/h (GDD; implementar no item de energia) |
 | | mín. / máx. | — | 5 / 20 | |
 | | máximo | 1 | 1 (não aplicado) | |
-| Hidropônica | custo | 20 | 10 | |
+| Hidropônica | custo | 20 | 20 | 20 (GDD) |
 | | construção | 60 | 60 | |
 | | manutenção / conserto | — | 20000 / 20 | |
 | | produção (kg/min) | — | 0,003 | |
@@ -42,13 +42,13 @@ Unidade de tempo: **minutos de jogo** (= segundos reais a 1×). Coluna **Final**
 | | construção | 10080 | 0 | 10080 |
 | | manutenção / conserto | — | 0 / 0 | 20000 / 500 |
 
-> [!question] Ritmo de produção
+> [!question] Ritmo de produção — fica para a Fase 4 (decidido em 2026-12-03)
 > Hidropônica: 0,003 kg/min → **2 kg leva ~11h** de jogo; comer gasta 0,5 kg a cada ~4h. Minerador: até 1,66 kg/min → 20 kg em 12 min. A diferença de ordem de grandeza entre os dois parece não intencional.
 
 ## Status do jogador
 | Status | Perda/min | Recuperação por ação | Limite em 0 (min) |
 |---|---|---|---|
-| Fome | 0,2 | +50 (−0,5 kg orgânicos) | 8040 |
+| Fome | 0,2 | +50 (−0,5 kg orgânicos) | 10080 (7 dias) |
 | Sede | 0,4 | +50 (−1 L água) | 4320 |
 | Fadiga | 0,06 | → 100 (dorme `(100−v)×16` min) | 480 |
 | Loucura | 0,01 | +20 (música) | 10080 (inativo) |
@@ -63,7 +63,7 @@ Unidade de tempo: **minutos de jogo** (= segundos reais a 1×). Coluna **Final**
 ## Sintetizador
 | Receita | Entrada | Saída |
 |---|---|---|
-| Combustão | 1 L H₂ | 64,6 A/h (código 64,75) |
+| Combustão | 1 L H₂ | 64,6 A/h |
 | Eletrólise | 1 L H₂O + 41,6 A/h | 1 L H₂ + 0,5 L O₂ |
 | Síntese de água | 1 L H₂ + 0,5 L O₂ | 1 L H₂O |
 

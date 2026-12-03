@@ -10,5 +10,5 @@ inputs = Dictionary[StringName, float]({
 &"hydrogen": 1.0
 })
 outputs = Dictionary[StringName, float]({
-&"energy": 64.75
+&"energy": 64.6
 })

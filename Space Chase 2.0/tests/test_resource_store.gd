@@ -50,16 +50,16 @@ func test_synthesizer_conversions() -> void:
 	var level = await load_level(true)
 	var synth = level.find_children("*", "SynthesizerPanel", true, false)[0]
 	store.set_all({&"oxygen": 0, &"hydrogen": 10, &"energy": 1000, &"metal": 0, &"water": 10, &"organics": 0})
-	synth._on_hydrogen_input_text_changed("2") # combustão: 2 L H2 → 129.5 A/h
+	synth._on_hydrogen_input_text_changed("2") # combustão: 2 L H2 → 129.2 A/h
 	synth.convert_materials()
 	assert_almost(store.amount(&"hydrogen"), 8.0, "combustão gasta H2")
-	assert_almost(store.amount(&"energy"), 1129.5, "combustão gera energia")
+	assert_almost(store.amount(&"energy"), 1129.2, "combustão gera energia")
 	synth._on_water_input_text_changed("4") # eletrólise: 4 L água + 166.4 A/h → 4 L H2 + 2 L O2
 	synth.convert_materials()
 	assert_almost(store.amount(&"water"), 6.0)
 	assert_almost(store.amount(&"hydrogen"), 12.0, "eletrólise gera H2")
 	assert_almost(store.amount(&"oxygen"), 2.0)
-	assert_almost(store.amount(&"energy"), 1129.5 - 166.4)
+	assert_almost(store.amount(&"energy"), 1129.2 - 166.4)
 	synth._on_hydrogen_input_2_text_changed("2") # síntese: 2 L H2 + 1 L O2 → 2 L água
 	synth.convert_materials()
 	assert_almost(store.amount(&"hydrogen"), 10.0, "síntese gasta H2")

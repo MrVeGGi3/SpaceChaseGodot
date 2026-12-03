@@ -6,8 +6,8 @@ const CONSTRUCTIONS := {
 	&"repair_robot": [100.0, 7200.0, 8000.0, 100.0, 10, true],
 	&"miner_robot": [100.0, 7200.0, 20000.0, 500.0, 5, true],
 	&"solar_panel": [22.0, 360.0, 10000.0, 100.0, 5, false],
-	&"water_condenser": [20.0, 3200.0, 14000.0, 100.0, 1, false],
-	&"hydroponics": [10.0, 60.0, 20000.0, 20.0, 5, false],
+	&"water_condenser": [20.0, 7200.0, 14000.0, 100.0, 1, false],
+	&"hydroponics": [20.0, 60.0, 20000.0, 20.0, 5, false],
 	&"synthesizer": [150.0, 10080.0, 20000.0, 500.0, 1, false],
 }
 
@@ -54,7 +54,7 @@ func test_synthesis() -> void:
 	assert_eq(electrolysis.scaled_inputs(2.0), {&"water": 2.0, &"energy": 83.2})
 	assert_eq(electrolysis.scaled_outputs(2.0), {&"hydrogen": 2.0, &"oxygen": 1.0})
 	var combustion : SynthesisRecipe = load("res://data/synthesis/combustion.tres")
-	assert_almost(combustion.scaled_outputs(2.0)[&"energy"], 129.5)
+	assert_almost(combustion.scaled_outputs(2.0)[&"energy"], 129.2)
 	var water : SynthesisRecipe = load("res://data/synthesis/water_synthesis.tres")
 	assert_eq(water.scaled_outputs(2.0), {&"water": 2.0})
 

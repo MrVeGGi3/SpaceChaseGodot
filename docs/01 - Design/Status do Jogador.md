@@ -45,9 +45,9 @@ Quando um status chega a **0**, inicia uma contagem. Se ficar em 0 por mais temp
 | Status | GDD (texto) | Segundos reais (GDD) | Valor no código |
 |---|---|---|---|
 | Fadiga | 8h sem dormir em fadiga máxima | 480 | 480 |
-| Fome | 7 dias sem comer | 8040 ⚠️ | 8040 |
+| Fome | 7 dias sem comer | 8040 ⚠️ (7 dias = 10080) | 10080 (decidido: vale o texto) |
 | Sede | 3 dias sem água | 4320 | 4320 |
-| Oxigênio | 10 min sem O₂ | 10 ⚠️ | 10 |
+| Oxigênio | 10 min sem O₂ | 10 | 10 |
 | Loucura | 1 semana em exaustão | 10080 | 10080 (contador **nunca é chamado**) |
 
 > [!bug] Inconsistências

@@ -59,6 +59,18 @@ func test_production_capped_with_study_bonus() -> void:
 	assert_eq(miner.stored, 24.0, "teto + bônus de Metalurgia")
 	assert_true(miner.collect_button.visible, "botão de coleta aparece")
 
+func test_botany_bonus_speeds_up_hydroponics() -> void:
+	var hydro := add_construction(level, &"hydroponics", S.ACTIVE)
+	clock.advance(100.0)
+	assert_almost(hydro.stored, 0.3, "sem bônus: 0,003 kg/min")
+	gm.botany_bonus = 7.0
+	hydro.stored = 0.0
+	clock.advance(100.0)
+	assert_almost(hydro.stored, 0.45, "teto 14 + 7 → produz 1,5×")
+	var miner := add_construction(level, &"miner_robot", S.ACTIVE)
+	gm.metallurgy_bonus = 4.0
+	assert_eq(miner.rate_multiplier(), 1.0, "Metalurgia só sobe o teto")
+
 func test_solar_panel_only_by_day() -> void:
 	var panel := add_construction(level, &"solar_panel", S.ACTIVE)
 	ResourceStore.set_amount(&"energy", 0)

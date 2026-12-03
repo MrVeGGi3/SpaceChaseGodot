@@ -171,13 +171,20 @@ func _produce(minutes : float) -> void:
 	var production := data.production
 	if production == null or halted or not production.is_active_at(TimeManager.hour):
 		return
-	var amount := production_rate * minutes
+	var amount := production_rate * rate_multiplier() * minutes
 	if production.auto_deposit:
 		ResourceStore.add(production.resource_id, amount)
 		return
 	stored = minf(stored + amount, max_storage())
 	if collect_button and stored >= production.min_collect:
 		collect_button.show()
+
+## Multiplicador da produção pelo estudo (só com `bonus_boosts_rate`): sobe junto com o teto.
+func rate_multiplier() -> float:
+	var production := data.production
+	if not production.bonus_boosts_rate or production.max_storage <= 0.0:
+		return 1.0
+	return max_storage() / production.max_storage
 
 ## Teto acumulado, somando o bônus do estudo ligado à produção.
 func max_storage() -> float:
