@@ -85,21 +85,23 @@ func _on_yes_pressed() -> void:
 func _on_no_pressed() -> void:
 	confirm_erase_window.hide()
 
+## Entradas das três conversões preenchidas.
+func _spend() -> Dictionary:
+	return {&"hydrogen": hidrogen_value + hidrogen_value_2, &"water": water_value,
+		&"energy": energy_spending, &"oxygen": oxygen_value}
+
+## Saídas das três conversões preenchidas.
+func _gain() -> Dictionary:
+	return {&"energy": energy_conversion, &"hydrogen": hidrogen_conversion,
+		&"oxygen": oxigen_conversion, &"water": water_value_2}
+
 ## Só converte se houver estoque para todas as entradas preenchidas.
 func can_convert() -> bool:
-	return GameManager.hidrogen >= hidrogen_value + hidrogen_value_2 \
-		and GameManager.water >= water_value \
-		and GameManager.energy >= energy_spending \
-		and GameManager.oxigen >= oxygen_value
+	return ResourceStore.can_afford(_spend())
 
 func convert_materials():
-	if not can_convert():
-		return
-	GameManager.energy += energy_conversion - energy_spending
-	GameManager.hidrogen += hidrogen_value + hidrogen_value_2 - hidrogen_conversion
-	GameManager.oxigen += oxigen_conversion - oxygen_value
-	GameManager.water += water_value_2 - water_value
-	reset_values()
+	if ResourceStore.try_exchange(_spend(), _gain()):
+		reset_values()
 
 func reset_values():
 	hidrogen_value = 0.0

@@ -68,7 +68,7 @@ func reset_manutence_variables():
 	time_to_fix = 0.0
 
 func _start_construction():
-	GameManager.metal -= metal_price
+	ResourceStore.add(&"metal", -metal_price)
 
 func get_is_constructed() -> bool:
 	return is_constructed

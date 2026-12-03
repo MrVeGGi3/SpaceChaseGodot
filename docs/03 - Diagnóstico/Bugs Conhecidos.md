@@ -9,7 +9,7 @@ commit: d5c822e
 Levantados por leitura do código (não por execução). Caminhos relativos a `Space Chase 2.0/`. Linhas referem-se ao commit `d5c822e`.
 
 > [!success] Fase 1 concluída (2026-12-02)
-> ✅ = corrigido. Em aberto: B22 (consumo de energia, depende de balanceamento), B24 (limite de aceleração), B26 (clique em coordenadas de tela) — planejados para as Fases 2/3.
+> ✅ = corrigido. Em aberto: B22 (consumo de energia, depende de balanceamento), B26 (clique em coordenadas de tela).
 > Também corrigido: `SpaceShuttle.gd` gerava erro quando um corpo que não é `CharacterBody2D` entrava na área da nave.
 
 **Severidade:** 🔴 crítico (crash ou impede o jogo) · 🟠 alto (regra central errada) · 🟡 médio · ⚪ baixo
@@ -39,9 +39,10 @@ Levantados por leitura do código (não por execução). Caminhos relativos a `S
 | ✅ [[#B21]] | 🟡 | ESC não cancela placement em posição inválida | `InstantiateConstructionsManager.gd:44` | 2 |
 | [[#B22]] | 🟡 | Energia nunca é consumida pelo tempo/sono | `scripts/level/main_level.gd:43` | 1 |
 | ✅ [[#B23]] | ⚪ | ESC na tela de slots dispara no press e no release | `Data/save_screen.gd:42` | 2 |
-| [[#B24]] | ⚪ | Aceleração de tempo sem limite | `scripts/ui/StatusControl.gd:96` | 2 |
+| ✅ [[#B24]] | ⚪ | Aceleração de tempo sem limite | `scripts/ui/StatusControl.gd:96` | 2 |
 | ✅ [[#B25]] | ⚪ | Meses de 29 dias | `scripts/level/main_level.gd:77` | 2 |
 | [[#B26]] | ⚪ | Clique-para-andar usa coordenada de tela | `scripts/characther/player.gd:34` | 3 |
+| ✅ [[#B27]] | 🔴 | Sintetizador com sinal do H₂ invertido (energia infinita) | `scripts/constructions/Sintetizor.gd:87` | 2 |
 
 ---
 
@@ -161,7 +162,7 @@ Ver lista S1–S11 em [[Sistema de Save#Bugs do save (resumo)]]. O mais grave: a
 `save_screen.gd:42` — `event.is_pressed` sem parênteses (referência ao método, sempre verdadeira). Dispara também na soltura da tecla.
 
 ### B24
-**Aceleração sem limite** · ⚪
+**Aceleração sem limite** · ⚪ ✅ *Fase 2 (TimeManager: 1×/2×/4×/8×)*
 `StatusControl.gd:96` — `Engine.time_scale += 0.5` indefinidamente. Física e animações degeneram em escalas altas.
 **Correção:** níveis fixos (1×, 2×, 4×, 8×).
 
@@ -172,3 +173,7 @@ Ver lista S1–S11 em [[Sistema de Save#Bugs do save (resumo)]]. O mais grave: a
 ### B26
 **Clique usa coordenada de tela** · ⚪
 `player.gd:34` usa `event.position` (viewport) como destino em coordenadas do mundo. Funciona só sem `Camera2D`/zoom. Usar `get_global_mouse_position()`.
+
+### B27
+**Sintetizador com sinal do H₂ invertido** · 🔴 ✅ *Fase 2 (ResourceStore.try_exchange)*
+`Sintetizor.gd` — `hidrogen += h1 + h2 - h_conv`: combustão e síntese de água *geravam* H₂ (energia infinita) e a eletrólise o *consumia*. Corrigido para gastar entradas e somar saídas; coberto por `tests/test_resource_store.gd`.

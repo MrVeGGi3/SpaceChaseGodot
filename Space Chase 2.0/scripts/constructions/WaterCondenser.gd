@@ -53,6 +53,6 @@ func _on_area_2d_body_exited(body: Player) -> void:
 	player_exited_area()
 
 func _on_water_collect_pressed() -> void:
-	GameManager.water += water_earnt
+	ResourceStore.add(&"water", water_earnt)
 	water_earnt = 0.0
 	material_collect_button.hide()

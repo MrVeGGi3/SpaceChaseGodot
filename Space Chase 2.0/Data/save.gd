@@ -106,12 +106,12 @@ func _save(index):
 			"speed": player.speed		
 		},
 	 	"resources":{
-			"oxygen": GameManager.oxigen,
-			"hidrogen":GameManager.hidrogen,
-			"energy": GameManager.energy,
-			"metal": GameManager.metal,
-			"water": GameManager.water,
-			"organics": GameManager.organics
+			"oxygen": ResourceStore.amount(&"oxygen"),
+			"hidrogen": ResourceStore.amount(&"hydrogen"),
+			"energy": ResourceStore.amount(&"energy"),
+			"metal": ResourceStore.amount(&"metal"),
+			"water": ResourceStore.amount(&"water"),
+			"organics": ResourceStore.amount(&"organics")
 		},
 	 	"gametype":{
 			"type": GameManager.game_type
@@ -350,12 +350,12 @@ func load_ship_repairs(data):
 	GameManager.fuel_h2 = float(ship.get("fuel_h2", 0.0))
 
 func load_level_resources(data):
-	GameManager.oxigen = float(data.resources.oxygen)
-	GameManager.hidrogen = float(data.resources.hidrogen)
-	GameManager.energy = float(data.resources.energy)
-	GameManager.metal = float(data.resources.metal)
-	GameManager.water = float(data.resources.water)
-	GameManager.organics = float(data.resources.organics)
+	ResourceStore.set_amount(&"oxygen", float(data.resources.oxygen))
+	ResourceStore.set_amount(&"hydrogen", float(data.resources.hidrogen))
+	ResourceStore.set_amount(&"energy", float(data.resources.energy))
+	ResourceStore.set_amount(&"metal", float(data.resources.metal))
+	ResourceStore.set_amount(&"water", float(data.resources.water))
+	ResourceStore.set_amount(&"organics", float(data.resources.organics))
 
 func load_level_misc(data):
 	GameManager.game_type = str(data.gametype.type)

@@ -51,7 +51,7 @@ func _on_hidroponics_button_pressed() -> void:
 	construction_button_pressed()
 
 func _on_organics_earnt_pressed() -> void:
-	GameManager.organics += organics_earnt
+	ResourceStore.add(&"organics", organics_earnt)
 	print("Coletei os Orgânicos")
 	organics_earnt = 0.0
 	material_collect_button.hide()

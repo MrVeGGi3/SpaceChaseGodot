@@ -76,12 +76,12 @@ func _add_sleepy_status(sleepy : float):
 func _add_thirsty_status():
 	if player.thirsty < 100:
 		player.thirsty += thirsty_increase_status
-		GameManager.water -= subtract_water_when_drinking
+		ResourceStore.add(&"water", -subtract_water_when_drinking)
 
 func _add_hungry_status():
 	if player.hungry < 100:
 		player.hungry += hungry_increase_status
-		GameManager.organics -= subtract_organics_when_eating
+		ResourceStore.add(&"organics", -subtract_organics_when_eating)
 	
 
 func _set_add_status_per_action(thirsty_increase : float, hungry_increase : float, crazyness_increase : float):

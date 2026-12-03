@@ -34,8 +34,8 @@ func test_status_are_clamped() -> void:
 	assert_false(player._get_thirsty_limit(), "limite volta a falso")
 
 func test_resources_never_negative() -> void:
-	gm.water = -10
-	assert_eq(gm.water, 0.0)
+	ResourceStore.set_amount(&"water", -10)
+	assert_eq(ResourceStore.amount(&"water"), 0.0)
 
 func test_sleep_advances_clock() -> void:
 	var clock = tree.root.get_node("TimeManager")
@@ -45,19 +45,19 @@ func test_sleep_advances_clock() -> void:
 	assert_eq(level.player.sleepy, 100.0, "descansado")
 
 func test_victory_deposits() -> void:
-	gm.metal = 5000; gm.hidrogen = 6000
+	ResourceStore.set_all({&"metal": 5000, &"hydrogen": 6000})
 	gm.deposit(&"nozzle"); gm.deposit(&"reactor"); gm.deposit(&"fuel")
 	assert_eq([gm.nozzle_metal, gm.reactor_metal, gm.fuel_h2], [100.0, 3500.0, 5000.0], "metas")
-	assert_eq([gm.metal, gm.hidrogen], [1400.0, 1000.0], "estoque descontado")
+	assert_eq([ResourceStore.amount(&"metal"), ResourceStore.amount(&"hydrogen")], [1400.0, 1000.0], "estoque descontado")
 	gm.deposit(&"nozzle")
-	assert_eq(gm.metal, 1400.0, "não passa da meta")
+	assert_eq(ResourceStore.amount(&"metal"), 1400.0, "não passa da meta")
 	assert_false(gm.get_win_game_status(), "sem robôs não vence")
 
 func test_victory_screen() -> void:
 	var icm = tree.root.get_node("InstantiateConstructionsManager")
 	for i in 10:
 		_add_construction(icm.CONSTRUCT_ROBOT, true)
-	gm.metal = 4000; gm.hidrogen = 5000
+	ResourceStore.set_all({&"metal": 4000, &"hydrogen": 5000})
 	for k in [&"nozzle", &"reactor", &"fuel"]:
 		gm.deposit(k)
 	await wait_frames(2)
@@ -76,9 +76,9 @@ func test_construction_counts_and_collect() -> void:
 	assert_eq([gm.placed_fix_robots, gm.fix_robots], [3, 2], "robôs posicionados/prontos")
 	assert_eq(gm.miner_robots, 1)
 	miner.iron_earnt = 7.0
-	var before : float = gm.metal
+	var before : float = ResourceStore.amount(&"metal")
 	miner._on_catch_iron_button_pressed()
-	assert_almost(gm.metal, before + 7.0, "coleta de metal")
+	assert_almost(ResourceStore.amount(&"metal"), before + 7.0, "coleta de metal")
 
 func test_electronics_bonus_only_robots() -> void:
 	var icm = tree.root.get_node("InstantiateConstructionsManager")
@@ -101,7 +101,7 @@ func test_save_load_roundtrip() -> void:
 	var icm = tree.root.get_node("InstantiateConstructionsManager")
 	for i in 3:
 		_add_construction(icm.CONSTRUCT_ROBOT)
-	gm.metal = 4000
+	ResourceStore.set_amount(&"metal", 4000)
 	gm.deposit(&"reactor")
 	await wait_frames(1)
 	var sm = level.save_load_screen.save_manager_3

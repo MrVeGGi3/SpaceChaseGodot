@@ -67,7 +67,7 @@ func _process(delta: float) -> void:
 		var areas = actual_item.see_areas_around()
 		
 		var has_space : bool = bodies.is_empty() and areas.is_empty()
-		var can_afford : bool = GameManager.metal >= actual_item.metal_price
+		var can_afford : bool = ResourceStore.amount(&"metal") >= actual_item.metal_price
 		can_put_here = has_space and can_afford
 		actual_item.modulate = Color.GREEN if can_put_here else Color.RED
 		

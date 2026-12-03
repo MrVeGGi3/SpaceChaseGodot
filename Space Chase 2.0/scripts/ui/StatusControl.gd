@@ -41,7 +41,18 @@ extends Control
 @export var time_button : AudioStreamPlayer
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass
+	ResourceStore.changed.connect(_on_resource_changed)
+	for id in ResourceStore.IDS:
+		_on_resource_changed(id, ResourceStore.amount(id))
+
+func _on_resource_changed(id : StringName, value : float) -> void:
+	match id:
+		&"water": water_label.text = "%d L" % value
+		&"oxygen": o2_label.text = "%d L" % value
+		&"hydrogen": h2_label.text = "%d L" % value
+		&"energy": energy_label.text = "%d A/h" % value
+		&"metal": metal_label.text = "%d Kg" % value
+		&"organics": food_label.text = "%d Kg" % value
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -50,12 +61,6 @@ func _process(_delta):
 
 	hora_minutos.text = "%02d:%02d" % [TimeManager.hour, TimeManager.minute]
 	dia_month.text = "%02d/%02d" % [TimeManager.day, TimeManager.month]
-	water_label.text = "%d L" % [GameManager.water]
-	o2_label.text = "%d L" % [GameManager.oxigen]
-	h2_label.text = "%d L" % [GameManager.hidrogen]
-	energy_label.text = "%d A/h" % [GameManager.energy]
-	metal_label.text = "%d Kg" % [GameManager.metal]
-	food_label.text = "%d Kg" % [GameManager.organics]
 	
 	thirsty_progress_bar.value = floori(player.thirsty)
 	hungry_progress_bar.value = floori(player.hungry)

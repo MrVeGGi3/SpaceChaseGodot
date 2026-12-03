@@ -64,7 +64,7 @@ func _ready() -> void:
 	GameManager.is_player_outside = true
 	if save_load_screen.get_acess_type():
 		TimeManager.set_time(GAME_START.month, GAME_START.day, GAME_START.hour, GAME_START.minute)
-		_set_resources_value(2800, 5000 , 300, 20, 500, 200)
+		ResourceStore.set_all(GAME_START.resources)
 		GameManager.reset_ship_repairs()
 		GameManager.bonus_metal_increase = 0.0
 		GameManager.bonus_organic_increase = 0.0
@@ -103,14 +103,6 @@ func _get_save_manager_index():
 	else:
 		print("Ocorreu um erro aqui")
 
-func _set_resources_value(water : float, oxigen : float, hidrogen : float, energy : float, metal : float, organics : float):
-	GameManager.water = water
-	GameManager.oxigen = oxigen
-	GameManager.energy = energy
-	GameManager.hidrogen = hidrogen
-	GameManager.metal = metal
-	GameManager.organics = organics
-	
 func _set_status_value(oxigen_tank : float, thirsty : float, sleepy : float, crazyness : float, hungry : float):
 	player.oxigen_tank = oxigen_tank
 	player.thirsty = thirsty
@@ -124,10 +116,10 @@ func _see_player_place_to_oxygen_status(delta : float):
 	else:
 		if player.oxigen_tank < 100:
 			player.oxigen_tank += delta * gain_oxigen_internal
-			GameManager.oxigen -= (loss_oxigen_internal + gain_oxigen_internal) * delta 
+			ResourceStore.add(&"oxygen", -(loss_oxigen_internal + gain_oxigen_internal) * delta) 
 		else:
 			player.oxigen_tank = 100.0
-			GameManager.oxigen -= loss_oxigen_internal * delta 
+			ResourceStore.add(&"oxygen", -loss_oxigen_internal * delta) 
 
 func _hungry_countdown_to_game_over(delta : float):
 	if player._get_hungry_limit():

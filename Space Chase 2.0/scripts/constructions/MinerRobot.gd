@@ -40,7 +40,7 @@ func _on_miner_construct_button_pressed() -> void:
 	construction_button_pressed()
 	
 func _on_catch_iron_button_pressed() -> void:
-	GameManager.metal += iron_earnt
+	ResourceStore.add(&"metal", iron_earnt)
 	iron_earnt = 0.0
 	material_collect_button.hide()
 

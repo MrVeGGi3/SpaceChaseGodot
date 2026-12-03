@@ -1,26 +1,5 @@
 extends Node
 
-# Recursos nunca ficam negativos (setters com maxf).
-@export_category("Control Variables")
-@export var oxigen : float = 0.0: #Liters
-	set(value):
-		oxigen = maxf(value, 0.0)
-@export var hidrogen : float = 0.0: #Liters
-	set(value):
-		hidrogen = maxf(value, 0.0)
-@export var energy : float = 0.0: #A/h
-	set(value):
-		energy = maxf(value, 0.0)
-@export var metal : float = 0.0: #Kg
-	set(value):
-		metal = maxf(value, 0.0)
-@export var water : float = 0.0: #Liters
-	set(value):
-		water = maxf(value, 0.0)
-@export var organics : float = 0.0: #Kg
-	set(value):
-		organics = maxf(value, 0.0)
-
 ##Check if player is outside to adjust Oxigen loss
 @onready var is_player_outside : bool = false
 @onready var is_player_touching_interaction_area = false
@@ -108,17 +87,17 @@ func deposit(kind : StringName) -> float:
 	var amount := 0.0
 	match kind:
 		&"nozzle":
-			amount = minf(metal, NOZZLE_METAL_GOAL - nozzle_metal)
+			amount = minf(ResourceStore.amount(&"metal"), NOZZLE_METAL_GOAL - nozzle_metal)
 			nozzle_metal += amount
-			metal -= amount
+			ResourceStore.add(&"metal", -amount)
 		&"reactor":
-			amount = minf(metal, REACTOR_METAL_GOAL - reactor_metal)
+			amount = minf(ResourceStore.amount(&"metal"), REACTOR_METAL_GOAL - reactor_metal)
 			reactor_metal += amount
-			metal -= amount
+			ResourceStore.add(&"metal", -amount)
 		&"fuel":
-			amount = minf(hidrogen, FUEL_H2_GOAL - fuel_h2)
+			amount = minf(ResourceStore.amount(&"hydrogen"), FUEL_H2_GOAL - fuel_h2)
 			fuel_h2 += amount
-			hidrogen -= amount
+			ResourceStore.add(&"hydrogen", -amount)
 	return amount
 
 func get_win_game_status() -> bool:

@@ -29,7 +29,7 @@ func simulate(delta: float) -> void:
 	
 func check_energy_catch_status(delta : float):
 	if TimeManager.hour >= 6 and TimeManager.hour < 18:
-		GameManager.energy += ENERGY_GENERATED_PER_MINUTE * delta
+		ResourceStore.add(&"energy", ENERGY_GENERATED_PER_MINUTE * delta)
 	
 
 
