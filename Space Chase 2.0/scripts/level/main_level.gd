@@ -13,6 +13,8 @@ extends Node2D
 @onready var botanics_interface: BotanicsStudiesUI = $BotanicsInterface
 @onready var mechanics_interface: MechanicsStudiesUI = $MechanicsInterface
 @onready var electronic_interface: ElectronicStudiesUI = $ElectronicInterface
+@onready var status_control: Control = $StatusControl
+@onready var end_screen: EndScreen = $EndScreen
 
 
 @export_category("Manutence Ratio Adjustment")
@@ -54,10 +56,16 @@ var oxigen_limit_counter : float
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Engine.time_scale = 1.0
+	GameManager.is_game_over = false
+	GameManager.is_paused = false
 	GameManager.is_player_outside = true
 	if save_load_screen.get_acess_type():
 		_set_new_game_time_value(1, 1, 6, 0, 1)
 		_set_resources_value(2800, 5000 , 300, 20, 500, 200)
+		GameManager.reset_ship_repairs()
+		GameManager.bonus_metal_increase = 0.0
+		GameManager.bonus_organic_increase = 0.0
+		GameManager.bonus_electronic_increase = 0.0
 	else:
 		_get_save_manager_index()._load(slot_index)
 	_set_maximum_time_status_limit(8040,4320,10080,480,10)
@@ -67,17 +75,11 @@ func _ready() -> void:
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	GameManager.minutes += delta 
-	if GameManager.minutes >= 60.0:
-		GameManager.hour += 1
-		GameManager.minutes = 0.0
-	if GameManager.hour == 24:
-		GameManager.day += 1
-		GameManager.hour = 0
-	if GameManager.day == 30:
-		GameManager.month += 1
-		GameManager.day = 1
-		
+	if GameManager.is_game_over:
+		return
+	GameManager.minutes += delta
+	GameManager.normalize_time()
+
 	player.hungry -= delta * loss_hungry_per_min
 	player.thirsty -= delta * loss_thirsty_per_min
 	player.crazyness -= delta * loss_crazyness_per_min
@@ -88,7 +90,7 @@ func _process(delta: float) -> void:
 	_thirsty_countdown_to_game_over(delta)
 	_sleepy_countdown_to_game_over(delta)
 	_oxigen_countdown_to_game_over(delta)
-	GameManager._set_resources_to_zero()
+	_crazyness_countdown_to_game_over(delta)
 	
 	
 func _get_save_manager_index():
@@ -138,7 +140,7 @@ func _hungry_countdown_to_game_over(delta : float):
 	if player._get_hungry_limit():
 		hungry_limit_counter += delta
 		if hungry_limit_counter >= hungry_maximum_time_:
-			GameOver()
+			GameOver(&"hunger")
 	else:
 		hungry_limit_counter = 0.0
 
@@ -146,7 +148,7 @@ func _thirsty_countdown_to_game_over(delta : float):
 	if player._get_thirsty_limit():
 		thirsty_limit_counter += delta
 		if thirsty_limit_counter >= thirsty_maximum_time:
-			GameOver()
+			GameOver(&"thirst")
 	else:
 		thirsty_limit_counter = 0.0
 		
@@ -154,7 +156,7 @@ func _sleepy_countdown_to_game_over(delta : float):
 	if player._get_sleepy_limit():
 		sleepy_limit_counter += delta
 		if sleepy_limit_counter >= sleepy_maximum_time:
-			GameOver()
+			GameOver(&"sleep")
 	else:
 		sleepy_limit_counter = 0.0
 	
@@ -162,9 +164,17 @@ func _oxigen_countdown_to_game_over(delta : float):
 	if player._get_oxigen_limit():
 		oxigen_limit_counter += delta
 		if oxigen_limit_counter >= oxigen_maximum_time:
-			GameOver()
+			GameOver(&"oxygen")
 	else:
 		oxigen_limit_counter = 0.0
+
+func _crazyness_countdown_to_game_over(delta : float):
+	if player._get_crazyness_limit():
+		crazyness_limit_counter += delta
+		if crazyness_limit_counter >= crazyness_maximum_time:
+			GameOver(&"sanity")
+	else:
+		crazyness_limit_counter = 0.0
 
 func _set_maximum_time_status_limit(hungry_limit : float, thirsty_limit : float, crazyness_limit : float, sleepy_limit : float, oxigen_limit : float):
 	hungry_maximum_time_ = hungry_limit
@@ -184,8 +194,14 @@ func _set_loss_status_per_minute(hungry_loss : float, thirsty_loss : float, craz
 	loss_crazyness_per_min = crazyness_loss
 	loss_sleepy_per_min = sleepy_loss
 	
-func GameOver():
-	pass
+func GameOver(reason : StringName):
+	if GameManager.is_game_over:
+		return
+	GameManager.is_game_over = true
+	player.stop_working_sound()
+	_hide_UI_and_levels()
+	status_control.hide()
+	end_screen.show_game_over(reason, GameManager.get_days_survived())
 
 func _get_hungry_loss_per_minute():
 	return loss_hungry_per_min

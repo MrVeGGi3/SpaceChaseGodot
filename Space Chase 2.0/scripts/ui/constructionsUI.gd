@@ -16,12 +16,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if visible:
 		if event is InputEventKey:
 			if event.keycode == KEY_ESCAPE and event.pressed:
-				GameManager.is_paused = false
+				get_viewport().set_input_as_handled()
 				hide()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	construct_quantity_label.text = "%d / %d" % [GameManager.fix_robots, GameManager.max_fix_robots]
+	construct_quantity_label.text = "%d / %d" % [GameManager.placed_fix_robots, GameManager.max_fix_robots]
 	miner_quantity_label.text = "%d / %d" % [GameManager.miner_robots, GameManager.max_miner_robots]
 	water_quantity_label.text = ""
 	hidro_quantity_label.text = "%d / %d " % [GameManager.hidroponics, GameManager.max_hidroponics]

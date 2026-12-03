@@ -16,12 +16,12 @@ var can_action = false
 func _ready():
 	can_interact_ui.hide()
 	
-func _on_area_2d_body_entered(body: CharacterBody2D) -> void:
+func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		can_interact_ui.show()
 		can_action = true
 
-func _on_area_2d_body_exited(body: CharacterBody2D) -> void:
+func _on_area_2d_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		can_interact_ui.hide()
 		can_action = false
