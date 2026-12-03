@@ -50,7 +50,9 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 **Pronto quando:** roteiro A passa de novo + testes unitários de TimeManager, ResourceStore, Vitals e receitas do sintetizador.
 
 > [!success] Itens 1–9 concluídos em 2026-12-03
-> 66 testes headless passando (tempo, recursos, vitals, construções, save v1 + migração v0, UIStack, localização). Falta rodar o roteiro A no editor.
+> 70 testes headless passando (tempo, recursos, vitals, construções, save v1 + migração v0, UIStack, localização, conexões de sinal das cenas, botões de gameplay).
+>
+> **Roteiro A jogado em 2026-12-03:** achou [[Bugs Conhecidos#B30|B30]] (nada podia ser construído) e [[Bugs Conhecidos#B31|B31]] (botão Comer), ambos corrigidos. Construir, comer, salvar e carregar OK. Não exercitados nesta rodada: save com construção em obra e Game Over por O₂ (cobertos por testes).
 
 ## Fase 3 — Completar o GDD
 - [ ] [[Dificuldade]] — 4 perfis, seleção no novo jogo.
