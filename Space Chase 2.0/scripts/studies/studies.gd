@@ -1,9 +1,15 @@
 class_name StudiesUI
 extends Control
 
+const MAX_LEVEL := 5
+## XP necessário para sair de cada nível (GDD fig. 2.9): índice = nível atual.
+const XP_PER_LEVEL := [1440.0, 2000.0, 2100.0, 2300.0, 2500.0]
+
 var actual_level : int = 0
 var actual_experience : float
-var level_experience_upgrade : float = 1440.0
+var level_experience_upgrade : float = XP_PER_LEVEL[0]
+## Bônus sorteado ao subir de nível (salvo no save).
+var current_bonus : float = 0.0
 
 var progress_focus_bar : ProgressBar
 var progress_exp_bar : ProgressBar
@@ -26,37 +32,46 @@ var level_button
 
 @export var studies_ui : Control
 
-var metal_increase_value_per_level = [0.0, randi_range(2, 4), randi_range(5, 7),
-									randi_range(8, 10), randi_range(11, 14)]
+# Faixas [mín, máx] por nível (0 a 5), conforme o GDD.
+const METAL_BONUS_RANGES := [[0, 0], [2, 4], [5, 7], [8, 10], [11, 13], [14, 18]]
+const ORGANIC_BONUS_RANGES := [[0, 0], [1, 2], [3, 5], [7, 9], [11, 13], [15, 15]]
+const ELECTRONIC_BONUS_RANGES := [[0, 0], [400, 400], [800, 800], [1000, 1000], [1200, 1200], [1440, 1440]]
 
-var organic_increase_value_per_level = [0.0, randf_range(1.0, 2.0), randf_range(3.0, 5.0), 
-										randf_range(8.0, 10.0),	randf_range(11.0, 13.0)]
-										
-var time_cons_decrease_value_per_level = [0.0, 400.00, 800.00, 1000.00, 1200.00]
+func is_max_level() -> bool:
+	return actual_level >= MAX_LEVEL
 
 func _upgrade_level():
+	if is_max_level():
+		return
 	actual_level += 1
 	actual_experience = 0.0
-	match actual_level:
-		"1":
-			level_experience_upgrade = 2000.00
-		"2":
-			level_experience_upgrade = 2100.00
-		"3":
-			level_experience_upgrade = 2300.00
-		"4":
-			level_experience_upgrade = 2500.00
+	level_experience_upgrade = XP_PER_LEVEL[mini(actual_level, XP_PER_LEVEL.size() - 1)]
+	var bonus_range : Array = _get_ranges()[actual_level]
+	current_bonus = randi_range(bonus_range[0], bonus_range[1])
+
+func _get_ranges() -> Array:
+	match interface_type:
+		"Mechnics":
+			return METAL_BONUS_RANGES
+		"Botanics":
+			return ORGANIC_BONUS_RANGES
 		_:
-			return
+			return ELECTRONIC_BONUS_RANGES
+
+func _get_range_text(level : int) -> String:
+	var bonus_range : Array = _get_ranges()[level]
+	if bonus_range[0] == bonus_range[1]:
+		return str(bonus_range[0])
+	return "%d–%d" % [bonus_range[0], bonus_range[1]]
 
 func _set_bonus_metal_gain_per_level():
-	GameManager.bonus_metal_increase = metal_increase_value_per_level[actual_level]
-			
+	GameManager.bonus_metal_increase = current_bonus
+
 func _set_bonus_organic_gain_per_level():
-	GameManager.bonus_organic_increase = organic_increase_value_per_level[actual_level]
-	
+	GameManager.bonus_organic_increase = current_bonus
+
 func _set_bonus_electronic_gain_per_level():
-	GameManager.bonus_electronic_increase = time_cons_decrease_value_per_level[actual_level]
+	GameManager.bonus_electronic_increase = current_bonus
 
 func adjust_exp_bar(delta : float):
 	level_label.text = str(actual_level)
@@ -64,7 +79,7 @@ func adjust_exp_bar(delta : float):
 	progress_exp_bar.max_value = level_experience_upgrade
 	progress_exp_bar.value = actual_experience
 	
-	if visible:
+	if visible and not is_max_level():
 		actual_experience += delta * exp_multiplier
 	else:
 		return
@@ -85,6 +100,8 @@ func set_effects_nodes(nl_effects : Control, al_effects : Control):
 func set_initial_status():
 	actual_level = 0
 	actual_experience = 0.0
+	level_experience_upgrade = XP_PER_LEVEL[0]
+	current_bonus = 0.0
 
 func adjust_focus_bar(delta : float):
 	progress_focus_bar.value = current_time_focus
@@ -125,63 +142,43 @@ func hide_effects():
 
 
 
-func get_upgrade_level(type : String, level : int) -> float:
-	var amount
-	match type:
-		"Metal":
-			amount = metal_increase_value_per_level[level]
-		"Eletronic":
-			amount = time_cons_decrease_value_per_level[level]
-		"Botanic":
-			amount = organic_increase_value_per_level[level]
-			
-	return amount
 func show_upgrades_level():
-	var level_upgrade
-	var type_upgrade
+	if is_max_level():
+		next_level_effects_text.text = tr("MAX_LEVEL")
+		return
+	var amount := _get_range_text(actual_level + 1)
 	var message : String
 	match interface_type:
 		"Mechnics":
-			level_upgrade = get_upgrade_level("Metal", actual_level + 1)
-			type_upgrade = tr("METAL")
-			message = "+ {0} kg de {1}".format([level_upgrade, type_upgrade])
+			message = "+ {0} kg de {1}".format([amount, tr("METAL")])
 		"Electronics":
-			level_upgrade = get_upgrade_level("Eletronic", actual_level + 1)
-			type_upgrade = tr("CONS_TITLE")
-			message = " - {0} horas de {1}".format([level_upgrade, type_upgrade])
+			message = str("-{0}" + tr("MIN_OF") + "{1}").format([amount, tr("CONS_TITLE")])
 		"Botanics":
-			level_upgrade = get_upgrade_level("Botanic", actual_level + 1)
-			type_upgrade = tr("ORGANICS")
-			message = " + {0} kg de {1}".format([level_upgrade, type_upgrade])
+			message = " + {0} kg de {1}".format([amount, tr("ORGANICS")])
 	next_level_effects_text.text = message
+
 func show_actual_stats():
-	var level_upgrade
-	var type_upgrade
+	var amount := str(int(current_bonus))
 	var actual_translation = TranslationServer.get_locale()
 	var message
 	match interface_type:
 		"Mechnics":
-			level_upgrade = get_upgrade_level("Metal", actual_level)
-			type_upgrade = tr("METAL")
 			if actual_translation == "cmn":
-				message = str("+ {0}个" + "{1}" + tr("KG_OF")).format([level_upgrade, type_upgrade]) 
+				message = str("+ {0}个" + "{1}" + tr("KG_OF")).format([amount, tr("METAL")])
 			else:
-				message = str("+{0}" + tr("KG_OF") + "{1}").format([level_upgrade, type_upgrade])
+				message = str("+{0}" + tr("KG_OF") + "{1}").format([amount, tr("METAL")])
 		"Electronics":
-			level_upgrade = get_upgrade_level("Eletronic", actual_level)
-			type_upgrade = tr("CONS_TITLE")
 			if actual_translation == "cmn":
-				message = str("-{0}个" + "{1}" + tr("HOUR_OF")).format([level_upgrade, type_upgrade])
+				message = str("-{0}个" + "{1}" + tr("MIN_OF")).format([amount, tr("CONS_TITLE")])
 			else:
-				message = str("-{0}" + tr("HOUR_OF") + "{1}").format(([level_upgrade, type_upgrade]))
+				message = str("-{0}" + tr("MIN_OF") + "{1}").format([amount, tr("CONS_TITLE")])
 		"Botanics":
-			level_upgrade = get_upgrade_level("Botanic", actual_level)
-			type_upgrade = tr("ORGANICS")
 			if actual_translation == "cmn":
-				message = str("-{0}个" + "{1}" + tr("KG_OF")).format(([level_upgrade, type_upgrade]))
-			else:	
-				message = str("+{0}" + tr("KG_OF") + "{1}").format(([level_upgrade, type_upgrade]))
+				message = str("+{0}个" + "{1}" + tr("KG_OF")).format([amount, tr("ORGANICS")])
+			else:
+				message = str("+{0}" + tr("KG_OF") + "{1}").format([amount, tr("ORGANICS")])
 	actual_level_effects_text.text = message
+
 func show_upgrades_bars():
 	show_actual_stats()
 	show_upgrades_level()
