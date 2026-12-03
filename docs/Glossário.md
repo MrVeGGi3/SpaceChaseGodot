@@ -33,6 +33,6 @@ tags: [referencia, glossario]
 | Radar | `RadarConditionsList` | `VictoryRadar` | Checklist de vitória |
 | Bico da nave | — | `nozzle` | Requisito de vitória (100 kg) |
 | Reator / Hyperdrive | — | `reactor` | Requisito de vitória (3500 kg) |
-| Imprevistos | `*_destruction_ratio` | `GameEvent` | Eventos aleatórios por dificuldade |
+| Imprevistos | `*_destruction_ratio` | `GameEventData` / `EventDirector` | Eventos aleatórios por dificuldade |
 | Slot | `slot_index` | `slot` | Um dos 3 saves |
 | Time scale | `Engine.time_scale` | `TimeManager.speed` | Velocidade do tempo de jogo |

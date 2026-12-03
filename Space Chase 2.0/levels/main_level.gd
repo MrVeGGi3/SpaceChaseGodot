@@ -16,6 +16,7 @@ extends Node2D
 @onready var status_hud: Control = $StatusHUD
 @onready var end_screen: EndScreen = $EndScreen
 @onready var survival_system: SurvivalSystem = $SurvivalSystem
+@onready var event_director: EventDirector = $EventDirector
 @onready var pause_menu: PauseMenu = $PauseMenu
 
 @onready var slot_index = GameManager.slot_index
@@ -28,6 +29,7 @@ func _ready() -> void:
 	TimeManager.reset_flow()
 	survival_system.vitals = player.vitals
 	survival_system.game_over.connect(_on_game_over)
+	event_director.changed.connect(func(): status_hud.show_events(event_director.active_events()))
 	GameManager.is_game_over = false
 	GameManager.is_paused = false
 	GameManager.is_player_outside = true

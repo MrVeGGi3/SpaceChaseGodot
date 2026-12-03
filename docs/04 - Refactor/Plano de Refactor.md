@@ -56,7 +56,7 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 
 ## Fase 3 — Completar o GDD
 - [x] [[Dificuldade]] — 4 perfis, seleção no novo jogo. *(multiplicadores aplicados; imprevistos e finais extras usam os campos nos itens seguintes)*
-- [ ] Imprevistos (`EventDirector`).
+- [x] Imprevistos (`EventDirector`) — 4 eventos do GDD em `data/events/`, aviso no HUD, save. *(ver [[Dificuldade#Imprevistos]])*
 - [ ] Robôs de conserto trabalhando sozinhos.
 - [ ] Consumo de energia (condensador, noite, dormir).
 - [ ] HUD com cores por faixa de status; cards de construção com status/% (fig. 2.7).
@@ -90,3 +90,11 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 2. Novo jogo em **Interestelar** no slot 2: metal inicial 250, O₂ 2500.
 3. Na tela de slots, cada slot mostra o nome traduzido da dificuldade; trocar o idioma e conferir.
 4. Carregar um save antigo (sem dificuldade) → slot mostra **Moderado**.
+
+### Roteiro D — imprevistos
+1. Novo jogo em **Interestelar**, construir um painel solar e o sintetizador; acelerar o tempo (8×).
+2. Esperar um aviso no HUD (≈1 por dia de jogo); conferir nome e descrição traduzidos.
+3. Tempestade de areia: energia para de subir de dia; ao acabar, o aviso some e a produção volta.
+4. Pane elétrica: o botão de abrir do sintetizador some; volta depois de 6 h.
+5. Salvar com um evento ativo, carregar → o aviso volta e o efeito continua.
+6. Novo jogo em **Relax**: vários dias sem nenhum aviso.

@@ -18,6 +18,8 @@ extends Control
 @onready var rest_bar: ProgressBar = $RestVBoxContainer/RestProgressBar
 @onready var sanity_bar: ProgressBar = $SanityVBoxContainer/SanityProgressBar
 @onready var time_scale_label: Label = $TimeScaleLabel
+## Imprevistos em andamento (EventDirector).
+@onready var event_label: Label = $EventLabel
 
 @onready var play_time_button: Button = $GameTimeDisplayBackground/TimeDisplay/PlayTime
 @onready var pause_time_button: Button = $GameTimeDisplayBackground/TimeDisplay/PauseTime
@@ -46,6 +48,14 @@ func _on_vital_changed(id : StringName, value : float) -> void:
 		&"oxygen_tank": oxygen_bar.value = floori(value)
 		&"rest": rest_bar.value = floori(value)
 		&"sanity": sanity_bar.value = floori(value)
+
+## Mostra os imprevistos em andamento; some quando não há nenhum.
+func show_events(events : Array[GameEventData]) -> void:
+	var lines : PackedStringArray = []
+	for event in events:
+		lines.append("⚠ %s: %s" % [tr(event.name_key), tr(event.description_key)])
+	event_label.text = "\n".join(lines)
+	event_label.visible = not lines.is_empty()
 
 func _on_resource_changed(id : StringName, value : float) -> void:
 	match id:

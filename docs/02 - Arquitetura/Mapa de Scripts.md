@@ -18,7 +18,7 @@ Caminhos relativos a `Space Chase 2.0/` (`res://`), depois da Fase 2 ([[ADR-003 
 | `UIStack` | `autoload/ui_stack.gd` | Dono do ESC: fecha o painel do topo ou abre a pausa |
 
 ## Dados (`data/`)
-`ConstructionData`, `ProductionData`, `StudyData`, `SynthesisRecipe`, `VitalsConfig`, `VictoryConfig`, `GameStartConfig`, `DifficultyProfile` — scripts de Resource; os valores ficam nos `.tres` de `data/constructions/`, `data/studies/`, `data/synthesis/`, `data/balance/` e `data/difficulty/` ([[ADR-001 Dados de balanceamento em Resources]]).
+`ConstructionData`, `ProductionData`, `StudyData`, `SynthesisRecipe`, `VitalsConfig`, `VictoryConfig`, `GameStartConfig`, `DifficultyProfile`, `GameEventData` — scripts de Resource; os valores ficam nos `.tres` de `data/constructions/`, `data/studies/`, `data/synthesis/`, `data/balance/`, `data/difficulty/` e `data/events/` ([[ADR-001 Dados de balanceamento em Resources]]).
 
 ## Entidades (`entities/`)
 | Script | Classe | Papel |
@@ -33,6 +33,7 @@ Caminhos relativos a `Space Chase 2.0/` (`res://`), depois da Fase 2 ([[ADR-003 
 | Script | Classe | Papel |
 |---|---|---|
 | `survival_system.gd` | `SurvivalSystem` | Perdas de status por tick, O₂ dentro/fora, ações (comer, beber, dormir, música), Game Over |
+| `event_director.gd` | `EventDirector` | Imprevistos: sorteio pela dificuldade, quebra/parada de construções, dreno de recursos, aviso no HUD, save em `events` |
 | `build_placer.gd` | `BuildPlacer` | Modo de colocação com o mouse (grade de 32 px), ESC cancela |
 
 ## Níveis (`levels/`)

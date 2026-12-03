@@ -24,9 +24,11 @@ O save atual escreve em `res://Data/` (somente leitura em builds), usa arrays pa
     { "type": "hydroponics", "position": [x, y], "state": "ACTIVE", "progress": 60, "maintenance_timer": 120, "stored": 3.2 }
   ],
   "studies": { "metallurgy": { "level": 2, "xp": 300, "rolled_bonus": [3, 6] }, ... },
-  "victory": { "nozzle_metal": 40, "reactor_metal": 0, "fuel_h2": 0 }
+  "victory": { "nozzle_metal": 40, "reactor_metal": 0, "fuel_h2": 0 },
+  "events": { "active": { "sandstorm": 380 } }
 }
 ```
+> `events` entrou na Fase 3.2 (imprevistos ativos e minutos restantes). Campo novo e opcional: saves sem ele carregam sem eventos, sem subir a versão.
 4. Cada entidade implementa `to_dict()` / `from_dict()`. `SaveSystem` só agrega.
 5. `migrate(data)` sobe versões antigas para a atual.
 6. Arquivo ausente/corrompido → slot "vazio" sem crash.

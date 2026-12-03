@@ -104,3 +104,7 @@ Multiplicadores sobre todos os números acima (**Moderado = 1**). Espelha `data/
 | Gasto de recursos | 0,75 | 1 | 1,25 | 1,5 |
 | Tempo de conserto | 0,5 | 1 | 1,25 | 1,5 |
 | Intervalo de manutenção | 1,5 | 1 | 0,8 | 0,6 |
+| Imprevistos por dia | 0 | 0,3 | 0,6 | 1,2 |
+| Gravidade máxima | 0 | 1 | 2 | 3 |
+
+Eventos (`data/events/*.tres`): rajada 30 min / 50% / máx. 1 quebra; pane 6 h; tempestade 8 h / 25% por painel; vazamento 12 h / 2 L/min de O₂. Detalhes em [[Dificuldade#Imprevistos]].

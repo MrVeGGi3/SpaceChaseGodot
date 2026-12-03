@@ -1,7 +1,7 @@
 ---
 tags: [design, gdd, dificuldade]
-status: parcial (perfis prontos; imprevistos e finais extras pendentes)
-codigo: res://data/difficulty/, res://data/difficulty_profile.gd
+status: parcial (perfis e imprevistos prontos; finais extras pendentes)
+codigo: res://data/difficulty/, res://data/difficulty_profile.gd, res://data/events/, res://systems/event_director.gd
 ---
 
 # Níveis de Dificuldade
@@ -25,7 +25,7 @@ Multiplicadores sobre o balanceamento base ([[Status do Jogador]], [[Recursos]],
 | `resource_use` | 0,75 | 1 | 1,25 | 1,5 | O₂ da nave, comida e água das ações |
 | `repair_minutes` | 0,5 | 1 | 1,25 | 1,5 | tempo de conserto |
 | `maintenance_interval` | 1,5 | 1 | 0,8 | 0,6 | tempo até precisar de manutenção |
-| `events_per_day` | 0 | 0,3 | 0,6 | 1,2 | imprevistos (EventDirector, Fase 3.2) |
+| `events_per_day` | 0 | 0,3 | 0,6 | 1,2 | imprevistos por dia de jogo ([[#Imprevistos]]) |
 | `max_event_severity` | 0 | 1 | 2 | 3 | gravidade máxima |
 | `extra_ending` | — | — | `true_ending` | `bonus_ending` | final extra (Fase 3.6) |
 
@@ -36,8 +36,22 @@ Multiplicadores sobre o balanceamento base ([[Status do Jogador]], [[Recursos]],
 - Aplicado em `SurvivalSystem`, `Construction.repair_minutes()/maintenance_interval()` e nos recursos iniciais do `main_level`.
 - Testes: `tests/test_difficulty.gd`.
 
-## Ideias de imprevistos
-- [ ] **Tempestade de areia** — painéis solares param e podem quebrar.
-- [ ] **Rajada de vento** — chance de quebrar construções expostas.
-- [ ] **Vazamento de O₂** na nave — perda acelerada até consertar.
-- [ ] **Pane elétrica** — sintetizador indisponível por X horas.
+## Imprevistos
+Fase 3.2. O `EventDirector` (nó do nível) sorteia a cada tick com chance `events_per_day × minutos / 1440`; entre os eventos com gravidade ≤ `max_event_severity` que não estão acontecendo, escolhe um ao acaso. Vários eventos diferentes podem correr ao mesmo tempo; o mesmo evento não se repete enquanto dura.
+
+| Evento | Gravidade | Duração | Efeito | Libera em |
+|---|---|---|---|---|
+| **Rajada de vento** | 1 | 30 min | 50% de chance por construção pronta de quebrar, no máximo 1 | Moderado+ |
+| **Pane elétrica** | 1 | 6 h | sintetizador não abre | Moderado+ |
+| **Tempestade de areia** | 2 | 8 h | painéis solares param; 25% de chance de cada um quebrar | Realístico+ |
+| **Vazamento de O₂** | 3 | 12 h | nave perde 2 L/min de O₂ (× `resource_use`) | Interestelar |
+
+- Dados em `data/events/*.tres` (`GameEventData`): alvos, chance e limite de quebras, `halts_targets`, `resource_drain`. Evento novo = um `.tres` + entrada no `CATALOG` do `EventDirector` + 2 chaves de tradução.
+- Construção quebrada pelo evento vai para `BROKEN` (conserto normal). Parada (`Construction.halted`) não produz nem abre; o diretor reaplica a cada tick, então vale para construções colocadas ou carregadas durante o evento.
+- Aviso no HUD (`EventLabel`): nome e descrição de cada evento ativo; some ao acabar.
+- Save: `events.active` = `{id: minutos restantes}`.
+- Testes: `tests/test_events.gd`.
+
+> [!question] Para decidir jogando
+> - O vazamento de O₂ acaba sozinho em 12 h; o GDD diz "até consertar". Um conserto pela nave (custo em metal?) fica para depois.
+> - Não há carência no começo da partida: um imprevisto pode cair no primeiro dia.

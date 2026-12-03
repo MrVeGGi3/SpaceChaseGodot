@@ -38,7 +38,7 @@ Fase 2.
 ## 🪐 M3 — GDD completo
 Fase 3.
 - [x] 4 níveis de [[Dificuldade]]
-- [ ] Imprevistos
+- [x] Imprevistos
 - [ ] Robôs autônomos
 - [ ] HUD com cores e cards de construção
 - [ ] Finais (normal, verdadeiro, bônus)

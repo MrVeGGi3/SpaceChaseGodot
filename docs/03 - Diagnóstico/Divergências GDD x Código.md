@@ -28,7 +28,7 @@ Onde o GDD e o código discordam. Cada linha precisa de uma **decisão**: alinha
 | Morte por O₂ | "10 min" = 10 s | 10 s | ☐ |
 | Loucura | condição de morte | contagem nunca roda | ✅ GDD: contagem de 10080 min ativa |
 | Dificuldade | 4 modos | nenhum | ✅ GDD: 4 perfis `DifficultyProfile` (valores iniciais em [[Dificuldade]]) |
-| Imprevistos | por modo | só desgaste por tempo | ☐ |
+| Imprevistos | por modo | só desgaste por tempo | ✅ GDD: `EventDirector` com 4 eventos por gravidade ([[Dificuldade#Imprevistos]]) |
 | Recursos | 6 | 7 (`fuel`) | ✅ GDD: 6 recursos |
 | Status — cores (comentário) | verde/amarelo/vermelho/preto | sem cor | ☐ |
 | Morte — tempos (comentário em `StatusControl.gd`) | sede 3d, fome 7d, O₂ 5 min, loucura 14d, sono 10d | valores diferentes em `main_level.gd` | ☐ |

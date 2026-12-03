@@ -30,6 +30,9 @@ var maintenance_timer := 0.0
 var stored := 0.0
 var production_rate := 0.0
 var player_inside := false
+## Parada por um imprevisto (EventDirector): sem produção e sem abrir. Não vai para o save;
+## o EventDirector reaplica a partir dos eventos ativos.
+var halted := false
 
 @onready var player : Player = get_tree().get_first_node_in_group("player")
 
@@ -113,12 +116,35 @@ func _finish_work(next : State) -> void:
 		progress_bar.hide()
 	build_button.hide()
 	_set_state(next)
-	if player_inside and open_button and is_ready():
+	if player_inside and open_button and can_open():
 		open_button.show()
+
+## Imprevisto: uma construção pronta quebra e precisa de conserto.
+func break_down() -> void:
+	if state != State.ACTIVE:
+		return
+	maintenance_timer = 0.0
+	_set_state(State.BROKEN)
+	if player_inside:
+		build_button.text = "Fix"
+		build_button.show()
+		if open_button:
+			open_button.hide()
+
+func set_halted(value : bool) -> void:
+	if halted == value:
+		return
+	halted = value
+	if open_button:
+		open_button.visible = player_inside and can_open()
+
+## Só o sintetizador: pronto e sem imprevisto parando.
+func can_open() -> bool:
+	return is_ready() and not halted
 
 func _produce(minutes : float) -> void:
 	var production := data.production
-	if production == null or not production.is_active_at(TimeManager.hour):
+	if production == null or halted or not production.is_active_at(TimeManager.hour):
 		return
 	var amount := production_rate * minutes
 	if production.auto_deposit:
@@ -148,7 +174,7 @@ func _on_body_entered(body : Node2D) -> void:
 	if state in [State.PENDING, State.BROKEN]:
 		build_button.text = "Construct" if state == State.PENDING else "Fix"
 		build_button.show()
-	if open_button and is_ready():
+	if open_button and can_open():
 		open_button.show()
 
 func _on_body_exited(body : Node2D) -> void:
