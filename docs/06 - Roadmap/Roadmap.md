@@ -46,7 +46,7 @@ Fase 3.
 ## 🎨 M4 — Lançamento
 Fase 4.
 - [ ] Arte e animação do Barry
-- [ ] Balanceamento por simulação
+- [x] Balanceamento por simulação *(bot; 2 pendências de design)*
 - [ ] Build Web publicada (itch.io)
 - [ ] Build PC
 

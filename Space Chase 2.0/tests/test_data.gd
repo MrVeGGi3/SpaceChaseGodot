@@ -3,12 +3,12 @@ extends TestCase
 
 const CONSTRUCTIONS := {
 	# id: [metal, build, maintenance, repair, max, is_robot]
-	&"repair_robot": [100.0, 7200.0, 8000.0, 100.0, 10, true],
-	&"miner_robot": [100.0, 7200.0, 20000.0, 500.0, 5, true],
+	&"repair_robot": [100.0, 1440.0, 8000.0, 100.0, 10, true],
+	&"miner_robot": [100.0, 1440.0, 20000.0, 500.0, 5, true],
 	&"solar_panel": [22.0, 360.0, 10000.0, 100.0, 5, false],
-	&"water_condenser": [20.0, 7200.0, 14000.0, 100.0, 1, false],
+	&"water_condenser": [20.0, 1440.0, 14000.0, 100.0, 1, false],
 	&"hydroponics": [20.0, 60.0, 20000.0, 20.0, 5, false],
-	&"synthesizer": [150.0, 10080.0, 20000.0, 500.0, 1, false],
+	&"synthesizer": [150.0, 2880.0, 20000.0, 500.0, 1, false],
 }
 
 func test_constructions() -> void:
@@ -26,7 +26,7 @@ func test_constructions() -> void:
 
 func test_production() -> void:
 	var miner : ConstructionData = load("res://data/constructions/miner_robot.tres")
-	assert_eq([miner.production.resource_id, miner.production.rate_min, miner.production.rate_max], [&"metal", 0.15, 1.66])
+	assert_eq([miner.production.resource_id, miner.production.rate_min, miner.production.rate_max], [&"metal", 0.05, 0.15])
 	assert_eq(miner.production.bonus_study, &"metallurgy")
 	var solar : ConstructionData = load("res://data/constructions/solar_panel.tres")
 	assert_true(solar.production.auto_deposit, "painel deposita direto")
@@ -39,7 +39,7 @@ func test_studies() -> void:
 	var expected := {
 		&"metallurgy": [Vector2i(2, 4), Vector2i(14, 18)],
 		&"botany": [Vector2i(1, 2), Vector2i(15, 15)],
-		&"electronics": [Vector2i(400, 400), Vector2i(1440, 1440)],
+		&"electronics": [Vector2i(80, 80), Vector2i(288, 288)],
 	}
 	for id in expected:
 		var s : StudyData = load("res://data/studies/%s.tres" % id)
@@ -51,10 +51,12 @@ func test_studies() -> void:
 
 func test_synthesis() -> void:
 	var electrolysis : SynthesisRecipe = load("res://data/synthesis/electrolysis.tres")
-	assert_eq(electrolysis.scaled_inputs(2.0), {&"water": 2.0, &"energy": 83.2})
+	assert_eq(electrolysis.scaled_inputs(2.0), {&"water": 2.0, &"energy": 6.0})
 	assert_eq(electrolysis.scaled_outputs(2.0), {&"hydrogen": 2.0, &"oxygen": 1.0})
 	var combustion : SynthesisRecipe = load("res://data/synthesis/combustion.tres")
-	assert_almost(combustion.scaled_outputs(2.0)[&"energy"], 129.2)
+	assert_almost(combustion.scaled_outputs(2.0)[&"energy"], 4.0)
+	# Sem energia de graça: eletrólise + combustão sempre perde energia.
+	assert_true(combustion.outputs[&"energy"] < electrolysis.inputs[&"energy"], "loop H₂ não gera energia")
 	var water : SynthesisRecipe = load("res://data/synthesis/water_synthesis.tres")
 	assert_eq(water.scaled_outputs(2.0), {&"water": 2.0})
 

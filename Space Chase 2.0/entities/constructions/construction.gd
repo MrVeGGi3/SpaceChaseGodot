@@ -172,6 +172,8 @@ func _produce(minutes : float) -> void:
 	var production := data.production
 	if production == null or halted or not production.is_active_at(TimeManager.hour):
 		return
+	for id in production.extra_outputs:
+		ResourceStore.add(id, production.extra_outputs[id] * minutes)
 	# Cheia: não produz nem gasta.
 	if not production.auto_deposit and stored >= max_storage():
 		return

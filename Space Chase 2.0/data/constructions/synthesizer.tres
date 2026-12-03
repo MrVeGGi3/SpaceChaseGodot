@@ -12,6 +12,6 @@ scene = ExtResource("1_0jjsy")
 cost = Dictionary[StringName, float]({
 &"metal": 150.0
 })
-build_minutes = 10080.0
+build_minutes = 2880.0
 maintenance_interval = 20000.0
 repair_minutes = 500.0

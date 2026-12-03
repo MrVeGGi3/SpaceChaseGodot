@@ -38,8 +38,8 @@ func test_sleep_advances_clock() -> void:
 	clock.set_time(1, 30, 23, 0.0)
 	gm.is_player_outside = false # só se dorme dentro da nave
 	level.player.vitals.set_value(&"rest", 50.0)
-	level.inside_space_shuttle.sleep() # (100 - 50) × 16 = 800 min
-	assert_eq([clock.day, clock.month, clock.hour, int(clock.minute)], [1, 2, 12, 20], "30/01 23:00 + 800 min")
+	level.inside_space_shuttle.sleep() # (100 - 50) × 5 = 250 min
+	assert_eq([clock.day, clock.month, clock.hour, int(clock.minute)], [1, 2, 3, 10], "30/01 23:00 + 250 min (vira o mês)")
 	assert_eq(level.player.vitals.value(&"rest"), 100.0, "descansado")
 
 func test_victory_deposits() -> void:
@@ -85,8 +85,8 @@ func test_construction_counts_and_collect() -> void:
 func test_electronics_bonus_only_robots() -> void:
 	var miner := _add(&"miner_robot")
 	var hydro := _add(&"hydroponics")
-	gm.electronics_bonus = 1440.0
-	assert_eq(miner.get_build_time(), 7200.0 - 1440.0, "robô")
+	gm.electronics_bonus = 288.0
+	assert_eq(miner.get_build_time(), 1440.0 - 288.0, "robô")
 	assert_eq(hydro.get_build_time(), 60.0, "hidropônica")
 	gm.electronics_bonus = 0.0
 

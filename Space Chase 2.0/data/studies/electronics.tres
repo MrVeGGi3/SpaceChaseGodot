@@ -7,4 +7,4 @@ script = ExtResource("1_tnxwt")
 id = &"electronics"
 title_key = "ELECTRONICS"
 xp_per_level = Array[float]([1440.0, 2000.0, 2100.0, 2300.0, 2500.0])
-bonus_ranges = Array[Vector2i]([Vector2i(0, 0), Vector2i(400, 400), Vector2i(800, 800), Vector2i(1000, 1000), Vector2i(1200, 1200), Vector2i(1440, 1440)])
+bonus_ranges = Array[Vector2i]([Vector2i(0, 0), Vector2i(80, 80), Vector2i(160, 160), Vector2i(200, 200), Vector2i(240, 240), Vector2i(288, 288)])

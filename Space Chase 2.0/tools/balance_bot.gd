@@ -11,19 +11,22 @@ extends RefCounted
 ## - trabalha fora em blocos (até o tanque de O₂ pedir volta), na obra mais urgente;
 ## - põe todos os robôs livres em consertos e obras;
 ## - coleta tudo, deposita metal (acima da reserva) no bico/reator e H₂ no combustível;
-## - eletrólise com a energia e a água acima das reservas.
+## - eletrólise com a energia e a água acima das reservas;
+## - conserta o vazamento de O₂ assim que tiver metal; estufas primeiro se o O₂ acabar.
 
 const LEVEL := "res://levels/main_level.tscn"
 const BUILD_ORDER : Array[StringName] = [
-	&"solar_panel", &"miner_robot", &"hydroponics", &"repair_robot", &"solar_panel",
-	&"repair_robot", &"synthesizer", &"miner_robot", &"repair_robot", &"solar_panel",
-	&"repair_robot", &"water_condenser", &"miner_robot", &"repair_robot", &"solar_panel",
-	&"repair_robot", &"repair_robot", &"hydroponics", &"solar_panel", &"repair_robot",
-	&"repair_robot", &"miner_robot", &"miner_robot",
+	&"solar_panel", &"hydroponics", &"hydroponics", &"miner_robot", &"repair_robot",
+	&"solar_panel", &"hydroponics", &"repair_robot", &"synthesizer", &"miner_robot",
+	&"repair_robot", &"water_condenser", &"solar_panel", &"repair_robot", &"miner_robot",
+	&"repair_robot", &"solar_panel", &"repair_robot", &"hydroponics", &"repair_robot",
+	&"repair_robot", &"repair_robot", &"miner_robot", &"miner_robot", &"hydroponics",
 ]
 ## Abaixo disto o bot faz eletrólise para repor O₂ antes de juntar H₂.
 const OXYGEN_LOW := 1500.0
 const MAX_OPEN_WORKS := 2
+## Metal guardado para o conserto do vazamento de O₂ (20 kg).
+const LEAK_RESERVE := 20.0
 const WORK_BLOCK_MINUTES := 240.0
 const METAL_RESERVE := 160.0
 const WATER_RESERVE := 300.0
@@ -130,6 +133,9 @@ func _take_care() -> void:
 		survival.play_music()
 
 func _manage_base() -> void:
+	# Vazamento de O₂ só acaba com conserto (20 kg de metal).
+	if level.event_director.can_repair(&"oxygen_leak"):
+		level.event_director.repair(&"oxygen_leak")
 	for c in cs.placed():
 		if c.data.production and not c.data.production.auto_deposit and c.stored > 0.0:
 			c.collect()
@@ -140,19 +146,42 @@ func _manage_base() -> void:
 
 func _place_next() -> void:
 	var open : int = cs.placed().filter(func(c): return c.state in [Construction.State.PENDING, Construction.State.BUILDING]).size()
+	# O₂ para menos de 4 dias: estufas antes de tudo (até o limite).
+	if _oxygen_days() < 4.0 and _can_build(&"hydroponics") and open < MAX_OPEN_WORKS + 1:
+		_place(&"hydroponics")
+		open += 1
+	# Lista acabou: completa os robôs de conserto da vitória.
+	if _order_index >= BUILD_ORDER.size() and open < MAX_OPEN_WORKS \
+			and cs.count(&"repair_robot") < gm.REPAIR_ROBOTS_GOAL and _can_build(&"repair_robot"):
+		_place(&"repair_robot")
+		return
 	while _order_index < BUILD_ORDER.size() and open < MAX_OPEN_WORKS:
 		var id := BUILD_ORDER[_order_index]
 		if cs.is_at_limit(id):
 			_order_index += 1
 			continue
-		if not cs.can_build(id):
+		if not _can_build(id):
 			return
-		var c : Construction = cs.create(id)
-		level.add_child(c)
-		c.position = Vector2(200 + 80 * (cs.count(&"") % 12), 200 + 80 * (cs.count(&"") / 12))
-		c.place()
+		_place(id)
 		_order_index += 1
 		open += 1
+
+## Constrói só se sobrar metal para consertar um vazamento de O₂ (quando o modo tem).
+func _can_build(id : StringName) -> bool:
+	if not cs.can_build(id):
+		return false
+	var keep := LEAK_RESERVE if gm.difficulty_profile().max_event_severity >= 3 else 0.0
+	return store.amount(&"metal") - cs.data(id).cost.get(&"metal", 0.0) >= keep
+
+func _place(id : StringName) -> void:
+	var c : Construction = cs.create(id)
+	level.add_child(c)
+	c.position = Vector2(200 + 80 * (cs.count(&"") % 12), 200 + 80 * (cs.count(&"") / 12))
+	c.place()
+
+## Dias de O₂ no estoque no ritmo de ~350 L/dia × gasto da dificuldade.
+func _oxygen_days() -> float:
+	return store.amount(&"oxygen") / (350.0 * gm.difficulty_profile().resource_use)
 
 func _needs_work() -> Array:
 	var list : Array = cs.placed().filter(func(c): return c.needs_work())
@@ -199,8 +228,11 @@ func _synthesize() -> void:
 func _deposit() -> void:
 	if store.amount(&"hydrogen") > 0.0:
 		gm.deposit(&"fuel")
-	# Metal acima da reserva vai para a nave depois de tudo construído ou com sobra.
-	var reserve := METAL_RESERVE if _order_index < BUILD_ORDER.size() else 0.0
+	# Metal só vai para a nave com 2 mineradores prontos; acima da reserva das obras.
+	if cs.ready_count(&"miner_robot") < 2:
+		return
+	# Sempre sobra metal para consertar um vazamento de O₂.
+	var reserve := METAL_RESERVE if _order_index < BUILD_ORDER.size() else LEAK_RESERVE * 2.0
 	var spare : float = store.amount(&"metal") - reserve
 	if spare <= 0.0:
 		return

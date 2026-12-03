@@ -80,12 +80,15 @@ func test_sleep_advances_time_and_restores_rest() -> void:
 	ResourceStore.set_amount(&"oxygen", 5000)
 	vitals.set_value(&"rest", 50)
 	vitals.set_value(&"sanity", 50)
+	vitals.set_value(&"satiety", 100)
+	vitals.set_value(&"hydration", 100)
 	var minutes := survival.sleep()
-	assert_eq(minutes, 800.0)
+	var expected := 50.0 * config.sleep_minutes_per_point
+	assert_eq(minutes, expected)
 	assert_eq(vitals.value(&"rest"), 100.0)
-	assert_almost(vitals.value(&"satiety"), 0.0, "fome cai durante o sono (0.2 × 800 > 100)")
-	assert_almost(vitals.value(&"hydration"), 0.0, "sede cai durante o sono")
-	assert_almost(vitals.value(&"sanity"), 50.0 + 0.01 * 800.0, "sono recupera sanidade")
+	assert_almost(vitals.value(&"satiety"), 100.0 - config.loss_per_minute[&"satiety"] * expected, "fome cai durante o sono")
+	assert_almost(vitals.value(&"hydration"), 100.0 - config.loss_per_minute[&"hydration"] * expected, "sede cai durante o sono")
+	assert_almost(vitals.value(&"sanity"), 50.0 + 0.01 * expected, "sono recupera sanidade")
 	assert_eq(reasons, [])
 
 func test_sleep_with_zero_rest_does_not_kill() -> void:
@@ -123,8 +126,8 @@ func test_sleep_uses_energy() -> void:
 	ResourceStore.set_amount(&"energy", 100.0)
 	clock.set_time(1, 1, 8, 0.0)
 	vitals.set_value(&"rest", 90)
-	survival.sleep() # 160 min de dia
-	assert_almost(ResourceStore.amount(&"energy"), 100.0 - 160.0 * config.sleep_energy_use, "equipamento gasta")
+	var minutes := survival.sleep() # de dia
+	assert_almost(ResourceStore.amount(&"energy"), 100.0 - minutes * config.sleep_energy_use, "equipamento gasta")
 	assert_eq(vitals.value(&"rest"), 100.0)
 
 func test_sleep_without_energy_rests_only_to_half() -> void:

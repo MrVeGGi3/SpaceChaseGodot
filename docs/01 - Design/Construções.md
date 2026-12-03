@@ -11,12 +11,12 @@ Toda construção custa **Metal + Tempo Útil de Construção**. *Tempo útil* �
 
 | Construção | Produz | Custo (GDD) | Tempo (GDD) | Limite | Script |
 |---|---|---|---|---|---|
-| Robô de Conserto | acelera construção/conserto | 100 kg | 5 dias (7200 s) | 5 (código) · 10 (vitória GDD) | `ConstructRobot.gd` |
-| Robô de Mineração | Metal | 100 kg | 5 dias (7200 s) | 5 | `MinerRobot.gd` |
+| Robô de Conserto | acelera construção/conserto | 100 kg | 1 dia (1440) — GDD: 5 dias | 5 (código) · 10 (vitória GDD) | `ConstructRobot.gd` |
+| Robô de Mineração | Metal | 100 kg | 1 dia (1440) — GDD: 5 dias | 5 | `MinerRobot.gd` |
 | Painel Solar | Energia (só de dia) | 22 kg | 6 h (360 s) | 5 | `SolarPanel.gd` |
-| Condensador de Água | Água (consome 0,1 A/h) | 20 kg | 5 dias (7200 s) | 1 | `WaterCondenser.gd` |
+| Condensador de Água | Água (consome 0,1 A/h) | 20 kg | 1 dia (1440) — GDD: 5 dias | 1 | `WaterCondenser.gd` |
 | Hidropônica | Orgânicos | 20 kg | 1 h (60 s) | 5 | `Hidroponics.gd` |
-| Estação de Síntese (Sintetizador) | Conversão química | 150 kg | 7 dias (10080 s) | 1 | `SintetyzorCons.gd` + `Sintetizor.gd` |
+| Estação de Síntese (Sintetizador) | Conversão química | 150 kg | 2 dias (2880) — GDD: 7 dias | 1 | `SintetyzorCons.gd` + `Sintetizor.gd` |
 
 Valores reais no código e divergências: [[Tabela de Balanceamento]].
 
@@ -45,8 +45,8 @@ Recursos acumulam **dentro** da construção até um máximo; o jogador clica em
 | Construção | Taxa (por min de jogo) | Mín. p/ coletar | Máx. acumulado |
 |---|---|---|---|
 | Hidropônica | 0,003 kg | 2 | 14 (+ bônus Botânica) |
-| Robô de Mineração | aleatório 0,15–1,66 kg (sorteado por instância) | 5 | 20 (+ bônus Metalurgia) |
-| Condensador | 0,007 L, gastando 0,1 A/h de energia por hora (sem energia ou cheio, para) | 5 | 20 |
+| Robô de Mineração | aleatório 0,05–0,15 kg (sorteado por instância) | 5 | 20 (+ bônus Metalurgia) |
+| Condensador | 0,08 L, gastando 0,1 A/h de energia por hora (sem energia ou cheio, para) | 5 | 60 |
 | Painel Solar | 0,15 A/h direto no estoque, das 06h às 18h | — | — |
 
 ## Robô de Conserto / Manutenção
@@ -65,3 +65,6 @@ Recursos acumulam **dentro** da construção até um máximo; o jogador clica em
 Painel com lista de construções (ícone, título, descrição, `quantidade/máximo`, botão Construir). Conceito do GDD (fig. 2.7) mostra também **status** com cor e % de progresso.
 
 Relacionado: [[Sintetizador]], [[Estudos]], [[Bugs Conhecidos]].
+
+> [!note] Fase 4 — balanceamento
+> Tempos e taxas acima calibrados pelo bot ([[Tabela de Balanceamento#Simulação (Fase 4)]]). A hidropônica também libera **0,1 L/min de O₂** direto no estoque (fotossíntese), mesmo com os orgânicos cheios. Painel solar: 0,25 A/h por min.

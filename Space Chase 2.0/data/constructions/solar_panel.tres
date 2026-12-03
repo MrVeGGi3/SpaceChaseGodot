@@ -7,8 +7,8 @@
 [sub_resource type="Resource" id="Resource_eyjco"]
 script = ExtResource("1_urcpe")
 resource_id = &"energy"
-rate_min = 0.15
-rate_max = 0.15
+rate_min = 0.25
+rate_max = 0.25
 auto_deposit = true
 active_hours = Vector2i(6, 18)
 

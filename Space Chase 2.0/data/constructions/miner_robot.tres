@@ -7,8 +7,8 @@
 [sub_resource type="Resource" id="Resource_4u5fy"]
 script = ExtResource("1_te7rl")
 resource_id = &"metal"
-rate_min = 0.15
-rate_max = 1.66
+rate_min = 0.05
+rate_max = 0.15
 min_collect = 5.0
 max_storage = 20.0
 bonus_study = &"metallurgy"
@@ -22,7 +22,7 @@ scene = ExtResource("2_buqer")
 cost = Dictionary[StringName, float]({
 &"metal": 100.0
 })
-build_minutes = 7200.0
+build_minutes = 1440.0
 maintenance_interval = 20000.0
 repair_minutes = 500.0
 max_count = 5

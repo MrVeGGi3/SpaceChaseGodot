@@ -11,8 +11,8 @@ Converte um tipo de recurso em outro. Construção única (ver [[Construções]]
 
 | Entrada I | Entrada II | Saída | Razão por litro | Código |
 |---|---|---|---|---|
-| Hidrogênio 2 L | Combustão | Energia 129,2 A/h | 1 L H₂ → 64,6 A/h | 64,6 ✅ |
-| Água 2 L | Energia 83,2 A/h | H₂ 2 L + O₂ 1 L | 1 L H₂O → 1 L H₂ + 0,5 L O₂, gasta 41,6 A/h | `water_to_energy_rate = 41.6` ✅ |
+| Hidrogênio 2 L | Combustão | Energia 4 A/h | 1 L H₂ → 2 A/h | 🤖 2 (era 64,6; Fase 4) |
+| Água 2 L | Energia 6 A/h | H₂ 2 L + O₂ 1 L | 1 L H₂O → 1 L H₂ + 0,5 L O₂, gasta 3 A/h (era 41,6) | `water_to_energy_rate = 41.6` ✅ |
 | H₂ 2 L | O₂ 1 L | Água 2 L | 1 L H₂ + 0,5 L O₂ → 1 L H₂O | via H₂ ✅ · via O₂ ❌ |
 
 ## Interface (GDD fig. 2.8)

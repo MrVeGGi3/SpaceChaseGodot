@@ -13,6 +13,9 @@ min_collect = 2.0
 max_storage = 14.0
 bonus_study = &"botany"
 bonus_boosts_rate = true
+extra_outputs = Dictionary[StringName, float]({
+&"oxygen": 0.1
+})
 
 [resource]
 script = ExtResource("3_gkfav")

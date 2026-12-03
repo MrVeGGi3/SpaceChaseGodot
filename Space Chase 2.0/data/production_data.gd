@@ -16,6 +16,9 @@ extends Resource
 ## Gasto por minuto de jogo enquanto produz (id do ResourceStore -> quantidade).
 ## Sem estoque para o gasto do tick, não produz nesse tick.
 @export var consumption : Dictionary[StringName, float] = {}
+## Saídas extras por minuto, direto no estoque, mesmo com o acumulado cheio
+## (ex.: a hidropônica libera O₂ pela fotossíntese).
+@export var extra_outputs : Dictionary[StringName, float] = {}
 ## Horas em que produz: [início, fim). Vector2i(0, 24) = o dia todo.
 @export var active_hours : Vector2i = Vector2i(0, 24)
 ## Estudo cujo bônus soma ao teto acumulado (vazio = nenhum).

@@ -67,7 +67,7 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 
 ## Fase 4 — Polimento
 - [ ] Arte e animações do personagem (README: "o que falta").
-- [ ] Balanceamento com planilha/simulação ([[Tabela de Balanceamento]]).
+- [x] Balanceamento com planilha/simulação ([[Tabela de Balanceamento]]). *(bot em `tools/simulate.sh`; Moderado vence no dia ~28; achou [[Bugs Conhecidos#B33|B33]]/[[Bugs Conhecidos#B34|B34]]; pendente: armadilha de metal e escada do Interestelar — ver [[Tabela de Balanceamento#Simulação (Fase 4)]]; roteiro J)*
 - [x] Persistir opções (volume, idioma, tela) em `user://settings.cfg`. *(autoload `Settings`; corrigiu [[Bugs Conhecidos#B32]])*
 - [ ] Exportação Web testada. *(presets Web/Linux/Windows em `export_presets.cfg`; exporta sem erro; Linux roda; falta abrir a Web no navegador — roteiro I)*
 
@@ -130,6 +130,12 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 2. Web local: `cd builds/web && python3 -m http.server 8000` e abrir `http://localhost:8000` no Firefox/Chrome. A build é *sem threads*: não precisa de cabeçalhos COOP/COEP (funciona no itch.io).
 3. Conferir: intro, menu com Marte 3D, novo jogo, salvar e carregar (na Web o `user://` é o IndexedDB do navegador), opções mudam e persistem ao recarregar.
 4. Windows: rodar `builds/windows/SpaceChase.exe` (o `.pck` fica ao lado).
+
+### Roteiro J — ritmo (balanceamento)
+1. Novo jogo em **Moderado**, jogar 2–3 dias de jogo a 8×: dá para construir painel, 2 estufas e um minerador no 1º dia?
+2. O O₂ da nave sobe com 3+ estufas prontas (fotossíntese) e cai sem elas.
+3. Dormir com descanso 0 leva ~8 h de jogo (antes ~27 h).
+4. Comparar com o bot: `tools/simulate.sh moderate 3` (vence por volta do dia 28).
 
 ### Roteiro E — robôs de conserto
 1. Construir 2 robôs de conserto (carregar um save com metal sobrando ajuda).
