@@ -55,6 +55,17 @@ Unidade de tempo: **minutos de jogo** (= segundos reais a 1×). Coluna **Final**
 | O₂ (fora) | 0,27 | — | 10 |
 | O₂ (dentro) | +5,0/min; nave gasta 0,1 L/min (+5 L/min enquanto recarrega) | | |
 
+## Energia da nave
+`data/balance/vitals.tres` (grupo *Energia da nave*); gastos × `resource_use` da dificuldade.
+
+| Gasto | Valor | Sem energia |
+|---|---|---|
+| Noite (18h–6h, aquecimento e luzes) | 0,05 A/h por min (36 por noite) | sanidade cai 2× até amanhecer (acordado) |
+| Dormir | 0,01 A/h por min dormido (até 16 por sono completo) | descanso só até 50 |
+| Condensador | 0,1 A/h por hora (2,4 por dia) | para de produzir |
+
+Referência: 1 painel solar gera ~108 A/h por dia; a partida começa com 20 (× dificuldade).
+
 ## Recursos iniciais
 | Água | O₂ | H₂ | Energia | Metal | Orgânicos |
 |---|---|---|---|---|---|

@@ -83,6 +83,49 @@ func test_sleep_with_zero_rest_does_not_kill() -> void:
 	assert_eq(reasons, [], "não morre de sono dormindo")
 	assert_eq(vitals.value(&"rest"), 100.0)
 
+func test_night_uses_ship_energy() -> void:
+	ResourceStore.set_amount(&"energy", 10.0)
+	clock.set_time(1, 1, 12, 0.0)
+	survival.simulate(60.0)
+	assert_eq(ResourceStore.amount(&"energy"), 10.0, "de dia a nave não gasta")
+	clock.set_time(1, 1, 22, 0.0)
+	survival.simulate(60.0)
+	assert_almost(ResourceStore.amount(&"energy"), 10.0 - config.night_energy_use * 60.0, "à noite gasta")
+	assert_false(survival.is_without_power)
+
+func test_night_without_power_doubles_sanity_loss() -> void:
+	ResourceStore.set_amount(&"energy", 0.0)
+	clock.set_time(1, 1, 2, 0.0)
+	vitals.set_value(&"sanity", 50)
+	survival.simulate(10.0)
+	assert_true(survival.is_without_power, "noite sem energia")
+	assert_almost(vitals.value(&"sanity"), 50.0 - config.loss_per_minute[&"sanity"] * 2.0 * 10.0, "sanidade cai 2×")
+	clock.set_time(1, 1, 7, 0.0)
+	survival.simulate(1.0)
+	assert_false(survival.is_without_power, "amanheceu")
+
+func test_sleep_uses_energy() -> void:
+	gm.is_player_outside = false
+	ResourceStore.set_amount(&"oxygen", 5000)
+	ResourceStore.set_amount(&"energy", 100.0)
+	clock.set_time(1, 1, 8, 0.0)
+	vitals.set_value(&"rest", 90)
+	survival.sleep() # 160 min de dia
+	assert_almost(ResourceStore.amount(&"energy"), 100.0 - 160.0 * config.sleep_energy_use, "equipamento gasta")
+	assert_eq(vitals.value(&"rest"), 100.0)
+
+func test_sleep_without_energy_rests_only_to_half() -> void:
+	gm.is_player_outside = false
+	ResourceStore.set_amount(&"oxygen", 5000)
+	ResourceStore.set_amount(&"energy", 0.0)
+	clock.set_time(1, 1, 8, 0.0)
+	vitals.set_value(&"rest", 20)
+	var minutes := survival.sleep()
+	assert_eq(minutes, 30.0 * config.sleep_minutes_per_point, "dorme só até 50")
+	assert_eq(vitals.value(&"rest"), 50.0)
+	vitals.set_value(&"rest", 60)
+	assert_eq(survival.sleep(), 0.0, "acima de 50, sem energia não adianta")
+
 func test_ship_actions() -> void:
 	ResourceStore.set_all({&"water": 10, &"organics": 10})
 	vitals.set_value(&"hydration", 30)

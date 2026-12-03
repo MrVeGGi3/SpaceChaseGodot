@@ -32,6 +32,6 @@ Começa em **01/01, 06:00**. Mês vira quando `day == 30` → meses de **29 dias
 > Dormir soma centenas de minutos em `GameManager.minutes`, mas o `_process` converte no máximo 60 min → 1 h por frame e **zera** os minutos. Resultado: dormir 800 min avança 1 hora. Ver [[Bugs Conhecidos#B07]].
 
 ## Dia e noite
-Usado só pelo **Painel Solar** (produz das 06h às 18h). Não há mudança visual de iluminação.
+Usado pelo **Painel Solar** (produz das 06h às 18h) e pela **energia da nave** (gasta das 18h às 6h; sem energia, a sanidade cai 2×). Não há mudança visual de iluminação.
 
 Relacionado: [[Status do Jogador]], [[Dificuldade]].

@@ -9,7 +9,7 @@ commit: d5c822e
 Levantados por leitura do código (não por execução). Caminhos relativos a `Space Chase 2.0/`. Linhas referem-se ao commit `d5c822e`.
 
 > [!success] Fase 1 concluída (2026-12-02)
-> ✅ = corrigido. Em aberto: B22 (consumo de energia, depende de balanceamento), B26 (clique em coordenadas de tela).
+> ✅ = corrigido. Em aberto: B26 (clique em coordenadas de tela).
 > Também corrigido: `SpaceShuttle.gd` gerava erro quando um corpo que não é `CharacterBody2D` entrava na área da nave.
 
 **Severidade:** 🔴 crítico (crash ou impede o jogo) · 🟠 alto (regra central errada) · 🟡 médio · ⚪ baixo
@@ -37,7 +37,7 @@ Levantados por leitura do código (não por execução). Caminhos relativos a `S
 | ✅ [[#B19]] | 🟡 | Bônus de estudo descartado no teto de coleta | `Hidroponics.gd:40`, `MinerRobot.gd:58` | 1 |
 | ✅ [[#B20]] | 🟡 | Placement aceita sobreposição | `scripts/Global/InstantiateConstructionsManager.gd:67` | 1 |
 | ✅ [[#B21]] | 🟡 | ESC não cancela placement em posição inválida | `InstantiateConstructionsManager.gd:44` | 2 |
-| [[#B22]] | 🟡 | Energia nunca é consumida pelo tempo/sono | `scripts/level/main_level.gd:43` | 1 |
+| ✅ [[#B22]] | 🟡 | Energia nunca é consumida pelo tempo/sono | `scripts/level/main_level.gd:43` | 1 |
 | ✅ [[#B23]] | ⚪ | ESC na tela de slots dispara no press e no release | `Data/save_screen.gd:42` | 2 |
 | ✅ [[#B24]] | ⚪ | Aceleração de tempo sem limite | `scripts/ui/StatusControl.gd:96` | 2 |
 | ✅ [[#B25]] | ⚪ | Meses de 29 dias | `scripts/level/main_level.gd:77` | 2 |
@@ -160,6 +160,7 @@ Ver lista S1–S11 em [[Sistema de Save#Bugs do save (resumo)]]. O mais grave: a
 ### B22
 **Energia não é consumida** · 🟡
 `loss_energy_per_min` (`main_level.gd:43`) nunca é atribuído → 0. Dormir não gasta energia; o condensador não consome os 0,1 A/h do GDD. Energia só é gasta no sintetizador.
+> ✅ Fase 3 (2026-12-03): condensador 0,1 A/h por hora; nave gasta 0,05/min à noite (sem energia, sanidade cai 2×); dormir gasta 0,01/min (sem energia, descanso só até 50).
 
 ### B23
 **ESC no menu de slots** · ⚪

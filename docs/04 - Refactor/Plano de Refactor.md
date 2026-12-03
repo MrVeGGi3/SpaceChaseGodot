@@ -58,7 +58,7 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 - [x] [[Dificuldade]] — 4 perfis, seleção no novo jogo. *(multiplicadores aplicados; imprevistos e finais extras usam os campos nos itens seguintes)*
 - [x] Imprevistos (`EventDirector`) — 4 eventos do GDD em `data/events/`, aviso no HUD, save. *(ver [[Dificuldade#Imprevistos]])*
 - [x] Robôs de conserto trabalhando sozinhos — o jogador designa robôs por obra/conserto; 1× cada. *(ver [[Construções#Robô de Conserto / Manutenção]])*
-- [ ] Consumo de energia (condensador, noite, dormir). *(condensador feito: `ProductionData.consumption`; falta definir noite e dormir)*
+- [x] Consumo de energia (condensador, noite, dormir). *(ver [[Tabela de Balanceamento#Energia da nave]])*
 - [ ] HUD com cores por faixa de status; cards de construção com status/% (fig. 2.7).
 - [ ] Feedback de decolagem (fig. 2.12) e finais.
 
@@ -100,6 +100,13 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 6. Vazamento de O₂: dentro da nave aparece **Consertar vazamento (20 kg)**; sem metal fica desabilitado; consertar passa 1 h e o aviso some.
 7. Nos 2 primeiros dias de partida nenhum aviso aparece.
 8. Novo jogo em **Relax**: vários dias sem nenhum aviso.
+
+### Roteiro F — energia
+1. Novo jogo, sem painel solar: anotar a energia às 18h e de novo às 6h (cai ~36).
+2. Com a energia em 0 de noite, a sanidade cai visivelmente mais rápido; volta ao normal às 6h.
+3. Dormir com energia: o descanso vai a 100 e a energia cai um pouco.
+4. Dormir sem energia: o descanso para em 50.
+5. Condensador pronto e sem energia: a água para de acumular.
 
 ### Roteiro E — robôs de conserto
 1. Construir 2 robôs de conserto (carregar um save com metal sobrando ajuda).

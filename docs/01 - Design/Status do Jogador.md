@@ -37,7 +37,7 @@ Definido em `main_level.gd` → `_set_loss_status_per_minute(0.2, 0.4, 0.01, 0.0
 | Comer | +50 fome | −0,5 kg orgânicos |
 | Beber | +50 sede | −1 L água |
 | Tocar música | +20 loucura | — (toca Mozart/Chopin/Liszt/Marriage aleatório) |
-| Dormir | fadiga → 100 | avança `(100 − sleepy) × 16` minutos; aplica perda de fome/sede/energia proporcional |
+| Dormir | fadiga → 100 | avança `(100 − sleepy) × 16` minutos; fome/sede caem no período; gasta 0,01 A/h de energia por minuto dormido. **Sem energia** para o sono todo, o descanso só chega a 50 |
 
 ## Condições de morte (GDD)
 Quando um status chega a **0**, inicia uma contagem. Se ficar em 0 por mais tempo que o limite, **Game Over**.

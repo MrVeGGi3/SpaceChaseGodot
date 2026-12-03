@@ -1,7 +1,8 @@
 class_name SurvivalSystem
 extends Node
 ## Simula os status do jogador por minuto de jogo (TimeManager.tick):
-## perdas, oxigênio dentro/fora da nave e contagem de tempo em zero até o Game Over.
+## perdas, oxigênio dentro/fora da nave, energia da nave à noite e no sono
+## e contagem de tempo em zero até o Game Over.
 
 signal game_over(reason : StringName)
 
@@ -19,6 +20,8 @@ const DEATH_REASONS : Dictionary[StringName, StringName] = {
 var vitals : Vitals
 var is_sleeping := false
 var is_dead := false
+## Noite sem energia na nave (frio e escuro): a sanidade cai mais rápido.
+var is_without_power := false
 
 func _ready() -> void:
 	TimeManager.tick.connect(simulate)
@@ -27,8 +30,11 @@ func simulate(minutes : float) -> void:
 	if vitals == null or is_dead or GameManager.is_game_over:
 		return
 	var profile := GameManager.difficulty_profile()
+	_simulate_night_power(minutes)
 	for id in config.loss_per_minute:
 		var loss : float = config.loss_per_minute[id] * profile.vitals_loss * minutes
+		if id == &"sanity" and is_without_power and not is_sleeping:
+			loss *= config.no_power_sanity_multiplier
 		if is_sleeping and id == &"rest":
 			continue
 		if is_sleeping and id == &"sanity":
@@ -38,6 +44,16 @@ func simulate(minutes : float) -> void:
 		vitals.add(id, -loss)
 	_simulate_oxygen(minutes)
 	_track_depletion(minutes)
+
+## À noite a nave gasta energia; se não houver, fica sem energia até amanhecer.
+func _simulate_night_power(minutes : float) -> void:
+	if not config.is_night(TimeManager.hour):
+		is_without_power = false
+		return
+	var use := config.night_energy_use * GameManager.difficulty_profile().resource_use * minutes
+	is_without_power = not ResourceStore.try_spend({&"energy": use})
+	if is_without_power:
+		ResourceStore.set_amount(&"energy", 0.0)
 
 func _simulate_oxygen(minutes : float) -> void:
 	if GameManager.is_player_outside:
@@ -67,18 +83,29 @@ func _track_depletion(minutes : float) -> void:
 func death_minutes(id : StringName) -> float:
 	return config.death_minutes.get(id, INF) * GameManager.difficulty_profile().death_minutes
 
-## Minutos de sono para recuperar todo o descanso.
-func sleep_minutes() -> float:
-	return (Vitals.MAX - vitals.value(&"rest")) * config.sleep_minutes_per_point
+## Minutos de sono para o descanso chegar a `target`.
+func sleep_minutes(target : float = Vitals.MAX) -> float:
+	return maxf(target - vitals.value(&"rest"), 0.0) * config.sleep_minutes_per_point
 
-## Dorme: o tempo passa (construções e produção avançam juntas) e o descanso volta a 100.
+## Energia que o sono completo gasta.
+func sleep_energy_cost() -> float:
+	return sleep_minutes() * config.sleep_energy_use * GameManager.difficulty_profile().resource_use
+
+## Dorme: o equipamento gasta energia, o tempo passa (construções e produção avançam
+## juntas) e o descanso volta a 100. Sem energia para o sono todo, gasta o que houver
+## e o descanso só chega a `no_power_rest_cap`.
 func sleep() -> float:
-	var minutes := sleep_minutes()
+	var target := Vitals.MAX
+	var cost := sleep_energy_cost()
+	if not ResourceStore.try_spend({&"energy": cost}):
+		ResourceStore.set_amount(&"energy", 0.0)
+		target = minf(config.no_power_rest_cap, Vitals.MAX)
+	var minutes := sleep_minutes(target)
 	is_sleeping = true
 	TimeManager.advance(minutes)
 	is_sleeping = false
 	if not is_dead:
-		vitals.set_value(&"rest", Vitals.MAX)
+		vitals.set_value(&"rest", maxf(vitals.value(&"rest"), target))
 	return minutes
 
 ## Ações na nave. Retornam falso se o status já está cheio.

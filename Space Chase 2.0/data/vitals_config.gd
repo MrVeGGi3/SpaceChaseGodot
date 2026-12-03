@@ -23,3 +23,20 @@ extends Resource
 @export var music_gain : float = 20.0
 ## Minutos dormidos por ponto de descanso que falta para 100.
 @export var sleep_minutes_per_point : float = 16.0
+
+@export_group("Energia da nave")
+## Horas da noite: [início, fim) atravessando a meia-noite. A nave aquece e ilumina.
+@export var night_hours : Vector2i = Vector2i(18, 6)
+## Energia gasta por minuto à noite (aquecimento e luzes), × resource_use da dificuldade.
+@export var night_energy_use : float = 0.05
+## Sem energia à noite (frio e escuro), a sanidade cai este tanto mais rápido.
+@export var no_power_sanity_multiplier : float = 2.0
+## Energia por minuto dormido (equipamento de dormir), × resource_use.
+@export var sleep_energy_use : float = 0.01
+## Sem energia para o sono todo, o descanso só chega até aqui.
+@export var no_power_rest_cap : float = 50.0
+
+func is_night(hour : int) -> bool:
+	if night_hours.x > night_hours.y:
+		return hour >= night_hours.x or hour < night_hours.y
+	return hour >= night_hours.x and hour < night_hours.y
