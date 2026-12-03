@@ -23,15 +23,15 @@ func _add_construction(scene : PackedScene, constructed := false) -> Node:
 	return c
 
 func test_status_are_clamped() -> void:
-	var player = level.player
-	player.hungry += 500
-	assert_eq(player.hungry, 100.0, "fome")
-	player.thirsty -= 500
-	assert_eq(player.thirsty, 0.0, "sede")
-	assert_true(player._get_thirsty_limit(), "sede zerada marca limite")
-	assert_false(player._get_crazyness_limit(), "sede zerada não liga loucura")
-	player.thirsty = 50
-	assert_false(player._get_thirsty_limit(), "limite volta a falso")
+	var vitals : Vitals = level.player.vitals
+	vitals.add(&"satiety", 500)
+	assert_eq(vitals.value(&"satiety"), 100.0, "fome")
+	vitals.add(&"hydration", -500)
+	assert_eq(vitals.value(&"hydration"), 0.0, "sede")
+	assert_true(vitals.is_depleted(&"hydration"), "sede zerada marca limite")
+	assert_false(vitals.is_depleted(&"sanity"), "sede zerada não liga loucura")
+	vitals.set_value(&"hydration", 50)
+	assert_false(vitals.is_depleted(&"hydration"), "limite volta a falso")
 
 func test_resources_never_negative() -> void:
 	ResourceStore.set_amount(&"water", -10)
@@ -40,9 +40,11 @@ func test_resources_never_negative() -> void:
 func test_sleep_advances_clock() -> void:
 	var clock = tree.root.get_node("TimeManager")
 	clock.set_time(1, 30, 23, 0.0)
-	level.inside_space_shuttle._add_sleepy_status(50.0) # (100 - 50) × 16 = 800 min
+	gm.is_player_outside = false # só se dorme dentro da nave
+	level.player.vitals.set_value(&"rest", 50.0)
+	level.inside_space_shuttle.sleep() # (100 - 50) × 16 = 800 min
 	assert_eq([clock.day, clock.month, clock.hour, int(clock.minute)], [1, 2, 12, 20], "30/01 23:00 + 800 min")
-	assert_eq(level.player.sleepy, 100.0, "descansado")
+	assert_eq(level.player.vitals.value(&"rest"), 100.0, "descansado")
 
 func test_victory_deposits() -> void:
 	ResourceStore.set_all({&"metal": 5000, &"hydrogen": 6000})
@@ -117,10 +119,10 @@ func test_save_load_roundtrip() -> void:
 	assert_eq(gm.placed_fix_robots, 3, "robôs recriados")
 
 func test_oxygen_game_over() -> void:
-	level.player.oxigen_tank = 0
+	level.player.vitals.set_value(&"oxygen_tank", 0)
 	gm.is_player_outside = true
-	level.oxigen_limit_counter = 999
-	await wait_frames(2)
+	level.player.vitals.depleted_minutes[&"oxygen_tank"] = 999
+	tree.root.get_node("TimeManager").advance(1.0)
 	assert_true(gm.is_game_over, "game over")
 	assert_eq(level.end_screen.reason_label.text, tr("DEATH_OXYGEN"))
 	gm.is_game_over = false

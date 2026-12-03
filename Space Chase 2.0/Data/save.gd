@@ -97,11 +97,11 @@ func _save(index):
 	var data = {
 		"player": {
 			"position": {"x": player.position.x, "y": player.position.y},
-			"thirsty": player.thirsty,
-			"hungry": player.hungry,
-			"sleepy": player.sleepy,
-			"crazyness": player.crazyness,
-			"oxygen_tank": player.oxigen_tank,
+			"thirsty": player.vitals.value(&"hydration"),
+			"hungry": player.vitals.value(&"satiety"),
+			"sleepy": player.vitals.value(&"rest"),
+			"crazyness": player.vitals.value(&"sanity"),
+			"oxygen_tank": player.vitals.value(&"oxygen_tank"),
 			"outside": GameManager.is_player_outside,
 			"speed": player.speed		
 		},
@@ -335,11 +335,11 @@ func decrypt_data(data):
 
 func load_player_stats(data):
 	player.position = Vector2(data.player.position.x, data.player.position.y)
-	player.thirsty = float(data.player.thirsty)
-	player.hungry = float(data.player.hungry)
-	player.sleepy = float(data.player.sleepy)
-	player.crazyness = float(data.player.crazyness)
-	player.oxigen_tank = float(data.player.oxygen_tank)
+	player.vitals.set_value(&"hydration", float(data.player.thirsty))
+	player.vitals.set_value(&"satiety", float(data.player.hungry))
+	player.vitals.set_value(&"rest", float(data.player.sleepy))
+	player.vitals.set_value(&"sanity", float(data.player.crazyness))
+	player.vitals.set_value(&"oxygen_tank", float(data.player.oxygen_tank))
 	GameManager.is_player_outside = bool(data.player.outside)
 	player.speed = float(data.player.speed)
 	

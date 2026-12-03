@@ -1,4 +1,4 @@
-[gd_scene load_steps=104 format=3 uid="uid://fq3h44myryer"]
+[gd_scene load_steps=105 format=3 uid="uid://fq3h44myryer"]
 
 [ext_resource type="Script" uid="uid://dcpwvi02ossnq" path="res://scripts/level/main_level.gd" id="1_0ohvt"]
 [ext_resource type="PackedScene" uid="uid://dx4ckn55atgno" path="res://scenes/Player/Player.tscn" id="3_lyp37"]
@@ -70,6 +70,7 @@
 [ext_resource type="AudioStream" uid="uid://cemyebp5swc0n" path="res://Assets/sounds/Cons/cons_sound.wav" id="49_5n4ke"]
 [ext_resource type="AudioStream" uid="uid://co1xvluioe0ao" path="res://Assets/sounds/cockpit_button_pressed.wav" id="50_ogag5"]
 [ext_resource type="PackedScene" path="res://scenes/HUD/EndScreen.tscn" id="71_endsc"]
+[ext_resource type="Script" path="res://systems/survival_system.gd" id="72_survl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dgupp"]
 
@@ -223,17 +224,6 @@ Panel/styles/panel = SubResource("StyleBoxFlat_q0v65")
 
 [node name="MainLevel" type="Node2D"]
 script = ExtResource("1_0ohvt")
-hungry_maximum_time_ = 8040.0
-thirsty_maximum_time = 4320.0
-crazyness_maximum_time = 10080.0
-sleepy_maximum_time = 480.0
-oxigen_maximum_time = 10.0
-loss_oxigen_external = 0.27
-loss_oxigen_internal = 0.1
-loss_hungry_per_min = 0.2
-loss_thirsty_per_min = 0.4
-loss_crazyness_per_min = 0.01
-loss_sleepy_per_min = 0.06
 
 [node name="Player" parent="." groups=["player"] instance=ExtResource("3_lyp37")]
 z_index = 1
@@ -1927,6 +1917,9 @@ volume_db = -5.0
 bus = &"SFX"
 
 [node name="EndScreen" parent="." instance=ExtResource("71_endsc")]
+
+[node name="SurvivalSystem" type="Node" parent="."]
+script = ExtResource("72_survl")
 
 [connection signal="pressed" from="StatusControl/GameTimeDisplayBackground/TimeDisplay/PlayTime" to="StatusControl" method="_on_play_time_pressed"]
 [connection signal="pressed" from="StatusControl/GameTimeDisplayBackground/TimeDisplay/PauseTime" to="StatusControl" method="_on_pause_time_pressed"]

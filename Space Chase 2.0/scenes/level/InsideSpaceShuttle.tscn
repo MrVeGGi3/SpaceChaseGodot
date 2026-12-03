@@ -169,12 +169,6 @@ bg_color = Color(0.36369, 0.124643, 0.0660927, 1)
 [node name="InsideSpaceShuttle" type="Node2D"]
 position = Vector2(-2, 0)
 script = ExtResource("1_afms6")
-subtract_organics_when_eating = 0.5
-subtract_water_when_drinking = 1.0
-sleepy_increase_status = 50.0
-hungry_increase_status = 50.0
-crazyness_increase_status = 20.0
-thirsty_increase_status = 50.0
 
 [node name="TextureRect" type="TextureRect" parent="."]
 anchors_preset = 15

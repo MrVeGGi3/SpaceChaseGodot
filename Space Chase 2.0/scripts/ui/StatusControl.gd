@@ -42,8 +42,19 @@ extends Control
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	ResourceStore.changed.connect(_on_resource_changed)
+	player.vitals.changed.connect(_on_vital_changed)
+	for id in Vitals.IDS:
+		_on_vital_changed(id, player.vitals.value(id))
 	for id in ResourceStore.IDS:
 		_on_resource_changed(id, ResourceStore.amount(id))
+
+func _on_vital_changed(id : StringName, value : float) -> void:
+	match id:
+		&"hydration": thirsty_progress_bar.value = floori(value)
+		&"satiety": hungry_progress_bar.value = floori(value)
+		&"oxygen_tank": oxygen_progress_bar.value = floori(value)
+		&"rest": tired_progress_bar.value = floori(value)
+		&"sanity": crazyness_progress_bar.value = floori(value)
 
 func _on_resource_changed(id : StringName, value : float) -> void:
 	match id:
@@ -62,11 +73,6 @@ func _process(_delta):
 	hora_minutos.text = "%02d:%02d" % [TimeManager.hour, TimeManager.minute]
 	dia_month.text = "%02d/%02d" % [TimeManager.day, TimeManager.month]
 	
-	thirsty_progress_bar.value = floori(player.thirsty)
-	hungry_progress_bar.value = floori(player.hungry)
-	oxygen_progress_bar.value = floori(player.oxigen_tank)
-	tired_progress_bar.value = floori(player.sleepy)
-	crazyness_progress_bar.value = floori(player.crazyness)
 	
 	time_scale_label.text = tr("TIME_SCALE") + ("0 x" if TimeManager.paused else "%d x" % TimeManager.speed)
 	#A amostra dos status do player serão mostrados em 4 cores diferentes:
