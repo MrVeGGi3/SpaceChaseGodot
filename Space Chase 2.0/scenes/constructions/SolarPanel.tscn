@@ -1,9 +1,8 @@
-[gd_scene load_steps=12 format=3 uid="uid://bjuilu88huipa"]
+[gd_scene load_steps=11 format=3 uid="uid://bjuilu88huipa"]
 
-[ext_resource type="Script" uid="uid://c0c2nar7hwinq" path="res://scripts/constructions/SolarPanel.gd" id="1_e0n33"]
+[ext_resource type="Script" path="res://entities/constructions/construction.gd" id="1_e0n33"]
 [ext_resource type="Texture2D" uid="uid://x3pmo6q4jxow" path="res://Assets/images/constructions/Painel Solar.png" id="1_kj31c"]
 [ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://Assets/fonts/Efourpro-OPrP.ttf" id="2_gd6r8"]
-[ext_resource type="Script" uid="uid://ctmp1o3511ghk" path="res://scripts/constructions/ProgressBar/solar_panel_progress_bar.gd" id="3_ulbdq"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gd6r8"]
 animations = [{
@@ -98,8 +97,12 @@ _data = {
 &"manutence_progress_color": SubResource("Animation_ulbdq")
 }
 
-[node name="SolarPanel" type="Node2D" groups=["Construction", "SolarPanel"]]
+[node name="SolarPanel" type="Node2D" groups=["Construction", "SolarPanel"] node_paths=PackedStringArray("interaction_area", "build_button", "progress_bar", "progress_color")]
 script = ExtResource("1_e0n33")
+interaction_area = NodePath("Area2D")
+build_button = NodePath("SolarPanelButton")
+progress_bar = NodePath("SolarPanelProgressBar")
+progress_color = NodePath("ChangeColorProgressBar")
 
 [node name="SolarPanelAnimSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.377422, 0.377422)
@@ -136,7 +139,6 @@ offset_right = 40.0
 offset_bottom = -32.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_gd6r8")
 step = 1.0
-script = ExtResource("3_ulbdq")
 
 [node name="SolarPanelButton" type="Button" parent="."]
 offset_left = -74.0
@@ -146,7 +148,3 @@ offset_bottom = 68.0
 theme_override_fonts/font = ExtResource("2_gd6r8")
 theme_override_font_sizes/font_size = 25
 text = "Construct"
-
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
-[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
-[connection signal="pressed" from="SolarPanelButton" to="." method="_on_solar_panel_button_pressed"]

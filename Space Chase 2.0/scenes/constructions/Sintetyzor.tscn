@@ -1,9 +1,8 @@
-[gd_scene load_steps=11 format=3 uid="uid://cqov4p4eeo336"]
+[gd_scene load_steps=10 format=3 uid="uid://cqov4p4eeo336"]
 
 [ext_resource type="Texture2D" uid="uid://cq32wcmejxgh6" path="res://Assets/images/constructions/Sintetizador.png" id="1_3p6tg"]
-[ext_resource type="Script" uid="uid://pyecs11pv177" path="res://scripts/constructions/SintetyzorCons.gd" id="1_glbrm"]
+[ext_resource type="Script" path="res://entities/constructions/construction.gd" id="1_glbrm"]
 [ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://Assets/fonts/Efourpro-OPrP.ttf" id="2_dutfx"]
-[ext_resource type="Script" uid="uid://ncbqidvjixn2" path="res://scripts/constructions/ProgressBar/sintetyzor_progress_bar.gd" id="4_uiv02"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_a7ljy"]
 animations = [{
@@ -82,9 +81,14 @@ _data = {
 &"manutence_progress_bar": SubResource("Animation_dutfx")
 }
 
-[node name="Sintetyzor" type="Node2D" groups=["Construction", "Sintetyzor", "Syntetizor"]]
+[node name="Sintetyzor" type="Node2D" groups=["Construction", "Sintetyzor", "Syntetizor"] node_paths=PackedStringArray("interaction_area", "build_button", "open_button", "progress_bar", "progress_color")]
 position = Vector2(1, 0)
 script = ExtResource("1_glbrm")
+interaction_area = NodePath("Area2D")
+build_button = NodePath("ConstructSintetyzor")
+open_button = NodePath("ShowSintetyzor")
+progress_bar = NodePath("SintetyzorProgressBar")
+progress_color = NodePath("ChangeSintetyzorStats")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.453263, 0.453263)
@@ -138,9 +142,3 @@ offset_right = 66.0
 offset_bottom = -102.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_3p6tg")
 step = 1.0
-script = ExtResource("4_uiv02")
-
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
-[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
-[connection signal="pressed" from="ConstructSintetyzor" to="." method="_on_construct_sintetyzor_pressed"]
-[connection signal="pressed" from="ShowSintetyzor" to="." method="_on_show_sintetyzor_pressed"]

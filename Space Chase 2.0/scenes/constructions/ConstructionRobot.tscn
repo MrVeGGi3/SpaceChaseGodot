@@ -1,13 +1,12 @@
-[gd_scene load_steps=17 format=3 uid="uid://brxq6gqs3oq2k"]
+[gd_scene load_steps=16 format=3 uid="uid://brxq6gqs3oq2k"]
 
 [ext_resource type="Texture2D" uid="uid://cnswtp4lwfyw3" path="res://Assets/sprites/construction_robot/Robô de Conserto - 1.png" id="1_affxe"]
-[ext_resource type="Script" uid="uid://kiyjgk4slmg" path="res://scripts/constructions/ConstructRobot.gd" id="1_pn8mt"]
+[ext_resource type="Script" path="res://entities/constructions/construction.gd" id="1_pn8mt"]
 [ext_resource type="Texture2D" uid="uid://o5wrq2k1u5rf" path="res://Assets/images/constructions/Robô de Conserto.png" id="1_w2ogn"]
 [ext_resource type="Texture2D" uid="uid://lsklews31k8o" path="res://Assets/sprites/construction_robot/Robô de Conserto - 2.png" id="2_pn8mt"]
 [ext_resource type="Texture2D" uid="uid://cveelcfqmqi27" path="res://Assets/sprites/construction_robot/Robô de Conserto - 3.png" id="3_368yl"]
 [ext_resource type="Texture2D" uid="uid://cjj7a16s5dxqp" path="res://Assets/sprites/construction_robot/Robô de Conserto - 4.png" id="4_6d2s1"]
 [ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://Assets/fonts/Efourpro-OPrP.ttf" id="6_ig0we"]
-[ext_resource type="Script" uid="uid://ds8cqayoo84lg" path="res://scripts/constructions/ProgressBar/robot_progress_bar.gd" id="8_368yl"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_l6gm5"]
 animations = [{
@@ -149,8 +148,13 @@ _data = {
 &"manutence_progress_color": SubResource("Animation_ig0we")
 }
 
-[node name="ConstructionRobot" type="Node2D" groups=["Construction", "FixRobot"]]
+[node name="ConstructionRobot" type="Node2D" groups=["Construction", "FixRobot"] node_paths=PackedStringArray("interaction_area", "build_button", "progress_bar", "progress_color", "build_stage_sprite")]
 script = ExtResource("1_pn8mt")
+interaction_area = NodePath("RobotArea2D")
+build_button = NodePath("ConstructFixButton")
+progress_bar = NodePath("RobotProgressBar")
+progress_color = NodePath("ChangeProgressBarColor")
+build_stage_sprite = NodePath("RobotAnimSprite2D")
 
 [node name="RobotAnimSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.378692, 0.378692)
@@ -193,8 +197,3 @@ offset_right = 60.0
 offset_bottom = -56.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_pn8mt")
 step = 1.0
-script = ExtResource("8_368yl")
-
-[connection signal="body_entered" from="RobotArea2D" to="." method="_on_robot_area_2d_body_entered"]
-[connection signal="body_exited" from="RobotArea2D" to="." method="_on_robot_area_2d_body_exited"]
-[connection signal="pressed" from="ConstructFixButton" to="." method="_on_construct_fix_button_pressed"]

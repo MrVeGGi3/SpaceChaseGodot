@@ -8,27 +8,6 @@ extends Node
 
 @onready var can_activate_sint_ui : bool = false
 
-# Contagens recalculadas a partir das construções posicionadas no mapa.
-@export_category("Number of Constructions")
-@onready var fix_robots : int = 0 ## Robôs de conserto prontos e funcionando
-@onready var placed_fix_robots : int = 0 ## Robôs de conserto posicionados (prontos ou em obra)
-@onready var hidroponics : int = 0
-@onready var miner_robots : int = 0
-@onready var solar_panel : int = 0
-
-@export_category("Max Number Allowed of Constructions")
-@export var max_fix_robots : int = 10
-@export var max_miner_robots : int = 5
-@export var max_hidroponics : int = 5
-@export var max_solar_panel : int = 5
-
-@export_category("Booleans of Equipment Status")
-var has_sint = false
-var has_water_cond = false
-
-
-var boost_construction : float = 1.0
-
 @export_category("Studies Variables")
 var bonus_metal_increase : float
 var bonus_organic_increase : float
@@ -55,33 +34,6 @@ var fuel_h2 : float = 0.0
 func get_player_outside():
 	return is_player_outside
 
-func _process(_delta: float) -> void:
-	_refresh_construction_counts()
-	update_boost_construction()
-
-func update_boost_construction():
-	boost_construction = 1.0 + fix_robots * 5
-
-func _refresh_construction_counts() -> void:
-	var ready_robots := 0
-	var robots := _placed_in_group("FixRobot")
-	for robot in robots:
-		if robot.is_constructed and not robot.is_broken:
-			ready_robots += 1
-	fix_robots = ready_robots
-	placed_fix_robots = robots.size()
-	hidroponics = _placed_in_group("Hidroponics").size()
-	miner_robots = _placed_in_group("MinerRobot").size()
-	solar_panel = _placed_in_group("SolarPanel").size()
-	has_sint = not _placed_in_group("Syntetizor").is_empty()
-	has_water_cond = not _placed_in_group("WaterCondenser").is_empty()
-
-## Construções já posicionadas no mapa (ignora a que está seguindo o mouse
-## e as que estão sendo apagadas).
-func _placed_in_group(group : StringName) -> Array:
-	return get_tree().get_nodes_in_group(group).filter(
-		func(node): return node.is_instancied and not node.is_queued_for_deletion())
-
 ## Deposita metal ou H2 nos consertos da nave. Retorna quanto foi depositado.
 func deposit(kind : StringName) -> float:
 	var amount := 0.0
@@ -104,7 +56,7 @@ func get_win_game_status() -> bool:
 	return nozzle_metal >= NOZZLE_METAL_GOAL \
 		and reactor_metal >= REACTOR_METAL_GOAL \
 		and fuel_h2 >= FUEL_H2_GOAL \
-		and fix_robots >= REPAIR_ROBOTS_GOAL
+		and ConstructionSystem.ready_count(&"repair_robot") >= REPAIR_ROBOTS_GOAL
 
 func reset_ship_repairs() -> void:
 	nozzle_metal = 0.0

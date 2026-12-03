@@ -17,6 +17,7 @@ class_name PauseMenu
 @export var button_effect : AudioStreamPlayer
 ## Painéis que tratam o próprio ESC: enquanto algum estiver aberto,
 ## o ESC fecha o painel em vez de abrir a pausa.
+@export var build_placer : BuildPlacer
 @export var blocking_panels : Array[CanvasItem] = []
 
 var no_ui_open = true
@@ -45,7 +46,7 @@ func set_paused(value : bool) -> void:
 		go_main_menu_window.hide()
 
 func _is_any_panel_open() -> bool:
-	if InstantiateConstructionsManager.can_place:
+	if (build_placer and build_placer.is_placing()):
 		return true
 	for panel in blocking_panels:
 		if panel and panel.visible:

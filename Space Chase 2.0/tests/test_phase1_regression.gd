@@ -15,12 +15,8 @@ func after_each() -> void:
 	await free_level(level)
 	DirAccess.remove_absolute("user://saves/slot_%d.json" % (TEST_SLOT + 1))
 
-func _add_construction(scene : PackedScene, constructed := false) -> Node:
-	var c = scene.instantiate()
-	level.add_child(c)
-	c.is_instancied = true
-	c.is_constructed = constructed
-	return c
+func _add(id : StringName, built := false) -> Construction:
+	return add_construction(level, id, Construction.State.ACTIVE if built else Construction.State.PENDING)
 
 func test_status_are_clamped() -> void:
 	var vitals : Vitals = level.player.vitals
@@ -56,9 +52,8 @@ func test_victory_deposits() -> void:
 	assert_false(gm.get_win_game_status(), "sem robôs não vence")
 
 func test_victory_screen() -> void:
-	var icm = tree.root.get_node("InstantiateConstructionsManager")
 	for i in 10:
-		_add_construction(icm.CONSTRUCT_ROBOT, true)
+		_add(&"repair_robot", true)
 	ResourceStore.set_all({&"metal": 4000, &"hydrogen": 5000})
 	for k in [&"nozzle", &"reactor", &"fuel"]:
 		gm.deposit(k)
@@ -69,23 +64,20 @@ func test_victory_screen() -> void:
 	assert_eq(level.end_screen.title_label.text, tr("VICTORY_TITLE"))
 
 func test_construction_counts_and_collect() -> void:
-	var icm = tree.root.get_node("InstantiateConstructionsManager")
-	_add_construction(icm.CONSTRUCT_ROBOT, true)
-	_add_construction(icm.CONSTRUCT_ROBOT, true)
-	_add_construction(icm.CONSTRUCT_ROBOT, false)
-	var miner = _add_construction(icm.MINER_ROBOT)
-	await wait_frames(2)
-	assert_eq([gm.placed_fix_robots, gm.fix_robots], [3, 2], "robôs posicionados/prontos")
-	assert_eq(gm.miner_robots, 1)
-	miner.iron_earnt = 7.0
+	_add(&"repair_robot", true)
+	_add(&"repair_robot", true)
+	_add(&"repair_robot", false)
+	var miner := _add(&"miner_robot")
+	assert_eq([ConstructionSystem.count(&"repair_robot"), ConstructionSystem.ready_count(&"repair_robot")], [3, 2], "robôs posicionados/prontos")
+	assert_eq(ConstructionSystem.count(&"miner_robot"), 1)
+	miner.stored = 7.0
 	var before : float = ResourceStore.amount(&"metal")
-	miner._on_catch_iron_button_pressed()
+	miner.collect()
 	assert_almost(ResourceStore.amount(&"metal"), before + 7.0, "coleta de metal")
 
 func test_electronics_bonus_only_robots() -> void:
-	var icm = tree.root.get_node("InstantiateConstructionsManager")
-	var miner = _add_construction(icm.MINER_ROBOT)
-	var hydro = _add_construction(icm.HIDROPONICS)
+	var miner := _add(&"miner_robot")
+	var hydro := _add(&"hydroponics")
 	gm.bonus_electronic_increase = 1440.0
 	assert_eq(miner.get_build_time(), 7200.0 - 1440.0, "robô")
 	assert_eq(hydro.get_build_time(), 60.0, "hidropônica")
@@ -100,9 +92,8 @@ func test_studies_max_level() -> void:
 	botany.show_upgrades_bars() # não pode travar no nível máximo
 
 func test_save_load_roundtrip() -> void:
-	var icm = tree.root.get_node("InstantiateConstructionsManager")
 	for i in 3:
-		_add_construction(icm.CONSTRUCT_ROBOT)
+		_add(&"repair_robot")
 	ResourceStore.set_amount(&"metal", 4000)
 	gm.deposit(&"reactor")
 	await wait_frames(1)
@@ -111,12 +102,12 @@ func test_save_load_roundtrip() -> void:
 	sm._save(TEST_SLOT)
 	var data = sm.read_slot(TEST_SLOT)
 	assert_true(data != null, "save gravado")
-	assert_eq(data.fix_robot_status.positions.size(), 3, "salvar 2x não duplica")
+	assert_eq(data.constructions.size(), 3, "salvar 2x não duplica")
 	gm.reset_ship_repairs()
 	sm._load(TEST_SLOT)
 	await wait_frames(2)
 	assert_eq(gm.reactor_metal, 3500.0, "consertos restaurados")
-	assert_eq(gm.placed_fix_robots, 3, "robôs recriados")
+	assert_eq(ConstructionSystem.count(&"repair_robot"), 3, "robôs recriados")
 
 func test_oxygen_game_over() -> void:
 	level.player.vitals.set_value(&"oxygen_tank", 0)

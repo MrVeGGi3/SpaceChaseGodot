@@ -50,6 +50,17 @@ func load_level(new_game := true) -> Node:
 	await wait_frames(3)
 	return level
 
+## Cria uma construção já colocada no nível, no estado pedido (padrão PENDING),
+## sem gastar recursos. Sem tipos de classe aqui: este arquivo é compilado antes
+## dos autoloads existirem (ver test_runner).
+func add_construction(level : Node, id : StringName, state := 1) -> Node:
+	var c = tree.root.get_node("ConstructionSystem").create(id)
+	level.add_child(c)
+	c.modulate = Color.WHITE
+	c.state = state
+	tree.root.get_node("ConstructionSystem").register(c)
+	return c
+
 ## Remove o nível e tudo que foi colocado na árvore pelo teste.
 func free_level(level : Node) -> void:
 	if is_instance_valid(level):

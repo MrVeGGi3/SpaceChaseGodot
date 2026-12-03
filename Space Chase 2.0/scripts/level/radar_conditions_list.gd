@@ -43,7 +43,7 @@ func _process(_delta: float) -> void:
 	_update_row(&"nozzle", GameManager.nozzle_metal, GameManager.NOZZLE_METAL_GOAL, "kg", ResourceStore.amount(&"metal"))
 	_update_row(&"reactor", GameManager.reactor_metal, GameManager.REACTOR_METAL_GOAL, "kg", ResourceStore.amount(&"metal"))
 	_update_row(&"fuel", GameManager.fuel_h2, GameManager.FUEL_H2_GOAL, "L", ResourceStore.amount(&"hydrogen"))
-	_update_row(&"robots", GameManager.fix_robots, GameManager.REPAIR_ROBOTS_GOAL, "", 0.0)
+	_update_row(&"robots", ConstructionSystem.ready_count(&"repair_robot"), GameManager.REPAIR_ROBOTS_GOAL, "", 0.0)
 
 func _update_row(kind : StringName, current : float, goal : float, unit : String, available : float) -> void:
 	var row : Dictionary = _rows[kind]

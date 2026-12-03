@@ -58,7 +58,7 @@
 [ext_resource type="Script" uid="uid://xihjeiqx4yka" path="res://scripts/studies/Electronics/electronic_interface.gd" id="34_rhjn4"]
 [ext_resource type="Texture2D" uid="uid://dn5uoynx8urf0" path="res://Assets/images/constructions/Robô de Mineração.png" id="37_iwf5g"]
 [ext_resource type="Texture2D" uid="uid://cvdx08c6m3mem" path="res://Assets/icons/studies/ElectronicIcon.png" id="37_vafpg"]
-[ext_resource type="Script" uid="uid://7j7sl8c2l3kd" path="res://scripts/Storage/important_nodes_storage.gd" id="39_iwf5g"]
+[ext_resource type="Script" path="res://systems/build_placer.gd" id="39_iwf5g"]
 [ext_resource type="Texture2D" uid="uid://v36sl44qftnv" path="res://Assets/icons/studies/clock.png" id="40_h3qvm"]
 [ext_resource type="Texture2D" uid="uid://o5wrq2k1u5rf" path="res://Assets/images/constructions/Robô de Conserto.png" id="41_dfkow"]
 [ext_resource type="Texture2D" uid="uid://x3pmo6q4jxow" path="res://Assets/images/constructions/Painel Solar.png" id="42_5uv7o"]
@@ -657,11 +657,11 @@ z_index = 4
 visible = false
 z_index = 6
 
-[node name="ImportantNodesStorage" type="Node" parent="." node_paths=PackedStringArray("status_ui", "main_level", "constructions")]
+[node name="BuildPlacer" type="Node2D" parent="." groups=["build_placer"] node_paths=PackedStringArray("status_ui", "constructions_panel", "world")]
 script = ExtResource("39_iwf5g")
 status_ui = NodePath("../StatusControl")
-main_level = NodePath("..")
-constructions = NodePath("../Constructions")
+constructions_panel = NodePath("../Constructions")
+world = NodePath("..")
 
 [node name="SintetyzerInterface" parent="." instance=ExtResource("28_0jp4e")]
 visible = false
@@ -1323,7 +1323,7 @@ theme_override_fonts/font = ExtResource("7_urreh")
 theme_override_font_sizes/font_size = 25
 text = "Voltar"
 
-[node name="PauseMenu" parent="." node_paths=PackedStringArray("save_manager", "constructions_build", "status_ui", "button_effect", "blocking_panels") instance=ExtResource("31_dfkow")]
+[node name="PauseMenu" parent="." node_paths=PackedStringArray("save_manager", "constructions_build", "status_ui", "button_effect", "blocking_panels", "build_placer") instance=ExtResource("31_dfkow")]
 visible = false
 z_index = 8
 offset_left = -52.0
@@ -1334,6 +1334,7 @@ save_manager = NodePath("../SaveLoadScreen")
 constructions_build = NodePath("../Constructions")
 status_ui = NodePath("../StatusControl")
 button_effect = NodePath("../AudioManager/ButtonPressed")
+build_placer = NodePath("../BuildPlacer")
 blocking_panels = [NodePath("../Constructions"), NodePath("../Studies"), NodePath("../BotanicsInterface"), NodePath("../MechanicsInterface"), NodePath("../ElectronicInterface"), NodePath("../SintetyzerInterface"), NodePath("../RadarConditionsList"), NodePath("../SaveLoadScreen")]
 
 [node name="SaveLoadScreen" type="Node2D" parent="." node_paths=PackedStringArray("pause_menu")]

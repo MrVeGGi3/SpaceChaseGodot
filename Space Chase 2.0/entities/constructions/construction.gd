@@ -1,0 +1,271 @@
+class_name Construction
+extends Node2D
+## Construção genérica. O balanceamento vem de `data` (ConstructionData), injetado
+## por ConstructionSystem.create(). Simula por TimeManager.tick:
+## obra e conserto só avançam com o jogador trabalhando; produção e desgaste, sempre.
+
+signal state_changed(state : State)
+
+enum State { PLACING, PENDING, BUILDING, ACTIVE, BROKEN, REPAIRING }
+
+const MIN_BUILD_TIME_RATIO := 0.25
+const STUDY_BONUS_FIELDS := {&"metallurgy": "bonus_metal_increase", &"botany": "bonus_organic_increase"}
+
+var data : ConstructionData
+
+@export_group("Nós")
+@export var interaction_area : Area2D
+@export var build_button : Button
+@export var collect_button : Button
+## Só o sintetizador: abre a interface.
+@export var open_button : Button
+@export var progress_bar : ProgressBar
+## AnimationPlayer com "construction_progress_color" e "manutence_progress_color".
+@export var progress_color : AnimationPlayer
+## Só o robô de conserto: animações "1".."4" durante a obra e "Constructed".
+@export var build_stage_sprite : AnimatedSprite2D
+
+var state : State = State.PLACING
+var build_progress := 0.0
+var repair_progress := 0.0
+var maintenance_timer := 0.0
+var stored := 0.0
+var production_rate := 0.0
+var player_inside := false
+
+@onready var player : Player = get_tree().get_first_node_in_group("Player")
+
+func _ready() -> void:
+	if data and data.production and production_rate == 0.0:
+		production_rate = data.production.roll_rate()
+	interaction_area.body_entered.connect(_on_body_entered)
+	interaction_area.body_exited.connect(_on_body_exited)
+	build_button.pressed.connect(start_work)
+	if collect_button:
+		collect_button.pressed.connect(collect)
+	if open_button:
+		open_button.pressed.connect(_on_open_pressed)
+	TimeManager.tick.connect(simulate)
+	TimeManager.paused_changed.connect(_on_time_paused_changed)
+	_hide_ui()
+	_update_visuals()
+
+# --- estado -----------------------------------------------------------------
+
+func is_placed() -> bool:
+	return state != State.PLACING
+
+## Pronta e funcionando.
+func is_ready() -> bool:
+	return state == State.ACTIVE
+
+func is_built() -> bool:
+	return state in [State.ACTIVE, State.BROKEN, State.REPAIRING]
+
+func is_working() -> bool:
+	return state == State.BUILDING or state == State.REPAIRING
+
+func _set_state(new_state : State) -> void:
+	if state == new_state:
+		return
+	state = new_state
+	_update_visuals()
+	state_changed.emit(state)
+
+## Confirma a posição: gasta o custo e entra na fila de obra.
+func place() -> void:
+	ResourceStore.try_spend(data.cost)
+	modulate = Color.WHITE
+	_set_state(State.PENDING)
+	ConstructionSystem.register(self)
+
+## Tempo de construção com o bônus de Eletrônica aplicado (só robôs).
+func get_build_time() -> float:
+	if data.is_robot:
+		return maxf(data.build_minutes - GameManager.bonus_electronic_increase,
+				data.build_minutes * MIN_BUILD_TIME_RATIO)
+	return data.build_minutes
+
+# --- simulação --------------------------------------------------------------
+
+func simulate(minutes : float) -> void:
+	match state:
+		State.BUILDING:
+			build_progress += minutes * ConstructionSystem.boost()
+			if build_progress >= get_build_time():
+				build_progress = get_build_time()
+				_finish_work(State.ACTIVE)
+			_update_progress()
+		State.REPAIRING:
+			repair_progress += minutes * ConstructionSystem.boost()
+			if repair_progress >= data.repair_minutes:
+				repair_progress = 0.0
+				_finish_work(State.ACTIVE)
+			_update_progress()
+		State.ACTIVE:
+			_produce(minutes)
+			maintenance_timer += minutes
+			if maintenance_timer >= data.maintenance_interval:
+				maintenance_timer = 0.0
+				_set_state(State.BROKEN)
+
+func _finish_work(next : State) -> void:
+	player.stop_working_sound()
+	if progress_bar:
+		progress_bar.hide()
+	build_button.hide()
+	_set_state(next)
+	if player_inside and open_button and is_ready():
+		open_button.show()
+
+func _produce(minutes : float) -> void:
+	var production := data.production
+	if production == null or not production.is_active_at(TimeManager.hour):
+		return
+	var amount := production_rate * minutes
+	if production.auto_deposit:
+		ResourceStore.add(production.resource_id, amount)
+		return
+	stored = minf(stored + amount, max_storage())
+	if collect_button and stored >= production.min_collect:
+		collect_button.show()
+
+## Teto acumulado, somando o bônus do estudo ligado à produção.
+func max_storage() -> float:
+	var production := data.production
+	var bonus := 0.0
+	if STUDY_BONUS_FIELDS.has(production.bonus_study):
+		bonus = GameManager.get(STUDY_BONUS_FIELDS[production.bonus_study])
+	return production.max_storage + bonus
+
+func collect() -> void:
+	ResourceStore.add(data.production.resource_id, stored)
+	stored = 0.0
+	if collect_button:
+		collect_button.hide()
+
+# --- interação --------------------------------------------------------------
+
+func _on_body_entered(body : Node2D) -> void:
+	if not body is Player or not is_placed():
+		return
+	player_inside = true
+	if state in [State.PENDING, State.BROKEN]:
+		build_button.text = "Construct" if state == State.PENDING else "Fix"
+		build_button.show()
+	if open_button and is_ready():
+		open_button.show()
+
+func _on_body_exited(body : Node2D) -> void:
+	if not body is Player or not is_placed():
+		return
+	player_inside = false
+	build_button.hide()
+	if open_button:
+		open_button.hide()
+	if progress_bar:
+		progress_bar.hide()
+	if state == State.BUILDING:
+		_set_state(State.PENDING)
+	elif state == State.REPAIRING:
+		_set_state(State.BROKEN)
+	player.stop_working_sound()
+
+## Botão Construir/Consertar.
+func start_work() -> void:
+	if state == State.PENDING:
+		_set_state(State.BUILDING)
+	elif state == State.BROKEN:
+		_set_state(State.REPAIRING)
+	else:
+		return
+	player.play_working_sound()
+	if progress_bar:
+		progress_bar.show()
+	_update_progress()
+
+func _on_open_pressed() -> void:
+	GameManager.can_activate_sint_ui = true
+
+func _on_time_paused_changed(paused : bool) -> void:
+	if is_working():
+		if paused:
+			player.stop_working_sound()
+		else:
+			player.play_working_sound()
+
+# --- visual -----------------------------------------------------------------
+
+func _hide_ui() -> void:
+	build_button.hide()
+	if progress_bar:
+		progress_bar.hide()
+	if collect_button:
+		collect_button.visible = data != null and data.production != null and stored >= data.production.min_collect
+	if open_button:
+		open_button.hide()
+
+func build_ratio() -> float:
+	return build_progress / get_build_time() if data else 0.0
+
+func _update_progress() -> void:
+	if progress_bar == null:
+		return
+	if state in [State.PENDING, State.BUILDING]:
+		progress_bar.value = build_ratio() * 100.0
+		if progress_color:
+			progress_color.play("construction_progress_color")
+	elif state in [State.BROKEN, State.REPAIRING]:
+		progress_bar.value = repair_progress / data.repair_minutes * 100.0
+		if progress_color:
+			progress_color.play("manutence_progress_color")
+	_update_visuals()
+
+func _update_visuals() -> void:
+	if build_stage_sprite == null:
+		return
+	if is_built():
+		build_stage_sprite.play("Constructed")
+	else:
+		build_stage_sprite.play(str(clampi(floori(build_ratio() * 4.0) + 1, 1, 4)))
+
+# --- colocação --------------------------------------------------------------
+
+## Há algo (corpo ou área) ocupando o lugar?
+func is_blocked() -> bool:
+	return not interaction_area.get_overlapping_bodies().is_empty() \
+		or not interaction_area.get_overlapping_areas().is_empty()
+
+# --- save -------------------------------------------------------------------
+
+func to_dict() -> Dictionary:
+	return {
+		"id": String(data.id),
+		"x": position.x,
+		"y": position.y,
+		"state": State.keys()[state],
+		"build_progress": build_progress,
+		"repair_progress": repair_progress,
+		"maintenance_timer": maintenance_timer,
+		"stored": stored,
+		"production_rate": production_rate,
+	}
+
+## Restaura uma construção já colocada (chamar antes de add_child ou logo depois).
+func from_dict(d : Dictionary) -> void:
+	position = Vector2(float(d.get("x", 0.0)), float(d.get("y", 0.0)))
+	var loaded_state := State.keys().find(str(d.get("state", "PENDING")))
+	# Ninguém está trabalhando ao carregar.
+	if loaded_state == State.BUILDING:
+		loaded_state = State.PENDING
+	elif loaded_state == State.REPAIRING:
+		loaded_state = State.BROKEN
+	state = State.PENDING if loaded_state < 0 else loaded_state as State
+	build_progress = float(d.get("build_progress", 0.0))
+	repair_progress = float(d.get("repair_progress", 0.0))
+	maintenance_timer = float(d.get("maintenance_timer", 0.0))
+	stored = float(d.get("stored", 0.0))
+	production_rate = float(d.get("production_rate", 0.0))
+	if is_inside_tree():
+		_hide_ui()
+		_update_visuals()

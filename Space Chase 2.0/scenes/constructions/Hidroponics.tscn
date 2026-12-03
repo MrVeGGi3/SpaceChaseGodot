@@ -1,8 +1,7 @@
-[gd_scene load_steps=12 format=3 uid="uid://didp87krdgmkf"]
+[gd_scene load_steps=11 format=3 uid="uid://didp87krdgmkf"]
 
-[ext_resource type="Script" uid="uid://be56ih7xyq7p4" path="res://scripts/constructions/Hidroponics.gd" id="1_yreyy"]
+[ext_resource type="Script" path="res://entities/constructions/construction.gd" id="1_yreyy"]
 [ext_resource type="Texture2D" uid="uid://dp4efbb57gtt7" path="res://Assets/images/constructions/Hidropônica.png" id="2_b1881"]
-[ext_resource type="Script" uid="uid://cdkt04546tsie" path="res://scripts/constructions/ProgressBar/hidroponics_progress_bar.gd" id="2_jix5d"]
 [ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://Assets/fonts/Efourpro-OPrP.ttf" id="4_cems8"]
 [ext_resource type="Texture2D" uid="uid://cm7ygp88d04ws" path="res://Assets/icons/resources/saladicon.png" id="5_lnq8y"]
 
@@ -83,8 +82,13 @@ _data = {
 &"manutence_progress_color": SubResource("Animation_yreyy")
 }
 
-[node name="Hidroponics" type="Node2D" groups=["Construction", "Hidroponics"]]
+[node name="Hidroponics" type="Node2D" groups=["Construction", "Hidroponics"] node_paths=PackedStringArray("interaction_area", "build_button", "collect_button", "progress_bar", "progress_color")]
 script = ExtResource("1_yreyy")
+interaction_area = NodePath("Area2D")
+build_button = NodePath("HidroponicsButton")
+collect_button = NodePath("OrganicsEarnt")
+progress_bar = NodePath("HidroponicsProgressBar")
+progress_color = NodePath("HidroponicsAnimPlayer")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.340851, 0.340851)
@@ -134,9 +138,3 @@ offset_top = -52.0
 offset_right = 3.0
 offset_bottom = -25.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_n4usr")
-script = ExtResource("2_jix5d")
-
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
-[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
-[connection signal="pressed" from="HidroponicsButton" to="." method="_on_hidroponics_button_pressed"]
-[connection signal="pressed" from="OrganicsEarnt" to="." method="_on_organics_earnt_pressed"]

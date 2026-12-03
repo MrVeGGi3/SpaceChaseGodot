@@ -1,10 +1,9 @@
-[gd_scene load_steps=13 format=3 uid="uid://dx2o2ve3myprn"]
+[gd_scene load_steps=12 format=3 uid="uid://dx2o2ve3myprn"]
 
-[ext_resource type="Script" uid="uid://ub3so5dw3ri5" path="res://scripts/constructions/MinerRobot.gd" id="1_oiexs"]
+[ext_resource type="Script" path="res://entities/constructions/construction.gd" id="1_oiexs"]
 [ext_resource type="Texture2D" uid="uid://ce7aeo225fvdd" path="res://Assets/images/constructions/RASSOR.png" id="2_oiexs"]
 [ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://Assets/fonts/Efourpro-OPrP.ttf" id="2_w22jy"]
 [ext_resource type="Texture2D" uid="uid://5wgsxsshlrd3" path="res://Assets/icons/resources/metalicon.png" id="3_kns8i"]
-[ext_resource type="Script" uid="uid://5ydusgn70c1x" path="res://scripts/constructions/ProgressBar/miner_progress_bar.gd" id="4_c2wd8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w22jy"]
 size = Vector2(174, 130.5)
@@ -99,8 +98,13 @@ _data = {
 &"manutence_progress_color": SubResource("Animation_4jxc4")
 }
 
-[node name="MinerRobot" type="Node2D" groups=["Construction", "MinerRobot"]]
+[node name="MinerRobot" type="Node2D" groups=["Construction", "MinerRobot"] node_paths=PackedStringArray("interaction_area", "build_button", "collect_button", "progress_bar", "progress_color")]
 script = ExtResource("1_oiexs")
+interaction_area = NodePath("Area2D")
+build_button = NodePath("MinerConstructButton")
+collect_button = NodePath("CatchIronButton")
+progress_bar = NodePath("MinerProgressBar")
+progress_color = NodePath("ChangeProgressBarColor")
 
 [node name="Area2D" type="Area2D" parent="."]
 
@@ -135,7 +139,6 @@ offset_right = 64.0
 offset_bottom = -38.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_c2wd8")
 step = 1.0
-script = ExtResource("4_c2wd8")
 
 [node name="CatchIronButton" type="Button" parent="."]
 offset_left = -28.0
@@ -149,8 +152,3 @@ theme_override_icons/icon = ExtResource("3_kns8i")
 libraries = {
 &"": SubResource("AnimationLibrary_l3lwg")
 }
-
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
-[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
-[connection signal="pressed" from="MinerConstructButton" to="." method="_on_miner_construct_button_pressed"]
-[connection signal="pressed" from="CatchIronButton" to="." method="_on_catch_iron_button_pressed"]

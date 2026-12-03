@@ -8,9 +8,10 @@ extends Control
 @onready var sint_quantity_label: Label = $Sintetizator/Sintetizator/SintQuantityLabel
 @onready var solar_quantity_label: Label = $SolarPanelContainer/SolarPanel/SolarQuantityLabel
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	ConstructionSystem.registry_changed.connect(refresh)
+	visibility_changed.connect(refresh)
+	refresh()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if visible:
@@ -19,12 +20,14 @@ func _unhandled_input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 				hide()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	construct_quantity_label.text = "%d / %d" % [GameManager.placed_fix_robots, GameManager.max_fix_robots]
-	miner_quantity_label.text = "%d / %d" % [GameManager.miner_robots, GameManager.max_miner_robots]
+func refresh() -> void:
+	construct_quantity_label.text = _quantity(&"repair_robot")
+	miner_quantity_label.text = _quantity(&"miner_robot")
 	water_quantity_label.text = ""
-	hidro_quantity_label.text = "%d / %d " % [GameManager.hidroponics, GameManager.max_hidroponics]
+	hidro_quantity_label.text = _quantity(&"hydroponics")
 	sint_quantity_label.text = ""
-	solar_quantity_label.text = "%d / %d" % [GameManager.solar_panel, GameManager.max_solar_panel]
+	solar_quantity_label.text = _quantity(&"solar_panel")
+
+func _quantity(id : StringName) -> String:
+	return "%d / %d" % [ConstructionSystem.count(id), ConstructionSystem.data(id).max_count]
 	

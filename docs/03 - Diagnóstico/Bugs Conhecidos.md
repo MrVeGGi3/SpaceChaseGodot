@@ -43,6 +43,7 @@ Levantados por leitura do código (não por execução). Caminhos relativos a `S
 | ✅ [[#B25]] | ⚪ | Meses de 29 dias | `scripts/level/main_level.gd:77` | 2 |
 | [[#B26]] | ⚪ | Clique-para-andar usa coordenada de tela | `scripts/characther/player.gd:34` | 3 |
 | ✅ [[#B27]] | 🔴 | Sintetizador com sinal do H₂ invertido (energia infinita) | `scripts/constructions/Sintetizor.gd:87` | 2 |
+| ✅ [[#B28]] | 🔴 | Construção quebrada segue produzindo e o conserto nunca avança | `scripts/constructions/*.gd` (`simulate`) | 2 |
 
 ---
 
@@ -177,3 +178,7 @@ Ver lista S1–S11 em [[Sistema de Save#Bugs do save (resumo)]]. O mais grave: a
 ### B27
 **Sintetizador com sinal do H₂ invertido** · 🔴 ✅ *Fase 2 (ResourceStore.try_exchange)*
 `Sintetizor.gd` — `hidrogen += h1 + h2 - h_conv`: combustão e síntese de água *geravam* H₂ (energia infinita) e a eletrólise o *consumia*. Corrigido para gastar entradas e somar saídas; coberto por `tests/test_resource_store.gd`.
+
+### B28
+**Construção quebrada produz e não conserta** · 🔴 ✅ *Fase 2 (Construction com `enum State`)*
+Ao quebrar, `is_constructed` continuava `true`, então o ramo `elif is_constructed` sempre ganhava do `elif is_broken`: a máquina quebrada seguia produzindo e o progresso de conserto nunca avançava. Agora `BROKEN` não produz e `REPAIRING` avança com o boost; coberto por `tests/test_constructions.gd`.

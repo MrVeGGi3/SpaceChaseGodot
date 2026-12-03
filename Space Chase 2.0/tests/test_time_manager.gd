@@ -75,11 +75,7 @@ func test_save_dict_roundtrip() -> void:
 func test_constructions_simulate_by_tick() -> void:
 	var level = await load_level(true)
 	clock.paused = true
-	var icm = tree.root.get_node("InstantiateConstructionsManager")
-	var hydro = icm.HIDROPONICS.instantiate()
-	level.add_child(hydro)
-	hydro.is_instancied = true
-	hydro.is_in_construction = true
+	var hydro := add_construction(level, &"hydroponics", Construction.State.BUILDING)
 	clock.advance(30.0)
-	assert_almost(hydro.time_constructed, 30.0, "obra avança com o relógio, não com o frame")
+	assert_almost(hydro.build_progress, 30.0, "obra avança com o relógio, não com o frame")
 	await free_level(level)

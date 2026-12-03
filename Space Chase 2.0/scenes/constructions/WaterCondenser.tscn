@@ -1,13 +1,12 @@
-[gd_scene load_steps=15 format=3 uid="uid://cixii2imoxisb"]
+[gd_scene load_steps=14 format=3 uid="uid://cixii2imoxisb"]
 
 [ext_resource type="Texture2D" uid="uid://blgnmfy3pxki4" path="res://Assets/sprites/water_condenser/Water Condenser - 1.png" id="1_dmvmu"]
-[ext_resource type="Script" uid="uid://2kfnoy50ui0c" path="res://scripts/constructions/WaterCondenser.gd" id="1_k6ows"]
+[ext_resource type="Script" path="res://entities/constructions/construction.gd" id="1_k6ows"]
 [ext_resource type="Texture2D" uid="uid://cfcfpm54dl4pa" path="res://Assets/sprites/water_condenser/Water Condenser - 2.png" id="2_kkagc"]
 [ext_resource type="Texture2D" uid="uid://dpdy5upkuanlb" path="res://Assets/sprites/water_condenser/Water Condenser - 3.png" id="3_k6ows"]
 [ext_resource type="Texture2D" uid="uid://haha8g8fbivm" path="res://Assets/sprites/water_condenser/Water Condenser - 4.png" id="4_mijtm"]
 [ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://Assets/fonts/Efourpro-OPrP.ttf" id="5_kkagc"]
 [ext_resource type="Texture2D" uid="uid://bprnrlptjv0yk" path="res://Assets/icons/resources/watericon.png" id="7_mijtm"]
-[ext_resource type="Script" uid="uid://cg8u3vpbq0fql" path="res://scripts/constructions/ProgressBar/water_condenser_progress_bar.gd" id="7_q1vk7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tlvb7"]
 size = Vector2(173.18, 222.128)
@@ -110,8 +109,13 @@ _data = {
 &"manutence_progress_color": SubResource("Animation_urq7b")
 }
 
-[node name="WaterCondenser" type="Node2D" groups=["Construction", "WaterCondenser"]]
+[node name="WaterCondenser" type="Node2D" groups=["Construction", "WaterCondenser"] node_paths=PackedStringArray("interaction_area", "build_button", "collect_button", "progress_bar", "progress_color")]
 script = ExtResource("1_k6ows")
+interaction_area = NodePath("Area2D")
+build_button = NodePath("WaterConstructionButton")
+collect_button = NodePath("WaterCollect")
+progress_bar = NodePath("WaterCondenserProgressBar")
+progress_color = NodePath("ChangeColorProgressBar")
 
 [node name="Area2D" type="Area2D" parent="."]
 collision_layer = 4
@@ -154,7 +158,6 @@ offset_right = 68.0
 offset_bottom = -60.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_q1vk7")
 step = 1.0
-script = ExtResource("7_q1vk7")
 
 [node name="WaterCollect" type="Button" parent="."]
 offset_left = -27.0
@@ -168,8 +171,3 @@ theme_override_icons/icon = ExtResource("7_mijtm")
 libraries = {
 &"": SubResource("AnimationLibrary_6dirq")
 }
-
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
-[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
-[connection signal="pressed" from="WaterConstructionButton" to="." method="_on_water_construction_button_pressed"]
-[connection signal="pressed" from="WaterCollect" to="." method="_on_water_collect_pressed"]
