@@ -30,7 +30,12 @@ func test_build_from_hud_places_construction() -> void:
 		return
 	# lugar livre longe da nave
 	placer.current.global_position = Vector2(64, 64)
+	# sobreposições da física só existem depois de alguns frames de física
+	for i in 3:
+		await tree.physics_frame
 	await wait_frames(1)
+	assert_false(placer.current.is_blocked(), "lugar livre não conta a própria construção como obstáculo")
+	assert_true(placer.can_put_here, "lugar livre e com metal fica verde")
 	var before := ConstructionSystem.count(&"solar_panel")
 	await _click_at(placer.get_viewport().get_mouse_position())
 	assert_eq(ConstructionSystem.count(&"solar_panel"), before + 1, "clique coloca a construção")
@@ -44,3 +49,17 @@ func test_eat_and_drink_buttons() -> void:
 	level.inside_space_shuttle.get_node("DrinkButton").pressed.emit()
 	assert_true(vitals.value(&"satiety") > 40.0, "Comer aumenta a saciedade")
 	assert_true(vitals.value(&"hydration") > 40.0, "Beber aumenta a hidratação")
+
+func test_placement_blocked_by_other_construction() -> void:
+	ResourceStore.set_amount(&"metal", 9999)
+	var placer = level.get_node("BuildPlacer")
+	var existing := add_construction(level, &"solar_panel")
+	assert_true(placer.start(&"hydroponics"), "entrou em colocação")
+	# o BuildPlacer move a construção para o mouse a cada frame: põe a existente lá
+	existing.global_position = placer.current.global_position
+	for i in 3:
+		await tree.physics_frame
+	await wait_frames(1)
+	assert_true(placer.current.is_blocked(), "sobre outra construção fica bloqueado (B20)")
+	assert_false(placer.can_put_here, "e vermelho")
+	placer.cancel()

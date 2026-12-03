@@ -44,6 +44,8 @@ Levantados por leitura do código (não por execução). Caminhos relativos a `S
 | [[#B26]] | ⚪ | Clique-para-andar usa coordenada de tela | `scripts/characther/player.gd:34` | 3 |
 | ✅ [[#B27]] | 🔴 | Sintetizador com sinal do H₂ invertido (energia infinita) | `scripts/constructions/Sintetizor.gd:87` | 2 |
 | ✅ [[#B28]] | 🔴 | Construção quebrada segue produzindo e o conserto nunca avança | `scripts/constructions/*.gd` (`simulate`) | 2 |
+| ✅ [[#B30]] | 🔴 | Colocação sempre vermelha: a área contava o próprio corpo da construção | `entities/constructions/construction.gd` (`is_blocked`) | 2 |
+| ✅ [[#B31]] | 🟠 | Botão Comer sem efeito (handler apagado no refactor do SurvivalSystem) | `levels/inside_space_shuttle.gd` | 2 |
 | ✅ [[#B29]] | 🟡 | ESC não faz nada em sub-painéis de estudo, sintetizador e janelas de confirmação | `pause_menu.gd` (`blocking_panels`) | 2 |
 
 ---
@@ -187,3 +189,11 @@ Ao quebrar, `is_constructed` continuava `true`, então o ramo `elif is_construct
 ### B29
 **ESC morto em painéis e confirmações** · 🟡 ✅ *Fase 2 (`UIStack`)*
 O remendo de [[#B15]] fazia a pausa ignorar o ESC com qualquer painel de `blocking_panels` aberto, mas botânica/mecânica/eletrônica e o sintetizador não tratavam ESC, então ele não fazia nada. Janelas (`Window`) de confirmação recebem o teclado e o ESC nunca chegava à raiz. Agora cada painel registra seu `close` no `UIStack` e as janelas repassam o ESC com `watch_window`; coberto por `tests/test_ui_stack.gd`.
+
+### B30
+**Nada pode ser construído** · 🔴 ✅ *Fase 2 (achado no roteiro A)*
+A correção de [[#B20]] passou a bloquear qualquer sobreposição, mas a `Area2D` de cada construção tem máscara 5 e o `StaticBody2D` da mesma cena está na camada 4: a área sempre via o próprio corpo, então a colocação ficava vermelha em qualquer lugar. `is_blocked()` agora ignora os nós da própria construção. O teste antigo não pegou porque clicava antes de a física calcular as sobreposições; `tests/test_gameplay_buttons.gd` espera os frames de física e cobre os dois casos (livre e sobre outra construção).
+
+### B31
+**Botão Comer sem efeito** · 🟠 ✅ *Fase 2 (achado no roteiro A)*
+`_on_eat_button_pressed` foi apagado no commit do `SurvivalSystem` (`dd0fe9f`); a cena seguia conectando o botão a um método inexistente. `tests/test_scene_connections.gd` agora confere todas as conexões de sinal das cenas.

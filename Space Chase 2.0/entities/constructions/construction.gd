@@ -227,9 +227,13 @@ func _update_visuals() -> void:
 # --- colocação --------------------------------------------------------------
 
 ## Há algo (corpo ou área) ocupando o lugar?
+## Há algo de fora (outra construção, a nave, o jogador) sobre a área desta construção.
+## O corpo e as áreas da própria cena não contam: estão na mesma camada da máscara.
 func is_blocked() -> bool:
-	return not interaction_area.get_overlapping_bodies().is_empty() \
-		or not interaction_area.get_overlapping_areas().is_empty()
+	for other in interaction_area.get_overlapping_bodies() + interaction_area.get_overlapping_areas():
+		if not is_ancestor_of(other):
+			return true
+	return false
 
 # --- save -------------------------------------------------------------------
 
