@@ -200,8 +200,8 @@ _data = {
 script = ExtResource("1_t41jj")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(582, 308)
-scale = Vector2(1.22261, 1.22261)
+position = Vector2(576, 324)
+scale = Vector2(0.6, 0.6)
 texture = ExtResource("1_yqgw5")
 
 [node name="Cockpit" type="Button" parent="."]

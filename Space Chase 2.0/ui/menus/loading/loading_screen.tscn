@@ -30,13 +30,13 @@ script = ExtResource("1_h5nex")
 
 [node name="Background1" type="Sprite2D" parent="."]
 visible = false
-position = Vector2(472, 320)
-scale = Vector2(4.12686, 4.12686)
+position = Vector2(576, 324)
+scale = Vector2(0.6, 0.6)
 texture = ExtResource("1_hygxv")
 
 [node name="Background2" type="Sprite2D" parent="."]
-position = Vector2(472, 320)
-scale = Vector2(4.68703, 4.68703)
+position = Vector2(576, 324)
+scale = Vector2(0.6, 0.6)
 texture = ExtResource("2_euyam")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="."]

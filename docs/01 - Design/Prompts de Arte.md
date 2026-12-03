@@ -628,7 +628,8 @@ Palette: rusty Mars oranges and ochres for terrain; white, light grey and slate-
 Single object, centered, fully visible, nothing cropped. Solid pure green background (#00FF00), no shadow on the background,
 no text, no letters, no logos, no watermark, no frame, no border.
 Match the style of the attached reference image exactly.
-Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet. Pose: standing still, facing the camera.
+Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet.
+No ground, no floor tile, no base and no other objects: only the character and a tiny soft shadow under the feet. Pose: standing still, facing the camera.
 ```
 
 #### `sprites/player/idle_up.png`
@@ -640,7 +641,8 @@ Palette: rusty Mars oranges and ochres for terrain; white, light grey and slate-
 Single object, centered, fully visible, nothing cropped. Solid pure green background (#00FF00), no shadow on the background,
 no text, no letters, no logos, no watermark, no frame, no border.
 Match the style of the attached reference image exactly.
-Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet. Pose: standing still, back to the camera.
+Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet.
+No ground, no floor tile, no base and no other objects: only the character and a tiny soft shadow under the feet. Pose: standing still, back to the camera.
 ```
 
 #### `sprites/player/idle_side.png`
@@ -652,7 +654,8 @@ Palette: rusty Mars oranges and ochres for terrain; white, light grey and slate-
 Single object, centered, fully visible, nothing cropped. Solid pure green background (#00FF00), no shadow on the background,
 no text, no letters, no logos, no watermark, no frame, no border.
 Match the style of the attached reference image exactly.
-Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet. Pose: standing still, facing right.
+Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet.
+No ground, no floor tile, no base and no other objects: only the character and a tiny soft shadow under the feet. Pose: standing still, seen exactly from the side in profile, body and helmet visor facing right (not toward or away from the camera).
 ```
 
 #### `sprites/player/walk_down_1.png`
@@ -664,7 +667,8 @@ Palette: rusty Mars oranges and ochres for terrain; white, light grey and slate-
 Single object, centered, fully visible, nothing cropped. Solid pure green background (#00FF00), no shadow on the background,
 no text, no letters, no logos, no watermark, no frame, no border.
 Match the style of the attached reference image exactly.
-Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet. Pose: walking facing the camera, frame 1 of a 4-frame walk cycle (left foot forward), same framing as the attached idle image.
+Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet.
+No ground, no floor tile, no base and no other objects: only the character and a tiny soft shadow under the feet. Pose: walking facing the camera, frame 1 of a 4-frame walk cycle (left foot forward), same framing as the attached idle image.
 ```
 
 #### `sprites/player/walk_down_2.png`
@@ -676,7 +680,8 @@ Palette: rusty Mars oranges and ochres for terrain; white, light grey and slate-
 Single object, centered, fully visible, nothing cropped. Solid pure green background (#00FF00), no shadow on the background,
 no text, no letters, no logos, no watermark, no frame, no border.
 Match the style of the attached reference image exactly.
-Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet. Pose: walking facing the camera, frame 2 of a 4-frame walk cycle (feet passing), same framing as the attached idle image.
+Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet.
+No ground, no floor tile, no base and no other objects: only the character and a tiny soft shadow under the feet. Pose: walking facing the camera, frame 2 of a 4-frame walk cycle (feet passing), same framing as the attached idle image.
 ```
 
 #### `sprites/player/walk_down_3.png`
@@ -688,7 +693,8 @@ Palette: rusty Mars oranges and ochres for terrain; white, light grey and slate-
 Single object, centered, fully visible, nothing cropped. Solid pure green background (#00FF00), no shadow on the background,
 no text, no letters, no logos, no watermark, no frame, no border.
 Match the style of the attached reference image exactly.
-Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet. Pose: walking facing the camera, frame 3 of a 4-frame walk cycle (right foot forward), same framing as the attached idle image.
+Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet.
+No ground, no floor tile, no base and no other objects: only the character and a tiny soft shadow under the feet. Pose: walking facing the camera, frame 3 of a 4-frame walk cycle (right foot forward), same framing as the attached idle image.
 ```
 
 #### `sprites/player/walk_down_4.png`
@@ -700,7 +706,8 @@ Palette: rusty Mars oranges and ochres for terrain; white, light grey and slate-
 Single object, centered, fully visible, nothing cropped. Solid pure green background (#00FF00), no shadow on the background,
 no text, no letters, no logos, no watermark, no frame, no border.
 Match the style of the attached reference image exactly.
-Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet. Pose: walking facing the camera, frame 4 of a 4-frame walk cycle (feet passing), same framing as the attached idle image.
+Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet.
+No ground, no floor tile, no base and no other objects: only the character and a tiny soft shadow under the feet. Pose: walking facing the camera, frame 4 of a 4-frame walk cycle (feet passing), same framing as the attached idle image.
 ```
 
 #### `sprites/player/walk_up_1.png`
@@ -712,7 +719,8 @@ Palette: rusty Mars oranges and ochres for terrain; white, light grey and slate-
 Single object, centered, fully visible, nothing cropped. Solid pure green background (#00FF00), no shadow on the background,
 no text, no letters, no logos, no watermark, no frame, no border.
 Match the style of the attached reference image exactly.
-Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet. Pose: walking back to the camera, frame 1 of a 4-frame walk cycle (left foot forward), same framing as the attached idle image.
+Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet.
+No ground, no floor tile, no base and no other objects: only the character and a tiny soft shadow under the feet. Pose: walking back to the camera, frame 1 of a 4-frame walk cycle (left foot forward), same framing as the attached idle image.
 ```
 
 #### `sprites/player/walk_up_2.png`
@@ -724,7 +732,8 @@ Palette: rusty Mars oranges and ochres for terrain; white, light grey and slate-
 Single object, centered, fully visible, nothing cropped. Solid pure green background (#00FF00), no shadow on the background,
 no text, no letters, no logos, no watermark, no frame, no border.
 Match the style of the attached reference image exactly.
-Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet. Pose: walking back to the camera, frame 2 of a 4-frame walk cycle (feet passing), same framing as the attached idle image.
+Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet.
+No ground, no floor tile, no base and no other objects: only the character and a tiny soft shadow under the feet. Pose: walking back to the camera, frame 2 of a 4-frame walk cycle (feet passing), same framing as the attached idle image.
 ```
 
 #### `sprites/player/walk_up_3.png`
@@ -736,7 +745,8 @@ Palette: rusty Mars oranges and ochres for terrain; white, light grey and slate-
 Single object, centered, fully visible, nothing cropped. Solid pure green background (#00FF00), no shadow on the background,
 no text, no letters, no logos, no watermark, no frame, no border.
 Match the style of the attached reference image exactly.
-Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet. Pose: walking back to the camera, frame 3 of a 4-frame walk cycle (right foot forward), same framing as the attached idle image.
+Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet.
+No ground, no floor tile, no base and no other objects: only the character and a tiny soft shadow under the feet. Pose: walking back to the camera, frame 3 of a 4-frame walk cycle (right foot forward), same framing as the attached idle image.
 ```
 
 #### `sprites/player/walk_up_4.png`
@@ -748,7 +758,8 @@ Palette: rusty Mars oranges and ochres for terrain; white, light grey and slate-
 Single object, centered, fully visible, nothing cropped. Solid pure green background (#00FF00), no shadow on the background,
 no text, no letters, no logos, no watermark, no frame, no border.
 Match the style of the attached reference image exactly.
-Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet. Pose: walking back to the camera, frame 4 of a 4-frame walk cycle (feet passing), same framing as the attached idle image.
+Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet.
+No ground, no floor tile, no base and no other objects: only the character and a tiny soft shadow under the feet. Pose: walking back to the camera, frame 4 of a 4-frame walk cycle (feet passing), same framing as the attached idle image.
 ```
 
 #### `sprites/player/walk_side_1.png`
@@ -760,7 +771,8 @@ Palette: rusty Mars oranges and ochres for terrain; white, light grey and slate-
 Single object, centered, fully visible, nothing cropped. Solid pure green background (#00FF00), no shadow on the background,
 no text, no letters, no logos, no watermark, no frame, no border.
 Match the style of the attached reference image exactly.
-Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet. Pose: walking facing right, frame 1 of a 4-frame walk cycle (left foot forward), same framing as the attached idle image.
+Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet.
+No ground, no floor tile, no base and no other objects: only the character and a tiny soft shadow under the feet. Pose: walking to the right seen exactly from the side in profile, frame 1 of a 4-frame walk cycle (left foot forward), same framing as the attached idle image.
 ```
 
 #### `sprites/player/walk_side_2.png`
@@ -772,7 +784,8 @@ Palette: rusty Mars oranges and ochres for terrain; white, light grey and slate-
 Single object, centered, fully visible, nothing cropped. Solid pure green background (#00FF00), no shadow on the background,
 no text, no letters, no logos, no watermark, no frame, no border.
 Match the style of the attached reference image exactly.
-Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet. Pose: walking facing right, frame 2 of a 4-frame walk cycle (feet passing), same framing as the attached idle image.
+Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet.
+No ground, no floor tile, no base and no other objects: only the character and a tiny soft shadow under the feet. Pose: walking to the right seen exactly from the side in profile, frame 2 of a 4-frame walk cycle (feet passing), same framing as the attached idle image.
 ```
 
 #### `sprites/player/walk_side_3.png`
@@ -784,7 +797,8 @@ Palette: rusty Mars oranges and ochres for terrain; white, light grey and slate-
 Single object, centered, fully visible, nothing cropped. Solid pure green background (#00FF00), no shadow on the background,
 no text, no letters, no logos, no watermark, no frame, no border.
 Match the style of the attached reference image exactly.
-Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet. Pose: walking facing right, frame 3 of a 4-frame walk cycle (right foot forward), same framing as the attached idle image.
+Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet.
+No ground, no floor tile, no base and no other objects: only the character and a tiny soft shadow under the feet. Pose: walking to the right seen exactly from the side in profile, frame 3 of a 4-frame walk cycle (right foot forward), same framing as the attached idle image.
 ```
 
 #### `sprites/player/walk_side_4.png`
@@ -796,5 +810,6 @@ Palette: rusty Mars oranges and ochres for terrain; white, light grey and slate-
 Single object, centered, fully visible, nothing cropped. Solid pure green background (#00FF00), no shadow on the background,
 no text, no letters, no logos, no watermark, no frame, no border.
 Match the style of the attached reference image exactly.
-Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet. Pose: walking facing right, frame 4 of a 4-frame walk cycle (feet passing), same framing as the attached idle image.
+Subject: a full-body astronaut character in a white and slate-blue Mars suit with an orange visor and a small backpack oxygen tank with cyan lights. Friendly proportions, slightly large helmet.
+No ground, no floor tile, no base and no other objects: only the character and a tiny soft shadow under the feet. Pose: walking to the right seen exactly from the side in profile, frame 4 of a 4-frame walk cycle (feet passing), same framing as the attached idle image.
 ```

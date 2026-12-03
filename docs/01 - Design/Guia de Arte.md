@@ -18,7 +18,7 @@ Regra de ouro: **salve a imagem nova com o mesmo nome e na mesma pasta**. O Godo
 - [x] **Técnica:** ilustração limpa com contorno (a IA acerta bem e é fácil de limpar).
 - [ ] **Paleta:** Marte em ferrugem/laranja/ocre + tecnologia em branco, cinza-azulado e detalhes ciano *(aceita)*. Escrever os hex aqui depois da imagem âncora: `______`
 - [x] **Luz:** vinda de cima à esquerda, sombra curta embaixo à direita, em todas as imagens.
-- [ ] **Imagem âncora aprovada** (a hidropônica é uma boa primeira): `assets/images/constructions/hydroponics.png`. Toda geração seguinte anexa essa imagem como referência.
+- [x] **Imagem âncora aprovada** (2026-12-03; a hidropônica): `assets/images/constructions/hydroponics.png`. Toda geração seguinte anexa essa imagem como referência.
 
 ## 2. Especificação técnica
 | Família | Arquivo (px) | Na tela (px) | Fundo | Observação |
@@ -48,6 +48,26 @@ Todos os prompts estão prontos, um por arquivo, em **[[Prompts de Arte]]**: é 
 > [!note] Construções quebradas e ícones de imprevistos
 > O código ainda não usa `images/constructions/broken/*` nem `icons/events/*`. Quando as imagens existirem, me avise: trocar o sprite no estado `BROKEN` e pôr o ícone no aviso do HUD é pequeno.
 
+## Lote 1 (2026-12-03)
+25 imagens importadas com `tools/import_art.py` (originais em `art_source/`, fora do projeto Godot e do git). Cada construção foi encaixada no **mesmo tamanho de tela da antiga**, então as cenas não mudaram; quadros e versões quebradas usam o mesmo recorte da imagem pronta (ficam alinhados). Fundos em 1920×1080; menu, cabine, interior e carregamento ajustados para escala 0,6.
+
+**Refazer / pendente:**
+- [ ] `idle_down`: restos verdes da estufa dos dois lados.
+- [ ] `idle_side`: saiu de costas (igual ao `idle_up`). Prompt corrigido para perfil.
+- [ ] Barry em cima de um ladrilho laranja de chão em todas as poses. Prompt corrigido (sem chão).
+- [ ] Fumaça/vapor das quebradas (`rassor`, `synthesizer`) e o vidro da `hydroponics` quebrada ficaram esverdeados (semitransparentes sobre o verde). Aceitável; se incomodar, pedir "smoke in dark grey, fully opaque cartoon puffs".
+- [ ] `water_condenser_1..4` (só a imagem do painel foi trocada; no mapa o condensador ainda usa os quadros antigos).
+- [ ] Interior da nave: o fundo novo já desenha cama e dispensers; os objetos antigos por cima destoam. Ver decisão no chat.
+- [ ] Cabine: conferir no editor se os botões do radar e de decolar caem no lugar certo do desenho novo.
+
+### Usar o importador nas próximas
+```
+tools/import_art.py sprite art_source/X.jpeg images/constructions/X.png 500x500
+tools/import_art.py frames 474x461 art_source/completo.jpeg:sprites/a_4.png art_source/q1.jpeg:sprites/a_1.png
+tools/import_art.py background art_source/X.jpeg images/backgrounds/X.png
+```
+Conferência visual sem abrir o editor: `res://tools/capture.gd` (renderiza cenas para PNG).
+
 ## 5. Checklist
 
 Legenda de "Ajustar cena": proporção mudou → as escalas/colisões dessa cena precisam ser refeitas.
@@ -55,14 +75,14 @@ Legenda de "Ajustar cena": proporção mudou → as escalas/colisões dessa cena
 ### Construções e animações
 | ✓ | Arquivo | Usado em | Hoje (px) | Ajustar cena |
 |---|---|---|---|---|
-| [ ] | `images/constructions/hydroponics.png` | hydroponics, painel de construções | 500×500 | |
-| [ ] | `images/constructions/solar_panel.png` | solar_panel, painel | 295×218 | |
-| [ ] | `images/constructions/rassor.png` (no mapa) | miner_robot, painel | 264×191 | |
+| [x] | `images/constructions/hydroponics.png` | hydroponics, painel de construções | 500×500 | |
+| [x] | `images/constructions/solar_panel.png` | solar_panel, painel | 295×218 | |
+| [x] | `images/constructions/rassor.png` (no mapa) | miner_robot, painel | 264×191 | |
 | [ ] | `images/constructions/miner_robot.png` (só HUD) | main_level | 410×199 | |
-| [ ] | `images/constructions/repair_robot.png` | repair_robot, painel | 474×461 | |
-| [ ] | `images/constructions/synthesizer.png` | synthesizer, painel | 500×500 | |
-| [ ] | `images/constructions/water_condenser.png` | painel | 621×402 | sim (hoje achatado) |
-| [ ] | `sprites/repair_robot/repair_robot_1..4.png` | repair_robot | 474×461 | |
+| [x] | `images/constructions/repair_robot.png` | repair_robot, painel | 474×461 | |
+| [x] | `images/constructions/synthesizer.png` | synthesizer, painel | 500×500 | |
+| [x] | `images/constructions/water_condenser.png` | painel | 621×402 | sim (hoje achatado) |
+| [x] | `sprites/repair_robot/repair_robot_1..4.png` | repair_robot | 474×461 | |
 | [ ] | `sprites/water_condenser/water_condenser_1..4.png` | water_condenser | 621×402 | sim |
 | [ ] | `sprites/space_shuttle.png` (nave no mapa) | space_shuttle | 377×661 | |
 | [ ] | `images/test/astronaut.png` (jogador, provisório) | player | 351×351 | sim |
@@ -95,12 +115,12 @@ Legenda de "Ajustar cena": proporção mudou → as escalas/colisões dessa cena
 ### Cenas e fundos
 | ✓ | Arquivo | Usado em | Hoje (px) |
 |---|---|---|---|
-| [ ] | `backgrounds/space_background.png` | menu principal | 1312×887 |
-| [ ] | `backgrounds/space_shuttle.png` | interior da nave | 500×500 |
+| [x] | `backgrounds/space_background.png` | menu principal | 1312×887 |
+| [x] | `backgrounds/space_shuttle.png` | interior da nave | 500×500 |
 | [ ] | `images/objects/normal/` + `hovered/` eat, drink, sleep, fun (8) | interior da nave | ~500×450 |
-| [ ] | `cockpit/cockpit.png` | cockpit | 955×607 |
+| [x] | `cockpit/cockpit.png` | cockpit | 955×607 |
 | [ ] | `radar/radar.png` | radar | 711×715 |
-| [ ] | `backgrounds/mars_i.jpeg`, `mars_ii.jpeg` | tela de carregamento | 292×180, 330×163 |
+| [x] | `backgrounds/mars_i.jpeg`, `mars_ii.jpeg` | tela de carregamento | 292×180, 330×163 |
 
 ### Não gerar com IA
 - **Bandeiras** (`icons/languages/`): a IA erra os detalhes. Usar um pacote de bandeiras de domínio público ou licença livre (ex.: *flag-icons*, MIT) no mesmo tamanho.
@@ -114,8 +134,8 @@ Legenda de "Ajustar cena": proporção mudou → as escalas/colisões dessa cena
 | ✓ | Arquivo | Prompt | Precisa de código |
 |---|---|---|---|
 | [ ] | `images/backgrounds/mars_ground.png` | Chão de Marte | sim (fundo do mapa) |
-| [ ] | `sprites/player/idle_*`, `walk_*` | Jogador (Barry) | sim (animações) |
-| [ ] | `images/constructions/broken/*` (6) | Construção quebrada | sim (sprite no `BROKEN`) |
+| ½ | `sprites/player/idle_*`, `walk_*` (5 de 15; ver lote 1) | Jogador (Barry) | sim (animações) |
+| ½ | `images/constructions/broken/*` (5 de 6; falta `repair_robot`) | Construção quebrada | sim (sprite no `BROKEN`) |
 | [ ] | `icons/events/*` (4) | Ícones | sim (aviso do HUD) |
 | [ ] | `icons/tools/repair_robot.png` | Ícones | sim (linha de robôs) |
 

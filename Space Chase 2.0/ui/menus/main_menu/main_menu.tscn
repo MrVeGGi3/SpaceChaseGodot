@@ -24,8 +24,8 @@ script = ExtResource("1_puhc7")
 buttons = NodePath("Buttons")
 
 [node name="SpaceBackground" type="Sprite2D" parent="."]
-position = Vector2(563, 343)
-scale = Vector2(0.915873, 0.787008)
+position = Vector2(576, 324)
+scale = Vector2(0.6, 0.6)
 texture = ExtResource("2_ihgtf")
 
 [node name="Camera2D" type="Camera2D" parent="."]
