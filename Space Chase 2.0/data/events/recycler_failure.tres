@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="GameEventData" format=3]
+
+[ext_resource type="Script" path="res://data/game_event_data.gd" id="1_event"]
+
+[resource]
+script = ExtResource("1_event")
+id = &"recycler_failure"
+name_key = "EVENT_RECYCLER_FAILURE"
+description_key = "EVENT_RECYCLER_FAILURE_DES"
+severity = 2
+duration_minutes = 0.0
+until_repaired = true
+repair_cost = Dictionary[StringName, float]({
+&"metal": 15.0
+})
+repair_minutes = 90.0
+resource_drain = Dictionary[StringName, float]({
+&"water": 0.3
+})

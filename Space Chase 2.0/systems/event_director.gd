@@ -19,6 +19,7 @@ const CATALOG : Array[GameEventData] = [
 	preload("res://data/events/power_outage.tres"),
 	preload("res://data/events/sandstorm.tres"),
 	preload("res://data/events/oxygen_leak.tres"),
+	preload("res://data/events/recycler_failure.tres"),
 ]
 
 var rng := RandomNumberGenerator.new()
@@ -90,6 +91,10 @@ func _end(id : StringName) -> void:
 	_apply_halts()
 	event_ended.emit(event)
 	changed.emit()
+
+## Eventos ativos que só acabam com conserto, na ordem em que começaram.
+func repairable_active() -> Array[GameEventData]:
+	return active_events().filter(func(e): return e.until_repaired)
 
 ## Dá para consertar agora: evento ativo com conserto e recursos no estoque.
 func can_repair(id : StringName) -> bool:

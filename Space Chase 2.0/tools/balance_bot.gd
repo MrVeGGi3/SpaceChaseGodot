@@ -52,8 +52,8 @@ var _electrolysis : SynthesisRecipe = load("res://data/synthesis/electrolysis.tr
 var tree : SceneTree
 var average := false
 var rng := RandomNumberGenerator.new()
-## Minutos de jogo (relógio do EventDirector) em que o jogador médio nota o vazamento.
-var _leak_noticed_at := -1.0
+## Imprevisto com conserto -> minuto (relógio do EventDirector) em que o jogador nota.
+var _noticed_at : Dictionary = {}
 
 ## Chamado por tools/balance_runner.gd depois que os autoloads existem.
 func run(scene_tree : SceneTree) -> void:
@@ -80,7 +80,7 @@ func run(scene_tree : SceneTree) -> void:
 func _play(difficulty : String, run_seed : int, max_days : int) -> void:
 	seed(run_seed)
 	rng.seed = run_seed * 7919
-	_leak_noticed_at = -1.0
+	_noticed_at.clear()
 	gm.difficulty = difficulty
 	gm.is_new_game = true
 	level = load(LEVEL).instantiate()
@@ -150,13 +150,16 @@ func _take_care() -> void:
 
 func _manage_base() -> void:
 	# Vazamento de O₂ só acaba com conserto (20 kg de metal).
+	# Imprevistos que só acabam com conserto (vazamento, recicladora).
 	var director : EventDirector = level.event_director
-	if not director.is_active(&"oxygen_leak"):
-		_leak_noticed_at = -1.0
-	elif _leak_noticed_at < 0.0:
-		_leak_noticed_at = director.elapsed_minutes + (rng.randf_range(120.0, 600.0) if average else 0.0)
-	if director.elapsed_minutes >= _leak_noticed_at and director.can_repair(&"oxygen_leak"):
-		director.repair(&"oxygen_leak")
+	for id in _noticed_at.keys():
+		if not director.is_active(id):
+			_noticed_at.erase(id)
+	for event in director.repairable_active():
+		if not _noticed_at.has(event.id):
+			_noticed_at[event.id] = director.elapsed_minutes + (rng.randf_range(120.0, 600.0) if average else 0.0)
+		if director.elapsed_minutes >= _noticed_at[event.id] and director.can_repair(event.id):
+			director.repair(event.id)
 	for c in cs.placed():
 		if c.data.production and not c.data.production.auto_deposit and c.stored > 0.0:
 			c.collect()
@@ -191,7 +194,7 @@ func _place_next() -> void:
 func _can_build(id : StringName) -> bool:
 	if not cs.can_build(id):
 		return false
-	var keep := LEAK_RESERVE if gm.difficulty_profile().max_event_severity >= 3 and not average else 0.0
+	var keep := LEAK_RESERVE if gm.difficulty_profile().max_event_severity >= 2 and not average else 0.0
 	return store.amount(&"metal") - cs.data(id).cost.get(&"metal", 0.0) >= keep
 
 func _place(id : StringName) -> void:

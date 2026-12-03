@@ -8,8 +8,8 @@ extends Node2D
 @onready var event_director: EventDirector = $"../EventDirector"
 @onready var sleep_button: Button = $SleepButton
 ## Imprevisto Vazamento de O₂: só aparece enquanto ele está acontecendo.
-@onready var repair_leak_button: Button = $HBoxContainer/RepairLeakButton
-const LEAK := &"oxygen_leak"
+## Conserta o primeiro imprevisto ativo que só acaba com conserto (vazamento, recicladora).
+@onready var repair_button: Button = $HBoxContainer/RepairButton
 
 
 
@@ -51,20 +51,25 @@ func _style_hotspots() -> void:
 
 func _ready() -> void:
 	_style_hotspots()
-	event_director.changed.connect(_update_repair_leak_button)
-	ResourceStore.changed.connect(func(_id, _value): _update_repair_leak_button())
-	_update_repair_leak_button()
+	event_director.changed.connect(_update_repair_button)
+	ResourceStore.changed.connect(func(_id, _value): _update_repair_button())
+	_update_repair_button()
 
-func _update_repair_leak_button() -> void:
-	var director := event_director
-	repair_leak_button.visible = director.is_active(LEAK)
-	if repair_leak_button.visible:
-		var event := director.data(LEAK)
-		repair_leak_button.text = tr("EVENT_REPAIR_LEAK") % [event.repair_cost.get(&"metal", 0.0)]
-		repair_leak_button.disabled = not director.can_repair(LEAK)
+func _repair_target() -> GameEventData:
+	var events := event_director.repairable_active()
+	return events[0] if not events.is_empty() else null
 
-func _on_repair_leak_button_pressed() -> void:
-	event_director.repair(LEAK)
+func _update_repair_button() -> void:
+	var event := _repair_target()
+	repair_button.visible = event != null
+	if event:
+		repair_button.text = tr("EVENT_REPAIR") % [tr(event.name_key), event.repair_cost.get(&"metal", 0.0)]
+		repair_button.disabled = not event_director.can_repair(event.id)
+
+func _on_repair_button_pressed() -> void:
+	var event := _repair_target()
+	if event:
+		event_director.repair(event.id)
 
 	
 func _on_eat_button_pressed() -> void:

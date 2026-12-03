@@ -95,7 +95,6 @@ EVENT_SANDSTORM,Sandstorm,Tempestade de areia,沙尘暴,Tormenta de arena,Пес
 EVENT_SANDSTORM_DES,Solar panels stopped and some may break.,Os painéis solares pararam e alguns podem quebrar.,太阳能板停止工作，部分可能损坏。,Los paneles solares se detuvieron y algunos pueden romperse.,"Солнечные панели остановились, некоторые могут сломаться."
 EVENT_OXYGEN_LEAK,Oxygen leak,Vazamento de O₂,氧气泄漏,Fuga de O₂,Утечка O₂
 CONS_ROBOTS_ASSIGNED,Robots: %d (free: %d),Robôs: %d (livres: %d),机器人：%d（空闲：%d）,Robots: %d (libres: %d),Роботы: %d (свободно: %d)
-EVENT_REPAIR_LEAK,Fix leak (%d kg),Consertar vazamento (%d kg),修复泄漏（%d 公斤）,Reparar fuga (%d kg),Заделать утечку (%d кг)
 EVENT_OXYGEN_LEAK_DES,The ship is losing oxygen fast. Fix it inside the ship.,A nave está perdendo oxigênio rápido. Conserte dentro da nave.,飞船正在快速流失氧气。请在飞船内修复。,La nave está perdiendo oxígeno rápido. Repárala dentro de la nave.,Корабль быстро теряет кислород. Почините утечку внутри корабля.
 CONS_STATUS_READY,Ready: %d,Prontas: %d,完成：%d,Listas: %d,Готово: %d
 CONS_STATUS_BUILDING,Under construction: %d (%d%%),Em construção: %d (%d%%),建造中：%d（%d%%）,En construcción: %d (%d%%),Строится: %d (%d%%)
@@ -127,3 +126,6 @@ INTERIOR_EAT,Eat,Comer,吃饭,Comer,Поесть
 INTERIOR_DRINK,Drink water,Beber água,喝水,Beber agua,Попить воды
 INTERIOR_SLEEP,Sleep,Dormir,睡觉,Dormir,Спать
 INTERIOR_MUSIC,Listen to music,Ouvir música,听音乐,Escuchar música,Слушать музыку
+EVENT_REPAIR,"Fix: %s (%d kg)","Consertar: %s (%d kg)","修复：%s（%d 公斤）","Reparar: %s (%d kg)","Починить: %s (%d кг)"
+EVENT_RECYCLER_FAILURE,Water recycler failure,Falha na recicladora,水回收器故障,Falla del reciclador,Сбой рециркулятора воды
+EVENT_RECYCLER_FAILURE_DES,The ship is losing water. Fix the recycler inside the ship.,A nave está perdendo água. Conserte a recicladora dentro da nave.,飞船正在流失水。请在飞船内修理回收器。,La nave está perdiendo agua. Repara el reciclador dentro de la nave.,Корабль теряет воду. Почините рециркулятор внутри корабля.

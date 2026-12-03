@@ -212,14 +212,14 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_qmgab")
 theme_override_styles/normal = SubResource("StyleBoxFlat_cu30b")
 text = "COCKPIT_GO"
 
-[node name="RepairLeakButton" type="Button" parent="HBoxContainer"]
+[node name="RepairButton" type="Button" parent="HBoxContainer"]
 visible = false
 layout_mode = 2
 theme_override_fonts/font = ExtResource("10_4vyve")
 theme_override_font_sizes/font_size = 25
 theme_override_styles/hover = SubResource("StyleBoxFlat_qmgab")
 theme_override_styles/normal = SubResource("StyleBoxFlat_cu30b")
-text = "EVENT_REPAIR_LEAK"
+text = "EVENT_REPAIR"
 
 [node name="AudioManager" type="Node" parent="."]
 
@@ -264,4 +264,4 @@ bus = &"SFX"
 [connection signal="pressed" from="FunButton" to="." method="_on_fun_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/GoOutButton" to="." method="_on_go_out_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/GoCabinButton" to="." method="_on_go_cabin_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/RepairLeakButton" to="." method="_on_repair_leak_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/RepairButton" to="." method="_on_repair_button_pressed"]

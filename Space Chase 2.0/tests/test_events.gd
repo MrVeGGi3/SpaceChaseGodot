@@ -35,7 +35,7 @@ func _count_starts(days : int) -> int:
 
 func test_catalog_has_the_four_gdd_events() -> void:
 	await _load("moderate")
-	for id in [&"wind_gust", &"power_outage", &"sandstorm", &"oxygen_leak"]:
+	for id in [&"wind_gust", &"power_outage", &"sandstorm", &"oxygen_leak", &"recycler_failure"]:
 		var e = director.data(id)
 		assert_true(e != null, "%s existe" % id)
 		assert_true(e.duration_minutes > 0.0 or e.until_repaired, "%s dura ou espera conserto" % id)
@@ -115,7 +115,7 @@ func test_oxygen_leak_drains_until_repaired() -> void:
 	store.set_amount(&"metal", 0)
 	assert_false(director.repair(&"oxygen_leak"), "sem metal não conserta")
 	store.set_amount(&"metal", 100)
-	var button : Button = level.inside_space_shuttle.repair_leak_button
+	var button : Button = level.inside_space_shuttle.repair_button
 	assert_true(button.visible and not button.disabled, "botão de conserto na nave")
 	var clock = tree.root.get_node("TimeManager")
 	var day : int = clock.day
@@ -125,6 +125,36 @@ func test_oxygen_leak_drains_until_repaired() -> void:
 	assert_almost(store.amount(&"metal"), 80.0, "custa 20 kg")
 	assert_true(clock.hour != hour or clock.day != day, "o conserto leva tempo")
 	assert_false(button.visible, "botão some")
+
+func test_recycler_failure_drains_water_until_repaired() -> void:
+	await _load("realistic")
+	var event : GameEventData = director.data(&"recycler_failure")
+	assert_eq(event.severity, 2, "aparece a partir do Realístico")
+	assert_true(event in director.eligible(), "elegível no Realístico")
+	director.start(&"recycler_failure")
+	var before : float = store.amount(&"water")
+	director.simulate(60.0)
+	assert_almost(store.amount(&"water"), before - event.resource_drain[&"water"] * 60.0 * gm.difficulty_profile().resource_use, "drena água")
+	assert_true(director.is_active(&"recycler_failure"), "não acaba sozinho")
+	store.set_amount(&"metal", 100)
+	var button : Button = level.inside_space_shuttle.repair_button
+	assert_true(button.visible and not button.disabled, "botão de conserto")
+	assert_true(button.text.contains(button.tr("EVENT_RECYCLER_FAILURE")), "botão diz o que conserta")
+	button.pressed.emit()
+	assert_false(director.is_active(&"recycler_failure"), "consertado")
+	assert_almost(store.amount(&"metal"), 100.0 - event.repair_cost[&"metal"])
+
+func test_repair_button_handles_two_failures_in_order() -> void:
+	await _load("interstellar")
+	store.set_amount(&"metal", 100)
+	director.start(&"oxygen_leak")
+	director.start(&"recycler_failure")
+	var button : Button = level.inside_space_shuttle.repair_button
+	button.pressed.emit()
+	assert_false(director.is_active(&"oxygen_leak"), "primeiro o que começou antes")
+	assert_true(button.visible, "ainda falta a recicladora")
+	button.pressed.emit()
+	assert_false(button.visible, "tudo consertado")
 
 func test_no_events_during_grace_period() -> void:
 	await _load("interstellar")
