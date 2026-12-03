@@ -53,8 +53,9 @@ func remaining_minutes(id : StringName) -> float:
 
 ## Eventos que a dificuldade atual permite e que não estão acontecendo.
 func eligible() -> Array[GameEventData]:
-	var max_severity := GameManager.difficulty_profile().max_event_severity
-	return CATALOG.filter(func(e): return e.severity <= max_severity and not _active.has(e.id))
+	var profile := GameManager.difficulty_profile()
+	return CATALOG.filter(func(e): return e.severity <= profile.max_event_severity \
+			and e.allowed_in(profile.id) and not _active.has(e.id))
 
 func simulate(minutes : float) -> void:
 	if GameManager.is_game_over:

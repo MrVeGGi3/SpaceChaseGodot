@@ -57,7 +57,7 @@ func test_severity_is_capped_by_difficulty() -> void:
 	for e in director.eligible():
 		assert_true(e.severity <= 1, "moderado só tem imprevistos leves (%s)" % e.id)
 	gm.difficulty = "interstellar"
-	assert_eq(director.eligible().size(), director.CATALOG.size(), "interestelar libera todos")
+	assert_eq(director.eligible().size(), director.CATALOG.filter(func(e): return e.allowed_in(&"interstellar")).size(), "interestelar libera todas as gravidades")
 
 func test_active_event_is_not_rolled_again() -> void:
 	await _load("interstellar")
@@ -143,6 +143,10 @@ func test_recycler_failure_drains_water_until_repaired() -> void:
 	button.pressed.emit()
 	assert_false(director.is_active(&"recycler_failure"), "consertado")
 	assert_almost(store.amount(&"metal"), 100.0 - event.repair_cost[&"metal"])
+
+func test_recycler_failure_only_in_realistic() -> void:
+	await _load("interstellar")
+	assert_false(director.data(&"recycler_failure") in director.eligible(), "fora do Interestelar")
 
 func test_repair_button_handles_two_failures_in_order() -> void:
 	await _load("interstellar")

@@ -123,7 +123,7 @@ Multiplicadores sobre todos os números acima (**Moderado = 1**). Espelha `data/
 | Imprevistos por dia | 0 | 0,3 | 0,6 | 1,2 |
 | Gravidade máxima | 0 | 1 | 2 | 3 |
 
-Eventos (`data/events/*.tres`): rajada 30 min / 50% / máx. 1 quebra; pane 6 h; tempestade 8 h / 25% por painel; vazamento até consertar (20 kg de metal, 1 h) / 🤖 1 L/min de O₂; recicladora (gravidade 2) até consertar (15 kg, 1h30) / 0,3 L/min de água. Carência: 2 dias. Detalhes em [[Dificuldade#Imprevistos]].
+Eventos (`data/events/*.tres`): rajada 30 min / 50% / máx. 1 quebra; pane 6 h; tempestade 8 h / 25% por painel; vazamento até consertar (20 kg de metal, 1 h) / 🤖 1 L/min de O₂; recicladora (gravidade 2, **só Realístico**) até consertar (15 kg, 1h30) / 0,3 L/min de água. Carência: 2 dias. Detalhes em [[Dificuldade#Imprevistos]].
 
 ## Simulação (Fase 4)
 `tools/simulate.sh [dificuldades] [sementes] [dias]` roda um bot que joga a partida real em headless (`tools/balance_bot.gd`) e imprime uma tabela por dificuldade com o resultado e os recursos nos dias 5, 10, 20, 30, 45, 60, 90 e 120.
@@ -139,7 +139,7 @@ Eventos (`data/events/*.tres`): rajada 30 min / 50% / máx. 1 quebra; pane 6 h; 
 | Relax | 20/20, dia 24 | 20/20, dia ~25 |
 | Moderado | 20/20, dia ~28 | 20/20, dia ~29,5 |
 | Realístico | 20/20, dia ~40 (36–47) | 20/20, dia ~57 (40–79) |
-| Interestelar | 20/20, dia ~71 (58–85) | **6/20**, dia ~110 (91–126); 14 mortes por O₂, dias 3–7 |
+| Interestelar | 20/20, dia ~50 | **4/20**, dia ~53; 16 mortes por O₂, dias 3–7 |
 
 *(com a falha na recicladora, 2026-12-03)*
 
@@ -148,4 +148,4 @@ Eventos (`data/events/*.tres`): rajada 30 min / 50% / máx. 1 quebra; pane 6 h; 
 > - **Armadilha de metal:** sem minerador e com menos metal que o custo dele, não há como ganhar metal. Decisão (2026-12-03): **minerador custa 50 kg**. O bot perfeito só cai nela com recursos iniciais ≤ 0,3 (antes: 0,45).
 > - **Vazamento de O₂ 2 → 1 L/min:** com 2, o jogador médio perdia todas as partidas no Interestelar; com 1 vence 20%.
 > - **Realístico não perde:** imprevistos de gravidade ≤ 2 não matam, e nem menos recursos (0,55), mais gasto (1,5), mais imprevistos (1,2/dia) ou liberar o vazamento fazem o jogador médio perder — a partida só fica mais longa (até ~45 dias). A diferença do Realístico é ritmo, não risco. *Testado:* a **falha na recicladora** (gravidade 2) não mata nem parando o condensador (o jogador médio conserta em até 10 h; a sede leva ~2 dias). Como a água vira o H₂ do combustível, ela **atrasa** a vitória. Decisão (2026-12-03): manter leve (0,3 L/min); o Realístico é a dificuldade **longa** (~57 dias para o jogador médio), sem derrota por sorte.
-> - **Interestelar ficou muito longo** para quem sobrevive aos primeiros dias (~110 dias para o jogador médio), porque também recebe a recicladora. *Pendente: rever se incomodar.*
+> - Com a recicladora o Interestelar ia a ~110 dias para o jogador médio. Decisão (2026-12-03): recicladora **só no Realístico**; o Interestelar volta a ~53 dias, com risco no começo.

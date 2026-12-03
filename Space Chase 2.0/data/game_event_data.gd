@@ -14,6 +14,9 @@ extends Resource
 ## Quanto dura, em minutos de jogo (ignorado com `until_repaired`).
 @export var duration_minutes : float = 60.0
 
+## Só acontece nestas dificuldades (ids de DifficultyProfile; vazio = todas que a gravidade permite).
+@export var only_difficulties : Array[StringName] = []
+
 @export_group("Conserto")
 ## Só acaba quando o jogador conserta (EventDirector.repair), em vez de passar o tempo.
 @export var until_repaired : bool = false
@@ -35,6 +38,9 @@ extends Resource
 @export_group("Recursos")
 ## Perda por minuto enquanto dura (id do ResourceStore -> quantidade).
 @export var resource_drain : Dictionary[StringName, float] = {}
+
+func allowed_in(difficulty_id : StringName) -> bool:
+	return only_difficulties.is_empty() or difficulty_id in only_difficulties
 
 func affects(construction_id : StringName) -> bool:
 	return targets.is_empty() or construction_id in targets

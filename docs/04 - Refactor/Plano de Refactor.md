@@ -101,7 +101,7 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 4. Pane elétrica: o botão de abrir do sintetizador some; volta depois de 6 h.
 5. Salvar com um evento ativo, carregar → o aviso volta e o efeito continua.
 6. Vazamento de O₂: dentro da nave aparece **Consertar: Vazamento de O₂ (20 kg)**; sem metal fica desabilitado; consertar passa 1 h e o aviso some.
-6b. Em **Realístico**, a **Falha na recicladora** mostra **Consertar: Falha na recicladora (15 kg)**; a água cai devagar até consertar. Com ela e o vazamento juntos, o botão conserta um de cada vez.
+6b. Só em **Realístico**, a **Falha na recicladora** mostra **Consertar: Falha na recicladora (15 kg)**; a água cai devagar até consertar. Com ela e o vazamento juntos, o botão conserta um de cada vez.
 7. Nos 2 primeiros dias de partida nenhum aviso aparece.
 8. Novo jogo em **Relax**: vários dias sem nenhum aviso.
 

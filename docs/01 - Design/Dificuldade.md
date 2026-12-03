@@ -44,7 +44,7 @@ Fase 3.2. **Carência:** nenhum imprevisto nos 2 primeiros dias de partida. Depo
 | **Rajada de vento** | 1 | 30 min | 50% de chance por construção pronta de quebrar, no máximo 1 | Moderado+ |
 | **Pane elétrica** | 1 | 6 h | sintetizador não abre | Moderado+ |
 | **Tempestade de areia** | 2 | 8 h | painéis solares param; 25% de chance de cada um quebrar | Realístico+ |
-| **Falha na recicladora** | 2 | até consertar | nave perde 0,3 L/min de água (× `resource_use`); botão na nave conserta com 15 kg de metal em 1h30. Não mata (o condensador dá água para beber): atrasa o combustível, que sai da água | Realístico, Interestelar |
+| **Falha na recicladora** | 2 | até consertar | nave perde 0,3 L/min de água (× `resource_use`); botão na nave conserta com 15 kg de metal em 1h30. Não mata (o condensador dá água para beber): atrasa o combustível, que sai da água | só Realístico (`only_difficulties`) |
 | **Vazamento de O₂** | 3 | até consertar | nave perde 1 L/min de O₂ (× `resource_use`; 🤖 Fase 4, era 2); botão **Consertar** na nave (o mesmo para todos os eventos com conserto, na ordem em que começaram) conserta com 20 kg de metal e 1 h | Interestelar |
 
 - Dados em `data/events/*.tres` (`GameEventData`): alvos, chance e limite de quebras, `halts_targets`, `resource_drain`. Evento novo = um `.tres` + entrada no `CATALOG` do `EventDirector` + 2 chaves de tradução.
