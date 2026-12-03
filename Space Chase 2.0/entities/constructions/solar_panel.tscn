@@ -1,8 +1,8 @@
 [gd_scene load_steps=11 format=3 uid="uid://bjuilu88huipa"]
 
 [ext_resource type="Script" path="res://entities/constructions/construction.gd" id="1_e0n33"]
-[ext_resource type="Texture2D" uid="uid://x3pmo6q4jxow" path="res://Assets/images/constructions/Painel Solar.png" id="1_kj31c"]
-[ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://Assets/fonts/Efourpro-OPrP.ttf" id="2_gd6r8"]
+[ext_resource type="Texture2D" uid="uid://x3pmo6q4jxow" path="res://assets/images/constructions/solar_panel.png" id="1_kj31c"]
+[ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://assets/fonts/efourpro_opr_p.ttf" id="2_gd6r8"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gd6r8"]
 animations = [{

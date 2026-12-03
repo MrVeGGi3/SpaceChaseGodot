@@ -1,6 +1,6 @@
 [gd_resource type="Theme" load_steps=2 format=3 uid="uid://dmtuv58ptn1ef"]
 
-[ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://Assets/fonts/Efourpro-OPrP.ttf" id="1_gninf"]
+[ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://assets/fonts/efourpro_opr_p.ttf" id="1_gninf"]
 
 [resource]
 Label/font_sizes/font_size = 40

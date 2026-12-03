@@ -1,8 +1,8 @@
 [gd_scene load_steps=10 format=3 uid="uid://cqov4p4eeo336"]
 
-[ext_resource type="Texture2D" uid="uid://cq32wcmejxgh6" path="res://Assets/images/constructions/Sintetizador.png" id="1_3p6tg"]
+[ext_resource type="Texture2D" uid="uid://cq32wcmejxgh6" path="res://assets/images/constructions/synthesizer.png" id="1_3p6tg"]
 [ext_resource type="Script" path="res://entities/constructions/construction.gd" id="1_glbrm"]
-[ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://Assets/fonts/Efourpro-OPrP.ttf" id="2_dutfx"]
+[ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://assets/fonts/efourpro_opr_p.ttf" id="2_dutfx"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_a7ljy"]
 animations = [{

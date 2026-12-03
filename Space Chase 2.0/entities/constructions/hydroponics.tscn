@@ -1,9 +1,9 @@
 [gd_scene load_steps=11 format=3 uid="uid://didp87krdgmkf"]
 
 [ext_resource type="Script" path="res://entities/constructions/construction.gd" id="1_yreyy"]
-[ext_resource type="Texture2D" uid="uid://dp4efbb57gtt7" path="res://Assets/images/constructions/Hidropônica.png" id="2_b1881"]
-[ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://Assets/fonts/Efourpro-OPrP.ttf" id="4_cems8"]
-[ext_resource type="Texture2D" uid="uid://cm7ygp88d04ws" path="res://Assets/icons/resources/saladicon.png" id="5_lnq8y"]
+[ext_resource type="Texture2D" uid="uid://dp4efbb57gtt7" path="res://assets/images/constructions/hydroponics.png" id="2_b1881"]
+[ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://assets/fonts/efourpro_opr_p.ttf" id="4_cems8"]
+[ext_resource type="Texture2D" uid="uid://cm7ygp88d04ws" path="res://assets/icons/resources/organics.png" id="5_lnq8y"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_lnq8y"]
 animations = [{

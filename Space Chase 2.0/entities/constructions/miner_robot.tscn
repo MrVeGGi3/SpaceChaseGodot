@@ -1,9 +1,9 @@
 [gd_scene load_steps=12 format=3 uid="uid://dx2o2ve3myprn"]
 
 [ext_resource type="Script" path="res://entities/constructions/construction.gd" id="1_oiexs"]
-[ext_resource type="Texture2D" uid="uid://ce7aeo225fvdd" path="res://Assets/images/constructions/RASSOR.png" id="2_oiexs"]
-[ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://Assets/fonts/Efourpro-OPrP.ttf" id="2_w22jy"]
-[ext_resource type="Texture2D" uid="uid://5wgsxsshlrd3" path="res://Assets/icons/resources/metalicon.png" id="3_kns8i"]
+[ext_resource type="Texture2D" uid="uid://ce7aeo225fvdd" path="res://assets/images/constructions/rassor.png" id="2_oiexs"]
+[ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://assets/fonts/efourpro_opr_p.ttf" id="2_w22jy"]
+[ext_resource type="Texture2D" uid="uid://5wgsxsshlrd3" path="res://assets/icons/resources/metal.png" id="3_kns8i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w22jy"]
 size = Vector2(174, 130.5)

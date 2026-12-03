@@ -2,15 +2,15 @@
 
 [ext_resource type="Theme" uid="uid://6ygqf7ni8mc4" path="res://ui/themes/button.tres" id="1_0qpd4"]
 [ext_resource type="Script" uid="uid://ck8gpyfh3a5cd" path="res://ui/menus/main_menu/main_menu.gd" id="1_puhc7"]
-[ext_resource type="Texture2D" uid="uid://yihsfhvdm8w6" path="res://Assets/images/backgrounds/Space Background.png" id="2_ihgtf"]
+[ext_resource type="Texture2D" uid="uid://yihsfhvdm8w6" path="res://assets/images/backgrounds/space_background.png" id="2_ihgtf"]
 [ext_resource type="PackedScene" uid="uid://c5y6yoxxl0un1" path="res://ui/menus/main_menu/game_title.tscn" id="3_ytrk0"]
 [ext_resource type="PackedScene" uid="uid://ckweb0fnjli80" path="res://ui/menus/main_menu/godot_edition.tscn" id="4_isqql"]
-[ext_resource type="PackedScene" uid="uid://e46mj1ks1x3q" path="res://Assets/models/Mars.fbx" id="4_r6610"]
+[ext_resource type="PackedScene" uid="uid://e46mj1ks1x3q" path="res://assets/models/Mars.fbx" id="4_r6610"]
 [ext_resource type="Script" uid="uid://cnco41boersfi" path="res://ui/menus/main_menu/planet_rotation.gd" id="5_7hr6p"]
 [ext_resource type="Script" uid="uid://ki35qqx2icp3" path="res://ui/menus/main_menu/menu_buttons.gd" id="7_kaijy"]
 [ext_resource type="Theme" uid="uid://22q8k4bxvtt8" path="res://ui/themes/quit_button.tres" id="8_fpyja"]
 [ext_resource type="PackedScene" uid="uid://bvvxr3j4ck2q3" path="res://ui/menus/main_menu/slot_select_screen.tscn" id="9_bbiu0"]
-[ext_resource type="AudioStream" uid="uid://dbobwgolq67k2" path="res://Assets/sounds/button_sound.wav" id="10_k48pe"]
+[ext_resource type="AudioStream" uid="uid://dbobwgolq67k2" path="res://assets/sounds/button_sound.wav" id="10_k48pe"]
 [ext_resource type="PackedScene" uid="uid://83moq0y8c0do" path="res://ui/panels/options/options_menu.tscn" id="11_f2fum"]
 
 [node name="Menu" type="Control" node_paths=PackedStringArray("buttons")]

@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://ckweb0fnjli80"]
 
-[ext_resource type="FontFile" uid="uid://ctjwyprvt3njg" path="res://Assets/fonts/LilitaOne-Regular.ttf" id="1_fyrff"]
+[ext_resource type="FontFile" uid="uid://ctjwyprvt3njg" path="res://assets/fonts/lilita_one_regular.ttf" id="1_fyrff"]
 
 [node name="Label" type="Label"]
 offset_left = 108.0

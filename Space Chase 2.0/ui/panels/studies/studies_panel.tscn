@@ -1,11 +1,11 @@
 [gd_scene load_steps=8 format=3 uid="uid://briv7ry08pp32"]
 
-[ext_resource type="Texture2D" uid="uid://c74nxjdu7j7so" path="res://Assets/icons/studies/GearIcon.png" id="1_aeqq3"]
+[ext_resource type="Texture2D" uid="uid://c74nxjdu7j7so" path="res://assets/icons/studies/metallurgy.png" id="1_aeqq3"]
 [ext_resource type="Script" uid="uid://l2crkv8xrq63" path="res://ui/panels/studies/studies_panel.gd" id="1_xn1u8"]
-[ext_resource type="Texture2D" uid="uid://ni2enu11sd3v" path="res://Assets/icons/studies/BotanicsIcon.png" id="2_r51bo"]
-[ext_resource type="Texture2D" uid="uid://cvdx08c6m3mem" path="res://Assets/icons/studies/ElectronicIcon.png" id="3_r51bo"]
-[ext_resource type="FontFile" uid="uid://85of40xamnwn" path="res://Assets/fonts/SPACE.ttf" id="4_da2i7"]
-[ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://Assets/fonts/Efourpro-OPrP.ttf" id="5_c1yfe"]
+[ext_resource type="Texture2D" uid="uid://ni2enu11sd3v" path="res://assets/icons/studies/botany.png" id="2_r51bo"]
+[ext_resource type="Texture2D" uid="uid://cvdx08c6m3mem" path="res://assets/icons/studies/electronics.png" id="3_r51bo"]
+[ext_resource type="FontFile" uid="uid://85of40xamnwn" path="res://assets/fonts/space.ttf" id="4_da2i7"]
+[ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://assets/fonts/efourpro_opr_p.ttf" id="5_c1yfe"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2yngs"]
 bg_color = Color(0.293965, 0.155743, 0.109027, 1)

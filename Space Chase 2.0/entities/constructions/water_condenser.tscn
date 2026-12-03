@@ -1,12 +1,12 @@
 [gd_scene load_steps=14 format=3 uid="uid://cixii2imoxisb"]
 
-[ext_resource type="Texture2D" uid="uid://blgnmfy3pxki4" path="res://Assets/sprites/water_condenser/Water Condenser - 1.png" id="1_dmvmu"]
+[ext_resource type="Texture2D" uid="uid://blgnmfy3pxki4" path="res://assets/sprites/water_condenser/water_condenser_1.png" id="1_dmvmu"]
 [ext_resource type="Script" path="res://entities/constructions/construction.gd" id="1_k6ows"]
-[ext_resource type="Texture2D" uid="uid://cfcfpm54dl4pa" path="res://Assets/sprites/water_condenser/Water Condenser - 2.png" id="2_kkagc"]
-[ext_resource type="Texture2D" uid="uid://dpdy5upkuanlb" path="res://Assets/sprites/water_condenser/Water Condenser - 3.png" id="3_k6ows"]
-[ext_resource type="Texture2D" uid="uid://haha8g8fbivm" path="res://Assets/sprites/water_condenser/Water Condenser - 4.png" id="4_mijtm"]
-[ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://Assets/fonts/Efourpro-OPrP.ttf" id="5_kkagc"]
-[ext_resource type="Texture2D" uid="uid://bprnrlptjv0yk" path="res://Assets/icons/resources/watericon.png" id="7_mijtm"]
+[ext_resource type="Texture2D" uid="uid://cfcfpm54dl4pa" path="res://assets/sprites/water_condenser/water_condenser_2.png" id="2_kkagc"]
+[ext_resource type="Texture2D" uid="uid://dpdy5upkuanlb" path="res://assets/sprites/water_condenser/water_condenser_3.png" id="3_k6ows"]
+[ext_resource type="Texture2D" uid="uid://haha8g8fbivm" path="res://assets/sprites/water_condenser/water_condenser_4.png" id="4_mijtm"]
+[ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://assets/fonts/efourpro_opr_p.ttf" id="5_kkagc"]
+[ext_resource type="Texture2D" uid="uid://bprnrlptjv0yk" path="res://assets/icons/resources/water.png" id="7_mijtm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tlvb7"]
 size = Vector2(173.18, 222.128)

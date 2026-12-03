@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" uid="uid://buanvw04g60mf" path="res://ui/panels/synthesizer/synthesizer_panel.gd" id="1_0pyv0"]
 [ext_resource type="Theme" uid="uid://dpreusu3w6xc7" path="res://ui/themes/title.tres" id="2_4ci0f"]
-[ext_resource type="Texture2D" uid="uid://ogxh7s6wya8a" path="res://Assets/icons/resources/hydrogenicon.png" id="3_iq3ms"]
+[ext_resource type="Texture2D" uid="uid://ogxh7s6wya8a" path="res://assets/icons/resources/hydrogen.png" id="3_iq3ms"]
 [ext_resource type="Theme" uid="uid://suleddtvhjs3" path="res://ui/themes/input_line.tres" id="4_ayjek"]
-[ext_resource type="Texture2D" uid="uid://dc2233wp3ycad" path="res://Assets/icons/resources/energyicon.png" id="4_ceq7v"]
+[ext_resource type="Texture2D" uid="uid://dc2233wp3ycad" path="res://assets/icons/resources/energy.png" id="4_ceq7v"]
 [ext_resource type="Theme" uid="uid://glqysvgryhiu" path="res://ui/themes/output_line.tres" id="4_o7hll"]
 [ext_resource type="Theme" uid="uid://dmtuv58ptn1ef" path="res://ui/themes/synthesizer_measure.tres" id="6_m0rdw"]
-[ext_resource type="Texture2D" uid="uid://bprnrlptjv0yk" path="res://Assets/icons/resources/watericon.png" id="8_u2aub"]
-[ext_resource type="Texture2D" uid="uid://yy47cs44sjl" path="res://Assets/icons/resources/oxygentankicon.png" id="9_tlxbp"]
-[ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://Assets/fonts/Efourpro-OPrP.ttf" id="10_kfh1p"]
+[ext_resource type="Texture2D" uid="uid://bprnrlptjv0yk" path="res://assets/icons/resources/water.png" id="8_u2aub"]
+[ext_resource type="Texture2D" uid="uid://yy47cs44sjl" path="res://assets/icons/resources/oxygen_tank.png" id="9_tlxbp"]
+[ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://assets/fonts/efourpro_opr_p.ttf" id="10_kfh1p"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kfh1p"]
 bg_color = Color(0, 0.811765, 0, 1)

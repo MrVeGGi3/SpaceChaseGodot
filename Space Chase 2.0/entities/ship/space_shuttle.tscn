@@ -1,8 +1,8 @@
 [gd_scene load_steps=8 format=3 uid="uid://wsgrpqkfr77x"]
 
 [ext_resource type="Script" uid="uid://g2uwcvcbjg4i" path="res://entities/ship/space_shuttle.gd" id="1_6wih4"]
-[ext_resource type="Texture2D" uid="uid://btwaa5urtlkyb" path="res://sprites/SpaceShuttleSprite.png" id="2_6ge88"]
-[ext_resource type="FontFile" uid="uid://85of40xamnwn" path="res://Assets/fonts/SPACE.ttf" id="3_pfex5"]
+[ext_resource type="Texture2D" uid="uid://btwaa5urtlkyb" path="res://assets/sprites/space_shuttle.png" id="2_6ge88"]
+[ext_resource type="FontFile" uid="uid://85of40xamnwn" path="res://assets/fonts/space.ttf" id="3_pfex5"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a3ful"]
 radius = 7.97292
