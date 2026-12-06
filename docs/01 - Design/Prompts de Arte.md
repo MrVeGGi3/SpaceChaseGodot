@@ -1,6 +1,6 @@
 ---
 tags: [design, arte, prompts]
-atualizado: 2026-12-03
+atualizado: 2026-12-06
 ---
 
 # Prompts de Arte
@@ -15,10 +15,64 @@ Prompts **prontos para colar** no Gemini, um por arquivo. Regras, tamanhos, pipe
 >
 > Se o estilo mudar (ex.: paleta com os hex da âncora), me peça para atualizar todos os blocos de uma vez, em vez de editar um por um.
 
+## Checklist de geração
+O que já foi gerado (original em `art_source/`) e o que falta. Nos blocos abaixo, ✅ no título = já gerado. Problemas de cada imagem ficam nas pendências do lote 1 no [[Guia de Arte]].
+
+**1–2. Âncora e construções** (6/6)
+- [x] `hydroponics` (âncora)
+- [x] `solar_panel`
+- [x] `rassor`
+- [x] `repair_robot`
+- [x] `synthesizer`
+- [x] `water_condenser`
+
+**3. Quadros de animação** (4/8)
+- [x] `repair_robot_1..4`
+- [ ] `water_condenser_1..4`
+
+**4. Construções quebradas** (5/6)
+- [x] `broken/hydroponics`
+- [x] `broken/solar_panel`
+- [x] `broken/rassor`
+- [ ] `broken/repair_robot`
+- [x] `broken/synthesizer`
+- [x] `broken/water_condenser`
+
+**5. Ícones** (0/22)
+- [ ] `icons/resources/` energy, hydrogen, metal, organics, oxygen_tank, water
+- [ ] `icons/status/` satiety, hydration, rest, sanity, oxygen_tank
+- [ ] `icons/studies/` botany, electronics, metallurgy, book, clock
+- [ ] `icons/tools/` hammer, repair_robot
+- [ ] `icons/events/` wind_gust, power_outage, sandstorm, oxygen_leak
+
+**6. Fundos e telas cheias** (5/6)
+- [x] `space_background`
+- [x] `space_shuttle` (interior)
+- [x] `cockpit`
+- [x] `mars_i`
+- [x] `mars_ii`
+- [ ] `radar`
+
+**7. Nave no mapa** (0/1)
+- [ ] `sprites/space_shuttle.png`
+
+**8. Chão de Marte** (1/1)
+- [x] `mars_ground`
+
+**9. Jogador (Barry)** (5/15)
+- [x] `idle_down` (restos verdes nas bordas)
+- [x] `idle_up`
+- [x] `idle_side` (saiu de costas: refazer com o prompt corrigido)
+- [ ] `walk_down_1..4`
+- [x] `walk_up_1`
+- [x] `walk_up_2`
+- [ ] `walk_up_3`, `walk_up_4`
+- [ ] `walk_side_1..4`
+
 ## 1. Imagem âncora (primeiro de tudo)
 Conversa nova, **sem anexo**. Gere, escolha a melhor e aprove: ela vira a referência de todas as outras.
 
-#### `images/constructions/hydroponics.png`
+#### ✅ `images/constructions/hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
 Clean stylized illustration, bold dark outlines, flat colors with two-tone cel shading, soft light from the top-left.
@@ -32,7 +86,7 @@ Subject: a hydroponic greenhouse module: a low rectangular white base with a tra
 ## 2. Construções
 Mesma conversa da âncora (ou nova com 📎 `hydroponics.png`).
 
-#### `images/constructions/solar_panel.png`
+#### ✅ `images/constructions/solar_panel.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -45,7 +99,7 @@ Subject: a ground solar panel array: four dark blue photovoltaic panels on a til
 (do not draw the ground, only a small contact shadow under the object). Proportions about 4:3.
 ```
 
-#### `images/constructions/rassor.png`
+#### ✅ `images/constructions/rassor.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -58,7 +112,7 @@ Subject: a small mining rover robot with two drum-shaped digging wheels at front
 (do not draw the ground, only a small contact shadow under the object). Proportions about 4:3.
 ```
 
-#### `images/constructions/repair_robot.png`
+#### ✅ `images/constructions/repair_robot.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -71,7 +125,7 @@ Subject: a repair robot station: a boxy maintenance robot with two articulated a
 (do not draw the ground, only a small contact shadow under the object). Proportions about 1:1.
 ```
 
-#### `images/constructions/synthesizer.png`
+#### ✅ `images/constructions/synthesizer.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -84,7 +138,7 @@ Subject: a chemical synthesizer machine: a compact module with two pressurized t
 (do not draw the ground, only a small contact shadow under the object). Proportions about 1:1.
 ```
 
-#### `images/constructions/water_condenser.png`
+#### ✅ `images/constructions/water_condenser.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -100,7 +154,7 @@ Subject: an atmospheric water condenser: a vertical cylindrical tank with coolin
 ## 3. Quadros de animação
 📎 a construção **pronta** correspondente. Gere do 4 (completo) para trás: anexe sempre o último quadro gerado. Alinhe as camadas no GIMP depois.
 
-#### `sprites/repair_robot/repair_robot_4.png`
+#### ✅ `sprites/repair_robot/repair_robot_4.png`
 📎 `repair_robot.png`
 ```
 Using the attached image, draw frame 4 of 4 of the same object in exactly the same position, size, angle and framing.
@@ -108,7 +162,7 @@ Only change: the complete robot, identical to the attached image. Everything els
 Solid pure green background (#00FF00), no text.
 ```
 
-#### `sprites/repair_robot/repair_robot_3.png`
+#### ✅ `sprites/repair_robot/repair_robot_3.png`
 📎 `repair_robot.png` ou o `repair_robot_4.png` já gerado
 ```
 Using the attached image, draw frame 3 of 4 of the same object in exactly the same position, size, angle and framing.
@@ -116,7 +170,7 @@ Only change: the robot body assembled but without outer panels, cables visible. 
 Solid pure green background (#00FF00), no text.
 ```
 
-#### `sprites/repair_robot/repair_robot_2.png`
+#### ✅ `sprites/repair_robot/repair_robot_2.png`
 📎 `repair_robot.png` ou o `repair_robot_3.png` já gerado
 ```
 Using the attached image, draw frame 2 of 4 of the same object in exactly the same position, size, angle and framing.
@@ -124,7 +178,7 @@ Only change: the bare metal frame of the robot on the foundation, no panels. Eve
 Solid pure green background (#00FF00), no text.
 ```
 
-#### `sprites/repair_robot/repair_robot_1.png`
+#### ✅ `sprites/repair_robot/repair_robot_1.png`
 📎 `repair_robot.png` ou o `repair_robot_2.png` já gerado
 ```
 Using the attached image, draw frame 1 of 4 of the same object in exactly the same position, size, angle and framing.
@@ -167,7 +221,7 @@ Solid pure green background (#00FF00), no text.
 ## 4. Construções quebradas
 📎 a construção **pronta** de mesmo nome. Salvar em `images/constructions/broken/`.
 
-#### `images/constructions/broken/hydroponics.png`
+#### ✅ `images/constructions/broken/hydroponics.png`
 📎 `hydroponics.png`
 ```
 Using the attached image, draw the same object in exactly the same position, size, angle and framing, but broken and needing repair:
@@ -175,7 +229,7 @@ the dome is cracked, plants are wilted and brown, grow lights off. A thin wisp o
 Solid pure green background (#00FF00), no text.
 ```
 
-#### `images/constructions/broken/solar_panel.png`
+#### ✅ `images/constructions/broken/solar_panel.png`
 📎 `solar_panel.png`
 ```
 Using the attached image, draw the same object in exactly the same position, size, angle and framing, but broken and needing repair:
@@ -183,7 +237,7 @@ two panels cracked and covered in red dust, frame slightly bent. A thin wisp of 
 Solid pure green background (#00FF00), no text.
 ```
 
-#### `images/constructions/broken/rassor.png`
+#### ✅ `images/constructions/broken/rassor.png`
 📎 `rassor.png`
 ```
 Using the attached image, draw the same object in exactly the same position, size, angle and framing, but broken and needing repair:
@@ -199,7 +253,7 @@ one arm hanging limp, a panel open with loose cables. A thin wisp of dark smoke 
 Solid pure green background (#00FF00), no text.
 ```
 
-#### `images/constructions/broken/synthesizer.png`
+#### ✅ `images/constructions/broken/synthesizer.png`
 📎 `synthesizer.png`
 ```
 Using the attached image, draw the same object in exactly the same position, size, angle and framing, but broken and needing repair:
@@ -207,7 +261,7 @@ one tank dented and leaking vapor, control screen dark. A thin wisp of dark smok
 Solid pure green background (#00FF00), no text.
 ```
 
-#### `images/constructions/broken/water_condenser.png`
+#### ✅ `images/constructions/broken/water_condenser.png`
 📎 `water_condenser.png`
 ```
 Using the attached image, draw the same object in exactly the same position, size, angle and framing, but broken and needing repair:
@@ -507,7 +561,7 @@ thick outline, at most three colors, slight 3/4 angle. Square composition with e
 ## 6. Fundos e telas cheias
 Conversa nova com 📎 `hydroponics.png`. 1920×1080, fundo opaco (sem verde).
 
-#### `backgrounds/space_background.png`
+#### ✅ `backgrounds/space_background.png`
 📎 `hydroponics.png`
 ```
 Wide 16:9 background for a 2D Mars survival game, same illustrated style as the attached image
@@ -515,7 +569,7 @@ Wide 16:9 background for a 2D Mars survival game, same illustrated style as the 
 Scene: Mars seen from orbit, stars, a thin atmosphere glow. Leave the left third calm and low-detail so UI can sit on top. No text, no letters, no logos, no watermark.
 ```
 
-#### `backgrounds/space_shuttle.png`
+#### ✅ `backgrounds/space_shuttle.png`
 📎 `hydroponics.png`
 ```
 Wide 16:9 background for a 2D Mars survival game, same illustrated style as the attached image
@@ -523,7 +577,7 @@ Wide 16:9 background for a 2D Mars survival game, same illustrated style as the 
 Scene: interior of a small spaceship cabin with a bunk, food and water dispensers and a console. Leave the center calm and low-detail so UI can sit on top. No text, no letters, no logos, no watermark.
 ```
 
-#### `cockpit/cockpit.png`
+#### ✅ `cockpit/cockpit.png`
 📎 `hydroponics.png`
 ```
 Wide 16:9 background for a 2D Mars survival game, same illustrated style as the attached image
@@ -531,7 +585,7 @@ Wide 16:9 background for a 2D Mars survival game, same illustrated style as the 
 Scene: spaceship cockpit with a large window showing the Martian surface and control panels. Leave the bottom third calm and low-detail so UI can sit on top. No text, no letters, no logos, no watermark.
 ```
 
-#### `backgrounds/mars_i.jpeg`
+#### ✅ `backgrounds/mars_i.jpeg`
 📎 `hydroponics.png`
 ```
 Wide 16:9 background for a 2D Mars survival game, same illustrated style as the attached image
@@ -539,7 +593,7 @@ Wide 16:9 background for a 2D Mars survival game, same illustrated style as the 
 Scene: Martian landscape at midday with a small rover in the distance. Leave the bottom quarter calm and low-detail so UI can sit on top. No text, no letters, no logos, no watermark.
 ```
 
-#### `backgrounds/mars_ii.jpeg`
+#### ✅ `backgrounds/mars_ii.jpeg`
 📎 `hydroponics.png`
 ```
 Wide 16:9 background for a 2D Mars survival game, same illustrated style as the attached image
@@ -587,7 +641,7 @@ Low contrast so buildings stand out on top. No objects, no text, square image, e
 ## 9. Jogador (Barry)
 Conversa nova com 📎 `hydroponics.png`. Gere o `idle_down` primeiro; nos outros, anexe também o `idle_down`.
 
-#### `sprites/player/idle_down.png`
+#### ✅ `sprites/player/idle_down.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -600,7 +654,7 @@ Subject: a full-body astronaut character in a white and slate-blue Mars suit wit
 No ground, no floor tile, no base and no other objects: only the character and a tiny soft shadow under the feet. Pose: standing still, facing the camera.
 ```
 
-#### `sprites/player/idle_up.png`
+#### ✅ `sprites/player/idle_up.png`
 📎 `hydroponics.png` + `idle_down.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -613,7 +667,7 @@ Subject: a full-body astronaut character in a white and slate-blue Mars suit wit
 No ground, no floor tile, no base and no other objects: only the character and a tiny soft shadow under the feet. Pose: standing still, back to the camera.
 ```
 
-#### `sprites/player/idle_side.png`
+#### ✅ `sprites/player/idle_side.png`
 📎 `hydroponics.png` + `idle_down.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -678,7 +732,7 @@ Subject: a full-body astronaut character in a white and slate-blue Mars suit wit
 No ground, no floor tile, no base and no other objects: only the character and a tiny soft shadow under the feet. Pose: walking facing the camera, frame 4 of a 4-frame walk cycle (feet passing), same framing as the attached idle image.
 ```
 
-#### `sprites/player/walk_up_1.png`
+#### ✅ `sprites/player/walk_up_1.png`
 📎 `hydroponics.png` + `idle_down.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -691,7 +745,7 @@ Subject: a full-body astronaut character in a white and slate-blue Mars suit wit
 No ground, no floor tile, no base and no other objects: only the character and a tiny soft shadow under the feet. Pose: walking back to the camera, frame 1 of a 4-frame walk cycle (left foot forward), same framing as the attached idle image.
 ```
 
-#### `sprites/player/walk_up_2.png`
+#### ✅ `sprites/player/walk_up_2.png`
 📎 `hydroponics.png` + `idle_down.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
