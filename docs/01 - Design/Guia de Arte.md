@@ -67,7 +67,7 @@ Todos os prompts estão prontos, um por arquivo, em **[[Prompts de Arte]]**: é 
 O importador agora zera uma moldura de 6 px depois do chroma key: alguns originais têm uma linha de ruído na borda que entrava no recorte e encolhia o ícone (vazamento, tempestade, apagão, martelo).
 
 **Refazer / pendente:**
-- [ ] `icons/resources/energy` e `hydrogen`: saíram como a estufa (o Gemini copiou a âncora anexada). Prompts trocados para anexar `metal.png`.
+- [x] `icons/resources/energy` e `hydrogen`: saíram como a estufa (o Gemini copiou a âncora anexada). Refeitos anexando `metal.png` e importados.
 - [ ] Nave no mapa: veio com um pedaço de chão; a borda dele ficou amarelo-esverdeada mesmo com o verde tirado de tudo. Prompt corrigido ("no ground"). Encaixada à mão na pegada da antiga (altura 440, base em y=498, centro x=201 na tela de 377×661) para as colisões continuarem valendo.
 - [ ] `water_condenser_4` gerado, guardado em `art_source/` até sair `_1..3` (trocar os quatro juntos e ajustar a cena).
 - [x] Código: `ConstructionData.broken_texture` troca o sprite quando quebrada/em conserto (escala uniforme: o condensador quebrado não fica achatado); `GameEventData.icon` na frente de cada aviso do HUD (sem energia usa o de apagão; a recicladora fica com "⚠"); ícone do robô na linha de robôs.
@@ -102,8 +102,7 @@ Legenda de "Ajustar cena": proporção mudou → as escalas/colisões dessa cena
 ### Ícones
 | ✓ | Arquivo | Usado em | Hoje (px) |
 |---|---|---|---|
-| [ ] | `icons/resources/` energy, hydrogen (refazer) | HUD, sintetizador, slots | 512×512 |
-| [x] | `icons/resources/` metal, organics, oxygen_tank, water | HUD, sintetizador, slots | 512×512 |
+| [x] | `icons/resources/` energy, hydrogen, metal, organics, oxygen_tank, water | HUD, sintetizador, slots | 512×512 |
 | [x] | `icons/status/` satiety, hydration, rest, sanity, oxygen_tank | HUD | 512×512 |
 | [x] | `icons/studies/` botany, electronics, metallurgy | HUD, estudos | ~450×400 |
 | [x] | `icons/studies/` book, clock | HUD | 512×512 |

@@ -38,9 +38,8 @@ O que já foi gerado (original em `art_source/`) e o que falta. Nos blocos abaix
 - [x] `broken/synthesizer`
 - [x] `broken/water_condenser`
 
-**5. Ícones** (20/22)
-- [ ] `icons/resources/` energy, hydrogen (saíram como a estufa: refazer **sem** anexar a âncora)
-- [x] `icons/resources/` metal, organics, oxygen_tank, water
+**5. Ícones** (22/22)
+- [x] `icons/resources/` energy, hydrogen, metal, organics, oxygen_tank, water
 - [x] `icons/status/` satiety, hydration, rest, sanity, oxygen_tank
 - [x] `icons/studies/` botany, electronics, metallurgy, book, clock
 - [x] `icons/tools/` hammer, repair_robot
@@ -273,7 +272,7 @@ Solid pure green background (#00FF00), no text.
 ## 5. Ícones
 Conversa nova com 📎 `hydroponics.png`. Salvar em `icons/<pasta>/`, 256×256.
 
-#### `icons/resources/energy.png`
+#### ✅ `icons/resources/energy.png`
 📎 `icons/resources/metal.png` (**não** a estufa: com ela o Gemini desenhou a estufa)
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -286,7 +285,7 @@ Subject: a simple game UI icon of a lightning bolt inside a battery. Very readab
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
-#### `icons/resources/hydrogen.png`
+#### ✅ `icons/resources/hydrogen.png`
 📎 `icons/resources/metal.png` (**não** a estufa: com ela o Gemini desenhou a estufa)
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
