@@ -1,6 +1,6 @@
 ---
 tags: [design, arte, prompts]
-atualizado: 2026-12-06
+atualizado: 2026-12-07
 ---
 
 # Prompts de Arte
@@ -28,33 +28,34 @@ O que já foi gerado (original em `art_source/`) e o que falta. Nos blocos abaix
 
 **3. Quadros de animação** (4/8)
 - [x] `repair_robot_1..4`
-- [ ] `water_condenser_1..4`
+- [ ] `water_condenser_1..4` (só o `_4` gerado, guardado em `art_source/` até sair o resto)
 
-**4. Construções quebradas** (5/6)
+**4. Construções quebradas** (6/6)
 - [x] `broken/hydroponics`
 - [x] `broken/solar_panel`
 - [x] `broken/rassor`
-- [ ] `broken/repair_robot`
+- [x] `broken/repair_robot`
 - [x] `broken/synthesizer`
 - [x] `broken/water_condenser`
 
-**5. Ícones** (0/22)
-- [ ] `icons/resources/` energy, hydrogen, metal, organics, oxygen_tank, water
-- [ ] `icons/status/` satiety, hydration, rest, sanity, oxygen_tank
-- [ ] `icons/studies/` botany, electronics, metallurgy, book, clock
-- [ ] `icons/tools/` hammer, repair_robot
-- [ ] `icons/events/` wind_gust, power_outage, sandstorm, oxygen_leak
+**5. Ícones** (20/22)
+- [ ] `icons/resources/` energy, hydrogen (saíram como a estufa: refazer **sem** anexar a âncora)
+- [x] `icons/resources/` metal, organics, oxygen_tank, water
+- [x] `icons/status/` satiety, hydration, rest, sanity, oxygen_tank
+- [x] `icons/studies/` botany, electronics, metallurgy, book, clock
+- [x] `icons/tools/` hammer, repair_robot
+- [x] `icons/events/` wind_gust, power_outage, sandstorm, oxygen_leak
 
-**6. Fundos e telas cheias** (5/6)
+**6. Fundos e telas cheias** (6/6)
 - [x] `space_background`
 - [x] `space_shuttle` (interior)
 - [x] `cockpit`
 - [x] `mars_i`
 - [x] `mars_ii`
-- [ ] `radar`
+- [x] `radar`
 
-**7. Nave no mapa** (0/1)
-- [ ] `sprites/space_shuttle.png`
+**7. Nave no mapa** (1/1)
+- [x] `sprites/space_shuttle.png` (veio com um pedaço de chão embaixo; ver pendências do lote 2)
 
 **8. Chão de Marte** (1/1)
 - [x] `mars_ground`
@@ -245,7 +246,7 @@ one digging drum detached and lying on its side, body dented. A thin wisp of dar
 Solid pure green background (#00FF00), no text.
 ```
 
-#### `images/constructions/broken/repair_robot.png`
+#### ✅ `images/constructions/broken/repair_robot.png`
 📎 `repair_robot.png`
 ```
 Using the attached image, draw the same object in exactly the same position, size, angle and framing, but broken and needing repair:
@@ -273,32 +274,32 @@ Solid pure green background (#00FF00), no text.
 Conversa nova com 📎 `hydroponics.png`. Salvar em `icons/<pasta>/`, 256×256.
 
 #### `icons/resources/energy.png`
-📎 `hydroponics.png`
+📎 `icons/resources/metal.png` (**não** a estufa: com ela o Gemini desenhou a estufa)
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
 Clean stylized illustration, bold dark outlines, flat colors with two-tone cel shading, soft light from the top-left.
 Palette: rusty Mars oranges and ochres for terrain; white, light grey and slate-blue metal for technology; small cyan accents for lights and screens.
 Single object, centered, fully visible, nothing cropped. Solid pure green background (#00FF00), no shadow on the background,
 no text, no letters, no logos, no watermark, no frame, no border.
-Match the style of the attached reference image exactly.
+Match the icon style of the attached reference image exactly. Draw only the icon object: no building, no greenhouse, no plants, no ground.
 Subject: a simple game UI icon of a lightning bolt inside a battery. Very readable silhouette at small size (40 pixels),
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
 #### `icons/resources/hydrogen.png`
-📎 `hydroponics.png`
+📎 `icons/resources/metal.png` (**não** a estufa: com ela o Gemini desenhou a estufa)
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
 Clean stylized illustration, bold dark outlines, flat colors with two-tone cel shading, soft light from the top-left.
 Palette: rusty Mars oranges and ochres for terrain; white, light grey and slate-blue metal for technology; small cyan accents for lights and screens.
 Single object, centered, fully visible, nothing cropped. Solid pure green background (#00FF00), no shadow on the background,
 no text, no letters, no logos, no watermark, no frame, no border.
-Match the style of the attached reference image exactly.
+Match the icon style of the attached reference image exactly. Draw only the icon object: no building, no greenhouse, no plants, no ground.
 Subject: a simple game UI icon of a blue gas canister marked only with a color stripe. Very readable silhouette at small size (40 pixels),
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
-#### `icons/resources/metal.png`
+#### ✅ `icons/resources/metal.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -311,7 +312,7 @@ Subject: a simple game UI icon of a stack of two metal ingots. Very readable sil
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
-#### `icons/resources/organics.png`
+#### ✅ `icons/resources/organics.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -324,7 +325,7 @@ Subject: a simple game UI icon of a bowl of fresh green salad. Very readable sil
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
-#### `icons/resources/oxygen_tank.png`
+#### ✅ `icons/resources/oxygen_tank.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -337,7 +338,7 @@ Subject: a simple game UI icon of a white oxygen tank with a cyan valve. Very re
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
-#### `icons/resources/water.png`
+#### ✅ `icons/resources/water.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -350,7 +351,7 @@ Subject: a simple game UI icon of a water droplet. Very readable silhouette at s
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
-#### `icons/status/satiety.png`
+#### ✅ `icons/status/satiety.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -363,7 +364,7 @@ Subject: a simple game UI icon of a stomach with a fork (hunger). Very readable 
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
-#### `icons/status/hydration.png`
+#### ✅ `icons/status/hydration.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -376,7 +377,7 @@ Subject: a simple game UI icon of a glass of water. Very readable silhouette at 
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
-#### `icons/status/rest.png`
+#### ✅ `icons/status/rest.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -389,7 +390,7 @@ Subject: a simple game UI icon of a crescent moon with three small floating slee
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
-#### `icons/status/sanity.png`
+#### ✅ `icons/status/sanity.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -402,7 +403,7 @@ Subject: a simple game UI icon of a stylized head with a small brain or swirl. V
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
-#### `icons/status/oxygen_tank.png`
+#### ✅ `icons/status/oxygen_tank.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -415,7 +416,7 @@ Subject: a simple game UI icon of an astronaut oxygen mask. Very readable silhou
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
-#### `icons/studies/botany.png`
+#### ✅ `icons/studies/botany.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -428,7 +429,7 @@ Subject: a simple game UI icon of a sprouting leaf in a test tube. Very readable
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
-#### `icons/studies/electronics.png`
+#### ✅ `icons/studies/electronics.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -441,7 +442,7 @@ Subject: a simple game UI icon of a microchip. Very readable silhouette at small
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
-#### `icons/studies/metallurgy.png`
+#### ✅ `icons/studies/metallurgy.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -454,7 +455,7 @@ Subject: a simple game UI icon of a gear over an anvil. Very readable silhouette
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
-#### `icons/studies/book.png`
+#### ✅ `icons/studies/book.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -467,7 +468,7 @@ Subject: a simple game UI icon of an open book. Very readable silhouette at smal
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
-#### `icons/studies/clock.png`
+#### ✅ `icons/studies/clock.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -480,7 +481,7 @@ Subject: a simple game UI icon of a round clock. Very readable silhouette at sma
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
-#### `icons/tools/hammer.png`
+#### ✅ `icons/tools/hammer.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -493,7 +494,7 @@ Subject: a simple game UI icon of a hammer and a wrench crossed. Very readable s
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
-#### `icons/tools/repair_robot.png`
+#### ✅ `icons/tools/repair_robot.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -506,7 +507,7 @@ Subject: a simple game UI icon of the head of a small boxy repair robot with one
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
-#### `icons/events/wind_gust.png`
+#### ✅ `icons/events/wind_gust.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -519,7 +520,7 @@ Subject: a simple game UI icon of three curved wind lines blowing small pebbles.
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
-#### `icons/events/power_outage.png`
+#### ✅ `icons/events/power_outage.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -532,7 +533,7 @@ Subject: a simple game UI icon of a lightning bolt crossed out, dark red. Very r
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
-#### `icons/events/sandstorm.png`
+#### ✅ `icons/events/sandstorm.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -545,7 +546,7 @@ Subject: a simple game UI icon of a swirling orange dust cloud over a small sun.
 thick outline, at most three colors, slight 3/4 angle. Square composition with even margins.
 ```
 
-#### `icons/events/oxygen_leak.png`
+#### ✅ `icons/events/oxygen_leak.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -601,7 +602,7 @@ Wide 16:9 background for a 2D Mars survival game, same illustrated style as the 
 Scene: Martian landscape at dusk with a small base of white modules in the distance. Leave the bottom quarter calm and low-detail so UI can sit on top. No text, no letters, no logos, no watermark.
 ```
 
-#### `radar/radar.png`
+#### ✅ `radar/radar.png`
 📎 `hydroponics.png`
 ```
 Wide 16:9 background for a 2D Mars survival game, same illustrated style as the attached image
@@ -612,7 +613,7 @@ Scene: circular green radar screen, empty, with grid rings, seen straight on. Le
 ## 7. Nave no mapa
 📎 `hydroponics.png`. Salvar em `sprites/space_shuttle.png` (hoje 377×661; o importador encaixa nesse tamanho, retrato).
 
-#### `sprites/space_shuttle.png`
+#### ✅ `sprites/space_shuttle.png`
 📎 `hydroponics.png`
 ```
 Game asset for a 2D survival game set on Mars. Top-down 3/4 view, camera looking down at about 45 degrees.
@@ -623,6 +624,7 @@ no text, no letters, no logos, no watermark, no frame, no border.
 Match the style of the attached reference image exactly.
 Subject: a small crewed spaceship standing upright on its landing legs, ready for takeoff: white and slate-blue hull with orange
 heat-shield panels, two side boosters, a cockpit window with cyan glow and a short boarding ramp. Tall portrait proportions about 4:7.
+Do not draw any ground, dirt patch or landing pad under it: the legs stand directly on the green background.
 ```
 
 > [!note] Interior da nave

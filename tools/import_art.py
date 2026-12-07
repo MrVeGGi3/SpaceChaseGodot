@@ -28,6 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "Space Chase 2.0", "assets")
 MARGIN = 0.96  # o objeto ocupa 96% da caixa
 WORK = 1400    # lado maior de trabalho (o chroma key em -fx é lento em 2048²)
+EDGE = 6       # px da moldura zerada depois do chroma key (ruído na borda)
 
 
 def run(*args):
@@ -48,7 +49,10 @@ def keyed(src, tmp):
     hi, lo = d - 0.08, d - 0.33
     run("convert", src, "-resize", f"{WORK}x{WORK}>", "-alpha", "set",
         "-channel", "A", "-fx", f"(g-max(r,b))>={hi:.4f}?0:((g-max(r,b))<={lo:.4f}?1:({hi:.4f}-(g-max(r,b)))/{hi - lo:.4f})",
-        "-channel", "G", "-fx", "a<0.99?min(g,max(r,b)):g", "+channel", tmp)
+        "-channel", "G", "-fx", "a<0.99?min(g,max(r,b)):g", "+channel",
+        # zera uma moldura fina: o Gemini às vezes deixa uma linha de outra cor
+        # na borda, que entraria no recorte e encolheria o objeto
+        "-shave", f"{EDGE}x{EDGE}", "-bordercolor", "none", "-border", f"{EDGE}x{EDGE}", tmp)
     return tmp
 
 

@@ -172,8 +172,8 @@ _data = {
 script = ExtResource("1_6q7p4")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(602, 324)
-scale = Vector2(0.736833, 0.718779)
+position = Vector2(576, 324)
+scale = Vector2(0.6, 0.6)
 texture = ExtResource("1_0ni3r")
 
 [node name="TakeOffChecklist" type="Control" parent="."]

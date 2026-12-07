@@ -1,7 +1,7 @@
 ---
 tags: [design, arte, checklist]
 status: em andamento
-atualizado: 2026-12-03
+atualizado: 2026-12-07
 codigo: res://assets/
 ---
 
@@ -58,8 +58,19 @@ Todos os prompts estão prontos, um por arquivo, em **[[Prompts de Arte]]**: é 
 - [ ] Fumaça/vapor das quebradas (`rassor`, `synthesizer`) e o vidro da `hydroponics` quebrada ficaram esverdeados (semitransparentes sobre o verde). Aceitável; se incomodar, pedir "smoke in dark grey, fully opaque cartoon puffs".
 - [ ] `water_condenser_1..4` (só a imagem do painel foi trocada; no mapa o condensador ainda usa os quadros antigos).
 - [x] Interior da nave: cama, dispensers e console do fundo viraram áreas clicáveis (brilho ciano no hover, dica traduzida). Objetos antigos apagados.
-- [ ] Nave no mapa (`sprites/space_shuttle.png`) destoa do chão novo: prompt em [[Prompts de Arte#7. Nave no mapa]].
+- [x] Nave no mapa (`sprites/space_shuttle.png`) trocada no lote 2.
 - [ ] Cabine: conferir no editor se os botões do radar e de decolar caem no lugar certo do desenho novo.
+
+## Lote 2 (2026-12-07)
+24 imagens importadas: 20 ícones, `broken/repair_robot`, radar, nave no mapa. Ícones no tamanho dos antigos (512² e os de estudos no recorte de antes); `icons/events/` e `icons/tools/repair_robot.png` são novos (512²). A quebrada do robô usa o recorte do `repair_robot` intacto (alinhada). Radar virou fundo 1920×1080: `radar_conditions_list` em escala 0,6 centralizada.
+
+O importador agora zera uma moldura de 6 px depois do chroma key: alguns originais têm uma linha de ruído na borda que entrava no recorte e encolhia o ícone (vazamento, tempestade, apagão, martelo).
+
+**Refazer / pendente:**
+- [ ] `icons/resources/energy` e `hydrogen`: saíram como a estufa (o Gemini copiou a âncora anexada). Prompts trocados para anexar `metal.png`.
+- [ ] Nave no mapa: veio com um pedaço de chão; a borda dele ficou amarelo-esverdeada mesmo com o verde tirado de tudo. Prompt corrigido ("no ground"). Encaixada à mão na pegada da antiga (altura 440, base em y=498, centro x=201 na tela de 377×661) para as colisões continuarem valendo.
+- [ ] `water_condenser_4` gerado, guardado em `art_source/` até sair `_1..3` (trocar os quatro juntos e ajustar a cena).
+- [ ] Código: sprite `broken/*` no estado `BROKEN`, `icons/events/*` no aviso do HUD e `icons/tools/repair_robot.png` na linha de robôs.
 
 ### Usar o importador nas próximas
 ```
@@ -85,17 +96,18 @@ Legenda de "Ajustar cena": proporção mudou → as escalas/colisões dessa cena
 | [x] | `images/constructions/water_condenser.png` | painel | 621×402 | sim (hoje achatado) |
 | [x] | `sprites/repair_robot/repair_robot_1..4.png` | repair_robot | 474×461 | |
 | [ ] | `sprites/water_condenser/water_condenser_1..4.png` | water_condenser | 621×402 | sim |
-| [ ] | `sprites/space_shuttle.png` (nave no mapa) | space_shuttle | 377×661 | |
+| [x] | `sprites/space_shuttle.png` (nave no mapa) | space_shuttle | 377×661 | |
 | [ ] | `images/test/astronaut.png` (jogador, provisório) | player | 351×351 | sim |
 
 ### Ícones
 | ✓ | Arquivo | Usado em | Hoje (px) |
 |---|---|---|---|
-| [ ] | `icons/resources/` energy, hydrogen, metal, organics, oxygen_tank, water | HUD, sintetizador, slots | 512×512 |
-| [ ] | `icons/status/` satiety, hydration, rest, sanity, oxygen_tank | HUD | 512×512 |
-| [ ] | `icons/studies/` botany, electronics, metallurgy | HUD, estudos | ~450×400 |
-| [ ] | `icons/studies/` book, clock | HUD | 512×512 |
-| [ ] | `icons/tools/hammer.png` | HUD | 512×512 |
+| [ ] | `icons/resources/` energy, hydrogen (refazer) | HUD, sintetizador, slots | 512×512 |
+| [x] | `icons/resources/` metal, organics, oxygen_tank, water | HUD, sintetizador, slots | 512×512 |
+| [x] | `icons/status/` satiety, hydration, rest, sanity, oxygen_tank | HUD | 512×512 |
+| [x] | `icons/studies/` botany, electronics, metallurgy | HUD, estudos | ~450×400 |
+| [x] | `icons/studies/` book, clock | HUD | 512×512 |
+| [x] | `icons/tools/hammer.png` | HUD | 512×512 |
 | [ ] | `icons/resolutions/` black_square, minimize, square, stretch | opções | 512×512 |
 
 ### Botões e UI
@@ -120,7 +132,7 @@ Legenda de "Ajustar cena": proporção mudou → as escalas/colisões dessa cena
 | [x] | `backgrounds/space_shuttle.png` | interior da nave | 500×500 |
 | — | ~~`images/objects/*`~~ (8) | dispensado: áreas clicáveis no fundo do interior | apagados |
 | [x] | `cockpit/cockpit.png` | cockpit | 955×607 |
-| [ ] | `radar/radar.png` | radar | 711×715 |
+| [x] | `radar/radar.png` | radar | 1920×1080 (era 711×715; cena em escala 0,6) |
 | [x] | `backgrounds/mars_i.jpeg`, `mars_ii.jpeg` | tela de carregamento | 292×180, 330×163 |
 
 ### Não gerar com IA
@@ -136,9 +148,9 @@ Legenda de "Ajustar cena": proporção mudou → as escalas/colisões dessa cena
 |---|---|---|---|
 | [x] | `images/backgrounds/mars_ground.png` | Chão de Marte | feito: `MarsGround` no `main_level`, repetido, escala 0,5 |
 | ½ | `sprites/player/idle_*`, `walk_*` (5 de 15; ver lote 1) | Jogador (Barry) | sim (animações) |
-| ½ | `images/constructions/broken/*` (5 de 6; falta `repair_robot`) | Construção quebrada | sim (sprite no `BROKEN`) |
-| [ ] | `icons/events/*` (4) | Ícones | sim (aviso do HUD) |
-| [ ] | `icons/tools/repair_robot.png` | Ícones | sim (linha de robôs) |
+| ½ | `images/constructions/broken/*` (6 de 6) | Construção quebrada | sim (sprite no `BROKEN`) — falta o código |
+| ½ | `icons/events/*` (4 de 4) | Ícones | sim (aviso do HUD) — falta o código |
+| ½ | `icons/tools/repair_robot.png` | Ícones | sim (linha de robôs) — falta o código |
 
 ## 6. Licença
 Antes de publicar ou vender, conferir os termos de uso do Gemini para imagens geradas e guardar os prompts usados (esta nota já serve de registro).
