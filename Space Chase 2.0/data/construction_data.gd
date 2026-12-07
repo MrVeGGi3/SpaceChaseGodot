@@ -6,6 +6,8 @@ extends Resource
 @export var name_key : String
 @export var description_key : String
 @export var scene : PackedScene
+## Desenho no estado quebrado (mesmo tamanho de tela do sprite normal).
+@export var broken_texture : Texture2D
 ## Custo por recurso, ex.: {&"metal": 100.0}
 @export var cost : Dictionary[StringName, float] = {}
 ## Minutos de trabalho do jogador para construir.

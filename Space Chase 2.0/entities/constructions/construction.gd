@@ -10,6 +10,7 @@ signal state_changed(state : State)
 enum State { PLACING, PENDING, BUILDING, ACTIVE, BROKEN, REPAIRING }
 
 const MIN_BUILD_TIME_RATIO := 0.25
+const ROBOT_ICON : Texture2D = preload("res://assets/icons/tools/repair_robot.png")
 var data : ConstructionData
 
 @export_group("Nós")
@@ -41,6 +42,9 @@ var robot_row : HBoxContainer
 var _robot_label : Label
 var _robot_minus : Button
 var _robot_plus : Button
+## Desenho de quebrada (data.broken_texture), filho do sprite principal; criado na
+## primeira quebra.
+var _broken_sprite : Sprite2D
 
 @onready var player : Player = get_tree().get_first_node_in_group("player")
 
@@ -275,11 +279,16 @@ func _build_robot_row() -> void:
 	_robot_minus = Button.new()
 	_robot_minus.text = "−"
 	_robot_minus.pressed.connect(func(): ConstructionSystem.unassign_robot(self))
+	var robot_icon := TextureRect.new()
+	robot_icon.texture = ROBOT_ICON
+	robot_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	robot_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	robot_icon.custom_minimum_size = Vector2(22, 22)
 	_robot_label = Label.new()
 	_robot_plus = Button.new()
 	_robot_plus.text = "+"
 	_robot_plus.pressed.connect(func(): ConstructionSystem.assign_robot(self))
-	for node in [_robot_minus, _robot_label, _robot_plus]:
+	for node in [_robot_minus, robot_icon, _robot_label, _robot_plus]:
 		robot_row.add_child(node)
 	add_child(robot_row)
 
@@ -326,12 +335,43 @@ func _play_progress_color(animation : String) -> void:
 		progress_color.play(animation)
 
 func _update_visuals() -> void:
+	_update_broken_sprite()
 	if build_stage_sprite == null:
 		return
 	if is_built():
 		build_stage_sprite.play("Constructed")
 	else:
 		build_stage_sprite.play(str(clampi(floori(build_ratio() * 4.0) + 1, 1, 4)))
+
+## Quebrada (ou em conserto): o sprite principal some e o desenho de quebrada aparece
+## no mesmo lugar. Filho do sprite para herdar posição e ordem de desenho; a escala
+## é uniforme (a menor das duas), porque o condensador antigo é achatado na cena.
+func _update_broken_sprite() -> void:
+	var body := _body_sprite()
+	if body == null or data == null or data.broken_texture == null:
+		return
+	var broken := state in [State.BROKEN, State.REPAIRING]
+	if broken and _broken_sprite == null:
+		_broken_sprite = Sprite2D.new()
+		_broken_sprite.name = "BrokenSprite"
+		_broken_sprite.texture = data.broken_texture
+		var uniform := minf(absf(body.scale.x), absf(body.scale.y))
+		_broken_sprite.scale = Vector2(uniform / body.scale.x, uniform / body.scale.y)
+		_broken_sprite.centered = body.centered
+		_broken_sprite.offset = body.offset
+		body.add_child(_broken_sprite)
+	if _broken_sprite:
+		_broken_sprite.visible = broken
+	body.self_modulate.a = 0.0 if broken else 1.0
+
+## O AnimatedSprite2D da construção (cada cena tem um).
+func _body_sprite() -> AnimatedSprite2D:
+	if build_stage_sprite:
+		return build_stage_sprite
+	for child in get_children():
+		if child is AnimatedSprite2D:
+			return child
+	return null
 
 ## Tempos de conserto e manutenção já com a dificuldade.
 func repair_minutes() -> float:

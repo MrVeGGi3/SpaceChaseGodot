@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://entities/constructions/repair_robot.tscn" id="1_gv2sm"]
 [ext_resource type="Script" path="res://data/construction_data.gd" id="2_38bil"]
+[ext_resource type="Texture2D" path="res://assets/images/constructions/broken/repair_robot.png" id="9_broken"]
 
 [resource]
 script = ExtResource("2_38bil")
@@ -9,6 +10,7 @@ id = &"repair_robot"
 name_key = "CONS_FIX_ROBOT"
 description_key = "FIX_ROBOT_DESCRIPTION"
 scene = ExtResource("1_gv2sm")
+broken_texture = ExtResource("9_broken")
 cost = Dictionary[StringName, float]({
 &"metal": 100.0
 })

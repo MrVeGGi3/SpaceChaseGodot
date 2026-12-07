@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="GameEventData" format=3]
 
 [ext_resource type="Script" path="res://data/game_event_data.gd" id="1_event"]
+[ext_resource type="Texture2D" path="res://assets/icons/events/wind_gust.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_event")
 id = &"wind_gust"
 name_key = "EVENT_WIND_GUST"
 description_key = "EVENT_WIND_GUST_DES"
+icon = ExtResource("2_icon")
 severity = 1
 duration_minutes = 30.0
 break_chance = 0.5

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://data/production_data.gd" id="1_n5sb2"]
 [ext_resource type="PackedScene" path="res://entities/constructions/hydroponics.tscn" id="2_iv38x"]
 [ext_resource type="Script" path="res://data/construction_data.gd" id="3_gkfav"]
+[ext_resource type="Texture2D" path="res://assets/images/constructions/broken/hydroponics.png" id="9_broken"]
 
 [sub_resource type="Resource" id="Resource_3swtl"]
 script = ExtResource("1_n5sb2")
@@ -23,6 +24,7 @@ id = &"hydroponics"
 name_key = "CONS_HYDROPONICS"
 description_key = "CONS_HYDROPONICS_DES"
 scene = ExtResource("2_iv38x")
+broken_texture = ExtResource("9_broken")
 cost = Dictionary[StringName, float]({
 &"metal": 20.0
 })

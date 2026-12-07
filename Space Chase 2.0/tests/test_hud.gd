@@ -64,7 +64,7 @@ func test_no_power_warning() -> void:
 	clock.set_time(1, 1, 23, 0.0)
 	level.survival_system.simulate(1.0)
 	assert_true(hud.event_label.visible, "aviso de sem energia")
-	assert_true(hud.event_label.text.contains(hud.tr("WARNING_NO_POWER")))
+	assert_true(hud.event_label.get_parsed_text().contains(hud.tr("WARNING_NO_POWER")))
 	clock.set_time(1, 1, 8, 0.0)
 	level.survival_system.simulate(1.0)
 	assert_false(hud.event_label.visible, "some de dia")

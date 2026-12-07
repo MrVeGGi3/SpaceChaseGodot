@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://data/production_data.gd" id="1_urcpe"]
 [ext_resource type="PackedScene" path="res://entities/constructions/solar_panel.tscn" id="2_ecg4e"]
 [ext_resource type="Script" path="res://data/construction_data.gd" id="3_th5ly"]
+[ext_resource type="Texture2D" path="res://assets/images/constructions/broken/solar_panel.png" id="9_broken"]
 
 [sub_resource type="Resource" id="Resource_eyjco"]
 script = ExtResource("1_urcpe")
@@ -18,6 +19,7 @@ id = &"solar_panel"
 name_key = "CONS_SOLAR_PANEL"
 description_key = "CONS_SOLAR_PANEL_DES"
 scene = ExtResource("2_ecg4e")
+broken_texture = ExtResource("9_broken")
 cost = Dictionary[StringName, float]({
 &"metal": 22.0
 })

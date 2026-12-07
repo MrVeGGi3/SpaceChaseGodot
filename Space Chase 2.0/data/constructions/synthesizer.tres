@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://entities/constructions/synthesizer.tscn" id="1_0jjsy"]
 [ext_resource type="Script" path="res://data/construction_data.gd" id="2_oy0n6"]
+[ext_resource type="Texture2D" path="res://assets/images/constructions/broken/synthesizer.png" id="9_broken"]
 
 [resource]
 script = ExtResource("2_oy0n6")
@@ -9,6 +10,7 @@ id = &"synthesizer"
 name_key = "CONS_SYNTHESIZER"
 description_key = "CONS_SYNTHESIZER_DES"
 scene = ExtResource("1_0jjsy")
+broken_texture = ExtResource("9_broken")
 cost = Dictionary[StringName, float]({
 &"metal": 150.0
 })

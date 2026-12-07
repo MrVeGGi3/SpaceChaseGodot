@@ -9,6 +9,8 @@ extends Resource
 ## Chaves de tradução do nome e da descrição (aviso no HUD).
 @export var name_key : String
 @export var description_key : String
+## Ícone do aviso no HUD (vazio = "⚠").
+@export var icon : Texture2D
 ## 1 = leve, 2 = médio, 3 = grave.
 @export_range(1, 3) var severity : int = 1
 ## Quanto dura, em minutos de jogo (ignorado com `until_repaired`).

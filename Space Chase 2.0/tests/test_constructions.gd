@@ -43,6 +43,20 @@ func test_broken_does_not_produce() -> void:
 	clock.advance(600.0)
 	assert_eq(c.stored, 0.0)
 
+## Quebrada mostra o desenho de quebrada no lugar do sprite; consertada volta ao normal.
+func test_broken_sprite_swaps_with_state() -> void:
+	for id in [&"hydroponics", &"miner_robot", &"repair_robot", &"solar_panel", &"synthesizer", &"water_condenser"]:
+		var c := add_construction(level, id, S.ACTIVE)
+		assert_true(c.data.broken_texture != null, "%s tem desenho de quebrada" % id)
+		c._set_state(S.BROKEN)
+		var body : AnimatedSprite2D = c._body_sprite()
+		assert_true(c._broken_sprite.visible, "%s: quebrada aparece" % id)
+		assert_eq(body.self_modulate.a, 0.0, "%s: sprite normal some" % id)
+		assert_eq(c._broken_sprite.global_scale.x, c._broken_sprite.global_scale.y, "%s: sem achatar" % id)
+		c._set_state(S.ACTIVE)
+		assert_false(c._broken_sprite.visible, "%s: consertada esconde" % id)
+		assert_eq(body.self_modulate.a, 1.0)
+
 func test_leaving_area_pauses_work() -> void:
 	var c := add_construction(level, &"solar_panel")
 	c.start_work()

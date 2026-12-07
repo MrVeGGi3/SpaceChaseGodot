@@ -12,6 +12,8 @@ const BAND_COLORS : Dictionary[StringName, Color] = {
 	&"critical": Color(0.05, 0.05, 0.05),
 }
 const NO_POWER_COLOR := Color(0.90, 0.25, 0.20)
+const WARNING_ICON_SIZE := 26
+const NO_POWER_ICON : Texture2D = preload("res://assets/icons/events/power_outage.png")
 
 @onready var player : Player = get_tree().get_first_node_in_group("player")
 @onready var hour_label = $HourLabel
@@ -32,7 +34,7 @@ const NO_POWER_COLOR := Color(0.90, 0.25, 0.20)
 @onready var sanity_bar: ProgressBar = $SanityVBoxContainer/SanityProgressBar
 @onready var time_scale_label: Label = $TimeScaleLabel
 ## Imprevistos em andamento (EventDirector).
-@onready var event_label: Label = $EventLabel
+@onready var event_label: RichTextLabel = $EventLabel
 @onready var survival : SurvivalSystem = $"../SurvivalSystem"
 ## Barras por id de status (Vitals.IDS) e o rótulo de tempo restante de cada uma.
 @onready var bars : Dictionary[StringName, ProgressBar] = {
@@ -155,14 +157,27 @@ func show_no_power(without_power : bool) -> void:
 		energy_label.remove_theme_color_override("font_color")
 	_update_warnings()
 
+## Um aviso por linha, com o ícone do imprevisto (ou "⚠") na frente.
 func _update_warnings() -> void:
-	var lines : PackedStringArray = []
+	var warnings : Array = []
 	if _without_power:
-		lines.append("⚠ %s" % tr("WARNING_NO_POWER"))
+		warnings.append([NO_POWER_ICON, tr("WARNING_NO_POWER")])
 	for event in _events:
-		lines.append("⚠ %s: %s" % [tr(event.name_key), tr(event.description_key)])
-	event_label.text = "\n".join(lines)
-	event_label.visible = not lines.is_empty()
+		warnings.append([event.icon, "%s: %s" % [tr(event.name_key), tr(event.description_key)]])
+	event_label.clear()
+	event_label.push_paragraph(HORIZONTAL_ALIGNMENT_CENTER)
+	for i in warnings.size():
+		if i > 0:
+			event_label.newline()
+		var icon : Texture2D = warnings[i][0]
+		if icon:
+			event_label.add_image(icon, WARNING_ICON_SIZE, WARNING_ICON_SIZE, Color.WHITE, INLINE_ALIGNMENT_CENTER)
+			event_label.add_text(" ")
+		else:
+			event_label.add_text("⚠ ")
+		event_label.add_text(warnings[i][1])
+	event_label.pop()
+	event_label.visible = not warnings.is_empty()
 
 func _on_resource_changed(id : StringName, value : float) -> void:
 	match id:

@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="GameEventData" format=3]
 
 [ext_resource type="Script" path="res://data/game_event_data.gd" id="1_event"]
+[ext_resource type="Texture2D" path="res://assets/icons/events/power_outage.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_event")
 id = &"power_outage"
 name_key = "EVENT_POWER_OUTAGE"
 description_key = "EVENT_POWER_OUTAGE_DES"
+icon = ExtResource("2_icon")
 severity = 1
 duration_minutes = 360.0
 targets = Array[StringName]([&"synthesizer"])

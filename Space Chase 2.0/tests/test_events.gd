@@ -180,13 +180,18 @@ func test_old_saves_skip_grace() -> void:
 
 func test_hud_shows_active_events() -> void:
 	await _load("moderate")
-	var label : Label = level.status_hud.event_label
+	var label : RichTextLabel = level.status_hud.event_label
 	assert_false(label.visible)
 	director.start(&"power_outage")
 	assert_true(label.visible, "aviso aparece")
-	assert_true(label.tr("EVENT_POWER_OUTAGE") in label.text, "nome traduzido no aviso")
+	assert_true(label.tr("EVENT_POWER_OUTAGE") in label.get_parsed_text(), "nome traduzido no aviso")
 	director.simulate(director.data(&"power_outage").duration_minutes)
 	assert_false(label.visible, "aviso some")
+
+func test_events_have_hud_icons() -> void:
+	await _load("moderate")
+	for id in [&"wind_gust", &"power_outage", &"sandstorm", &"oxygen_leak"]:
+		assert_true(director.data(id).icon != null, "%s tem ícone" % id)
 
 func test_active_events_are_saved_and_loaded() -> void:
 	await _load("interstellar")

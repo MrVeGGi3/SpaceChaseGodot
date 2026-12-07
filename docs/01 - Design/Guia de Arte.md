@@ -46,7 +46,7 @@ Todos os prompts estão prontos, um por arquivo, em **[[Prompts de Arte]]**: é 
 > A IA quase nunca mantém o enquadramento idêntico. Gere o quadro completo primeiro e **edite para trás**, anexando sempre o último quadro. Alinhe as camadas no GIMP antes de exportar.
 
 > [!note] Construções quebradas e ícones de imprevistos
-> O código ainda não usa `images/constructions/broken/*` nem `icons/events/*`. Quando as imagens existirem, me avise: trocar o sprite no estado `BROKEN` e pôr o ícone no aviso do HUD é pequeno.
+> Ligados no código desde 2026-12-07: `broken_texture` em `data/constructions/*.tres` e `icon` em `data/events/*.tres`. Imprevisto novo: gerar o ícone em `icons/events/` e preencher o `icon` do `.tres`.
 
 ## Lote 1 (2026-12-03)
 25 imagens importadas com `tools/import_art.py` (originais em `art_source/`, fora do projeto Godot e do git). Cada construção foi encaixada no **mesmo tamanho de tela da antiga**, então as cenas não mudaram; quadros e versões quebradas usam o mesmo recorte da imagem pronta (ficam alinhados). Fundos em 1920×1080; menu, cabine, interior e carregamento ajustados para escala 0,6.
@@ -70,7 +70,7 @@ O importador agora zera uma moldura de 6 px depois do chroma key: alguns origina
 - [ ] `icons/resources/energy` e `hydrogen`: saíram como a estufa (o Gemini copiou a âncora anexada). Prompts trocados para anexar `metal.png`.
 - [ ] Nave no mapa: veio com um pedaço de chão; a borda dele ficou amarelo-esverdeada mesmo com o verde tirado de tudo. Prompt corrigido ("no ground"). Encaixada à mão na pegada da antiga (altura 440, base em y=498, centro x=201 na tela de 377×661) para as colisões continuarem valendo.
 - [ ] `water_condenser_4` gerado, guardado em `art_source/` até sair `_1..3` (trocar os quatro juntos e ajustar a cena).
-- [ ] Código: sprite `broken/*` no estado `BROKEN`, `icons/events/*` no aviso do HUD e `icons/tools/repair_robot.png` na linha de robôs.
+- [x] Código: `ConstructionData.broken_texture` troca o sprite quando quebrada/em conserto (escala uniforme: o condensador quebrado não fica achatado); `GameEventData.icon` na frente de cada aviso do HUD (sem energia usa o de apagão; a recicladora fica com "⚠"); ícone do robô na linha de robôs.
 
 ### Usar o importador nas próximas
 ```
@@ -148,9 +148,9 @@ Legenda de "Ajustar cena": proporção mudou → as escalas/colisões dessa cena
 |---|---|---|---|
 | [x] | `images/backgrounds/mars_ground.png` | Chão de Marte | feito: `MarsGround` no `main_level`, repetido, escala 0,5 |
 | ½ | `sprites/player/idle_*`, `walk_*` (5 de 15; ver lote 1) | Jogador (Barry) | sim (animações) |
-| ½ | `images/constructions/broken/*` (6 de 6) | Construção quebrada | sim (sprite no `BROKEN`) — falta o código |
-| ½ | `icons/events/*` (4 de 4) | Ícones | sim (aviso do HUD) — falta o código |
-| ½ | `icons/tools/repair_robot.png` | Ícones | sim (linha de robôs) — falta o código |
+| [x] | `images/constructions/broken/*` (6 de 6) | Construção quebrada | feito: `ConstructionData.broken_texture` |
+| [x] | `icons/events/*` (4 de 4) | Ícones | feito: `GameEventData.icon` no aviso do HUD |
+| [x] | `icons/tools/repair_robot.png` | Ícones | feito: linha de robôs |
 
 ## 6. Licença
 Antes de publicar ou vender, conferir os termos de uso do Gemini para imagens geradas e guardar os prompts usados (esta nota já serve de registro).
