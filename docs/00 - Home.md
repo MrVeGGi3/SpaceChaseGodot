@@ -48,6 +48,9 @@ atualizado: 2026-12-02
 ### 05 — Balanceamento
 - [[Tabela de Balanceamento]] — todos os números, GDD vs. código
 
+### 07 — QA
+- [[QA e UI]] — revisões do agente `qa-ui`, com capturas
+
 ### 06 — Roadmap
 - [[Roadmap]]
 
