@@ -26,11 +26,12 @@ Escopo: HUD depois dos lotes de arte 2 (ícones, nave, radar), sprites de constr
 ![[construcoes_intactas_x_quebradas.jpg|700]]
 
 ### 2. Avisos de imprevisto com pouco contraste e por cima da nave — média
-- [ ] Corrigido
+- [x] Corrigido *(2026-12-08: `EventLabel` com `StyleBoxFlat` preto 55 %, cantos 6, margem 8/4; alinhado à esquerda; `offset_right` 790. Com 5 avisos o bloco vai até y≈355 sem tocar a nave; cobre o jogador se ele estiver logo abaixo do HUD — aceitável, rever se incomodar.)*
 - **Onde:** `levels/main_level.tscn` → `StatusHUD/EventLabel`; `ui/hud/status_hud.gd` (`_update_warnings`).
 - **O que acontece:** texto laranja-claro sobre chão laranja (~2,4:1, só lê pelo contorno); ícones da tempestade e do apagão somem no chão; com 5 linhas o bloco desce até y≈255 e passa por cima da nave; centralizado, os ícones ficam em zigue-zague. Quebra de linha ok em todos os idiomas (pt/ru deixam uma palavra sozinha na linha da recicladora); CJK ok.
 - **Correção:** `StyleBoxFlat` de fundo (preto 55%, cantos 6, margem 8/4); alinhar à esquerda; `offset_right` ≈ 790.
 
+![[avisos_fundo_escuro.jpg|700]]
 ![[avisos_pt_BR.jpg|700]]
 ![[avisos_zoom.jpg|700]]
 ![[avisos_ru.jpg|700]]

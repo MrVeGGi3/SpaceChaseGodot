@@ -157,7 +157,8 @@ func show_no_power(without_power : bool) -> void:
 		energy_label.remove_theme_color_override("font_color")
 	_update_warnings()
 
-## Um aviso por linha, com o ícone do imprevisto (ou "⚠") na frente.
+## Um aviso por linha, alinhado à esquerda sobre fundo escuro (QA #2), com o ícone do
+## imprevisto (ou "⚠") na frente.
 func _update_warnings() -> void:
 	var warnings : Array = []
 	if _without_power:
@@ -165,7 +166,7 @@ func _update_warnings() -> void:
 	for event in _events:
 		warnings.append([event.icon, "%s: %s" % [tr(event.name_key), tr(event.description_key)]])
 	event_label.clear()
-	event_label.push_paragraph(HORIZONTAL_ALIGNMENT_CENTER)
+	event_label.push_paragraph(HORIZONTAL_ALIGNMENT_LEFT)
 	for i in warnings.size():
 		if i > 0:
 			event_label.newline()
