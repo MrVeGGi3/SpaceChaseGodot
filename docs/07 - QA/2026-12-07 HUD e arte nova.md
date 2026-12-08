@@ -17,7 +17,7 @@ Escopo: HUD depois dos lotes de arte 2 (ícones, nave, radar), sprites de constr
 ## Achados
 
 ### 1. Condensador pronto aparece como laje e quebrado vira outro objeto — média/alta
-- [ ] Corrigido
+- [x] Corrigido *(2026-12-08: a cena passou a usar só a animação "Constructed" com a arte nova `images/constructions/water_condenser.png`, escala uniforme 0,364 e sem `autoplay`, como o painel solar. Os quadros antigos 1..4 (foto) saíram da cena. O `build_stage_sprite` não foi ligado: os quadros de obra novos ainda não foram gerados (ver [[Prompts de Arte]]); ligar quando chegarem. Colisão (~237×145) ficou maior que o desenho; rever junto.)*
 - **Onde:** `entities/constructions/water_condenser.tscn` (nó `AnimatedSprite2D`, `autoplay = "1"`); o nó raiz não liga `build_stage_sprite`, então `Construction._update_visuals` não troca a animação.
 - **O que acontece:** pronto fica no quadro "1" (laje cinza, arte antiga); quebrado aparece o desenho novo, mais estreito e alto; consertado volta a laje. Bug antigo; o sprite de quebrada deixou o contraste gritante.
 - **Correção:** ligar `build_stage_sprite = NodePath("AnimatedSprite2D")` no `WaterCondenser` e tirar o `autoplay`; atualizar o comentário "Só o robô de conserto" em `construction.gd`. Revisar a escala 0,5 × 0,364 quando chegarem os quadros novos.

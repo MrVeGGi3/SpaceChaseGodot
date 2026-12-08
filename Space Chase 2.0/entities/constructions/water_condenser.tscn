@@ -1,10 +1,7 @@
-[gd_scene load_steps=14 format=3 uid="uid://cixii2imoxisb"]
+[gd_scene load_steps=11 format=3 uid="uid://cixii2imoxisb"]
 
-[ext_resource type="Texture2D" uid="uid://blgnmfy3pxki4" path="res://assets/sprites/water_condenser/water_condenser_1.png" id="1_dmvmu"]
+[ext_resource type="Texture2D" uid="uid://bu160wjoed6e5" path="res://assets/images/constructions/water_condenser.png" id="1_dmvmu"]
 [ext_resource type="Script" path="res://entities/constructions/construction.gd" id="1_k6ows"]
-[ext_resource type="Texture2D" uid="uid://cfcfpm54dl4pa" path="res://assets/sprites/water_condenser/water_condenser_2.png" id="2_kkagc"]
-[ext_resource type="Texture2D" uid="uid://dpdy5upkuanlb" path="res://assets/sprites/water_condenser/water_condenser_3.png" id="3_k6ows"]
-[ext_resource type="Texture2D" uid="uid://haha8g8fbivm" path="res://assets/sprites/water_condenser/water_condenser_4.png" id="4_mijtm"]
 [ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://assets/fonts/efourpro_opr_p.ttf" id="5_kkagc"]
 [ext_resource type="Texture2D" uid="uid://bprnrlptjv0yk" path="res://assets/icons/resources/water.png" id="7_mijtm"]
 
@@ -16,30 +13,6 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_dmvmu")
-}],
-"loop": true,
-"name": &"1",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_kkagc")
-}],
-"loop": true,
-"name": &"2",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("3_k6ows")
-}],
-"loop": true,
-"name": &"3",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("4_mijtm")
 }],
 "loop": true,
 "name": &"Constructed",
@@ -127,10 +100,9 @@ scale = Vector2(1.37055, 0.655266)
 shape = SubResource("RectangleShape2D_tlvb7")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-scale = Vector2(0.5, 0.364)
+scale = Vector2(0.364, 0.364)
 sprite_frames = SubResource("SpriteFrames_q1vk7")
 animation = &"Constructed"
-autoplay = "1"
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 collision_layer = 4

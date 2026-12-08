@@ -22,7 +22,8 @@ var data : ConstructionData
 @export var progress_bar : ProgressBar
 ## AnimationPlayer com "construction_progress_color" e "maintenance_progress_color".
 @export var progress_color : AnimationPlayer
-## Só o robô de conserto: animações "1".."4" durante a obra e "Constructed".
+## Só o robô de conserto: animações "1".."4" durante a obra e "Constructed". As outras
+## cenas têm só "Constructed" (os quadros de obra do condensador ainda não foram gerados).
 @export var build_stage_sprite : AnimatedSprite2D
 
 var state : State = State.PLACING
@@ -345,7 +346,7 @@ func _update_visuals() -> void:
 
 ## Quebrada (ou em conserto): o sprite principal some e o desenho de quebrada aparece
 ## no mesmo lugar. Filho do sprite para herdar posição e ordem de desenho; a escala
-## é uniforme (a menor das duas), porque o condensador antigo é achatado na cena.
+## é uniforme (a menor das duas), caso alguma cena achate o sprite principal.
 func _update_broken_sprite() -> void:
 	var body := _body_sprite()
 	if body == null or data == null or data.broken_texture == null:
