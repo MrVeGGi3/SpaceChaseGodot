@@ -11,6 +11,8 @@ enum State { PLACING, PENDING, BUILDING, ACTIVE, BROKEN, REPAIRING }
 
 const MIN_BUILD_TIME_RATIO := 0.25
 const ROBOT_ICON : Texture2D = preload("res://assets/icons/tools/repair_robot.png")
+## Lado do ícone e dos botões −/+ da linha de robôs.
+const ROBOT_ROW_ICON_SIZE := 28
 var data : ConstructionData
 
 @export_group("Nós")
@@ -277,21 +279,34 @@ func _build_robot_row() -> void:
 	robot_row.position = build_button.position + Vector2(0, build_button.size.y + 4)
 	robot_row.custom_minimum_size.x = build_button.size.x
 	robot_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	_robot_minus = Button.new()
-	_robot_minus.text = "−"
+	_robot_minus = _make_robot_button("−")
 	_robot_minus.pressed.connect(func(): ConstructionSystem.unassign_robot(self))
 	var robot_icon := TextureRect.new()
 	robot_icon.texture = ROBOT_ICON
 	robot_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	robot_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	robot_icon.custom_minimum_size = Vector2(22, 22)
+	robot_icon.custom_minimum_size = Vector2(ROBOT_ROW_ICON_SIZE, ROBOT_ROW_ICON_SIZE)
 	_robot_label = Label.new()
-	_robot_plus = Button.new()
-	_robot_plus.text = "+"
+	# Contorno para ler sobre a armação branca das obras (QA #3).
+	_robot_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	_robot_label.add_theme_constant_override("outline_size", 4)
+	_robot_plus = _make_robot_button("+")
 	_robot_plus.pressed.connect(func(): ConstructionSystem.assign_robot(self))
 	for node in [_robot_minus, robot_icon, _robot_label, _robot_plus]:
 		robot_row.add_child(node)
 	add_child(robot_row)
+
+func _make_robot_button(text : String) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.custom_minimum_size = Vector2(ROBOT_ROW_ICON_SIZE, ROBOT_ROW_ICON_SIZE)
+	button.add_theme_font_size_override("font_size", 20)
+	return button
+
+## Centraliza a linha sob o botão de obra/conserto; o texto muda de largura por idioma.
+func _center_robot_row() -> void:
+	robot_row.reset_size()
+	robot_row.position.x = build_button.position.x + (build_button.size.x - robot_row.size.x) / 2.0
 
 ## Mostra a linha de robôs com o jogador perto de uma obra/conserto.
 func _update_robot_row() -> void:
@@ -303,6 +318,7 @@ func _update_robot_row() -> void:
 	_robot_label.text = tr("CONS_ROBOTS_ASSIGNED") % [assigned_robots, ConstructionSystem.free_robots()]
 	_robot_minus.disabled = assigned_robots <= 0
 	_robot_plus.disabled = ConstructionSystem.free_robots() <= 0
+	_center_robot_row()
 
 # --- visual -----------------------------------------------------------------
 

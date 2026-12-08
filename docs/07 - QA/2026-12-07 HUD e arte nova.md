@@ -39,11 +39,12 @@ Escopo: HUD depois dos lotes de arte 2 (ícones, nave, radar), sprites de constr
 ![[avisos_cmn.jpg|700]]
 
 ### 3. Linha de robôs sem contorno, descentralizada, botões −/+ minúsculos — média
-- [ ] Corrigido
+- [x] Corrigido *(2026-12-08: rótulo com contorno preto de 4 px; −/+ 28×28 com fonte 20; ícone 28 px (`ROBOT_ROW_ICON_SIZE`); `_center_robot_row()` faz `reset_size()` e centraliza sob o botão a cada atualização. Teste `test_robot_row_is_centered_under_build_button`.)*
 - **Onde:** `entities/constructions/construction.gd` (`_build_robot_row`, `_update_robot_row`).
 - **O que acontece:** rótulo branco sem contorno some sobre a armação branca; a linha cresce para a direita e passa 50–80 px do botão Fix (pior em ru); − e + quase invisíveis; ícone de 22 px pequeno.
 - **Correção:** contorno preto de 4 px no rótulo; centralizar sob o botão depois de mudar o texto (`reset_size()` + ajuste de `position.x`); −/+ com `custom_minimum_size` 28×28; ícone 28 px.
 
+![[linha_robos_centrada_ru.jpg|700]]
 ![[linha_robos_a.jpg|700]]
 ![[linha_robos_b.jpg|700]]
 

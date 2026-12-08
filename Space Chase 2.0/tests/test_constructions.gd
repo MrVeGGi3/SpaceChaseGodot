@@ -193,6 +193,16 @@ func test_robot_row_shows_near_unfinished_work() -> void:
 	c._robot_minus.pressed.emit()
 	assert_eq(c.assigned_robots, 0, "botão − libera")
 
+func test_robot_row_is_centered_under_build_button() -> void:
+	add_construction(level, &"repair_robot", S.ACTIVE)
+	var c := add_construction(level, &"hydroponics", S.PENDING)
+	c.player_inside = true
+	c._update_robot_row()
+	await wait_frames(1)  # o contêiner só cresce com o texto no frame seguinte
+	var row_center : float = c.robot_row.position.x + c.robot_row.size.x / 2.0
+	var button_center : float = c.build_button.position.x + c.build_button.size.x / 2.0
+	assert_true(absf(row_center - button_center) < 1.0, "linha centrada sob o botão")
+
 func test_limits_and_cost() -> void:
 	ResourceStore.set_amount(&"metal", 1000)
 	assert_true(ConstructionSystem.can_build(&"water_condenser"))
