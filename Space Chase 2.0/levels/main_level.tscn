@@ -637,7 +637,7 @@ offset_right = 98.0
 offset_bottom = 57.0
 theme_override_fonts/font = ExtResource("19_0x7jq")
 theme_override_font_sizes/font_size = 30
-text = "BUILD_BUTTON"
+text = "HUD_BUILD"
 horizontal_alignment = 1
 
 [node name="StudiesButton" type="Button" parent="StatusHUD/ToolsControl"]

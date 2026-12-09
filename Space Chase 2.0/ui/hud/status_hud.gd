@@ -196,7 +196,7 @@ func _process(_delta):
 	date_label.text = "%02d/%02d" % [TimeManager.day, TimeManager.month]
 	
 	
-	time_scale_label.text = tr("TIME_SCALE") + ("0 x" if TimeManager.paused else "%d x" % TimeManager.speed)
+	time_scale_label.text = tr("TIME_SCALE") + ": " + ("0 x" if TimeManager.paused else "%d x" % TimeManager.speed)
 	_update_countdowns()
 
 	

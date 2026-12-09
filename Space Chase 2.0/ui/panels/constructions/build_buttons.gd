@@ -26,7 +26,7 @@ func refresh() -> void:
 	for id in buttons:
 		var at_limit := ConstructionSystem.is_at_limit(id)
 		buttons[id].disabled = at_limit
-		buttons[id].text = "Construído" if at_limit else tr("BUILD_BUTTON")
+		buttons[id].text = "CONS_BUILT" if at_limit else "BUILD_BUTTON"
 
 func _build(id : StringName) -> void:
 	var placer : BuildPlacer = get_tree().get_first_node_in_group(&"build_placer")

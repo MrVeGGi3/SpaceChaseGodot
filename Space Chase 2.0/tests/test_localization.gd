@@ -72,3 +72,20 @@ func test_key_changes_with_locale() -> void:
 	assert_true(en != pt and en != "PAUSE", "PAUSE: en=%s pt=%s" % [en, pt])
 	label.free()
 	TranslationServer.set_locale(previous)
+
+## QA #6: espaço ou tab no começo/fim de uma célula aparece desalinhado na tela.
+func test_csv_cells_have_no_surrounding_whitespace() -> void:
+	var file := FileAccess.open("res://localization/space_chase.csv", FileAccess.READ)
+	while not file.eof_reached():
+		var row := file.get_csv_line()
+		for i in row.size():
+			if row[i] != row[i].strip_edges():
+				fail("%s, coluna %d: espaço sobrando em \"%s\"" % [row[0], i, row[i]])
+
+## QA #6: em ru os rótulos do HUD estavam trocados ("Назад" no Construir).
+func test_hud_labels_in_russian() -> void:
+	var previous := TranslationServer.get_locale()
+	TranslationServer.set_locale("ru")
+	assert_eq(String(TranslationServer.translate("HUD_BUILD")), "Строить")
+	assert_eq(String(TranslationServer.translate("STUDIES_TITLE")), "Исследования")
+	TranslationServer.set_locale(previous)

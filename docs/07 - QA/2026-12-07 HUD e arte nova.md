@@ -63,7 +63,10 @@ Escopo: HUD depois dos lotes de arte 2 (ícones, nave, radar), sprites de constr
 - **Correção:** descer o `build_button` para a base do sprite em cada cena, ou fundo do botão mais transparente.
 
 ### 6. Rótulos do HUD errados ou cortados — média
-- [ ] Corrigido
+- [x] Corrigido *(2026-12-09: ru com `BUILD_BUTTON` = "Строить" e `STUDIES_BUTTON` = "Исследования"; espaços e tabs tirados de todas as células do CSV; "Escala de Tempo: 1 x". O rótulo do HUD ganhou chave própria `HUD_BUILD` ("Obras" em pt/es, decisão do usuário: "Construir" em fonte 30 não cabe); o botão do painel continua com `BUILD_BUTTON` = "Construir". O "Construído" fixo em `build_buttons.gd` virou a chave `CONS_BUILT`. Testes `test_csv_cells_have_no_surrounding_whitespace` e `test_hud_labels_in_russian`. "ESTUDIOS" (es) passa um pouco da borda do quadro, mas é legível.)*
+
+![[hud_obras_pt_es.jpg|700]]
+![[hud_ru.jpg|700]]
 - **Onde:** `localization/space_chase.csv`; `ui/hud/status_hud.gd` (escala de tempo).
 - **O que acontece:** em ru `BUILD_BUTTON` = "Назад" (Voltar) e `STUDIES_BUTTON` = "Строить" (trocados); em pt/es "CONST" parece cortado; espaços/tabs no começo de valores (es, cmn, ru); "Escala de Tempo1 x" sem ": ".
 - **Correção:** corrigir as células e tirar os espaços; "CONSTRUIR" com o rótulo mais largo ou fonte 26; `tr("TIME_SCALE") + ": " + ...`.
