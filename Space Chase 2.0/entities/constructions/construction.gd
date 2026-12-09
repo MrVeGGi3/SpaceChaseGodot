@@ -13,6 +13,10 @@ const MIN_BUILD_TIME_RATIO := 0.25
 const ROBOT_ICON : Texture2D = preload("res://assets/icons/tools/repair_robot.png")
 ## Lado do ícone e dos botões −/+ da linha de robôs.
 const ROBOT_ROW_ICON_SIZE := 28
+## Quanto o botão de obra/conserto sobe sobre a base do desenho (QA #5).
+const BUILD_BUTTON_OVERLAP := 12.0
+## Base do desenho (pixels opacos) por textura, para não ler a imagem a cada construção.
+static var _art_bottom_cache := {}
 var data : ConstructionData
 
 @export_group("Nós")
@@ -64,6 +68,7 @@ func _ready() -> void:
 	TimeManager.tick.connect(simulate)
 	TimeManager.paused_changed.connect(_on_time_paused_changed)
 	ConstructionSystem.registry_changed.connect(_update_robot_row)
+	_place_build_button()
 	_build_robot_row()
 	_hide_ui()
 	_update_visuals()
@@ -272,6 +277,31 @@ func _on_time_paused_changed(paused : bool) -> void:
 			player.play_working_sound()
 
 # --- robôs -------------------------------------------------------------------
+
+## Põe o botão de obra/conserto na base do desenho, centrado: no meio ele cobria a
+## fumaça e as rachaduras da quebrada (QA #5). A linha de robôs vem logo abaixo.
+func _place_build_button() -> void:
+	var body := _body_sprite()
+	if body == null:
+		return
+	var anim : StringName = &"Constructed" if body.sprite_frames.has_animation(&"Constructed") else body.animation
+	var tex := body.sprite_frames.get_frame_texture(anim, 0)
+	if tex == null:
+		return
+	var bottom := _art_bottom(tex)
+	if not body.centered:
+		bottom += tex.get_size().y / 2.0
+	var art_bottom := body.position.y + (body.offset.y + bottom) * body.scale.y
+	build_button.position = Vector2(body.position.x - build_button.size.x / 2.0,
+			art_bottom - BUILD_BUTTON_OVERLAP)
+
+## Base dos pixels opacos da textura, relativa ao centro (sem escala).
+static func _art_bottom(tex : Texture2D) -> float:
+	if not _art_bottom_cache.has(tex):
+		var img := tex.get_image()
+		var used := img.get_used_rect() if img else Rect2i(Vector2i.ZERO, tex.get_size())
+		_art_bottom_cache[tex] = used.end.y - tex.get_size().y / 2.0
+	return _art_bottom_cache[tex]
 
 func _build_robot_row() -> void:
 	robot_row = HBoxContainer.new()

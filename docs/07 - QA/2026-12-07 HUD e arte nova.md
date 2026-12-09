@@ -56,7 +56,9 @@ Escopo: HUD depois dos lotes de arte 2 (ícones, nave, radar), sprites de constr
 ![[quebradas_ru.jpg|700]]
 
 ### 5. Botão Fix cobre o desenho de quebrada — baixa/média
-- [ ] Corrigido
+- [x] Corrigido *(2026-12-09: `Construction._place_build_button()` põe o botão centrado na base dos pixels opacos do desenho (sobe só `BUILD_BUTTON_OVERLAP` = 12 px), e a linha de robôs vem abaixo. A posição do botão nas cenas deixou de valer. Teste `test_build_button_sits_at_art_base`.)*
+
+![[botao_na_base_ru.jpg|700]]
 - **O que acontece:** justamente com o jogador perto, a fumaça e as rachaduras ficam atrás do botão.
 - **Correção:** descer o `build_button` para a base do sprite em cada cena, ou fundo do botão mais transparente.
 

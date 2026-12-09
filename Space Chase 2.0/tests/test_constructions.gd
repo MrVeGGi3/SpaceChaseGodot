@@ -69,6 +69,19 @@ func test_build_button_uses_translation_keys() -> void:
 	c._on_body_entered(level.player)
 	assert_eq(c.build_button.text, "CONS_FIX", "voltou perto da quebrada: consertar")
 
+## QA #5: o botão fica na base do desenho, não no meio, e a linha de robôs logo abaixo.
+func test_build_button_sits_at_art_base() -> void:
+	for id in [&"hydroponics", &"miner_robot", &"repair_robot", &"solar_panel", &"synthesizer", &"water_condenser"]:
+		var c := add_construction(level, id, S.ACTIVE)
+		var body : AnimatedSprite2D = c._body_sprite()
+		var tex : Texture2D = body.sprite_frames.get_frame_texture(&"Constructed" if body.sprite_frames.has_animation(&"Constructed") else body.animation, 0)
+		var art_bottom : float = body.position.y + Construction._art_bottom(tex) * body.scale.y
+		var b : Button = c.build_button
+		assert_true(b.position.y > body.position.y, "%s: botão abaixo do centro do desenho" % id)
+		assert_true(absf(b.position.y - (art_bottom - Construction.BUILD_BUTTON_OVERLAP)) < 0.01, "%s: encosta na base" % id)
+		assert_true(absf(b.position.x + b.size.x / 2.0 - body.position.x) < 1.0, "%s: centrado" % id)
+		assert_true(c.robot_row.position.y >= b.position.y + b.size.y, "%s: robôs abaixo do botão" % id)
+
 func test_leaving_area_pauses_work() -> void:
 	var c := add_construction(level, &"solar_panel")
 	c.start_work()
