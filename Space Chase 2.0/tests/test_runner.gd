@@ -18,6 +18,13 @@ func _run() -> void:
 	var total_tests := 0
 	for file in _test_files():
 		var script : Script = load(TESTS_DIR + "/" + file)
+		if script == null or not script.can_instantiate():
+			# Erro de parse: sem isto o arquivo sumia da suíte e ela dava "0 falhas".
+			if filter == "" or filter in file:
+				print("\n== ", file)
+				print("  FALHA (não carregou: erro de parse?)")
+				total_failures += 1
+			continue
 		var methods : Array = script.get_script_method_list().filter(
 			func(m): return m.name.begins_with("test_") and (filter == "" or filter in file or filter in m.name))
 		if methods.is_empty():

@@ -64,4 +64,4 @@ Caminhos relativos a `Space Chase 2.0/` (`res://`), depois da Fase 2 ([[ADR-003 
 ## Outros
 - `localization/space_chase.csv` (+ `.xlsx` fonte) → `.translation` por idioma ([[Localização]]).
 - `assets/` — arte, áudio, fontes, modelos; sem scripts.
-- `tests/` — suíte headless (`tools/run_tests.sh`); `tests/fixtures/legacy_saves/` guarda saves v0.
+- `tests/` — suíte headless (`tools/run_tests.sh`; arquivo de teste que não carrega conta como falha); `tests/fixtures/legacy_saves/` guarda saves v0.
