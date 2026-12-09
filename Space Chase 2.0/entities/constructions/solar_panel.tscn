@@ -147,4 +147,4 @@ offset_right = 82.0
 offset_bottom = 68.0
 theme_override_fonts/font = ExtResource("2_gd6r8")
 theme_override_font_sizes/font_size = 25
-text = "Construct"
+text = "CONS_BUILD"

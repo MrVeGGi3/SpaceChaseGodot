@@ -188,7 +188,7 @@ offset_right = 73.0
 offset_bottom = 27.0
 theme_override_fonts/font = ExtResource("6_ig0we")
 theme_override_font_sizes/font_size = 25
-text = "Construir"
+text = "CONS_BUILD"
 
 [node name="RobotProgressBar" type="ProgressBar" parent="."]
 offset_left = -60.0

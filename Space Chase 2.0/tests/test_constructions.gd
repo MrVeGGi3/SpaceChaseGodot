@@ -57,6 +57,18 @@ func test_broken_sprite_swaps_with_state() -> void:
 		assert_false(c._broken_sprite.visible, "%s: consertada esconde" % id)
 		assert_eq(body.self_modulate.a, 1.0)
 
+## QA #4: o botão recebe a chave de tradução, não texto fixo em inglês.
+func test_build_button_uses_translation_keys() -> void:
+	var c := add_construction(level, &"hydroponics", S.PENDING)
+	c._on_body_entered(level.player)
+	assert_eq(c.build_button.text, "CONS_BUILD", "pendente: construir")
+	c._set_state(S.ACTIVE)
+	c.break_down()
+	assert_eq(c.build_button.text, "CONS_FIX", "quebrou com o jogador perto: consertar")
+	c._on_body_exited(level.player)
+	c._on_body_entered(level.player)
+	assert_eq(c.build_button.text, "CONS_FIX", "voltou perto da quebrada: consertar")
+
 func test_leaving_area_pauses_work() -> void:
 	var c := add_construction(level, &"solar_panel")
 	c.start_work()

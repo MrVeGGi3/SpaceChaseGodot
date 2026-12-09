@@ -49,7 +49,7 @@ Escopo: HUD depois dos lotes de arte 2 (ícones, nave, radar), sprites de constr
 ![[linha_robos_b.jpg|700]]
 
 ### 4. Botão "Fix"/"Construct" fixo em inglês — média
-- [ ] Corrigido
+- [x] Corrigido *(2026-12-09: chaves `CONS_BUILD`/`CONS_FIX` nos 5 idiomas; `construction.gd` põe a chave no `build_button` (tradução automática do Button) e as 6 cenas usam `CONS_BUILD`. Teste `test_build_button_uses_translation_keys`; `test_scene_keys_exist_and_auto_translate` cobre as cenas.)*
 - **Onde:** `construction.gd` (`build_button.text = "Fix"/"Construct"`) e o `text` das cenas de construção (`repair_robot.tscn` tem "Construir").
 - **Correção:** chaves `CONS_FIX` e `CONS_BUILD` nos 5 idiomas, `tr()` no código e a chave no `text` das cenas.
 
@@ -85,6 +85,11 @@ Escopo: HUD depois dos lotes de arte 2 (ícones, nave, radar), sprites de constr
 ![[nave_mapa.jpg|500]]
 ![[verde_nas_quebradas.jpg|700]]
 ![[icones_40px_marte.jpg|700]]
+
+### 9. Botão "Conversion" do sintetizador fixo em inglês — baixa
+- [ ] Corrigido
+- **Onde:** `synthesizer.tscn` (`text = "Conversion"`). Achado ao corrigir o #4.
+- **Correção:** chave nova nos 5 idiomas, como no #4.
 
 ## Não verificado
 - 1920×1080 real, ultrawide e 4:3 (a tela limitou a janela a 1224×677 / 1024×677; com `canvas_items` o HUD só escala).

@@ -159,7 +159,7 @@ func break_down() -> void:
 	maintenance_timer = 0.0
 	_set_state(State.BROKEN)
 	if player_inside:
-		build_button.text = "Fix"
+		build_button.text = "CONS_FIX"
 		build_button.show()
 		if open_button:
 			open_button.hide()
@@ -223,7 +223,7 @@ func _on_body_entered(body : Node2D) -> void:
 		return
 	player_inside = true
 	if state in [State.PENDING, State.BROKEN]:
-		build_button.text = "Construct" if state == State.PENDING else "Fix"
+		build_button.text = "CONS_BUILD" if state == State.PENDING else "CONS_FIX"
 		build_button.show()
 	if progress_bar and assigned_robots > 0:
 		progress_bar.show()

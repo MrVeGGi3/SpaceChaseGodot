@@ -120,8 +120,7 @@ offset_right = 80.0
 offset_bottom = 30.0
 theme_override_fonts/font = ExtResource("5_kkagc")
 theme_override_font_sizes/font_size = 20
-text = "Construct
-"
+text = "CONS_BUILD"
 
 [node name="WaterCondenserProgressBar" type="ProgressBar" parent="."]
 offset_left = -59.0
