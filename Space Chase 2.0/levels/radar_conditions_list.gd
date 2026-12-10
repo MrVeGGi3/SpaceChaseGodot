@@ -6,6 +6,8 @@ extends Node2D
 @onready var radar_conditions_animation_player: AnimationPlayer = $RadarConditionsAnimationPlayer
 @onready var radar_closed: AudioStreamPlayer = $RadarClosed
 
+const ROW_FONT_SIZE := 20
+
 # kind -> { name_key, progress_label, deposit_button }
 var _rows := {}
 
@@ -19,11 +21,16 @@ func _ready() -> void:
 func _add_row(kind : StringName, name_key : String, can_deposit : bool) -> void:
 	var name_label := Label.new()
 	var progress_label := Label.new()
+	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	for label in [name_label, progress_label]:
+		label.add_theme_font_size_override("font_size", ROW_FONT_SIZE)
 	conditions.add_child(name_label)
 	conditions.add_child(progress_label)
 	var button : Button = null
 	if can_deposit:
 		button = Button.new()
+		button.add_theme_font_size_override("font_size", ROW_FONT_SIZE)
 		button.pressed.connect(_on_deposit_pressed.bind(kind))
 		conditions.add_child(button)
 	else:
@@ -31,6 +38,7 @@ func _add_row(kind : StringName, name_key : String, can_deposit : bool) -> void:
 	_rows[kind] = {"name_key": name_key, "name": name_label, "progress": progress_label, "button": button}
 
 func _close() -> void:
+	radar_conditions_animation_player.stop(true)
 	radar_closed.play()
 	hide()
 
@@ -55,8 +63,11 @@ func _update_row(c : Dictionary) -> void:
 func _on_deposit_pressed(kind : StringName) -> void:
 	GameManager.deposit(kind)
 
-func _play_radar_animation():
+## Abre com o zoom a partir do radar da cabine.
+func open() -> void:
 	radar_conditions_animation_player.play("open_radar")
+	radar_conditions_animation_player.advance(0) # sem um quadro em tamanho cheio
+	show()
 
 func _on_close_radar_pressed() -> void:
 	radar_closed.play()

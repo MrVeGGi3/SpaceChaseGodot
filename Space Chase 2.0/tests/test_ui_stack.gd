@@ -168,3 +168,22 @@ func test_esc_in_game_confirmation_windows() -> void:
 	assert_true(screen.visible, "slots continuam")
 	await _esc()
 	assert_true(level.pause_menu.visible, "voltou à pausa")
+
+## QA #7: ESC no meio do zoom fecha o radar; reabrir termina no tamanho cheio.
+func test_esc_closes_radar_while_opening() -> void:
+	level = await load_level(true)
+	var radar = level.radar_conditions_list
+	level.cockpit._on_cockpit_pressed()
+	assert_true(radar.visible, "radar aberto")
+	await _esc()
+	await wait_frames(3)
+	assert_false(radar.visible, "ESC fechou o radar")
+	assert_false(tree.paused, "não pausou")
+	level.cockpit._on_cockpit_pressed()
+	radar.radar_conditions_animation_player.advance(1.0)
+	assert_true(radar.visible, "reabriu")
+	assert_eq(radar.scale, Vector2.ONE)
+	assert_eq(radar.position, Vector2.ZERO)
+	radar._on_close_radar_pressed()
+	radar.radar_conditions_animation_player.advance(0.6)
+	assert_false(radar.visible, "VOLTAR fecha")

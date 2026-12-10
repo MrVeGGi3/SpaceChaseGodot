@@ -86,3 +86,29 @@ func test_construction_card_summary() -> void:
 	panel.refresh()
 	var text : String = panel.status_labels[&"solar_panel"].text
 	assert_true(text.contains(panel.tr("CONS_STATUS_READY") % 2), "texto das prontas no card")
+
+## QA #7: a lista e o VOLTAR cabem no círculo do radar, sem luz por cima da tela.
+func test_radar_list_fits_in_circle() -> void:
+	const CENTER := Vector2(576, 324)
+	const RADIUS := 258.0
+	const RESOURCE_BAR_TOP := 527.0
+	var radar = level.radar_conditions_list
+	var previous := TranslationServer.get_locale()
+	assert_eq(radar.find_children("*", "Light2D", true, false).size(), 0, "sem luz no radar")
+	gm.nozzle_metal = gm.NOZZLE_METAL_GOAL # linha com "✔"
+	gm.reactor_metal = gm.REACTOR_METAL_GOAL
+	radar.open()
+	radar.radar_conditions_animation_player.advance(1.0)
+	for locale in ["en", "pt_BR", "cmn", "es", "ru"]:
+		TranslationServer.set_locale(locale)
+		await wait_frames(4)
+		var close : Control = radar.get_node("CloseRadar")
+		var cells : Array = radar.conditions.get_children()
+		for control : Control in cells + [close]:
+			var rect := control.get_global_rect()
+			for corner in [rect.position, rect.end, Vector2(rect.end.x, rect.position.y), Vector2(rect.position.x, rect.end.y)]:
+				if corner.distance_to(CENTER) > RADIUS:
+					fail("%s: %s sai do círculo em %s" % [locale, rect, corner])
+			assert_false(control != close and rect.intersects(close.get_global_rect()), "%s: VOLTAR cobre a lista" % locale)
+		assert_true(close.get_global_rect().end.y < RESOURCE_BAR_TOP, "%s: VOLTAR sob a barra de recursos" % locale)
+	TranslationServer.set_locale(previous)

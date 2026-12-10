@@ -72,7 +72,9 @@ Escopo: HUD depois dos lotes de arte 2 (ícones, nave, radar), sprites de constr
 - **Correção:** corrigir as células e tirar os espaços; "CONSTRUIR" com o rótulo mais largo ou fonte 26; `tr("TIME_SCALE") + ": " + ...`.
 
 ### 7. Radar: tela lavada e lista sobreposta — média
-- [ ] Corrigido
+- [x] Corrigido *(2026-12-09: `DirectionalLight2D` e o clarão das animações removidos; abrir pela cabine chama `open()`, que toca o zoom. Lista e VOLTAR em tamanho real (sem escala), dentro do círculo e fora da barra de recursos; painel cinza removido. Nome comprido quebra linha: em ru o "(гипердвигатель)" fica em cima da marca ciano da arte, mas legível. Testes `test_radar_list_fits_in_circle` (5 idiomas) e `test_esc_closes_radar_while_opening`.)*
+
+![[radar_lista_no_circulo.jpg|700]]
 - **Onde:** `levels/radar_conditions_list.gd` (`_play_radar_animation` nunca é chamada; `DirectionalLight2D` fica em 1.0).
 - **O que acontece:** a luz aditiva clareia tudo, inclusive o HUD; VOLTAR cobre "ROBÔS DE CONSERTO 0/10"; "Depositar" sai do círculo. Antigo (igual com o radar antigo). A arte nova encaixa.
 - **Correção:** tocar a animação ao abrir (ou `energy = 0` no RESET); descer `CloseRadar` (`offset_top` ≈ 470); reduzir a escala do `TakeOffChecklist` para caber no círculo.

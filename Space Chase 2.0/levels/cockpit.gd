@@ -36,7 +36,7 @@ func _process(_delta : float) -> void:
 
 func _on_cockpit_pressed() -> void:
 	radar_opened.play()
-	radar_conditions_list.show()
+	radar_conditions_list.open()
 
 func _on_take_off_button_pressed() -> void:
 	if is_launching:
