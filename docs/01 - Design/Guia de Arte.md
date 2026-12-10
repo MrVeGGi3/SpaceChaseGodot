@@ -55,7 +55,7 @@ Todos os prompts estão prontos, um por arquivo, em **[[Prompts de Arte]]**: é 
 - [ ] `idle_down`: restos verdes da estufa dos dois lados.
 - [ ] `idle_side`: saiu de costas (igual ao `idle_up`). Prompt corrigido para perfil.
 - [ ] Barry em cima de um ladrilho laranja de chão em todas as poses. Prompt corrigido (sem chão).
-- [ ] Fumaça/vapor das quebradas (`rassor`, `synthesizer`) e o vidro da `hydroponics` quebrada ficaram esverdeados (semitransparentes sobre o verde). Aceitável; se incomodar, pedir "smoke in dark grey, fully opaque cartoon puffs".
+- [x] Fumaça/vapor das quebradas (`rassor`, `synthesizer`) e o vidro da `hydroponics` quebrada ficaram esverdeados (semitransparentes sobre o verde). Aceitável; se incomodar, pedir "smoke in dark grey, fully opaque cartoon puffs". *(2026-12-09: neutralizado nos PNGs.)*
 - [ ] `water_condenser_1..4` (só a imagem do painel foi trocada; no mapa o condensador ainda usa os quadros antigos).
 - [x] Interior da nave: cama, dispensers e console do fundo viraram áreas clicáveis (brilho ciano no hover, dica traduzida). Objetos antigos apagados.
 - [x] Nave no mapa (`sprites/space_shuttle.png`) trocada no lote 2.
@@ -68,7 +68,7 @@ O importador agora zera uma moldura de 6 px depois do chroma key: alguns origina
 
 **Refazer / pendente:**
 - [x] `icons/resources/energy` e `hydrogen`: saíram como a estufa (o Gemini copiou a âncora anexada). Refeitos anexando `metal.png` e importados.
-- [ ] Nave no mapa: veio com um pedaço de chão; a borda dele ficou amarelo-esverdeada mesmo com o verde tirado de tudo. Prompt corrigido ("no ground"). Encaixada à mão na pegada da antiga (altura 440, base em y=498, centro x=201 na tela de 377×661) para as colisões continuarem valendo.
+- [x] Nave no mapa: veio com um pedaço de chão; a borda dele ficou amarelo-esverdeada mesmo com o verde tirado de tudo. Prompt corrigido ("no ground"). Encaixada à mão na pegada da antiga (altura 440, base em y=498, centro x=201 na tela de 377×661) para as colisões continuarem valendo. *(2026-12-09: chão recolorido no PNG e nave reduzida para 0,95 na cena. Reimportar o original desfaz o retoque.)*
 - [ ] `water_condenser_4` gerado, guardado em `art_source/` até sair `_1..3` (trocar os quatro juntos e ajustar a cena).
 - [x] Código: `ConstructionData.broken_texture` troca o sprite quando quebrada/em conserto (escala uniforme: o condensador quebrado não fica achatado); `GameEventData.icon` na frente de cada aviso do HUD (sem energia usa o de apagão; a recicladora fica com "⚠"); ícone do robô na linha de robôs.
 

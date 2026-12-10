@@ -190,7 +190,7 @@ func test_hud_shows_active_events() -> void:
 
 func test_events_have_hud_icons() -> void:
 	await _load("moderate")
-	for id in [&"wind_gust", &"power_outage", &"sandstorm", &"oxygen_leak"]:
+	for id in [&"wind_gust", &"power_outage", &"sandstorm", &"oxygen_leak", &"recycler_failure"]:
 		assert_true(director.data(id).icon != null, "%s tem ícone" % id)
 
 func test_active_events_are_saved_and_loaded() -> void:

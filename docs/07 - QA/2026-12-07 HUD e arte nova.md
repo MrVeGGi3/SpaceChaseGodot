@@ -83,12 +83,13 @@ Escopo: HUD depois dos lotes de arte 2 (ícones, nave, radar), sprites de constr
 ![[radar_antigo.jpg|700]]
 
 ### 8. Arte — baixa
-- [ ] Nave no mapa: chão com borda amarelo-esverdeada (parece grama); ~665 px de altura numa tela de 648, nariz atrás do painel ESTUDOS.
-- [ ] Estufa quebrada com verde chapado no vidro; fumaça verde no rassor e no sintetizador (sobra do chroma key).
-- [ ] `events/power_outage.png` fraco em tamanho pequeno.
-- [ ] `recycler_failure` sem ícone ("⚠" destoa): gerar `icons/events/recycler_failure.png`.
+- [x] Nave no mapa: chão com borda amarelo-esverdeada (parece grama); ~665 px de altura numa tela de 648, nariz atrás do painel ESTUDOS. *(2026-12-09: chão recolorido para terra de Marte; nave em escala 0,95 na posição (948, 382), inteira abaixo do HUD.)*
+- [x] Estufa quebrada com verde chapado no vidro; fumaça verde no rassor e no sintetizador (sobra do chroma key). *(2026-12-09: verde trocado por cinza-azulado nos PNGs de hydroponics, rassor, synthesizer e solar_panel.)*
+- [x] `events/power_outage.png` fraco em tamanho pequeno. *(2026-12-09: redesenhado em SVG, raio amarelo riscado de vermelho.)*
+- [x] `recycler_failure` sem ícone ("⚠" destoa): gerar `icons/events/recycler_failure.png`. *(2026-12-09: feito em SVG, gota rachada com setas, ligado no `recycler_failure.tres`.)*
 - Demais ícones: RGBA, sem halo, coerentes e legíveis em 40 px.
 
+![[arte_retocada_mapa.jpg|700]]
 ![[nave_mapa.jpg|500]]
 ![[verde_nas_quebradas.jpg|700]]
 ![[icones_40px_marte.jpg|700]]

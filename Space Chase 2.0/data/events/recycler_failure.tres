@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="GameEventData" format=3]
 
 [ext_resource type="Script" path="res://data/game_event_data.gd" id="1_event"]
+[ext_resource type="Texture2D" path="res://assets/icons/events/recycler_failure.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_event")
 id = &"recycler_failure"
 name_key = "EVENT_RECYCLER_FAILURE"
 description_key = "EVENT_RECYCLER_FAILURE_DES"
+icon = ExtResource("2_icon")
 severity = 2
 only_difficulties = Array[StringName]([&"realistic"])
 duration_minutes = 0.0

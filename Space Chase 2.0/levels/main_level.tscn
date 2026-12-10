@@ -249,8 +249,8 @@ z_index = 1
 position = Vector2(454, 299)
 
 [node name="SpaceShuttle" parent="." instance=ExtResource("22_0jwsq")]
-position = Vector2(948, 280)
-scale = Vector2(1.51391, 1.51391)
+position = Vector2(948, 382)
+scale = Vector2(0.95, 0.95)
 
 [node name="InsideSpaceShuttle" parent="." instance=ExtResource("22_y21cn")]
 visible = false
