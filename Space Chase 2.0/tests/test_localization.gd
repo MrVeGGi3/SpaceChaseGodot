@@ -89,3 +89,22 @@ func test_hud_labels_in_russian() -> void:
 	assert_eq(String(TranslationServer.translate("HUD_BUILD")), "Строить")
 	assert_eq(String(TranslationServer.translate("STUDIES_TITLE")), "Исследования")
 	TranslationServer.set_locale(previous)
+
+## QA #10: o painel do sintetizador e o carregamento tinham textos fixos em português.
+func test_synthesizer_and_loading_have_no_fixed_text() -> void:
+	const UNITS := ["L", "A/h"]
+	for scene_path in ["res://ui/panels/synthesizer/synthesizer_panel.tscn", "res://ui/menus/loading/loading_screen.tscn"]:
+		var root : Node = load(scene_path).instantiate()
+		for node in root.find_children("*", "", true, false):
+			if not (node is Label or node is Button or node is Window):
+				continue
+			var text : String = (node.title if node is Window else node.text).strip_edges()
+			if text != "" and text not in UNITS and not _key_re.search(text):
+				fail("%s: texto fixo \"%s\"" % [scene_path.get_file(), text])
+		root.free()
+	var previous := TranslationServer.get_locale()
+	for key in load("res://ui/menus/loading/loading_screen.gd").CURIOSITIES:
+		for locale in LOCALES:
+			TranslationServer.set_locale(locale)
+			assert_false(TranslationServer.translate(key) == key, "%s sem tradução em %s" % [key, locale])
+	TranslationServer.set_locale(previous)

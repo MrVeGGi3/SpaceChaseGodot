@@ -102,10 +102,18 @@ Escopo: HUD depois dos lotes de arte 2 (ícones, nave, radar), sprites de constr
 - **Correção:** chave nova nos 5 idiomas, como no #4.
 
 ### 10. Textos fixos em português no painel do sintetizador e na tela de carregamento — média
-- [ ] Corrigido
+- [x] Corrigido *(2026-12-10: chaves `SYNTH_*`, `LOADING`, `DID_YOU_KNOW` e `CURIOSITY_*` nos 5 idiomas; títulos centralizados. Curiosidades corrigidas: Lua (Armstrong), Laika (primeira a orbitar, não a primeira no espaço) e radiação (Marte recebe, não emite); a do sono em pé foi reescrita. "Syntetizor" virou "Synthesizer" em inglês. Teste `test_synthesizer_and_loading_have_no_fixed_text`.)*
+
+![[sintetizador_carregamento_traduzidos.jpg|700]]
 - **Onde:** `ui/panels/synthesizer/synthesizer_panel.tscn` ("Sintetizador", "Confirmar", "Apagar", "Voltar" e a confirmação de apagar); `ui/menus/loading/loading_screen.gd` e `.tscn` (curiosidades, "Você Sabia?"). Achado ao corrigir o #9, só pelo código.
 - **O que acontece:** quem joga em outro idioma vê esses textos em português. Uma curiosidade está errada: o primeiro a pisar na Lua foi Neil Armstrong (1969); Gagarin foi o primeiro no espaço (1961).
 - **Correção:** chaves nos 5 idiomas, como no #4; corrigir a curiosidade.
+
+### 11. Painel do sintetizador desorganizado — média
+- [ ] Corrigido
+- **Onde:** `ui/panels/synthesizer/synthesizer_panel.tscn`. Achado nas capturas do #10.
+- **O que acontece:** as 3 conversões não têm seta nem alinhamento (não dá para saber o que vira o quê); ícones passam por cima da barra de status; botões por cima da barra de recursos; o fundo translúcido deixa o mapa competir com o conteúdo.
+- **Correção:** refazer o layout com uma linha por conversão (entrada → saída), fundo opaco e botões fora do HUD.
 
 ## Não verificado
 - 1920×1080 real, ultrawide e 4:3 (a tela limitou a janela a 1224×677 / 1024×677; com `canvas_items` o HUD só escala).

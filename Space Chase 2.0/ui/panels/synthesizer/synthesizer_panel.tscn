@@ -46,7 +46,8 @@ offset_top = 120.0
 offset_right = 903.0
 offset_bottom = 187.0
 theme = ExtResource("2_4ci0f")
-text = "Sintetizador"
+text = "CONS_SYNTHESIZER"
+horizontal_alignment = 1
 
 [node name="HydrogenToEnergy" type="Control" parent="."]
 layout_mode = 3
@@ -329,7 +330,7 @@ theme_override_font_sizes/font_size = 30
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_kfh1p")
 theme_override_styles/hover = SubResource("StyleBoxFlat_r5tii")
 theme_override_styles/normal = SubResource("StyleBoxFlat_uyddd")
-text = "Confirmar"
+text = "SYNTH_CONFIRM"
 
 [node name="ClearButton" type="Button" parent="."]
 offset_left = 533.0
@@ -341,10 +342,10 @@ theme_override_font_sizes/font_size = 30
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2clrb")
 theme_override_styles/hover = SubResource("StyleBoxFlat_ijd0y")
 theme_override_styles/normal = SubResource("StyleBoxFlat_n75mq")
-text = "Apagar"
+text = "SYNTH_CLEAR"
 
 [node name="ConfirmEraseWindow" type="Window" parent="."]
-title = "Apagar"
+title = "SYNTH_CLEAR"
 position = Vector2i(400, 300)
 size = Vector2i(400, 200)
 visible = false
@@ -357,7 +358,7 @@ offset_right = 94.0
 offset_bottom = 197.0
 theme_override_fonts/font = ExtResource("10_kfh1p")
 theme_override_font_sizes/font_size = 25
-text = "Sim"
+text = "YES_WINDOW_CONFIRM"
 
 [node name="Description" type="Label" parent="ConfirmEraseWindow"]
 offset_left = 14.0
@@ -365,7 +366,7 @@ offset_top = 69.0
 offset_right = 400.0
 offset_bottom = 104.0
 theme_override_font_sizes/font_size = 25
-text = "Tem certeza que deseja apagar?"
+text = "SYNTH_CLEAR_CONFIRM"
 
 [node name="No" type="Button" parent="ConfirmEraseWindow"]
 offset_left = 308.0
@@ -374,7 +375,7 @@ offset_right = 399.0
 offset_bottom = 199.0
 theme_override_fonts/font = ExtResource("10_kfh1p")
 theme_override_font_sizes/font_size = 25
-text = "Não"
+text = "NO_WINDOW_CONFIRM"
 
 [node name="BackButton" type="Button" parent="."]
 offset_left = 193.0
@@ -383,7 +384,7 @@ offset_right = 322.0
 offset_bottom = 616.0
 theme_override_fonts/font = ExtResource("10_kfh1p")
 theme_override_font_sizes/font_size = 30
-text = "Voltar"
+text = "BACK_HIDE"
 
 [connection signal="text_changed" from="HydrogenToEnergy/HydrogenInput" to="." method="_on_hydrogen_input_text_changed"]
 [connection signal="text_changed" from="WaterToHydrogenOxygen/WaterInput" to="." method="_on_water_input_text_changed"]

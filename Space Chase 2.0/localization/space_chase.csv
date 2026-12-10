@@ -38,7 +38,7 @@ CONS_MINER_ROBOT,Miner Robot,Robô de Mineração,采矿机器人,Robot Minero,�
 CONS_WATER_CONDENSER,Water Condenser,Condensador de Água,水凝器,Condensador de Agua,Водо-конденсатор
 CONS_HYDROPONICS,HIdroponics,Hidropônica,水培系统,Hidropónicos,Гидропоника
 CONS_SOLAR_PANEL,Solar Panel,Painel Solar,太阳能板,Panel Solar,Солнечная панель
-CONS_SYNTHESIZER,Syntetizor,Sintetizador,合成器,Sintetizador,Синтезатор
+CONS_SYNTHESIZER,Synthesizer,Sintetizador,合成器,Sintetizador,Синтезатор
 CONS_MINER_DES,Collect Metal,Encontra Metal no Ambiente,在环境中探测金属,Recolectar Metal del Entorno,Сбор металла из окружающей среды
 CONS_HYDROPONICS_DES,Generate Food,Gera Orgânicos e Alimentos,生成有机物和食物,Generar Alimentos y Orgánicos,Извлечение воды из воздуха
 CONS_SYNTHESIZER_DES,Convert Resources,Converte Recursos em outros,转换资源,Convertir Recursos,Преобразовать ресурсы
@@ -134,3 +134,18 @@ INTERIOR_MUSIC,Listen to music,Ouvir música,听音乐,Escuchar música,Слуш
 EVENT_REPAIR,Fix: %s (%d kg),Consertar: %s (%d kg),修复：%s（%d 公斤）,Reparar: %s (%d kg),Починить: %s (%d кг)
 EVENT_RECYCLER_FAILURE,Water recycler failure,Falha na recicladora,水回收器故障,Falla del reciclador,Сбой рециркулятора воды
 EVENT_RECYCLER_FAILURE_DES,The ship is losing water. Fix the recycler inside the ship.,A nave está perdendo água. Conserte a recicladora dentro da nave.,飞船正在流失水。请在飞船内修理回收器。,La nave está perdiendo agua. Repara el reciclador dentro de la nave.,Корабль теряет воду. Почините рециркулятор внутри корабля.
+SYNTH_CONFIRM,Confirm,Confirmar,确认,Confirmar,Принять
+SYNTH_CLEAR,Clear,Apagar,清除,Borrar,Стереть
+SYNTH_CLEAR_CONFIRM,Clear all the fields?,Apagar todos os campos?,清除所有输入？,¿Borrar todos los campos?,Стереть все поля?
+LOADING,Loading,Carregando,加载中,Cargando,Загрузка
+DID_YOU_KNOW,Did You Know?,Você Sabia?,你知道吗？,¿Sabías que...?,А вы знали?
+CURIOSITY_WATER,"In space, drinking water is purified with silver or iodine.","No espaço, a água de beber é purificada com prata ou iodo.",在太空中，饮用水用银或碘来净化。,"En el espacio, el agua potable se purifica con plata o yodo.",В космосе питьевую воду очищают серебром или йодом.
+CURIOSITY_YEAR,A year on Mars lasts 687 Earth days.,Um ano em Marte equivale a 687 dias terrestres.,火星上的一年相当于687个地球日。,Un año en Marte equivale a 687 días terrestres.,Год на Марсе длится 687 земных дней.
+CURIOSITY_SLEEP,"With no up or down in space, astronauts can even sleep standing.","Sem cima nem baixo no espaço, os astronautas podem até dormir em pé.",太空中没有上下之分，宇航员甚至可以站着睡觉。,"Sin arriba ni abajo en el espacio, los astronautas pueden hasta dormir de pie.",В космосе нет верха и низа: космонавты могут спать даже стоя.
+CURIOSITY_RADIATION,The surface of Mars gets a lot of radiation: you need proper gear.,A superfície de Marte recebe muita radiação: é preciso equipamento adequado.,火星表面辐射很强，必须配备合适的装备。,La superficie de Marte recibe mucha radiación: hace falta equipo adecuado.,Поверхность Марса сильно облучается: нужно особое снаряжение.
+CURIOSITY_GRAVITY,Gravity on Mars is 62% weaker than on Earth.,A gravidade de Marte é 62% menor que a da Terra.,火星的重力比地球小62%。,La gravedad de Marte es un 62% menor que la de la Tierra.,Гравитация Марса на 62% слабее земной.
+CURIOSITY_TRAVEL,The trip to Mars takes 6 to 9 months.,A viagem até Marte leva de 6 a 9 meses.,前往火星需要6到9个月。,El viaje a Marte dura de 6 a 9 meses.,Полёт до Марса занимает от 6 до 9 месяцев.
+CURIOSITY_TSIOLKOVSKY,The father of modern astronautics: Konstantin Tsiolkovsky.,O pai da astronáutica moderna: Konstantin Tsiolkovsky.,现代航天之父：康斯坦丁·齐奥尔科夫斯基。,El padre de la astronáutica moderna: Konstantín Tsiolkovski.,Отец современной космонавтики: Константин Циолковский.
+CURIOSITY_LAIKA,"The first animal to orbit the Earth: Laika the dog, in 1957.","O primeiro animal a orbitar a Terra: a cadela Laika, em 1957.",第一只环绕地球的动物：1957年的小狗莱卡。,"El primer animal en orbitar la Tierra: la perra Laika, en 1957.","Первое животное на орбите Земли: собака Лайка, 1957 год."
+CURIOSITY_MOON,"The first person to walk on the Moon: Neil Armstrong, in 1969.","O primeiro homem a pisar na Lua: Neil Armstrong, em 1969.",第一个登上月球的人：1969年的尼尔·阿姆斯特朗。,"El primer hombre en pisar la Luna: Neil Armstrong, en 1969.","Первый человек на Луне: Нил Армстронг, 1969 год."
+CURIOSITY_RASSOR,RASSOR is the name of NASA's mining robot.,RASSOR é o nome do robô de mineração da NASA.,RASSOR是美国宇航局采矿机器人的名字。,RASSOR es el nombre del robot minero de la NASA.,RASSOR — так называется робот-шахтёр NASA.

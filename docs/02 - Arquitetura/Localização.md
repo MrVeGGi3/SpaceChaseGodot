@@ -26,14 +26,13 @@ func _process(delta):
 > Em `Control`s (Label, Button, Window.title…), basta colocar a **chave** no texto do nó no editor: com `auto_translate_mode` ligado (padrão), o Godot traduz e reage à troca de idioma (`NOTIFICATION_TRANSLATION_CHANGED`). Os 9 scripts de localização e as dezenas de `tr()` em `_process` podem ser apagados.
 
 ## Problemas
-- Textos **hardcoded em português**: curiosidades do loading, `"Construído"` (SpawnButton), `"Construct"/"Fix"` (botões de obra), `"Não Criado"` (slot vazio), mensagens de estudo (`"kg de"`, `"horas de"`), `GameManager.const_status`.
+- Textos **hardcoded em português**: `"Não Criado"` (slot vazio), mensagens de estudo (`"kg de"`, `"horas de"`), `GameManager.const_status`.
 - Lógica de idioma específica (`if locale == "cmn"`) para ordem de palavras em `studies.gd` → usar placeholders na própria tradução (`"+{amount} kg de {resource}"`).
 - Chave com espaço: `"NO_ITENS_TO FLIGHT"`.
 - `cons_localization.gd` usa `CONS_SOLAR_PANEL` como descrição do painel (título repetido).
-- Curiosidade incorreta: "O primeiro homem a pisar na Lua: Yuri Gagarin em 1961" — Gagarin foi o primeiro humano **no espaço** (1961); o primeiro na Lua foi Neil Armstrong (1969).
 
 ## Proposta
 1. ~~Colocar as chaves direto nos nós e remover os scripts de `scripts/localization/`.~~ ✅ Fase 2.8
-2. Mover curiosidades e textos hardcoded para o CSV.
+2. Mover os textos hardcoded restantes para o CSV (curiosidades: ✅ QA #10).
 3. Usar `tr("KEY").format({...})` com placeholders nomeados.
 4. Persistir o idioma escolhido em `user://settings.cfg`.

@@ -74,8 +74,7 @@ offset_top = 16.0
 offset_right = 420.0
 offset_bottom = 88.0
 theme = SubResource("Theme_hqqwj")
-text = "Carregando
-"
+text = "LOADING"
 
 [node name="QuizBackground" type="MeshInstance2D" parent="."]
 modulate = Color(0.0431373, 1, 1, 0.32549)
@@ -85,24 +84,26 @@ mesh = SubResource("BoxMesh_r6j04")
 
 [node name="DidYouKnowLabel" type="Label" parent="."]
 layout_mode = 0
-offset_left = 404.0
+offset_left = 116.0
 offset_top = 175.0
-offset_right = 662.0
+offset_right = 988.0
 offset_bottom = 236.0
 theme_override_fonts/font = ExtResource("7_baggh")
 theme_override_font_sizes/font_size = 40
-text = "Você Sabia?"
+text = "DID_YOU_KNOW"
+horizontal_alignment = 1
 
 [node name="CuriositiesLabel" type="Label" parent="."]
 layout_mode = 0
-offset_left = 147.0
+offset_left = 116.0
 offset_top = 304.0
-offset_right = 907.975
+offset_right = 988.0
 offset_bottom = 332.43
 theme_override_fonts/font = ExtResource("6_x6lgq")
 theme_override_font_sizes/font_size = 20
-text = "Um ano em marte equivale a 600 dias terrestres?"
+text = "CURIOSITY_YEAR"
 horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="ChangeCuriosity" type="Timer" parent="."]
 wait_time = 2.0
