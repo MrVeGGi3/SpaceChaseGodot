@@ -95,9 +95,17 @@ Escopo: HUD depois dos lotes de arte 2 (ícones, nave, radar), sprites de constr
 ![[icones_40px_marte.jpg|700]]
 
 ### 9. Botão "Conversion" do sintetizador fixo em inglês — baixa
-- [ ] Corrigido
+- [x] Corrigido *(2026-12-10: chave `CONS_CONVERT` nos 5 idiomas; em ru "Конверсия", porque "Преобразовать" estoura o botão. `test_scene_keys_exist_and_auto_translate` cobre.)*
+
+![[botao_converter_idiomas.jpg|700]]
 - **Onde:** `synthesizer.tscn` (`text = "Conversion"`). Achado ao corrigir o #4.
 - **Correção:** chave nova nos 5 idiomas, como no #4.
+
+### 10. Textos fixos em português no painel do sintetizador e na tela de carregamento — média
+- [ ] Corrigido
+- **Onde:** `ui/panels/synthesizer/synthesizer_panel.tscn` ("Sintetizador", "Confirmar", "Apagar", "Voltar" e a confirmação de apagar); `ui/menus/loading/loading_screen.gd` e `.tscn` (curiosidades, "Você Sabia?"). Achado ao corrigir o #9, só pelo código.
+- **O que acontece:** quem joga em outro idioma vê esses textos em português. Uma curiosidade está errada: o primeiro a pisar na Lua foi Neil Armstrong (1969); Gagarin foi o primeiro no espaço (1961).
+- **Correção:** chaves nos 5 idiomas, como no #4; corrigir a curiosidade.
 
 ## Não verificado
 - 1920×1080 real, ultrawide e 4:3 (a tela limitou a janela a 1224×677 / 1024×677; com `canvas_items` o HUD só escala).

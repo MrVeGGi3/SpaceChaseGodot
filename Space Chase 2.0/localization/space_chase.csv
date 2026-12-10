@@ -102,6 +102,7 @@ CONS_STATUS_BUILDING,Under construction: %d (%d%%),Em construção: %d (%d%%),�
 CONS_STATUS_BROKEN,Broken: %d (%d%% fixed),Quebradas: %d (%d%% consertado),损坏：%d（已修复 %d%%）,Rotas: %d (%d%% reparado),Сломано: %d (починено %d%%)
 CONS_BUILD,Construct,Construir,建造,Construir,Построить
 CONS_FIX,Fix,Consertar,修理,Reparar,Починить
+CONS_CONVERT,Convert,Converter,转换,Convertir,Конверсия
 CONS_BUILT,Built,Construído,已建成,Construido,Построено
 WARNING_NO_POWER,No power: the ship is cold and dark (sanity drops faster).,Sem energia: a nave está fria e escura (a sanidade cai mais rápido).,没有电力：飞船又冷又暗（理智下降更快）。,Sin energía: la nave está fría y oscura (la cordura baja más rápido).,Нет энергии: в корабле холодно и темно (рассудок падает быстрее).
 TAKEOFF_MISSING_TITLE,Not ready for takeoff,Ainda não dá para decolar,尚无法起飞,Aún no se puede despegar,Взлёт пока невозможен

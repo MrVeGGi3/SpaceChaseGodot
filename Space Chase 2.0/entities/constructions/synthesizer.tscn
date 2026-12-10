@@ -133,7 +133,7 @@ offset_bottom = -14.0
 scale = Vector2(0.950428, 0.924587)
 theme_override_fonts/font = ExtResource("2_dutfx")
 theme_override_font_sizes/font_size = 25
-text = "Conversion"
+text = "CONS_CONVERT"
 
 [node name="SynthesizerProgressBar" type="ProgressBar" parent="."]
 offset_left = -54.0
