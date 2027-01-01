@@ -26,6 +26,9 @@ func start(id : StringName) -> bool:
 	_follow_mouse()
 	status_hud.hide()
 	constructions_panel.hide()
+	# Obra é do lado de fora: sem isto ele ficava "dentro", invisível e sem andar (B47).
+	if not GameManager.is_player_outside:
+		world.inside_space_shuttle.leave()
 	world.hide_ui_and_levels()
 	return true
 

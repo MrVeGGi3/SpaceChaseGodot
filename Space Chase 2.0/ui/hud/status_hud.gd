@@ -2,6 +2,9 @@ extends Control
 ## HUD: status com cores por faixa (GDD: verde/amarelo/vermelho/preto), contagem até a
 ## morte na barra preta, recursos, relógio e avisos (imprevistos, nave sem energia).
 
+## Obras ou Estudos vai abrir: os outros painéis fecham.
+signal panel_opening
+
 ## Faixas das barras de status (decididas em 2026-12-03).
 const WARNING_BELOW := 50.0
 const DANGER_BELOW := 25.0
@@ -216,6 +219,7 @@ func _on_accelerate_time_pressed() -> void:
 	TimeManager.cycle_speed()
 		
 func _on_construction_button_pressed() -> void:
+	panel_opening.emit()
 	constructions_sound.play()
 	studies_panel.close_all()
 	GameManager.synthesizer_requested = false
@@ -224,6 +228,7 @@ func _on_construction_button_pressed() -> void:
 func _on_studies_button_pressed() -> void:
 	if GameManager.studying:
 		return
+	panel_opening.emit()
 	studies_sound.play()
 	constructions_panel.hide()
 	GameManager.synthesizer_requested = false

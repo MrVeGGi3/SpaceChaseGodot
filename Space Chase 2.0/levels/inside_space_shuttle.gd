@@ -96,6 +96,9 @@ func _on_go_cabin_button_pressed() -> void:
 
 
 func _on_go_out_button_pressed() -> void:
+	leave()
+
+func leave() -> void:
 	visible = false
 	player.show()
 	GameManager.is_player_outside = true

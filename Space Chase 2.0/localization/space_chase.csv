@@ -28,7 +28,7 @@ ENTER_ROCKET,Enter,Entrar,进入,Entrar,Войти
 GO_OUT_BUTTON,Go out,Sair para Fora,出舱,Salir al Exterior,Выйти наружу
 COCKPIT_GO,Cockpit,Cabine de Decolagem,发射舱,Cabina de Despegue,Кабина пилота
 NO_ITEMS_TO_FLIGHT,Insuficcient Itens,Itens pendentes!,有待处理的物品!,¡Faltan Ítems!,Недостаточно предметов!
-TO_TAKE_OFF,To Take Off,Para Decolar,准备起飞,Listo para Despegar,Подготовка к взлёту
+TO_TAKE_OFF,Takeoff preparation,Preparar a decolagem,起飞准备,Preparar el despegue,Подготовка к взлёту
 HYPERDRIVE,Hyperdrive,Hiperdrive,超空间引擎,Hiperimpulsor,Гипердвигатель
 FUEL,Fuel,Combustível,燃料,Combustible,Топливо
 FIX_ROBOTS_NECESSARY,Fix Robots,Robôs de Conserto,修理机器人,Robots de Reparación,Ремонтные роботы
@@ -103,8 +103,6 @@ CONS_FIX,Fix,Consertar,修理,Reparar,Починить
 CONS_CONVERT,Convert,Converter,转换,Convertir,Преобразовать
 CONS_BUILT,Built,Construído,已建成,Construido,Построено
 WARNING_NO_POWER,No power: the ship is cold and dark (sanity drops faster).,Sem energia: a nave está fria e escura (a sanidade cai mais rápido).,没有电力：飞船又冷又暗（理智下降更快）。,Sin energía: la nave está fría y oscura (la cordura baja más rápido).,Нет энергии: в корабле холодно и темно (рассудок падает быстрее).
-TAKEOFF_MISSING_TITLE,Not ready for takeoff,Ainda não dá para decolar,尚无法起飞,Aún no se puede despegar,Взлёт пока невозможен
-TAKEOFF_MISSING_CLOSE,OK,OK,好的,OK,ОК
 TAKEOFF_LIFTOFF,Liftoff!,Decolagem!,起飞！,¡Despegue!,Взлёт!
 ENDING_NORMAL_NAME,Normal Ending,Final Normal,普通结局,Final Normal,Обычная концовка
 ENDING_NORMAL_TITLE,Escape from Mars,Fuga de Marte,逃离火星,Escape de Marte,Побег с Марса
@@ -148,11 +146,10 @@ SLOT_EMPTY,Empty,Vazio,空,Vacío,Пусто
 COCKPIT_RADAR,Radar,Radar,雷达,Radar,Радар
 COCKPIT_TAKE_OFF,Take off,Decolar,起飞,Despegar,Взлететь
 CONS_STOP,Stop,Parar,停止,Parar,Остановить
-OPEN_RADAR,Open radar,Abrir radar,打开雷达,Abrir radar,Открыть радар
-NOZZLE_HINT,Metal to fix the nozzle. Deposit it on the radar.,Metal para consertar o bico. Deposite no radar.,修理喷嘴所需的金属。请在雷达处存入。,Metal para reparar la tobera. Deposítalo en el radar.,Металл для ремонта сопла. Внесите его через радар.
-REACTOR_HINT,Metal to fix the reactor. Deposit it on the radar.,Metal para consertar o reator. Deposite no radar.,修理反应堆所需的金属。请在雷达处存入。,Metal para reparar el reactor. Deposítalo en el radar.,Металл для ремонта реактора. Внесите его через радар.
-FUEL_HINT,Hydrogen made in the synthesizer. Deposit it on the radar.,Hidrogênio feito no sintetizador. Deposite no radar.,由合成器制造的氢气。请在雷达处存入。,Hidrógeno hecho en el sintetizador. Deposítalo en el radar.,Водород из синтезатора. Внесите его через радар.
-ROBOTS_HINT,Build them in Build. Only finished and working robots count.,Construa em Obras. Só contam os prontos e funcionando.,在“建造”中制造。只计算已完工且正常运行的机器人。,Constrúyelos en Obras. Solo cuentan los terminados y en marcha.,Стройте в меню «Строить». Считаются только готовые и исправные.
+NOZZLE_HINT,Metal to fix the nozzle.,Metal para consertar o bico.,修理喷嘴所需的金属。,Metal para reparar la tobera.,Металл для ремонта сопла.
+REACTOR_HINT,Metal to fix the reactor.,Metal para consertar o reator.,修理反应堆所需的金属。,Metal para reparar el reactor.,Металл для ремонта реактора.
+FUEL_HINT,Hydrogen made in the synthesizer.,Hidrogênio feito no sintetizador.,由合成器制造的氢气。,Hidrógeno hecho en el sintetizador.,Водород из синтезатора.
+ROBOTS_HINT,Only finished and working robots count.,Só contam os prontos e funcionando.,只计算已完工且正常运行的机器人。,Solo cuentan los terminados y en marcha.,Считаются только готовые и исправные.
 STUDY_METALLURGY,Metallurgy,Metalurgia,冶金学,Metalurgia,Металлургия
 STUDY_BOTANY,Botany,Botânica,植物学,Botánica,Ботаника
 STUDY_ELECTRONICS,Electronics,Eletrônica,电子学,Electrónica,Электроника
@@ -188,3 +185,7 @@ SYNTH_MAX,Max,Máx.,最大,Máx.,Макс.
 SYNTH_STOCK,You have %s,Você tem %s,现有 %s,Tienes %s,Есть %s
 SYNTH_LIMIT,Up to %s now (limited by: %s),Dá para até %s agora (limite: %s),目前最多 %s（受限于：%s）,Hasta %s ahora (límite: %s),Сейчас до %s (предел: %s)
 SYNTH_MISSING,Not enough: %s,Falta: %s,不足：%s,Falta: %s,Не хватает: %s
+DEPOSIT_AMOUNT,Deposit %s,Depositar %s,存入 %s,Depositar %s,Внести %s
+OPEN_CONSTRUCTIONS,Open Build,Abrir Obras,打开建造,Abrir Obras,Открыть «Строить»
+TAKEOFF_READY,All set. You can take off!,Tudo pronto. Já dá para decolar!,一切就绪，可以起飞！,Todo listo. ¡Ya se puede despegar!,Всё готово. Можно взлетать!
+TAKEOFF_MISSING,%d of %d ready. Missing: %s,%d de %d prontos. Falta: %s,已完成 %d/%d。还缺：%s,%d de %d listos. Falta: %s,Готово %d из %d. Осталось: %s

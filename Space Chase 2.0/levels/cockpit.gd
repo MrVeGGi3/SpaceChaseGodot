@@ -1,6 +1,6 @@
 extends Node2D
-## Cabine: radar das condições de vitória e botão Decolar.
-## Sem as metas, Decolar abre a janela do que falta (fig. 2.12 do GDD);
+## Cabine: radar e console abrem a preparação para a decolagem (TakeoffPanel).
+## Sem as metas, Decolar mostra nele o que falta (fig. 2.12 do GDD);
 ## com as metas, toca a sequência de decolagem (3-2-1, tremor, fade) e abre o final.
 
 signal launch_finished
@@ -12,14 +12,13 @@ const SHAKE_PIXELS := 6.0
 
 @onready var radar_conditions_list: Node2D = $"../RadarConditionsList"
 @onready var cockpit_animation_player: AnimationPlayer = $CockpitAnimationPlayer
+@onready var takeoff_panel: TakeoffPanel = $"../TakeoffPanel"
 @onready var inside_space_shuttle: Node2D = $"../InsideSpaceShuttle"
 
 @onready var radar_opened: AudioStreamPlayer = $AudioManager/RadarOpened
 @export var end_screen : EndScreen
 
-## Janela "o que falta para decolar" e camada da decolagem, criadas em código.
-var missing_panel : PanelContainer
-var _missing_list : VBoxContainer
+## Camada da decolagem, criada em código.
 var _launch_layer : CanvasLayer
 var _countdown_label : Label
 var _fade : ColorRect
@@ -27,11 +26,14 @@ var is_launching := false
 var _shake_origin := Vector2.ZERO
 
 const INTERIOR := preload("res://levels/inside_space_shuttle.gd")
-const PANEL_THEME : Theme = preload("res://ui/themes/slate_panel.tres")
 
 func _ready() -> void:
 	_style_hotspots()
-	_build_missing_panel()
+	radar_conditions_list.opened.connect(takeoff_panel.show)
+	takeoff_panel.launch_requested.connect(_on_take_off_button_pressed)
+	takeoff_panel.visibility_changed.connect(func():
+		if not takeoff_panel.visible:
+			radar_conditions_list.close())
 	_build_launch_layer()
 
 ## Radar (tela da esquerda) e Decolar (console do meio): transparentes, com o mesmo
@@ -56,69 +58,11 @@ func _on_take_off_button_pressed() -> void:
 	if GameManager.get_win_game_status():
 		launch()
 	else:
-		show_missing()
+		takeoff_panel.show()
 
 func _on_go_to_shuttle_pressed() -> void:
 	visible = false
 	inside_space_shuttle.show()
-
-# --- o que falta ---------------------------------------------------------------
-
-func show_missing() -> void:
-	for child in _missing_list.get_children():
-		_missing_list.remove_child(child)
-		child.queue_free()
-	for c in GameManager.conditions():
-		_missing_list.add_child(RequirementRow.new(c))
-	missing_panel.show()
-
-func _build_missing_panel() -> void:
-	var layer := CanvasLayer.new()
-	layer.name = "MissingLayer"
-	layer.layer = 5
-	add_child(layer)
-	missing_panel = PanelContainer.new()
-	missing_panel.name = "MissingPanel"
-	missing_panel.custom_minimum_size = Vector2(780, 0)
-	missing_panel.theme = PANEL_THEME
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 16)
-	var title := Label.new()
-	title.text = "TAKEOFF_MISSING_TITLE"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 30)
-	_missing_list = VBoxContainer.new()
-	_missing_list.add_theme_constant_override("separation", 12)
-	var close := Button.new()
-	close.text = "TAKEOFF_MISSING_CLOSE"
-	close.custom_minimum_size = Vector2(120, 42)
-	close.add_theme_font_size_override("font_size", 20)
-	close.pressed.connect(missing_panel.hide)
-	# Os depósitos ficam no radar: atalho, para não ter de procurar a tela dele.
-	var radar := Button.new()
-	radar.name = "OpenRadar"
-	radar.text = "OPEN_RADAR"
-	radar.custom_minimum_size = Vector2(120, 42)
-	radar.add_theme_font_size_override("font_size", 20)
-	radar.pressed.connect(func():
-		missing_panel.hide()
-		_on_cockpit_pressed())
-	var actions := HBoxContainer.new()
-	actions.alignment = BoxContainer.ALIGNMENT_CENTER
-	actions.add_theme_constant_override("separation", 16)
-	for button : Button in [radar, close]:
-		actions.add_child(button)
-	for node in [title, _missing_list, actions]:
-		box.add_child(node)
-	missing_panel.add_child(box)
-	missing_panel.hide()
-	# O centro é do contêiner: o painel cresce com o texto e continua no meio da tela.
-	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	center.add_child(missing_panel)
-	layer.add_child(center)
-	UIStack.register(missing_panel)
 
 # --- decolagem -----------------------------------------------------------------
 

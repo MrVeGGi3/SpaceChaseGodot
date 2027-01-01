@@ -13,7 +13,7 @@ func before_each() -> void:
 	gm = tree.root.get_node("GameManager")
 	saves = tree.root.get_node("SaveSystem")
 	_real_endings_path = saves.endings_path
-	saves.endings_path = "user://test_endings.cfg"
+	saves.endings_path = saves.save_dir + "/endings.cfg"
 	DirAccess.remove_absolute(saves.endings_path)
 	store = tree.root.get_node("ResourceStore")
 	level = await load_level(true)
@@ -44,20 +44,53 @@ func test_missing_conditions() -> void:
 	assert_eq(gm.condition_progress(gm.conditions()[1]), "0/3500 kg")
 
 func test_takeoff_without_conditions_shows_what_is_missing() -> void:
-	var cockpit = level.cockpit
-	cockpit._on_take_off_button_pressed()
-	assert_true(cockpit.missing_panel.visible, "janela do que falta")
-	assert_false(cockpit.is_launching)
+	var panel : TakeoffPanel = level.takeoff_panel
+	level.cockpit._on_take_off_button_pressed()
+	assert_true(panel.visible, "painel de preparação")
+	assert_false(level.cockpit.is_launching)
 	assert_false(level.end_screen.visible, "não vence")
-	assert_eq(cockpit._missing_list.get_child_count(), 4, "4 condições listadas")
-	for row in cockpit._missing_list.get_children():
-		var marks : Array = row.get_children().filter(func(n): return n is CheckMark)
-		assert_false(marks[0].done, "%s falta" % row.condition.kind)
-		assert_true(row.get_child(0).texture != null, "%s com ícone" % row.condition.kind)
-		assert_true(tr(row.HINTS[row.condition.kind]) != row.HINTS[row.condition.kind], "%s explicado" % row.condition.kind)
-	cockpit.missing_panel.find_child("OpenRadar", true, false).pressed.emit()
-	assert_false(cockpit.missing_panel.visible, "o atalho fecha a janela")
-	assert_true(level.radar_conditions_list.visible, "e abre o radar")
+	assert_true(panel.launch_button.disabled, "Decolar desligado")
+	assert_eq(panel.rows.size(), 4, "4 condições listadas")
+	for kind in panel.rows:
+		var row : RequirementRow = panel.rows[kind]
+		assert_false(row.mark.done, "%s falta" % kind)
+		assert_true(row.icon.texture != null, "%s com ícone" % kind)
+		assert_true(tr(row.HINTS[kind]) != row.HINTS[kind], "%s explicado" % kind)
+
+func test_deposit_from_the_panel() -> void:
+	var panel : TakeoffPanel = level.takeoff_panel
+	store.set_all({&"metal": 450.5, &"hydrogen": 0})
+	panel.show()
+	var reactor := panel.rows[&"reactor"]
+	reactor.step_button.pressed.emit()
+	assert_almost(gm.reactor_metal, 100.0, "+100")
+	assert_almost(store.amount(&"metal"), 350.5, "o resto fica no estoque")
+	panel.refresh()
+	assert_true("350 kg" in reactor.all_button.text, "diz quanto vai gastar: %s" % reactor.all_button.text)
+	panel.rows[&"nozzle"].all_button.pressed.emit()
+	assert_almost(gm.nozzle_metal, 100.0, "não passa da meta")
+	reactor.all_button.pressed.emit()
+	assert_almost(store.amount(&"metal"), 0.0)
+	panel.refresh()
+	assert_true(panel.rows[&"nozzle"].mark.done)
+	assert_true(reactor.all_button.disabled and reactor.step_button.disabled, "sem metal")
+	assert_true(panel.tr("METAL") in reactor.all_button.text, "diz o que falta")
+	assert_true(panel.rows[&"fuel"].all_button.disabled, "sem hidrogênio")
+
+func test_launch_from_the_panel_and_shortcut_to_constructions() -> void:
+	var panel : TakeoffPanel = level.takeoff_panel
+	panel.show()
+	panel.rows[&"robots"].all_button.pressed.emit()
+	assert_true(level.constructions_panel.visible, "Abrir Obras")
+	assert_false(panel.visible, "um painel por vez")
+	level.constructions_panel.hide()
+	_meet_all_conditions()
+	panel.show()
+	assert_false(panel.launch_button.disabled, "tudo pronto")
+	panel.launch_button.pressed.emit()
+	assert_true(level.cockpit.is_launching, "decolou pelo painel")
+	assert_false(panel.visible)
+	level.cockpit.finish_launch()
 
 func test_takeoff_with_conditions_launches() -> void:
 	_meet_all_conditions()

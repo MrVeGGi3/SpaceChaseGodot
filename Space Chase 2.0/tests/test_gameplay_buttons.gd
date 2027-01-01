@@ -202,3 +202,30 @@ func test_only_one_work_at_a_time() -> void:
 	b.start_work()
 	assert_false(a.is_working(), "a primeira obra para")
 	assert_true(b.is_working())
+
+## B47: construir de dentro da nave deixava o Barry preso e invisível.
+func test_building_from_inside_the_ship_takes_barry_outside() -> void:
+	var gm = tree.root.get_node("GameManager")
+	level.space_shuttle.enter()
+	assert_false(gm.is_player_outside)
+	level.inside_space_shuttle._on_go_cabin_button_pressed()
+	level.constructions_panel._build(&"hydroponics")
+	level.get_node("BuildPlacer").cancel()
+	assert_true(gm.is_player_outside and level.player.can_walk(), "fora e livre para andar")
+	assert_true(level.player.visible and level.space_shuttle.visible, "Barry e a nave aparecem")
+	assert_false(level.cockpit.visible or level.inside_space_shuttle.visible)
+
+func test_save_made_inside_the_ship_reopens_inside() -> void:
+	var gm = tree.root.get_node("GameManager")
+	var saves = tree.root.get_node("SaveSystem")
+	level.space_shuttle.enter()
+	saves.save(97)
+	await free_level(level)
+	gm.slot_index = 97
+	level = await load_level(false)
+	assert_false(gm.is_player_outside)
+	assert_true(level.inside_space_shuttle.visible, "abre no interior da nave")
+	assert_false(level.player.visible)
+	level.inside_space_shuttle._on_go_out_button_pressed()
+	assert_true(level.player.visible and level.player.can_walk())
+	DirAccess.remove_absolute(saves.slot_path(97))

@@ -57,22 +57,39 @@ func study_bonus(study : StringName) -> float:
 			return electronics_bonus
 	return 0.0
 
-func deposit(kind : StringName) -> float:
-	var amount := 0.0
+## `limit` = quanto depositar no máximo (o padrão é tudo o que couber).
+func deposit(kind : StringName, limit := INF) -> float:
+	var amount := minf(depositable(kind), limit)
 	match kind:
 		&"nozzle":
-			amount = minf(ResourceStore.amount(&"metal"), NOZZLE_METAL_GOAL - nozzle_metal)
 			nozzle_metal += amount
-			ResourceStore.add(&"metal", -amount)
 		&"reactor":
-			amount = minf(ResourceStore.amount(&"metal"), REACTOR_METAL_GOAL - reactor_metal)
 			reactor_metal += amount
-			ResourceStore.add(&"metal", -amount)
 		&"fuel":
-			amount = minf(ResourceStore.amount(&"hydrogen"), FUEL_H2_GOAL - fuel_h2)
 			fuel_h2 += amount
-			ResourceStore.add(&"hydrogen", -amount)
+		_:
+			return 0.0
+	ResourceStore.add(DEPOSIT_RESOURCE[kind], -amount)
 	return amount
+
+## O que cada depósito gasta do estoque.
+const DEPOSIT_RESOURCE : Dictionary[StringName, StringName] = {
+	&"nozzle": &"metal", &"reactor": &"metal", &"fuel": &"hydrogen",
+}
+
+## Quanto dá para depositar agora: o menor entre o estoque e o que falta.
+func depositable(kind : StringName) -> float:
+	var missing := 0.0
+	match kind:
+		&"nozzle":
+			missing = NOZZLE_METAL_GOAL - nozzle_metal
+		&"reactor":
+			missing = REACTOR_METAL_GOAL - reactor_metal
+		&"fuel":
+			missing = FUEL_H2_GOAL - fuel_h2
+		_:
+			return 0.0
+	return minf(ResourceStore.amount(DEPOSIT_RESOURCE[kind]), missing)
 
 func get_win_game_status() -> bool:
 	return missing_conditions().is_empty()

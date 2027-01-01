@@ -15,7 +15,7 @@ tags: [design, ui]
 | HUD | dentro de MainLevel (`StatusControl`) | `ui/StatusControl.gd` | Status, recursos, hora, controles de tempo, botões Construções/Estudos |
 | Dentro da nave | `scenes/level/InsideSpaceShuttle.tscn` | `level/inside_space_shuttle.gd` | Comer, Beber, Dormir, Música, Cabine, Sair |
 | Cabine | `scenes/level/Cockpit.tscn` | `Storage/cockpit.gd` | Radar e botão Decolar |
-| Radar | `scenes/level/RadarConditionsList.tscn` | `level/radar_conditions_list.gd` | Checklist de vitória |
+| Radar | `scenes/level/RadarConditionsList.tscn` | `level/radar_conditions_list.gd` | Zoom no radar; abre o painel de preparação |
 | Construções | `ui/panels/constructions/constructions_panel.tscn` | `constructions_panel.gd`, `construction_card.gd` | Um card por tipo |
 | Sintetizador | `scenes/HUD/SintetyzeInterfacer.tscn` | `constructions/Sintetizor.gd` | Ver [[Sintetizador]] |
 | Estudos | `scenes/HUD/Studies.tscn` + 3 sub-telas | `StudiesInterface.gd`, `studies/*` | Ver [[Estudos]] |
@@ -41,7 +41,8 @@ tags: [design, ui]
 ## Ajustes de 2027-01-01
 - **Barra de cima:** refeita com contêineres (`StatusHUD/TopBarArea/TopBar`): Obras · hora · data · tempo (play, pausa, acelerar, `1x`) · Estudos. A largura acompanha o texto do idioma e a altura fica acima do botão Entrar do foguete.
 - **Cabine:** dois botões transparentes com brilho ciano no hover, como no interior da nave: console do meio = Decolar, tela do radar à esquerda = Radar (depósitos). Voltar fica embaixo, na cor da arte.
-- **O que falta para decolar:** janela no centro da tela em qualquer idioma (abria quase fora, no canto inferior direito).
+- **Preparar a decolagem** (`ui/panels/takeoff/`): um painel só no lugar da lista do radar e da janela do que faltava, aberto pelo console ou pelo radar. Por requisito: progresso, **+100** ou depositar tudo o que couber (o botão diz quanto), ou o recurso que falta; robôs têm atalho para Obras. Embaixo, o resumo e Decolar, que só liga com tudo pronto.
+- **Obra a partir da nave:** ao posicionar uma construção, o Barry sai da nave ([[Bugs Conhecidos#B47]]).
 - **Obras:** painel refeito no tema de Estudos e da decolagem (`slate_panel.tres`). Cada card mostra para que serve, custo, tempo de obra (já com a Eletrônica), produção por dia, quantidade e estado. Os números vêm de `data/constructions/*.tres`. Sem metal o botão fica desligado e diz **Falta metal**; antes só dava para descobrir ao posicionar, com a obra em vermelho. Ganhou o botão Voltar.
 - **Nome único:** o "Robô de Construção" dos cards passou a **Robô de Conserto**, como na lista da decolagem.
 - O nível liga o `StatusHUD` ao começar: pode ocultá-lo no editor sem sumir do jogo.

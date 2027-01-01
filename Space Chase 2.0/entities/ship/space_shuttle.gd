@@ -23,11 +23,15 @@ func _hide_player_and_shuttle():
 	hide()
 	player.hide()
 
+## Barry entra na nave (também usado ao carregar um save feito lá dentro).
+func enter() -> void:
+	inside_space_shuttle.show()
+	_hide_player_and_shuttle()
+	GameManager.is_player_outside = false
+
 func _on_enter_ship_button_pressed() -> void:
 	if can_action:
 		var work := ConstructionSystem.player_work()
 		if work:
 			work.stop_work()
-		inside_space_shuttle.show()
-		_hide_player_and_shuttle()
-		GameManager.is_player_outside = false
+		enter()

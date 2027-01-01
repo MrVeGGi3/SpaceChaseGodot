@@ -153,6 +153,22 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBoxFlat" id="primary"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1, 0.45, 0.52, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.95, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [resource]
 Button/colors/font_hover_color = Color(0.35, 0.95, 1, 1)
 Button/colors/font_disabled_color = Color(0.6, 0.66, 0.74, 1)
@@ -172,3 +188,5 @@ LineEdit/styles/normal = SubResource("field")
 PanelContainer/styles/panel = SubResource("panel")
 ProgressBar/styles/background = SubResource("barbg")
 ProgressBar/styles/fill = SubResource("bar")
+PrimaryButton/base_type = &"Button"
+PrimaryButton/styles/normal = SubResource("primary")

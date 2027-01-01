@@ -1,6 +1,6 @@
 ---
 tags: [design, gdd, vitoria, derrota]
-codigo: res://autoload/game_manager.gd, res://levels/radar_conditions_list.gd, res://levels/cockpit.gd, res://systems/survival_system.gd
+codigo: res://autoload/game_manager.gd, res://ui/panels/takeoff/takeoff_panel.gd, res://levels/cockpit.gd, res://systems/survival_system.gd
 ---
 
 # Condições de Vitória e Derrota
@@ -15,15 +15,15 @@ O jogador vence quando consegue **tudo** abaixo e decola pela **Cabine**:
 | 3 | Consertar o **reator (Hyperdrive)** — 3500 kg de metal | ✅ depositar 3500 kg de metal |
 | 4 | Ter **10 Robôs de Conserto** | ✅ `fix_robots >= 10` (prontos e não quebrados) |
 
-O feedback das condições aparece no **radar da cabine** (`RadarConditionsList`), com progresso `atual/meta` e botão **Depositar**.
+Requisitos, depósitos e o botão Decolar ficam num painel só, **Preparar a decolagem** (`ui/panels/takeoff/`), aberto pelo console ou pelo radar da cabine. Cada linha deposita **+100** ou tudo o que couber, dizendo quanto vai gastar. *(2027-01-01; antes eram duas telas com a mesma lista.)*
 
 > [!success] Implementado na Fase 1
-> No **radar da cabine**, o jogador **deposita** metal (bico e reator) e H₂ (combustível); o progresso fica salvo (`ship` no save). Com as 4 metas cumpridas, "Decolar" abre a tela de vitória. Código: `GameManager.deposit()`, `radar_conditions_list.gd`, `cockpit.gd`, `end_screen.gd`.
+> Na **cabine**, o jogador **deposita** metal (bico e reator) e H₂ (combustível); o progresso fica salvo (`ship` no save). Com as 4 metas cumpridas, "Decolar" abre a tela de vitória. Código: `GameManager.deposit()`, `takeoff_panel.gd`, `cockpit.gd`, `end_screen.gd`.
 
 ## Decolagem (fig. 2.12, Fase 3)
-- **Decolar sem as metas:** abre a janela "Ainda não dá para decolar" com as 4 condições (✔/✘ e `atual/meta`). Fecha com OK ou ESC.
+- **Decolar sem as metas:** abre o painel de preparação, que lista o que falta; o botão Decolar dele só liga com tudo pronto. Fecha com Voltar ou ESC.
 - **Decolar com as metas:** o jogo para, contagem **3-2-1** com a cabine tremendo, "Decolagem!", fade para preto e a tela de final.
-- Código: `GameManager.conditions()` / `missing_conditions()` / `condition_progress()` (também usados pelo radar), `cockpit.gd::launch()` / `finish_launch()`.
+- Código: `GameManager.conditions()` / `missing_conditions()` / `condition_progress()` (usados pelo painel), `cockpit.gd::launch()` / `finish_launch()`.
 
 ## Derrota
 Qualquer status em 0 por mais tempo que o limite → Game Over. Ver tabela em [[Status do Jogador#Condições de morte (GDD)]].

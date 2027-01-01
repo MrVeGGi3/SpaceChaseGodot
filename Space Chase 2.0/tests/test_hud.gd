@@ -87,32 +87,6 @@ func test_construction_card_summary() -> void:
 	var text : String = panel.cards[&"solar_panel"].status_label.text
 	assert_true(text.contains(panel.tr("CONS_STATUS_READY") % 2), "texto das prontas no card")
 
-## QA #7: a lista e o VOLTAR cabem no círculo do radar, sem luz por cima da tela.
-func test_radar_list_fits_in_circle() -> void:
-	const CENTER := Vector2(576, 324)
-	const RADIUS := 258.0
-	const RESOURCE_BAR_TOP := 527.0
-	var radar = level.radar_conditions_list
-	var previous := TranslationServer.get_locale()
-	assert_eq(radar.find_children("*", "Light2D", true, false).size(), 0, "sem luz no radar")
-	gm.nozzle_metal = gm.NOZZLE_METAL_GOAL # linha com "✔"
-	gm.reactor_metal = gm.REACTOR_METAL_GOAL
-	radar.open()
-	radar.radar_conditions_animation_player.advance(1.0)
-	for locale in ["en", "pt_BR", "cmn", "es", "ru"]:
-		TranslationServer.set_locale(locale)
-		await wait_frames(4)
-		var close : Control = radar.get_node("CloseRadar")
-		var cells : Array = radar.conditions.get_children()
-		for control : Control in cells + [close]:
-			var rect := control.get_global_rect()
-			for corner in [rect.position, rect.end, Vector2(rect.end.x, rect.position.y), Vector2(rect.position.x, rect.end.y)]:
-				if corner.distance_to(CENTER) > RADIUS:
-					fail("%s: %s sai do círculo em %s" % [locale, rect, corner])
-			assert_false(control != close and rect.intersects(close.get_global_rect()), "%s: VOLTAR cobre a lista" % locale)
-		assert_true(close.get_global_rect().end.y < RESOURCE_BAR_TOP, "%s: VOLTAR sob a barra de recursos" % locale)
-	TranslationServer.set_locale(previous)
-
 ## QA #11: painel opaco entre as barras do HUD, sem sobreposição e com as setas alinhadas.
 func test_synthesizer_panel_fits_between_huds() -> void:
 	const FREE_AREA := Rect2(94, 58, 1058, 470) # entre status, topo e barra de recursos
@@ -182,14 +156,22 @@ func test_top_bar_holds_its_content_in_every_language() -> void:
 		assert_true(rect.end.y <= enter.get_global_rect().position.y, "%s: não cobre Entrar (%s, %s)" % [locale, rect.end.y, enter.get_global_rect()])
 	TranslationServer.set_locale(before)
 
-func test_missing_panel_is_centered() -> void:
-	var before := TranslationServer.get_locale()
+func test_takeoff_panel_fits_between_huds() -> void:
+	var previous := TranslationServer.get_locale()
+	var panel : TakeoffPanel = level.takeoff_panel
+	var box : Control = panel.get_node("Center/Panel")
+	var store = tree.root.get_node("ResourceStore")
+	panel.show()
 	for locale in LOCALES:
 		TranslationServer.set_locale(locale)
-		level.cockpit.show_missing()
-		await wait_frames(3)
-		var panel : Control = level.cockpit.missing_panel
-		var off := (panel.get_global_rect().get_center() - panel.get_viewport_rect().get_center()).abs()
-		assert_true(off.x <= 1.0 and off.y <= 1.0, "%s: no centro da tela (%s)" % [locale, off])
-		panel.hide()
-	TranslationServer.set_locale(before)
+		for stock in [9999.0, 0.0]:
+			store.set_amount(&"metal", stock)
+			store.set_amount(&"hydrogen", stock)
+			await wait_frames(4)
+			var rect := box.get_global_rect()
+			assert_true(Rect2(94, 58, 1058, 470).encloses(rect), "%s: %s" % [locale, rect])
+			for kind in panel.rows:
+				var row := panel.rows[kind]
+				assert_almost(row.mark.global_position.x, panel.rows[&"nozzle"].mark.global_position.x, "%s %s: colunas alinhadas" % [locale, kind])
+	TranslationServer.set_locale(previous)
+

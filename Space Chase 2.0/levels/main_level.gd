@@ -4,9 +4,11 @@ extends Node2D
 
 @export_category("Level Scenes")
 @onready var save_load_panel: SaveLoadPanel = $SaveLoadPanel
+@onready var space_shuttle: Node2D = $SpaceShuttle
 @onready var inside_space_shuttle: Node2D = $InsideSpaceShuttle
 @onready var cockpit: Node2D = $Cockpit
 @onready var radar_conditions_list: Node2D = $RadarConditionsList
+@onready var takeoff_panel: TakeoffPanel = $TakeoffPanel
 @onready var constructions_panel: Control = $ConstructionsPanel
 @onready var synthesizer_panel: SynthesizerPanel = $SynthesizerPanel
 @onready var studies_panel: Control = $StudiesPanel
@@ -29,6 +31,8 @@ func _ready() -> void:
 	TimeManager.reset_flow()
 	survival_system.vitals = player.vitals
 	survival_system.game_over.connect(_on_game_over)
+	status_hud.panel_opening.connect(takeoff_panel.hide)
+	takeoff_panel.constructions_requested.connect(status_hud._on_construction_button_pressed)
 	event_director.changed.connect(func(): status_hud.show_events(event_director.active_events()))
 	GameManager.is_game_over = false
 	GameManager.is_paused = false
@@ -49,6 +53,8 @@ func _ready() -> void:
 	else:
 		SaveSystem.load_slot(slot_index)
 	hide_ui_and_levels()
+	if not GameManager.is_player_outside:
+		space_shuttle.enter() # save feito dentro da nave
 	status_hud.show() # pode estar oculto na cena, para editar o que fica atrás dele
 
 func _on_game_over(reason : StringName):
@@ -64,7 +70,8 @@ func hide_ui_and_levels():
 	inside_space_shuttle.hide()
 	save_load_panel.hide()
 	cockpit.hide()
-	radar_conditions_list.hide()
+	radar_conditions_list.hide() # antes do painel, para não tocar o zoom de saída
+	takeoff_panel.hide()
 	constructions_panel.hide()
 	studies_panel.hide()
 	synthesizer_panel.hide()

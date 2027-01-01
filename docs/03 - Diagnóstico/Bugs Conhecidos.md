@@ -61,6 +61,9 @@ Levantados por leitura do código (não por execução). Caminhos relativos a `S
 | ✅ [[#B44]] | 🟠 | Estudar não ocupava o Barry: andava e construía ao mesmo tempo | `player.gd`, `construction.gd`, `study_panel.gd` | 4 |
 | ✅ [[#B45]] | 🟠 | Eletrônica usava a tabela antiga (até −1440 min) | `study_panel.gd` | 4 |
 | ✅ [[#B46]] | 🟡 | Sintetizador aberto funcionava na pane, deixava andar e lia "1,5" como 1 | `synthesizer_panel.gd`, `player.gd` | 4 |
+| ✅ [[#B47]] | 🔴 | Construir de dentro da nave deixava o Barry preso e invisível | `build_placer.gd`, `main_level.gd` | 4 |
+| ✅ [[#B48]] | 🔴 | Rodar os testes apagava o save do slot 3 | `test_phase1_regression.gd`, `test_runner.gd` | 4 |
+| ✅ [[#B49]] | 🟡 | "Robôs de Conserto" com o "ô" em outra fonte no radar | `radar_conditions_list.tscn` | 4 |
 | ✅ [[#B29]] | 🟡 | ESC não faz nada em sub-painéis de estudo, sintetizador e janelas de confirmação | `pause_menu.gd` (`blocking_panels`) | 2 |
 
 ---
@@ -284,3 +287,18 @@ Quando as obras dos robôs passaram de 7200 para 1440 min, a Eletrônica foi esc
 **Sintetizador aberto ignorava o resto do jogo** · 🟡 · ✅ Fase 4
 Com o painel aberto, uma pane elétrica ou quebra não impedia converter; o clique direito fazia o Barry andar; Obras e Estudos abriam por cima; e "1,5" com vírgula valia 1.
 **Corrigido (2027-01-01):** o painel fecha quando a construção fica indisponível ou outro painel abre, e conta como "uma coisa por vez" ([[#B44]]). O campo aceita vírgula. Testes em `test_hud.gd` e `test_resource_store.gd`.
+
+### B47
+**Preso ao construir de dentro da nave** · 🔴 · ✅ Fase 4
+Escolher uma construção no interior ou na cabine escondia essas telas, mas o Barry seguia "dentro": ele e a nave invisíveis e, desde [[#B44]], sem andar. Carregar um save feito dentro da nave abria o mapa com o mesmo estado errado.
+**Corrigido (2027-01-01):** posicionar uma obra tira o Barry da nave, e o save feito dentro dela reabre no interior. Testes em `test_gameplay_buttons.gd`.
+
+### B48
+**Testes apagavam o slot 3 do jogador** · 🔴 · ✅ Fase 4
+A suíte gravava e apagava o slot 3 na pasta real de saves (só na máquina de quem roda os testes; não afeta jogadores).
+**Corrigido (2027-01-01):** cada processo de teste usa `user://test_saves_<n>`. Conferido com um save isca no slot 3, que sobreviveu à suíte completa.
+
+### B49
+**Acento fora da fonte no radar** · 🟡 · ✅ Fase 4
+A lista do radar usava `digital_7.ttf`, que não tem nenhuma letra acentuada: o "ô" de "Robôs" vinha da fonte reserva.
+**Corrigido (2027-01-01):** a lista passou para o painel **Preparar a decolagem**, com a fonte dos outros painéis. A digital ficou só no relógio, na data e em "Carregando".
