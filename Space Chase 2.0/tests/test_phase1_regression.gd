@@ -13,7 +13,7 @@ func before_each() -> void:
 
 func after_each() -> void:
 	await free_level(level)
-	DirAccess.remove_absolute("user://saves/slot_%d.json" % (TEST_SLOT + 1))
+	tree.root.get_node("SaveSystem").delete(TEST_SLOT)
 
 func _add(id : StringName, built := false) -> Construction:
 	return add_construction(level, id, Construction.State.ACTIVE if built else Construction.State.PENDING)
@@ -54,7 +54,7 @@ func test_victory_deposits() -> void:
 func test_victory_screen() -> void:
 	var saves = tree.root.get_node("SaveSystem")
 	var real_path : String = saves.endings_path
-	saves.endings_path = "user://test_endings.cfg"
+	saves.endings_path = saves.save_dir + "/endings.cfg"
 	for i in 10:
 		_add(&"repair_robot", true)
 	ResourceStore.set_all({&"metal": 4000, &"hydrogen": 5000})

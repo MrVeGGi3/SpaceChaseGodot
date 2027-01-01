@@ -20,7 +20,7 @@ func after_each() -> void:
 	saves.delete(TEST_SLOT)
 
 func _write_raw(text : String) -> void:
-	DirAccess.make_dir_recursive_absolute(saves.SAVE_DIR)
+	DirAccess.make_dir_recursive_absolute(saves.save_dir)
 	var f := FileAccess.open(saves.slot_path(TEST_SLOT), FileAccess.WRITE)
 	f.store_string(text)
 	f.close()

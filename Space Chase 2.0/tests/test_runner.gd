@@ -1,6 +1,7 @@
 extends SceneTree
 ## Executa todos os tests/test_*.gd. Uso:
-##   godot --headless --path "Space Chase 2.0" -s res://tests/test_runner.gd [-- filtro]
+##   godot --headless --path "Space Chase 2.0" -s res://tests/test_runner.gd [-- filtro [parte total]]
+## "parte total" (ex.: 0 3) roda só um pedaço dos arquivos, para dividir entre processos.
 ## Sai com código = número de falhas.
 
 const TESTS_DIR := "res://tests"
@@ -14,9 +15,19 @@ func _run() -> void:
 	if not args.is_empty():
 		filter = args[0]
 
+	var part := int(args[1]) if args.size() > 2 else 0
+	var parts := int(args[2]) if args.size() > 2 else 1
+	# Nunca nos saves do jogador; uma pasta por processo.
+	var save_dir := "user://test_saves_%d" % part
+	DirAccess.make_dir_recursive_absolute(save_dir)
+	root.get_node("SaveSystem").save_dir = save_dir
 	var total_failures := 0
 	var total_tests := 0
-	for file in _test_files():
+	var files := _test_files()
+	for i in files.size():
+		if i % parts != part:
+			continue
+		var file := files[i]
 		var script : Script = load(TESTS_DIR + "/" + file)
 		if script == null or not script.can_instantiate():
 			# Erro de parse: sem isto o arquivo sumia da suíte e ela dava "0 falhas".
@@ -46,6 +57,9 @@ func _run() -> void:
 				for f in test_case.failures:
 					print("        - ", f)
 			paused = false
+	for leftover in DirAccess.get_files_at(save_dir):
+		DirAccess.remove_absolute(save_dir + "/" + leftover)
+	DirAccess.remove_absolute(save_dir)
 	print("\n%d testes, %d falhas" % [total_tests, total_failures])
 	quit(total_failures)
 

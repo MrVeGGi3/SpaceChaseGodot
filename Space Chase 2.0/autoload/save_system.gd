@@ -9,7 +9,8 @@ extends Node
 ## As construções são recriadas dentro do nó do grupo WORLD_GROUP (o nível).
 
 const VERSION := 1
-const SAVE_DIR := "user://saves"
+## Variável para os testes usarem outra pasta e nunca tocarem nos saves do jogador.
+var save_dir := "user://saves"
 const SLOT_COUNT := 3
 const PERSIST_GROUP := &"persist"
 const WORLD_GROUP := &"world"
@@ -18,14 +19,14 @@ const ENDINGS_SECTION := "endings"
 var endings_path := "user://endings.cfg"
 
 func slot_path(slot : int) -> String:
-	return "%s/slot_%d.json" % [SAVE_DIR, slot + 1]
+	return "%s/slot_%d.json" % [save_dir, slot + 1]
 
 func has_save(slot : int) -> bool:
 	return not read(slot).is_empty()
 
 ## Grava o estado atual no slot. Escrita atômica: .tmp e depois renomeia.
 func save(slot : int) -> bool:
-	DirAccess.make_dir_recursive_absolute(SAVE_DIR)
+	DirAccess.make_dir_recursive_absolute(save_dir)
 	var path := slot_path(slot)
 	var tmp := path + ".tmp"
 	var file := FileAccess.open(tmp, FileAccess.WRITE)
