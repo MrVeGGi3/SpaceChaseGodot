@@ -9,7 +9,7 @@ commit: d5c822e
 Levantados por leitura do código (não por execução). Caminhos relativos a `Space Chase 2.0/`. Linhas referem-se ao commit `d5c822e`.
 
 > [!success] Fase 1 concluída (2026-12-02)
-> ✅ = corrigido. Em aberto: B26 (clique em coordenadas de tela).
+> ✅ = corrigido. Em aberto: B26 (clique em coordenadas de tela) e B36–B39 (achados no roteiro I, 2027-01-01).
 > Também corrigido: `SpaceShuttle.gd` gerava erro quando um corpo que não é `CharacterBody2D` entrava na área da nave.
 
 **Severidade:** 🔴 crítico (crash ou impede o jogo) · 🟠 alto (regra central errada) · 🟡 médio · ⚪ baixo
@@ -50,6 +50,10 @@ Levantados por leitura do código (não por execução). Caminhos relativos a `S
 | ✅ [[#B33]] | 🔴 | O₂ infinito: tanque enchia dentro da nave com o estoque em 0 | `systems/survival_system.gd` | 4 |
 | ✅ [[#B34]] | ⚪ | Sintetizador sem animação de cor da barra (erro a cada atualização da obra) | `entities/constructions/construction.gd` | 4 |
 | ✅ [[#B35]] | 🔴 | Painel do sintetizador com taxas antigas (energia infinita) e entrada negativa devolvia recurso | `ui/panels/synthesizer/synthesizer_panel.gd` | 4 |
+| [[#B36]] | 🟠 | Web: chinês vira quadradinhos em todas as telas | `assets/fonts/`, `project.godot` | 4 |
+| [[#B37]] | 🟠 | Telas de slots abrem com dados de exemplo em vez dos saves | `slot_select_screen.gd`, `save_load_panel.gd` | 4 |
+| [[#B38]] | 🟠 | "Continuar" em slot vazio abre partida com recursos em 0 | `slot_select_screen.gd` | 4 |
+| [[#B39]] | 🟡 | Web: "Sair" congela o jogo na página | `ui/menus/main_menu/main_menu.gd` | 4 |
 | ✅ [[#B29]] | 🟡 | ESC não faz nada em sub-painéis de estudo, sintetizador e janelas de confirmação | `pause_menu.gd` (`blocking_panels`) | 2 |
 
 ---
@@ -218,3 +222,23 @@ A cena do sintetizador não tem `construction_progress_color` nem `maintenance_p
 ### B35
 **Energia infinita pelo painel do sintetizador** · 🔴 · ✅ Fase 4 (2027-01-01)
 O balanceamento mudou as receitas em `data/synthesis/` (combustão 2 A/h, eletrólise 3 A/h), mas o painel usava constantes próprias (64,6 e 41,6): cada litro de água dava 23 A/h de lucro. O bot lê as receitas, por isso não pegou. Digitar um valor negativo também devolvia recurso. Agora o painel calcula tudo pelas receitas (`SynthesisRecipe`) e negativo vale 0.
+
+### B36
+**Chinês ilegível na Web** · 🟠 · aberto (roteiro I, 2027-01-01)
+Nenhuma fonte usada tem glifos chineses; no PC o Godot pega a do sistema, no navegador não há. As duas `noto_sans_sc_*.ttf` (28 MB) vão no pacote, mas nada as usa.
+**Correção:** usar uma delas como fonte reserva (`fallbacks`) das fontes do jogo e da padrão, e tirar a outra do projeto.
+
+### B37
+**Slots com dados de exemplo** · 🟠 · aberto (todas as plataformas)
+`_show_data()` existe nas duas telas de slots, mas ninguém a chama: ao abrir aparece "Interstelar, 20-12-2024" nos três, com ou sem save. Na pausa o slot só atualiza depois de salvar ou carregar nele.
+**Correção:** chamar ao mostrar a tela; trocar também o "Não Criado" fixo em português por chave.
+
+### B38
+**Continuar em slot vazio** · 🟠 · aberto (todas as plataformas)
+`SaveSystem.load_slot` falha e avisa no console, mas o nível já abriu: partida com todos os recursos em 0.
+**Correção:** desabilitar slots vazios no Continuar.
+
+### B39
+**Sair congela na Web** · 🟡 · aberto
+`get_tree().quit()` para o motor e a página fica com o último quadro, sem responder (e um erro de áudio no console).
+**Correção:** esconder o botão Sair quando `OS.has_feature("web")`.

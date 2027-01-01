@@ -69,7 +69,7 @@ Objetivo: separar dados, regras e UI. Ver [[Arquitetura Alvo]].
 - [ ] Arte e animações do personagem (README: "o que falta").
 - [x] Balanceamento com planilha/simulação ([[Tabela de Balanceamento]]). *(bot em `tools/simulate.sh`; Moderado vence no dia ~28; achou [[Bugs Conhecidos#B33|B33]]/[[Bugs Conhecidos#B34|B34]]; perfil `medio` calibra a escada; minerador 50 kg; ver [[Tabela de Balanceamento#Simulação (Fase 4)]]; roteiro J)*
 - [x] Persistir opções (volume, idioma, tela) em `user://settings.cfg`. *(autoload `Settings`; corrigiu [[Bugs Conhecidos#B32]])*
-- [ ] Exportação Web testada. *(presets Web/Linux/Windows em `export_presets.cfg`; exporta sem erro; Linux roda; falta abrir a Web no navegador — roteiro I)*
+- [ ] Exportação Web testada. *(presets Web/Linux/Windows em `export_presets.cfg`; exporta sem erro; Linux roda; Web testada no Chromium em 2027-01-01: abre, joga, salva, e save/idioma/volume persistem ao recarregar; faltam [[Bugs Conhecidos#B36|B36]]–[[Bugs Conhecidos#B39|B39]], som e Firefox — roteiro I)*
 
 ---
 
