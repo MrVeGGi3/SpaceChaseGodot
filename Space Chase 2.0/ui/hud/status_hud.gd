@@ -158,7 +158,7 @@ func show_no_power(without_power : bool) -> void:
 	_update_warnings()
 
 ## Um aviso por linha, alinhado à esquerda sobre fundo escuro (QA #2), com o ícone do
-## imprevisto (ou "⚠") na frente.
+## imprevisto (ou "!") na frente.
 func _update_warnings() -> void:
 	var warnings : Array = []
 	if _without_power:
@@ -175,7 +175,7 @@ func _update_warnings() -> void:
 			event_label.add_image(icon, WARNING_ICON_SIZE, WARNING_ICON_SIZE, Color.WHITE, INLINE_ALIGNMENT_CENTER)
 			event_label.add_text(" ")
 		else:
-			event_label.add_text("⚠ ")
+			event_label.add_text("! ")
 		event_label.add_text(warnings[i][1])
 	event_label.pop()
 	event_label.visible = not warnings.is_empty()

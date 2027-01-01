@@ -66,13 +66,10 @@ func _on_go_to_shuttle_pressed() -> void:
 
 func show_missing() -> void:
 	for child in _missing_list.get_children():
+		_missing_list.remove_child(child)
 		child.queue_free()
 	for c in GameManager.conditions():
-		var label := Label.new()
-		label.text = "%s %s — %s" % ["✔" if c.done else "✘", tr(c.name_key), GameManager.condition_progress(c)]
-		label.add_theme_font_size_override("font_size", 22)
-		label.add_theme_color_override("font_color", Color(0.4, 0.9, 0.4) if c.done else Color(0.95, 0.35, 0.3))
-		_missing_list.add_child(label)
+		_missing_list.add_child(RequirementRow.new(c))
 	missing_panel.show()
 
 func _build_missing_panel() -> void:
@@ -82,7 +79,7 @@ func _build_missing_panel() -> void:
 	add_child(layer)
 	missing_panel = PanelContainer.new()
 	missing_panel.name = "MissingPanel"
-	missing_panel.custom_minimum_size = Vector2(520, 0)
+	missing_panel.custom_minimum_size = Vector2(780, 0)
 	var style := StyleBoxFlat.new()
 	style.bg_color = PANEL_COLOR
 	style.border_color = INTERIOR.HOTSPOT_COLOR
@@ -98,13 +95,35 @@ func _build_missing_panel() -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 30)
 	_missing_list = VBoxContainer.new()
+	_missing_list.add_theme_constant_override("separation", 12)
 	var close := Button.new()
 	close.text = "TAKEOFF_MISSING_CLOSE"
 	close.custom_minimum_size = Vector2(120, 42)
 	close.add_theme_font_size_override("font_size", 20)
-	close.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	close.pressed.connect(missing_panel.hide)
-	for node in [title, _missing_list, close]:
+	# Os depósitos ficam no radar: atalho, para não ter de procurar a tela dele.
+	var radar := Button.new()
+	radar.name = "OpenRadar"
+	radar.text = "OPEN_RADAR"
+	radar.custom_minimum_size = Vector2(120, 42)
+	radar.add_theme_font_size_override("font_size", 20)
+	radar.pressed.connect(func():
+		missing_panel.hide()
+		_on_cockpit_pressed())
+	var actions := HBoxContainer.new()
+	actions.alignment = BoxContainer.ALIGNMENT_CENTER
+	actions.add_theme_constant_override("separation", 16)
+	for button : Button in [radar, close]:
+		for state in [&"normal", &"hover", &"pressed"]:
+			var look := StyleBoxFlat.new()
+			look.bg_color = Color(0.2, 0.28, 0.38)
+			look.border_color = Color(0.45, 0.55, 0.65) if state == &"normal" else INTERIOR.HOTSPOT_COLOR
+			look.set_border_width_all(2)
+			look.set_corner_radius_all(8)
+			look.set_content_margin_all(8)
+			button.add_theme_stylebox_override(state, look)
+		actions.add_child(button)
+	for node in [title, _missing_list, actions]:
 		box.add_child(node)
 	var margin := MarginContainer.new()
 	for side in ["left", "right", "top", "bottom"]:

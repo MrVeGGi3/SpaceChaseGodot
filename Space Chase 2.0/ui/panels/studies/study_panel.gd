@@ -147,8 +147,14 @@ func adjust_focus_bar(_delta : float):
 func _enter_tree() -> void:
 	add_to_group(SaveSystem.PERSIST_GROUP)
 	UIStack.register(self, _on_back_button_pressed)
+	if not visibility_changed.is_connected(_on_study_visibility_changed):
+		visibility_changed.connect(_on_study_visibility_changed)
+		tree_exiting.connect(func(): GameManager.studying = false)
 	if not TimeManager.tick.is_connected(_on_time_tick):
 		TimeManager.tick.connect(_on_time_tick)
+
+func _on_study_visibility_changed() -> void:
+	GameManager.studying = is_visible_in_tree()
 
 ## XP e foco avançam em minutos de jogo, só com o painel aberto.
 func _on_time_tick(minutes : float) -> void:

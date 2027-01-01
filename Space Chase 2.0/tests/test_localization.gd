@@ -203,3 +203,24 @@ func _fonts_used(dir : String, re : RegEx, out : Dictionary) -> void:
 		if f.get_extension() in ["tscn", "tres"]:
 			for m in re.search_all(FileAccess.get_file_as_string(dir + "/" + f)):
 				out[m.get_string()] = true
+
+## B43: símbolo escrito no código que a fonte padrão não tem vira quadradinho na Web.
+func test_symbols_in_code_exist_in_the_default_font() -> void:
+	for symbol in "•−—":
+		assert_true(ThemeDB.fallback_font.has_char(symbol.unicode_at(0)), symbol)
+	for dir in ["res://levels", "res://ui", "res://entities", "res://systems", "res://autoload"]:
+		for path in _gd_files(dir):
+			for line in FileAccess.get_file_as_string(path).split("\n"):
+				if line.strip_edges().begins_with("#"):
+					continue
+				for symbol in "✔✘✓✗●⚠→←↑↓★":
+					assert_false(symbol in line.get_slice(" # ", 0), "%s usa %s" % [path, symbol])
+
+func _gd_files(dir : String) -> PackedStringArray:
+	var out := PackedStringArray()
+	for d in DirAccess.get_directories_at(dir):
+		out.append_array(_gd_files(dir.path_join(d)))
+	for f in DirAccess.get_files_at(dir):
+		if f.ends_with(".gd"):
+			out.append(dir.path_join(f))
+	return out

@@ -28,12 +28,12 @@ stateDiagram-v2
     Posicionando --> [*]: ESC (cancela)
     Posicionando --> AguardandoObra: clique esquerdo em local livre<br/>(desconta Metal)
     AguardandoObra --> EmConstrucao: jogador perto + botão Construct
-    EmConstrucao --> AguardandoObra: jogador sai da área
+    EmConstrucao --> AguardandoObra: botão Parar, outra obra ou entrar na nave
     AguardandoObra --> Completo: robôs designados terminam sozinhos
     EmConstrucao --> Completo: time_constructed ≥ time_to_construct
     Completo --> Quebrado: time_to_go_manutence ≥ manutence_time
     Quebrado --> EmConserto: jogador perto + botão Fix
-    EmConserto --> Quebrado: jogador sai da área
+    EmConserto --> Quebrado: botão Parar, outra obra ou entrar na nave
     EmConserto --> Completo: time_to_fix ≥ fixing_time
 ```
 

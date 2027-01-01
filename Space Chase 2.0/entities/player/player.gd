@@ -38,12 +38,18 @@ func from_dict(data : Dictionary) -> void:
 
 func _input(event):
 	if event is InputEventMouseButton:
-		if event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+		if event.pressed and event.button_index == MOUSE_BUTTON_RIGHT and can_walk():
 			# Da tela para o espaço do mapa (o mesmo de `position`): vale com câmera e zoom.
 			target_position = get_parent().make_input_local(event).position
 			is_moving = true
 
+## Uma coisa por vez: estudando, trabalhando numa obra ou dentro da nave, não anda.
+func can_walk() -> bool:
+	return GameManager.is_player_outside and not GameManager.studying and ConstructionSystem.player_work() == null
+
 func _process(delta):
+	if is_moving and not can_walk():
+		is_moving = false
 	if is_moving and not TimeManager.paused:
 		var direction = (target_position - position).normalized()
 		var movement = direction * speed * delta

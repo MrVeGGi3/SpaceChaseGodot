@@ -19,7 +19,18 @@ func _ready() -> void:
 	_add_row(&"robots", "FIX_ROBOTS_NECESSARY", false)
 
 func _add_row(kind : StringName, name_key : String, can_deposit : bool) -> void:
+	var icon := RequirementRow.make_icon(kind, 28)
+	conditions.add_child(icon)
+	# ✔ sobre o ícone quando a meta é cumprida: uma coluna a mais não cabe no círculo.
+	var mark := CheckMark.new()
+	mark.done = true
+	mark.hide()
+	mark.size = Vector2(18, 18)
+	mark.position = Vector2(12, 12)
+	icon.add_child(mark)
 	var name_label := Label.new()
+	name_label.mouse_filter = Control.MOUSE_FILTER_STOP # para a dica
+	name_label.tooltip_text = RequirementRow.HINTS[kind]
 	var progress_label := Label.new()
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -35,7 +46,7 @@ func _add_row(kind : StringName, name_key : String, can_deposit : bool) -> void:
 		conditions.add_child(button)
 	else:
 		conditions.add_child(Control.new()) # célula vazia da grade
-	_rows[kind] = {"name_key": name_key, "name": name_label, "progress": progress_label, "button": button}
+	_rows[kind] = {"mark": mark, "name_key": name_key, "name": name_label, "progress": progress_label, "button": button}
 
 func _close() -> void:
 	radar_conditions_animation_player.stop(true)
@@ -53,7 +64,8 @@ const DEPOSIT_RESOURCE := {&"nozzle": &"metal", &"reactor": &"metal", &"fuel": &
 
 func _update_row(c : Dictionary) -> void:
 	var row : Dictionary = _rows[c.kind]
-	row.name.text = ("✔ " if c.done else "") + tr(row.name_key)
+	row.name.text = tr(row.name_key)
+	row.mark.visible = c.done
 	row.progress.text = GameManager.condition_progress(c)
 	row.progress.modulate = Color.GREEN if c.done else Color.WHITE
 	if row.button:

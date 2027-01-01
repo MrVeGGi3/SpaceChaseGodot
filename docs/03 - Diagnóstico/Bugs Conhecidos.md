@@ -57,6 +57,8 @@ Levantados por leitura do código (não por execução). Caminhos relativos a `S
 | ✅ [[#B40]] | 🟡 | Barra Música não muda nada e vários efeitos ignoram a barra Efeitos | cenas com `AudioStreamPlayer` | 4 |
 | ✅ [[#B41]] | 🟡 | Cliques seguidos em "Ouvir música" tocam várias músicas juntas | `levels/inside_space_shuttle.gd` | 4 |
 | ✅ [[#B42]] | ⚪ | Descrição do robô de conserto (e do minerador em russo) sai do card | `constructions_panel.tscn` | 4 |
+| ✅ [[#B43]] | 🟠 | Web: ✔/✘ da decolagem e ● dos cards viram quadradinhos | `cockpit.gd`, `radar_conditions_list.gd`, `constructions_panel.gd` | 4 |
+| ✅ [[#B44]] | 🟠 | Estudar não ocupava o Barry: andava e construía ao mesmo tempo | `player.gd`, `construction.gd`, `study_panel.gd` | 4 |
 | ✅ [[#B29]] | 🟡 | ESC não faz nada em sub-painéis de estudo, sintetizador e janelas de confirmação | `pause_menu.gd` (`blocking_panels`) | 2 |
 
 ---
@@ -260,3 +262,13 @@ Cada clique em "Ouvir música" sorteava e tocava uma música sem parar a anterio
 **Descrição cortada no painel de construções** · ⚪ · ✅ Fase 4 (todas as plataformas)
 A descrição do robô de conserto não quebrava linha, passava da borda e sumia atrás do card vizinho. O mesmo no minerador, só em russo.
 **Corrigido (2027-01-01):** as duas quebram linha dentro do card. De carona, erros de digitação nas opções: "Audio Setttings" e "TIpo de Tela", e a hidropônica em russo, que trazia o texto do condensador de água. Teste `test_construction_descriptions_fit_their_cards` (5 idiomas).
+
+### B43
+**Símbolos que nenhuma fonte tem** · 🟠 · ✅ Fase 4 (Web)
+✔ e ✘ não existem em nenhuma fonte do jogo, e ● e ⚠ não existem na padrão. No PC o sistema completa; no navegador viram quadradinhos (mesma causa do [[#B36]]).
+**Corrigido (2027-01-01):** ✔/✘ são desenhados (`ui/components/check_mark.gd`); ● virou • e ⚠ virou "!". A janela da decolagem ganhou ícone, explicação e barra por requisito (`requirement_row.gd`) e o atalho **Abrir radar**; o radar ganhou os ícones. Teste `test_symbols_in_code_exist_in_the_default_font`.
+
+### B44
+**Várias coisas ao mesmo tempo** · 🟠 · ✅ Fase 4
+Com um estudo aberto, o clique direito ainda fazia o Barry andar e a obra dele continuava: estudar saía de graça, contra a decisão de 2026-12-03 ([[Estudos]]).
+**Corrigido (2027-01-01):** uma coisa por vez. Estudando, ele não anda e a obra dele pausa (robôs seguem). Numa obra, fica até terminar ou apertar **Parar** (guarda o progresso). Começar outra obra ou entrar na nave para a atual. Dentro da nave, o clique direito não move mais o Barry lá fora. Testes em `test_gameplay_buttons.gd`.

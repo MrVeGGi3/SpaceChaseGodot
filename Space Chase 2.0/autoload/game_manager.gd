@@ -19,6 +19,15 @@ var metallurgy_bonus : float
 var botany_bonus : float
 var electronics_bonus : float
 
+## Painel de estudo aberto: ocupa o Barry, que não anda nem trabalha (robôs seguem).
+signal studying_changed
+var studying := false:
+	set(value):
+		if studying == value:
+			return
+		studying = value
+		studying_changed.emit()
+
 @export_category("Control")
 var slot_index : int
 var is_new_game : bool

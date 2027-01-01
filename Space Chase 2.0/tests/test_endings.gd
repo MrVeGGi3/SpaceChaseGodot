@@ -50,7 +50,14 @@ func test_takeoff_without_conditions_shows_what_is_missing() -> void:
 	assert_false(cockpit.is_launching)
 	assert_false(level.end_screen.visible, "não vence")
 	assert_eq(cockpit._missing_list.get_child_count(), 4, "4 condições listadas")
-	assert_true(cockpit._missing_list.get_child(0).text.begins_with("✘"))
+	for row in cockpit._missing_list.get_children():
+		var marks : Array = row.get_children().filter(func(n): return n is CheckMark)
+		assert_false(marks[0].done, "%s falta" % row.condition.kind)
+		assert_true(row.get_child(0).texture != null, "%s com ícone" % row.condition.kind)
+		assert_true(tr(row.HINTS[row.condition.kind]) != row.HINTS[row.condition.kind], "%s explicado" % row.condition.kind)
+	cockpit.missing_panel.find_child("OpenRadar", true, false).pressed.emit()
+	assert_false(cockpit.missing_panel.visible, "o atalho fecha a janela")
+	assert_true(level.radar_conditions_list.visible, "e abre o radar")
 
 func test_takeoff_with_conditions_launches() -> void:
 	_meet_all_conditions()

@@ -93,7 +93,7 @@ func summary_bbcode(id : StringName) -> String:
 	return "\n".join(lines)
 
 func _line(color : Color, text : String) -> String:
-	return "[color=#%s]● %s[/color]" % [color.to_html(false), text]
+	return "[color=#%s]• %s[/color]" % [color.to_html(false), text]
 
 func _make_status_label(parent : Control) -> RichTextLabel:
 	var label := RichTextLabel.new()

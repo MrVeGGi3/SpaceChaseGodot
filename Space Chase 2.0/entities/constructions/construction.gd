@@ -60,13 +60,14 @@ func _ready() -> void:
 		production_rate = data.production.roll_rate()
 	interaction_area.body_entered.connect(_on_body_entered)
 	interaction_area.body_exited.connect(_on_body_exited)
-	build_button.pressed.connect(start_work)
+	build_button.pressed.connect(_on_work_button_pressed)
 	if collect_button:
 		collect_button.pressed.connect(collect)
 	if open_button:
 		open_button.pressed.connect(_on_open_pressed)
 	TimeManager.tick.connect(simulate)
-	TimeManager.paused_changed.connect(_on_time_paused_changed)
+	TimeManager.paused_changed.connect(func(_paused): _update_working_sound())
+	GameManager.studying_changed.connect(_update_working_sound)
 	ConstructionSystem.registry_changed.connect(_update_robot_row)
 	_place_build_button()
 	_build_robot_row()
@@ -93,9 +94,9 @@ func is_working() -> bool:
 func needs_work() -> bool:
 	return state in [State.PENDING, State.BUILDING, State.BROKEN, State.REPAIRING]
 
-## Trabalhadores nesta obra: o jogador (se estiver trabalhando) + robôs designados.
+## Trabalhadores nesta obra: o jogador (se estiver trabalhando e não estudando) + robôs designados.
 func work_rate() -> float:
-	return (1.0 if is_working() else 0.0) + assigned_robots
+	return (1.0 if is_working() and not GameManager.studying else 0.0) + assigned_robots
 
 func _set_state(new_state : State) -> void:
 	if state == new_state:
@@ -228,7 +229,7 @@ func _on_body_entered(body : Node2D) -> void:
 		return
 	player_inside = true
 	if state in [State.PENDING, State.BROKEN]:
-		build_button.text = "CONS_BUILD" if state == State.PENDING else "CONS_FIX"
+		build_button.text = _work_button_key()
 		build_button.show()
 	if progress_bar and assigned_robots > 0:
 		progress_bar.show()
@@ -247,21 +248,39 @@ func _on_body_exited(body : Node2D) -> void:
 		open_button.hide()
 	if progress_bar:
 		progress_bar.hide()
-	if state == State.BUILDING:
-		_set_state(State.PENDING)
-	elif state == State.REPAIRING:
-		_set_state(State.BROKEN)
+	stop_work()
+
+## O botão da obra: começa (Construir/Consertar) ou para, guardando o progresso.
+func _on_work_button_pressed() -> void:
+	if is_working():
+		stop_work()
+	else:
+		start_work()
+
+func stop_work() -> void:
+	if not is_working():
+		return
+	_set_state(State.PENDING if state == State.BUILDING else State.BROKEN)
+	build_button.text = _work_button_key()
 	player.stop_working_sound()
 
-## Botão Construir/Consertar.
+func _work_button_key() -> String:
+	if is_working():
+		return "CONS_STOP"
+	return "CONS_BUILD" if state == State.PENDING else "CONS_FIX"
+
 func start_work() -> void:
+	var other := ConstructionSystem.player_work()
+	if other and other != self:
+		other.stop_work()
 	if state == State.PENDING:
 		_set_state(State.BUILDING)
 	elif state == State.BROKEN:
 		_set_state(State.REPAIRING)
 	else:
 		return
-	player.play_working_sound()
+	build_button.text = _work_button_key()
+	_update_working_sound()
 	if progress_bar:
 		progress_bar.show()
 	_update_progress()
@@ -269,9 +288,9 @@ func start_work() -> void:
 func _on_open_pressed() -> void:
 	GameManager.synthesizer_requested = true
 
-func _on_time_paused_changed(paused : bool) -> void:
+func _update_working_sound() -> void:
 	if is_working():
-		if paused:
+		if TimeManager.paused or GameManager.studying:
 			player.stop_working_sound()
 		else:
 			player.play_working_sound()

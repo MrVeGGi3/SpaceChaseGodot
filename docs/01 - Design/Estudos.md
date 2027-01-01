@@ -31,7 +31,7 @@ O jogador pode estudar para melhorar produção e construção. Três áreas.
 > - Mecânica é chamada de "Mechnics" internamente e "Metalurgia" no GDD.
 
 ## Decisões
-- [x] Estudar **só exige a tela aberta** (não ocupa o personagem como dormir): o custo é o tempo em que o jogador não está construindo nem coletando. *(2026-12-03)*
+- [x] Estudar **só exige a tela aberta** (não ocupa o personagem como dormir): o custo é o tempo em que o jogador não está construindo nem coletando. *(2026-12-03; confirmado e aplicado em 2027-01-01: com o estudo aberto o Barry não anda e a obra dele pausa, [[Bugs Conhecidos#B44]])*
 - [x] Faixa aleatória, sorteada **na subida de nível** e salva (Fase 1).
 - [x] Botânica **aumenta a produção** da hidropônica na mesma proporção do teto: teto 14 + bônus 7 → produz 1,5× (`ProductionData.bonus_boosts_rate`). Metalurgia continua só no teto. *(2026-12-03)*
 

@@ -152,3 +152,9 @@ CURIOSITY_RASSOR,RASSOR is the name of NASA's mining robot.,RASSOR é o nome do 
 SLOT_EMPTY,Empty,Vazio,空,Vacío,Пусто
 COCKPIT_RADAR,Radar,Radar,雷达,Radar,Радар
 COCKPIT_TAKE_OFF,Take off,Decolar,起飞,Despegar,Взлететь
+CONS_STOP,Stop,Parar,停止,Parar,Остановить
+OPEN_RADAR,Open radar,Abrir radar,打开雷达,Abrir radar,Открыть радар
+NOZZLE_HINT,Metal to fix the nozzle. Deposit it on the radar.,Metal para consertar o bico. Deposite no radar.,修理喷嘴所需的金属。请在雷达处存入。,Metal para reparar la tobera. Deposítalo en el radar.,Металл для ремонта сопла. Внесите его через радар.
+REACTOR_HINT,Metal to fix the reactor. Deposit it on the radar.,Metal para consertar o reator. Deposite no radar.,修理反应堆所需的金属。请在雷达处存入。,Metal para reparar el reactor. Deposítalo en el radar.,Металл для ремонта реактора. Внесите его через радар.
+FUEL_HINT,Hydrogen made in the synthesizer. Deposit it on the radar.,Hidrogênio feito no sintetizador. Deposite no radar.,由合成器制造的氢气。请在雷达处存入。,Hidrógeno hecho en el sintetizador. Deposítalo en el radar.,Водород из синтезатора. Внесите его через радар.
+ROBOTS_HINT,Build them in Build. Only finished and working robots count.,Construa em Obras. Só contam os prontos e funcionando.,在“建造”中制造。只计算已完工且正常运行的机器人。,Constrúyelos en Obras. Solo cuentan los terminados y en marcha.,Стройте в меню «Строить». Считаются только готовые и исправные.

@@ -129,3 +129,48 @@ func test_construction_descriptions_fit_their_cards() -> void:
 				and label.size.y <= 125.0, "%s em %s cabe no card: %s em %s" % [id, locale, label.get_rect(), card.size])
 	TranslationServer.set_locale(before)
 	panel.hide()
+
+func _right_click(at : Vector2) -> void:
+	var event := InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_RIGHT
+	event.pressed = true
+	event.position = at
+	level.player._input(event)
+
+## B44: uma coisa por vez. Estudando, o Barry não anda e a obra dele para.
+func test_studying_keeps_the_player_busy() -> void:
+	var c := add_construction(level, &"solar_panel")
+	c.start_work()
+	level.botany_panel.show()
+	assert_almost(c.work_rate(), 0.0, "obra do jogador parada")
+	c.assigned_robots = 2
+	assert_almost(c.work_rate(), 2.0, "robôs continuam")
+	c.assigned_robots = 0
+	c.stop_work()
+	_right_click(Vector2(700, 400))
+	assert_false(level.player.is_moving, "não anda estudando")
+	level.botany_panel.hide()
+	_right_click(Vector2(700, 400))
+	assert_true(level.player.is_moving, "volta a andar ao fechar")
+
+func test_working_keeps_the_player_in_place_until_stopped() -> void:
+	var c := add_construction(level, &"solar_panel")
+	c.build_button.pressed.emit()
+	assert_true(c.is_working(), "obra começou")
+	assert_eq(c.build_button.text, "CONS_STOP", "o botão passa a parar")
+	_right_click(Vector2(700, 400))
+	assert_false(level.player.is_moving, "não anda trabalhando")
+	c.build_progress = 30.0
+	c.build_button.pressed.emit()
+	assert_false(c.is_working(), "parou")
+	assert_almost(c.build_progress, 30.0, "sem perder o progresso")
+	_right_click(Vector2(700, 400))
+	assert_true(level.player.is_moving, "livre para andar")
+
+func test_only_one_work_at_a_time() -> void:
+	var a := add_construction(level, &"solar_panel")
+	var b := add_construction(level, &"solar_panel")
+	a.start_work()
+	b.start_work()
+	assert_false(a.is_working(), "a primeira obra para")
+	assert_true(b.is_working())

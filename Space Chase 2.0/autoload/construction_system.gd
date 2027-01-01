@@ -62,6 +62,13 @@ func placed(id : StringName = &"") -> Array[Construction]:
 		return _placed.duplicate()
 	return _placed.filter(func(c): return c.data.id == id)
 
+## A obra ou o conserto em que o jogador está trabalhando (null se nenhum).
+func player_work() -> Construction:
+	for c in _placed:
+		if is_instance_valid(c) and c.is_working():
+			return c
+	return null
+
 func count(id : StringName) -> int:
 	return placed(id).size()
 

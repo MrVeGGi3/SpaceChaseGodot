@@ -164,9 +164,9 @@ offset_top = 98.0
 offset_right = 440.0
 offset_bottom = 305.0
 theme = ExtResource("3_12bdm")
-theme_override_constants/h_separation = 10
+theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 14
-columns = 3
+columns = 4
 
 [node name="RadarConditionsAnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

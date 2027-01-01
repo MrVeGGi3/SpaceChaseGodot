@@ -33,6 +33,7 @@ func _ready() -> void:
 	GameManager.is_game_over = false
 	GameManager.is_paused = false
 	GameManager.is_player_outside = true
+	GameManager.studying = false
 	if GameManager.is_new_game:
 		TimeManager.set_time(GAME_START.month, GAME_START.day, GAME_START.hour, GAME_START.minute)
 		var start_resources := GAME_START.resources.duplicate()
