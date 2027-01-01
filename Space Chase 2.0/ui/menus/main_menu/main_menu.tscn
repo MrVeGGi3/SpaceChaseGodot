@@ -156,6 +156,7 @@ buttons = NodePath("../Buttons")
 
 [node name="ButtonSound" type="AudioStreamPlayer" parent="AudioManager"]
 stream = ExtResource("10_k48pe")
+bus = &"SFX"
 
 [node name="OptionsMenu" parent="." node_paths=PackedStringArray("buttons") instance=ExtResource("11_f2fum")]
 layout_mode = 1

@@ -631,6 +631,7 @@ text = "NO_WINDOW_CONFIRM"
 
 [node name="ButtonSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("18_buxhw")
+bus = &"SFX"
 
 [connection signal="pressed" from="Save1" to="." method="_on_save_1_pressed"]
 [connection signal="pressed" from="Save2" to="." method="_on_save_2_pressed"]

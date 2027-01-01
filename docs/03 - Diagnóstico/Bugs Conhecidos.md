@@ -54,6 +54,7 @@ Levantados por leitura do código (não por execução). Caminhos relativos a `S
 | ✅ [[#B37]] | 🟠 | Telas de slots abrem com dados de exemplo em vez dos saves | `slot_select_screen.gd`, `save_load_panel.gd` | 4 |
 | ✅ [[#B38]] | 🟠 | "Continuar" em slot vazio abre partida com recursos em 0 | `slot_select_screen.gd` | 4 |
 | ✅ [[#B39]] | 🟡 | Web: "Sair" congela o jogo na página | `ui/menus/main_menu/main_menu.gd` | 4 |
+| ✅ [[#B40]] | 🟡 | Barra Música não muda nada e vários efeitos ignoram a barra Efeitos | cenas com `AudioStreamPlayer` | 4 |
 | ✅ [[#B29]] | 🟡 | ESC não faz nada em sub-painéis de estudo, sintetizador e janelas de confirmação | `pause_menu.gd` (`blocking_panels`) | 2 |
 
 ---
@@ -242,3 +243,8 @@ Nenhuma fonte usada tem glifos chineses; no PC o Godot pega a do sistema, no nav
 **Sair congela na Web** · 🟡 · ✅ Fase 4
 `get_tree().quit()` para o motor e a página fica com o último quadro, sem responder (e um erro de áudio no console).
 **Corrigido (2027-01-01):** o menu esconde o botão Sair quando `OS.has_feature("web")`; no PC continua igual.
+
+### B40
+**Barras de volume sem efeito** · 🟡 · ✅ Fase 4 (todas as plataformas)
+Nenhum som usava o barramento `BGM`: as 4 músicas do piano saíam em `SFX`. O som de trabalho do Barry, o áudio da intro e os botões do menu e das telas de slots não tinham barramento (`Master`) e ignoravam a barra Efeitos.
+**Corrigido (2027-01-01):** piano em `BGM`, todo o resto em `SFX`. Teste `test_every_sound_follows_a_volume_bar`: som novo sem barramento faz a suíte falhar.

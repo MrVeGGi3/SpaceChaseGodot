@@ -1897,6 +1897,7 @@ text = "OK"
 
 [node name="ButtonSound" type="AudioStreamPlayer" parent="SaveLoadPanel"]
 stream = ExtResource("24_q4n8g")
+bus = &"SFX"
 
 [node name="AudioManager" type="Node" parent="."]
 

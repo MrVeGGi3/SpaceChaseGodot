@@ -244,19 +244,19 @@ bus = &"SFX"
 
 [node name="Mozart" type="AudioStreamPlayer" parent="AudioManager/PianoSounds"]
 stream = ExtResource("17_tu208")
-bus = &"SFX"
+bus = &"BGM"
 
 [node name="Chopin" type="AudioStreamPlayer" parent="AudioManager/PianoSounds"]
 stream = ExtResource("18_x7w4g")
-bus = &"SFX"
+bus = &"BGM"
 
 [node name="Marriage" type="AudioStreamPlayer" parent="AudioManager/PianoSounds"]
 stream = ExtResource("19_jl02u")
-bus = &"SFX"
+bus = &"BGM"
 
 [node name="Liszt" type="AudioStreamPlayer" parent="AudioManager/PianoSounds"]
 stream = ExtResource("20_aaalk")
-bus = &"SFX"
+bus = &"BGM"
 
 [connection signal="pressed" from="EatButton" to="." method="_on_eat_button_pressed"]
 [connection signal="pressed" from="DrinkButton" to="." method="_on_drink_button_pressed"]

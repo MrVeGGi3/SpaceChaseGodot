@@ -75,3 +75,33 @@ func test_options_bars_use_percent() -> void:
 	assert_almost(settings.bgm_volume, 0.8, "barra 80 = volume 0,8 (antes ia a +40 dB)")
 	menu.free()
 	await wait_frames(1)
+
+func _scenes(dir : String) -> PackedStringArray:
+	var found := PackedStringArray()
+	for d in DirAccess.get_directories_at(dir):
+		if not d.begins_with("."):
+			found.append_array(_scenes(dir.path_join(d)))
+	for f in DirAccess.get_files_at(dir):
+		if f.ends_with(".tscn"):
+			found.append(dir.path_join(f))
+	return found
+
+## B40: som fora de SFX/BGM ignora as barras de volume das opções.
+func test_every_sound_follows_a_volume_bar() -> void:
+	var music := 0
+	for path in _scenes("res://"):
+		var state : SceneState = load(path).get_state()
+		for i in state.get_node_count():
+			if not str(state.get_node_type(i)).begins_with("AudioStreamPlayer"):
+				continue
+			var bus := "Master"
+			for p in state.get_node_property_count(i):
+				if state.get_node_property_name(i, p) == &"bus":
+					bus = str(state.get_node_property_value(i, p))
+			var where := "%s:%s" % [path, state.get_node_path(i)]
+			if "PianoSounds/" in str(state.get_node_path(i)):
+				music += 1
+				assert_eq(bus, "BGM", where)
+			else:
+				assert_eq(bus, "SFX", where)
+	assert_eq(music, 4, "músicas do piano")

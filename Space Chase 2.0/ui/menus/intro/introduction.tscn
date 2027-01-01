@@ -19,6 +19,7 @@ script = ExtResource("1_61v7u")
 stream = SubResource("AudioStreamMP3_oisxb")
 volume_db = 10.0
 attenuation = 0.965938
+bus = &"SFX"
 
 [node name="Logo" type="TextureRect" parent="."]
 layout_mode = 1
