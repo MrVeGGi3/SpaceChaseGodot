@@ -17,6 +17,7 @@ Caminhos relativos a `Space Chase 2.0/` (`res://`), depois da Fase 2 ([[ADR-003 
 | `SaveSystem` | `autoload/save_system.gd` | Save versionado com migração ([[ADR-002 Save versionado em user]]) |
 | `UIStack` | `autoload/ui_stack.gd` | Dono do ESC: fecha o painel do topo ou abre a pausa |
 | `Settings` | `autoload/settings.gd` | Opções do jogador (volume, idioma, tela) em `user://settings.cfg` |
+| `FontFallback` | `autoload/font_fallback.gd` | Fontes reserva em chinês e russo (na Web não há fontes do sistema) |
 
 ## Dados (`data/`)
 `ConstructionData`, `ProductionData`, `StudyData`, `SynthesisRecipe`, `VitalsConfig`, `VictoryConfig`, `GameStartConfig`, `DifficultyProfile`, `GameEventData` — scripts de Resource; os valores ficam nos `.tres` de `data/constructions/`, `data/studies/`, `data/synthesis/`, `data/balance/`, `data/difficulty/` e `data/events/` ([[ADR-001 Dados de balanceamento em Resources]]).
