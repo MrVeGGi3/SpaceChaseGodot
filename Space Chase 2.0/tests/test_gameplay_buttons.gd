@@ -106,3 +106,20 @@ func test_only_one_piano_music_plays_at_a_time() -> void:
 		assert_eq(playing, 1, "músicas tocando no clique %d" % (i + 1))
 	for music in inside.musics:
 		music.stop()
+
+## B42: a descrição do robô passava da borda e sumia atrás do card vizinho.
+func test_construction_descriptions_fit_their_cards() -> void:
+	var panel : Control = level.constructions_panel
+	var before := TranslationServer.get_locale()
+	panel.show()
+	for locale in ["en", "pt_BR", "cmn", "es", "ru"]:
+		TranslationServer.set_locale(locale)
+		await wait_frames(2)
+		for id in panel._status_parents:
+			var card : Control = panel._status_parents[id]
+			var label : Label = card.find_children("*Description", "Label", false)[0]
+			var needed := label.get_minimum_size()
+			assert_true(label.position.x >= 0.0 and label.position.x + maxf(label.size.x, needed.x) <= card.size.x
+				and label.size.y <= 125.0, "%s em %s cabe no card: %s em %s" % [id, locale, label.get_rect(), card.size])
+	TranslationServer.set_locale(before)
+	panel.hide()

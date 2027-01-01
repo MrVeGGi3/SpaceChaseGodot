@@ -61,12 +61,13 @@ texture = ExtResource("3_tp6tt")
 
 [node name="Description" type="Label" parent="RepairRobotContainer/RepairRobotDesc"]
 layout_mode = 0
-offset_left = 61.9494
+offset_left = 30.0
 offset_top = 141.642
-offset_right = 592.949
+offset_right = 632.0
 offset_bottom = 254.642
 theme_override_font_sizes/font_size = 40
 text = "FIX_ROBOT_DESCRIPTION"
+autowrap_mode = 3
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -139,12 +140,13 @@ vertical_alignment = 1
 
 [node name="MinerDescription" type="Label" parent="MinerRobotContainer/MinerRobotDesc"]
 layout_mode = 0
-offset_left = 56.6043
-offset_top = 155.005
-offset_right = 609.604
-offset_bottom = 210.005
+offset_left = 30.0
+offset_top = 141.642
+offset_right = 632.0
+offset_bottom = 254.642
 theme_override_font_sizes/font_size = 40
 text = "CONS_MINER_DES"
+autowrap_mode = 3
 horizontal_alignment = 1
 vertical_alignment = 1
 

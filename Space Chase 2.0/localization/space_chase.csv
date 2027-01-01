@@ -7,8 +7,8 @@ EXIT_WINDOW_TITLE,Exit Game,Sair do Jogo,退出游戏,Salir del Juego,Выйти
 EXIT_WINDOW_TEXT,Exit?,Sair?,确定退出？,¿Salir?,Выйти?
 YES_WINDOW_CONFIRM,Yes,Sim,是,Sí,Да
 NO_WINDOW_CONFIRM,No,Não,否,No,Нет
-AUDIO_ADJUST_TITLE,Audio Setttings,Ajuste de Áudio,音频设置,Configuración de Audio,Настройки звука
-SCREEN_MODE,Screen Type,TIpo de Tela,屏幕模式,Tipo de Pantalla,Тип экрана
+AUDIO_ADJUST_TITLE,Audio Settings,Ajuste de Áudio,音频设置,Configuración de Audio,Настройки звука
+SCREEN_MODE,Screen Type,Tipo de Tela,屏幕模式,Tipo de Pantalla,Тип экрана
 LANGUAGES_TITLE,Languages,Linguagens,语言,Idiomas,Языки
 SFX_NAME,SFX,Efeitos,音效,Efectos (SFX),Звуковые эффекты
 BGM_NAME,BGM,Música,背景音乐,Música (BGM),Фоновая музыка
@@ -40,7 +40,7 @@ CONS_HYDROPONICS,HIdroponics,Hidropônica,水培系统,Hidropónicos,Гидро�
 CONS_SOLAR_PANEL,Solar Panel,Painel Solar,太阳能板,Panel Solar,Солнечная панель
 CONS_SYNTHESIZER,Synthesizer,Sintetizador,合成器,Sintetizador,Синтезатор
 CONS_MINER_DES,Collect Metal,Encontra Metal no Ambiente,在环境中探测金属,Recolectar Metal del Entorno,Сбор металла из окружающей среды
-CONS_HYDROPONICS_DES,Generate Food,Gera Orgânicos e Alimentos,生成有机物和食物,Generar Alimentos y Orgánicos,Извлечение воды из воздуха
+CONS_HYDROPONICS_DES,Generate Food,Gera Orgânicos e Alimentos,生成有机物和食物,Generar Alimentos y Orgánicos,Производство пищи
 CONS_SYNTHESIZER_DES,Convert Resources,Converte Recursos em outros,转换资源,Convertir Recursos,Преобразовать ресурсы
 CONS_WATER_COND_DES,Generate Water from Air,Gera Água a partir do Ar,从空气中提取水,Generar Agua del Aire,Извлечение воды из воздуха
 CONS_SOLAR_PANEL_DES,Generate Energy,Gera Energia,产生能量,Generar Energía,Генерация энергии

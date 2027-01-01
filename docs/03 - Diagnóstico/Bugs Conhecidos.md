@@ -56,6 +56,7 @@ Levantados por leitura do código (não por execução). Caminhos relativos a `S
 | ✅ [[#B39]] | 🟡 | Web: "Sair" congela o jogo na página | `ui/menus/main_menu/main_menu.gd` | 4 |
 | ✅ [[#B40]] | 🟡 | Barra Música não muda nada e vários efeitos ignoram a barra Efeitos | cenas com `AudioStreamPlayer` | 4 |
 | ✅ [[#B41]] | 🟡 | Cliques seguidos em "Ouvir música" tocam várias músicas juntas | `levels/inside_space_shuttle.gd` | 4 |
+| ✅ [[#B42]] | ⚪ | Descrição do robô de conserto (e do minerador em russo) sai do card | `constructions_panel.tscn` | 4 |
 | ✅ [[#B29]] | 🟡 | ESC não faz nada em sub-painéis de estudo, sintetizador e janelas de confirmação | `pause_menu.gd` (`blocking_panels`) | 2 |
 
 ---
@@ -254,3 +255,8 @@ Nenhum som usava o barramento `BGM`: as 4 músicas do piano saíam em `SFX`. O s
 **Músicas sobrepostas** · 🟡 · ✅ Fase 4 (todas as plataformas)
 Cada clique em "Ouvir música" sorteava e tocava uma música sem parar a anterior: com 5 cliques rápidos, 3 ou 4 tocavam juntas.
 **Corrigido (2027-01-01):** a nova música interrompe a que estiver tocando. Teste `test_only_one_piano_music_plays_at_a_time`.
+
+### B42
+**Descrição cortada no painel de construções** · ⚪ · ✅ Fase 4 (todas as plataformas)
+A descrição do robô de conserto não quebrava linha, passava da borda e sumia atrás do card vizinho. O mesmo no minerador, só em russo.
+**Corrigido (2027-01-01):** as duas quebram linha dentro do card. De carona, erros de digitação nas opções: "Audio Setttings" e "TIpo de Tela", e a hidropônica em russo, que trazia o texto do condensador de água. Teste `test_construction_descriptions_fit_their_cards` (5 idiomas).
