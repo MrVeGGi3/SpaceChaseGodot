@@ -55,6 +55,7 @@ Levantados por leitura do código (não por execução). Caminhos relativos a `S
 | ✅ [[#B38]] | 🟠 | "Continuar" em slot vazio abre partida com recursos em 0 | `slot_select_screen.gd` | 4 |
 | ✅ [[#B39]] | 🟡 | Web: "Sair" congela o jogo na página | `ui/menus/main_menu/main_menu.gd` | 4 |
 | ✅ [[#B40]] | 🟡 | Barra Música não muda nada e vários efeitos ignoram a barra Efeitos | cenas com `AudioStreamPlayer` | 4 |
+| ✅ [[#B41]] | 🟡 | Cliques seguidos em "Ouvir música" tocam várias músicas juntas | `levels/inside_space_shuttle.gd` | 4 |
 | ✅ [[#B29]] | 🟡 | ESC não faz nada em sub-painéis de estudo, sintetizador e janelas de confirmação | `pause_menu.gd` (`blocking_panels`) | 2 |
 
 ---
@@ -248,3 +249,8 @@ Nenhuma fonte usada tem glifos chineses; no PC o Godot pega a do sistema, no nav
 **Barras de volume sem efeito** · 🟡 · ✅ Fase 4 (todas as plataformas)
 Nenhum som usava o barramento `BGM`: as 4 músicas do piano saíam em `SFX`. O som de trabalho do Barry, o áudio da intro e os botões do menu e das telas de slots não tinham barramento (`Master`) e ignoravam a barra Efeitos.
 **Corrigido (2027-01-01):** piano em `BGM`, todo o resto em `SFX`. Teste `test_every_sound_follows_a_volume_bar`: som novo sem barramento faz a suíte falhar.
+
+### B41
+**Músicas sobrepostas** · 🟡 · ✅ Fase 4 (todas as plataformas)
+Cada clique em "Ouvir música" sorteava e tocava uma música sem parar a anterior: com 5 cliques rápidos, 3 ou 4 tocavam juntas.
+**Corrigido (2027-01-01):** a nova música interrompe a que estiver tocando. Teste `test_only_one_piano_music_plays_at_a_time`.

@@ -95,3 +95,14 @@ func test_click_to_walk_follows_camera() -> void:
 	tree.root.get_node("TimeManager").paused = false
 	camera.free()
 	tree.root.canvas_transform = Transform2D.IDENTITY
+
+## B41: cada clique sorteava uma música sem parar a anterior.
+func test_only_one_piano_music_plays_at_a_time() -> void:
+	var inside = level.inside_space_shuttle
+	for i in 12:
+		inside.get_node("FunButton").pressed.emit()
+		await wait_frames(1)
+		var playing : int = inside.musics.filter(func(m): return m.playing).size()
+		assert_eq(playing, 1, "músicas tocando no clique %d" % (i + 1))
+	for music in inside.musics:
+		music.stop()

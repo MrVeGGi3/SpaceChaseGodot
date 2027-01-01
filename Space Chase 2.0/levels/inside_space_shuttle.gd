@@ -123,6 +123,9 @@ func _play_eat_sound():
 	else:
 		eat_hard_sound.play()
 
+## Uma música por vez: a nova interrompe a que estiver tocando.
 func _play_music_sound():
+	for music in musics:
+		music.stop()
 	var mus_index = randi_range(0,3)
 	musics[mus_index].play()
