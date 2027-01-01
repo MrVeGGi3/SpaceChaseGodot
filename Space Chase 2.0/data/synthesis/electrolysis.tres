@@ -5,6 +5,8 @@
 [resource]
 script = ExtResource("1_r7m1a")
 id = &"electrolysis"
+name_key = "SYNTH_ELECTROLYSIS"
+description_key = "SYNTH_ELECTROLYSIS_DESC"
 primary_input = &"water"
 inputs = Dictionary[StringName, float]({
 &"energy": 3.0,

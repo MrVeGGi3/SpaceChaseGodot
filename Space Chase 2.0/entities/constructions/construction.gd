@@ -289,6 +289,10 @@ func start_work() -> void:
 	_update_progress()
 
 func _on_open_pressed() -> void:
+	# Uma coisa por vez: para a obra que estiver em andamento.
+	var work := ConstructionSystem.player_work()
+	if work:
+		work.stop_work()
 	GameManager.synthesizer_requested = true
 
 func _update_working_sound() -> void:

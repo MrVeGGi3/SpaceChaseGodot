@@ -60,6 +60,7 @@ Levantados por leitura do código (não por execução). Caminhos relativos a `S
 | ✅ [[#B43]] | 🟠 | Web: ✔/✘ da decolagem e ● dos cards viram quadradinhos | `cockpit.gd`, `radar_conditions_list.gd`, `constructions_panel.gd` | 4 |
 | ✅ [[#B44]] | 🟠 | Estudar não ocupava o Barry: andava e construía ao mesmo tempo | `player.gd`, `construction.gd`, `study_panel.gd` | 4 |
 | ✅ [[#B45]] | 🟠 | Eletrônica usava a tabela antiga (até −1440 min) | `study_panel.gd` | 4 |
+| ✅ [[#B46]] | 🟡 | Sintetizador aberto funcionava na pane, deixava andar e lia "1,5" como 1 | `synthesizer_panel.gd`, `player.gd` | 4 |
 | ✅ [[#B29]] | 🟡 | ESC não faz nada em sub-painéis de estudo, sintetizador e janelas de confirmação | `pause_menu.gd` (`blocking_panels`) | 2 |
 
 ---
@@ -278,3 +279,8 @@ Com um estudo aberto, o clique direito ainda fazia o Barry andar e a obra dele c
 **Eletrônica com a tabela antiga** · 🟠 · ✅ Fase 4
 Quando as obras dos robôs passaram de 7200 para 1440 min, a Eletrônica foi escalada ×0,2 (80 a 288 min) em `data/studies/electronics.tres`, mas o painel não lia os `.tres`: tinha uma cópia com 400 a 1440. Já no nível 3 a obra batia no mínimo de 25%.
 **Corrigido (2027-01-01):** `StudyPanel` lê XP, faixas e foco de `StudyData`. Ao carregar, o bônus de saves antigos volta para a faixa do nível. Teste `test_bonus_comes_from_the_data`.
+
+### B46
+**Sintetizador aberto ignorava o resto do jogo** · 🟡 · ✅ Fase 4
+Com o painel aberto, uma pane elétrica ou quebra não impedia converter; o clique direito fazia o Barry andar; Obras e Estudos abriam por cima; e "1,5" com vírgula valia 1.
+**Corrigido (2027-01-01):** o painel fecha quando a construção fica indisponível ou outro painel abre, e conta como "uma coisa por vez" ([[#B44]]). O campo aceita vírgula. Testes em `test_hud.gd` e `test_resource_store.gd`.

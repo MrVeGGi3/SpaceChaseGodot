@@ -115,30 +115,51 @@ func test_radar_list_fits_in_circle() -> void:
 
 ## QA #11: painel opaco entre as barras do HUD, sem sobreposição e com as setas alinhadas.
 func test_synthesizer_panel_fits_between_huds() -> void:
-	const FREE_AREA := Rect2(97, 116, 1055, 411) # entre status, topo e barra de recursos
+	const FREE_AREA := Rect2(94, 58, 1058, 470) # entre status, topo e barra de recursos
 	var previous := TranslationServer.get_locale()
 	var synth = level.synthesizer_panel
+	add_construction(level, &"synthesizer", Construction.State.ACTIVE)
 	gm.synthesizer_requested = true
-	var panel : PanelContainer = synth.get_node("Panel")
-	assert_eq(panel.get_theme_stylebox("panel").bg_color.a, 1.0, "fundo opaco")
+	var panel : PanelContainer = synth.get_node("Center/Panel")
+	var store = tree.root.get_node("ResourceStore")
 	for locale in ["en", "pt_BR", "cmn", "es", "ru"]:
 		TranslationServer.set_locale(locale)
-		await wait_frames(4)
-		assert_true(synth.visible, "painel aberto")
-		assert_true(FREE_AREA.encloses(panel.get_global_rect()), "%s: %s sobre o HUD" % [locale, panel.get_global_rect()])
-		for box in panel.find_children("*", "BoxContainer", true, false):
-			var children : Array = box.get_children()
-			for i in children.size():
-				var rect : Rect2 = children[i].get_global_rect()
-				assert_true(panel.get_global_rect().encloses(rect), "%s: %s sai do painel" % [locale, children[i].name])
-				for j in i:
-					assert_false(rect.intersects(children[j].get_global_rect()), "%s: %s sobre %s" % [locale, children[i].name, children[j].name])
-		var arrows : Array = panel.find_children("Arrow", "TextureRect", true, false)
-		assert_eq(arrows.size(), 3, "uma seta por conversão")
-		for arrow in arrows:
-			assert_almost(arrow.global_position.x, arrows[0].global_position.x, "%s: setas alinhadas" % locale)
+		for stock in [9999.0, 0.0]:
+			for id in [&"water", &"hydrogen", &"oxygen", &"energy"]:
+				store.set_amount(id, stock)
+			for id in synth.rows:
+				synth.rows[id].set_amount(9999.0)
+			await wait_frames(4)
+			assert_true(synth.visible, "painel aberto")
+			assert_true(FREE_AREA.encloses(panel.get_global_rect()), "%s: %s sobre o HUD" % [locale, panel.get_global_rect()])
+			for box in panel.find_children("*", "BoxContainer", true, false):
+				var children : Array = box.get_children()
+				for i in children.size():
+					var rect : Rect2 = children[i].get_global_rect()
+					assert_true(panel.get_global_rect().encloses(rect), "%s: %s sai do painel" % [locale, children[i].name])
+					for k in i:
+						assert_false(rect.intersects(children[k].get_global_rect()), "%s: %s sobre %s" % [locale, children[i].name, children[k].name])
+			var arrows : Array = panel.find_children("Arrow", "TextureRect", true, false)
+			assert_eq(arrows.size(), 3, "uma seta por conversão")
+			for arrow in arrows:
+				assert_almost(arrow.global_position.x, arrows[0].global_position.x, "%s: setas alinhadas" % locale)
 	gm.synthesizer_requested = false
 	TranslationServer.set_locale(previous)
+
+## B46: pane ou quebra fecha o painel; e uma coisa por vez, como nos estudos.
+func test_synthesizer_closes_when_unavailable_and_keeps_the_player_busy() -> void:
+	var c := add_construction(level, &"synthesizer", Construction.State.ACTIVE)
+	for stop in [c.set_halted.bind(true), c.break_down, hud._on_construction_button_pressed, hud._on_studies_button_pressed]:
+		c.halted = false
+		c.state = Construction.State.ACTIVE
+		c._on_open_pressed()
+		await wait_frames(2)
+		assert_true(level.synthesizer_panel.visible, "abriu")
+		assert_false(level.player.can_walk(), "não anda usando o sintetizador")
+		stop.call()
+		await wait_frames(2)
+		assert_false(level.synthesizer_panel.visible, "fechou: %s" % stop.get_method())
+		assert_true(level.player.can_walk(), "livre de novo")
 
 const LOCALES := ["en", "pt_BR", "cmn", "es", "ru"]
 

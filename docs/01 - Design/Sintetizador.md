@@ -16,14 +16,14 @@ Converte um tipo de recurso em outro. Construção única (ver [[Construções]]
 | H₂ 2 L | O₂ 1 L | Água 2 L | 1 L H₂ + 0,5 L O₂ → 1 L H₂O | `water_synthesis.tres` ✅ (via H₂ ou O₂) |
 
 ## Interface (GDD fig. 2.8)
-Três linhas entrada → saída, com a seta na mesma coluna. Campos vermelhos são digitados; os verdes são calculados (só leitura). **Confirmar** aplica todas as linhas; **Apagar** pede confirmação e zera; **Voltar** ou ESC fecha.
+Uma linha por conversão (`synthesis_row.tscn`): nome, para que serve, entradas → saídas e **Converter** próprio. A quantidade sai do controle deslizante, do campo (aceita vírgula) ou de **Máx.** A linha mostra quanto há em estoque e qual recurso limita; quando não dá, diz o que falta. **Voltar** ou ESC fecha. *(2027-01-01; antes havia um Confirmar para as três linhas e um Apagar.)*
 
 ## Fluxo no código
 1. A construção no mapa mostra o botão "Converter" quando o jogador está perto e a obra está pronta (e sem pane elétrica).
 2. O botão liga `GameManager.synthesizer_requested`.
-3. `SynthesizerPanel` segue essa flag para se mostrar; Voltar e ESC a desligam.
+3. `SynthesizerPanel` segue essa flag para se mostrar; esconder o painel de qualquer forma a desliga. Pane elétrica ou quebra fecha o painel, e o Barry não anda enquanto ele está aberto ([[Bugs Conhecidos#B46]]).
 4. As taxas vêm só das receitas `SynthesisRecipe` em `data/synthesis/`, as mesmas que o bot de balanceamento usa. Mudar o `.tres` muda o jogo ([[Bugs Conhecidos#B35]]).
-5. Confirmar exige algo preenchido e estoque para todas as entradas; a troca é tudo ou nada (`ResourceStore.try_exchange`).
+5. Converter exige uma quantidade e estoque para todas as entradas; a troca é tudo ou nada (`ResourceStore.try_exchange`).
 
 > [!success] Problemas antigos resolvidos
 > [[Bugs Conhecidos#B17]], [[Bugs Conhecidos#B18]], [[Bugs Conhecidos#B27]] e [[Bugs Conhecidos#B35]].

@@ -7,15 +7,6 @@ signal build_pressed(id : StringName)
 
 const HUD := preload("res://ui/hud/status_hud.gd")
 const MISSING_COLOR := Color(0.95, 0.6, 0.45)
-const RESOURCE_ICONS : Dictionary[StringName, Texture2D] = {
-	&"metal": preload("res://assets/icons/resources/metal.png"),
-	&"water": preload("res://assets/icons/resources/water.png"),
-	&"energy": preload("res://assets/icons/resources/energy.png"),
-	&"organics": preload("res://assets/icons/resources/organics.png"),
-}
-const UNITS : Dictionary[StringName, String] = {
-	&"metal": "kg", &"water": "L", &"energy": "A/h", &"organics": "kg",
-}
 
 @export var id : StringName
 
@@ -27,13 +18,13 @@ func _ready() -> void:
 	%Icon.texture = data.icon
 	%Title.text = data.name_key
 	%Description.text = data.description_key
-	%CostIcon.texture = RESOURCE_ICONS[&"metal"]
+	%CostIcon.texture = ResourceInfo.ICONS[&"metal"]
 	%Cost.tooltip_text = "CONS_COST"
 	%Time.tooltip_text = "CONS_TIME"
 	%Output.tooltip_text = "CONS_OUTPUT"
 	%Output.visible = data.production != null
 	if data.production:
-		%OutputIcon.texture = RESOURCE_ICONS[data.production.resource_id]
+		%OutputIcon.texture = ResourceInfo.ICONS[data.production.resource_id]
 	build_button.pressed.connect(func(): build_pressed.emit(id))
 
 func refresh(status : String) -> void:
@@ -43,7 +34,7 @@ func refresh(status : String) -> void:
 	%CostText.add_theme_color_override("font_color", Color.WHITE if affordable else MISSING_COLOR)
 	%TimeText.text = HUD.format_remaining(Construction.build_time_of(data)).trim_suffix(" 0h").trim_suffix(" 0min")
 	if data.production:
-		%OutputText.text = tr("PER_DAY") % "%s %s" % [_daily_output(), UNITS[data.production.resource_id]]
+		%OutputText.text = tr("PER_DAY") % "%s %s" % [_daily_output(), ResourceInfo.UNITS[data.production.resource_id]]
 	status_label.text = status
 	build_button.disabled = not ConstructionSystem.can_build(id)
 	if ConstructionSystem.is_at_limit(id):

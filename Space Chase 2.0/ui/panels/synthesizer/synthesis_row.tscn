@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/panels/synthesizer/synthesis_row.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/icons/ui/arrow_right.svg" id="arrow"]
+[ext_resource type="FontFile" uid="uid://85of40xamnwn" path="res://assets/fonts/space.ttf" id="font"]
+[ext_resource type="Theme" path="res://ui/themes/slate_panel.tres" id="theme"]
+
+[node name="SynthesisRow" type="PanelContainer"]
+custom_minimum_size = Vector2(900, 0)
+theme = ExtResource("theme")
+theme_type_variation = &"Card"
+script = ExtResource("script")
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Header" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Box/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 15
+
+[node name="Description" type="Label" parent="Box/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.8, 0.88, 1)
+theme_override_font_sizes/font_size = 14
+
+[node name="Line" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Inputs" type="HBoxContainer" parent="Box/Line"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Arrow" type="TextureRect" parent="Box/Line"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("arrow")
+
+[node name="Outputs" type="HBoxContainer" parent="Box/Line"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="ConvertButton" type="Button" parent="Box/Line"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 38)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+text = "CONS_CONVERT"
+
+[node name="Footer" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Slider" type="HSlider" parent="Box/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 0.0
+
+[node name="Message" type="Label" parent="Box/Footer"]
+unique_name_in_owner = true
+auto_translate_mode = 2
+custom_minimum_size = Vector2(430, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 2
+

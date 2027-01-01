@@ -43,9 +43,10 @@ func _input(event):
 			target_position = get_parent().make_input_local(event).position
 			is_moving = true
 
-## Uma coisa por vez: estudando, trabalhando numa obra ou dentro da nave, não anda.
+## Uma coisa por vez: estudando, no sintetizador, trabalhando numa obra ou dentro da nave, não anda.
 func can_walk() -> bool:
-	return GameManager.is_player_outside and not GameManager.studying and ConstructionSystem.player_work() == null
+	return GameManager.is_player_outside and not GameManager.studying \
+		and not GameManager.synthesizer_requested and ConstructionSystem.player_work() == null
 
 func _process(delta):
 	if is_moving and not can_walk():

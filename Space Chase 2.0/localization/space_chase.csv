@@ -45,8 +45,8 @@ CONS_SYNTHESIZER_DES,Turns water into hydrogen for the rocket fuel.,"Transforma 
 CONS_WATER_COND_DES,Draws water from the air. Uses energy.,Tira água do ar. Gasta energia.,从空气中取水。消耗能量。,Saca agua del aire. Gasta energía.,Берёт воду из воздуха. Тратит энергию.
 CONS_SOLAR_PANEL_DES,Makes energy from 6:00 to 18:00.,Gera energia das 6h às 18h.,6:00 至 18:00 发电。,Genera energía de 6:00 a 18:00.,Даёт энергию с 6:00 до 18:00.
 LAST_TIME_PLAY,Last Time Played,Partida Anterior,上一局,Última Partida,Последняя игра
-OXYGEN,Oxigen,Oxigênio,氧气,Oxígeno,Кислород
-HYDROGEN,Hidrogen,Hidrogênio,氢气,Hidrógeno,Водород
+OXYGEN,Oxygen,Oxigênio,氧气,Oxígeno,Кислород
+HYDROGEN,Hydrogen,Hidrogênio,氢气,Hidrógeno,Водород
 ORGANICS,Organics,Orgânicos,有机物,Orgánicos,Органика
 METAL,Metal,Metal,金属,Metal,Металл
 WATER,Water,Água,水,Agua,Вода
@@ -100,7 +100,7 @@ CONS_STATUS_BUILDING,Building: %d (%d%%),Em obra: %d (%d%%),建造中：%d（%d%
 CONS_STATUS_BROKEN,Broken: %d (%d%% fixed),Quebradas: %d (reparo %d%%),损坏：%d（已修复 %d%%）,Rotas: %d (%d%% reparado),Сломано: %d (ремонт %d%%)
 CONS_BUILD,Construct,Construir,建造,Construir,Построить
 CONS_FIX,Fix,Consertar,修理,Reparar,Починить
-CONS_CONVERT,Convert,Converter,转换,Convertir,Конверсия
+CONS_CONVERT,Convert,Converter,转换,Convertir,Преобразовать
 CONS_BUILT,Built,Construído,已建成,Construido,Построено
 WARNING_NO_POWER,No power: the ship is cold and dark (sanity drops faster).,Sem energia: a nave está fria e escura (a sanidade cai mais rápido).,没有电力：飞船又冷又暗（理智下降更快）。,Sin energía: la nave está fría y oscura (la cordura baja más rápido).,Нет энергии: в корабле холодно и темно (рассудок падает быстрее).
 TAKEOFF_MISSING_TITLE,Not ready for takeoff,Ainda não dá para decolar,尚无法起飞,Aún no se puede despegar,Взлёт пока невозможен
@@ -132,9 +132,6 @@ INTERIOR_MUSIC,Listen to music,Ouvir música,听音乐,Escuchar música,Слуш
 EVENT_REPAIR,Fix: %s (%d kg),Consertar: %s (%d kg),修复：%s（%d 公斤）,Reparar: %s (%d kg),Починить: %s (%d кг)
 EVENT_RECYCLER_FAILURE,Water recycler failure,Falha na recicladora,水回收器故障,Falla del reciclador,Сбой рециркулятора воды
 EVENT_RECYCLER_FAILURE_DES,The ship is losing water. Fix the recycler inside the ship.,A nave está perdendo água. Conserte a recicladora dentro da nave.,飞船正在流失水。请在飞船内修理回收器。,La nave está perdiendo agua. Repara el reciclador dentro de la nave.,Корабль теряет воду. Почините рециркулятор внутри корабля.
-SYNTH_CONFIRM,Confirm,Confirmar,确认,Confirmar,Принять
-SYNTH_CLEAR,Clear,Apagar,清除,Borrar,Стереть
-SYNTH_CLEAR_CONFIRM,Clear all the fields?,Apagar todos os campos?,清除所有输入？,¿Borrar todos los campos?,Стереть все поля?
 LOADING,Loading,Carregando,加载中,Cargando,Загрузка
 DID_YOU_KNOW,Did You Know?,Você Sabia?,你知道吗？,¿Sabías que...?,А вы знали?
 CURIOSITY_WATER,"In space, drinking water is purified with silver or iodine.","No espaço, a água de beber é purificada com prata ou iodo.",在太空中，饮用水用银或碘来净化。,"En el espacio, el agua potable se purifica con plata o yodo.",В космосе питьевую воду очищают серебром или йодом.
@@ -180,3 +177,14 @@ CONS_COST,Cost,Custo,费用,Coste,Стоимость
 CONS_TIME,Work time,Tempo de obra,建造时间,Tiempo de obra,Время постройки
 CONS_OUTPUT,Output per day,Produção por dia,每日产量,Producción por día,Производство в день
 PER_DAY,%s/day,%s/dia,%s/天,%s/día,%s/день
+ENERGY,Energy,Energia,能量,Energía,Энергия
+SYNTH_ELECTROLYSIS,Electrolysis,Eletrólise,电解,Electrólisis,Электролиз
+SYNTH_COMBUSTION,Combustion,Combustão,燃烧,Combustión,Сжигание
+SYNTH_WATER,Water synthesis,Síntese de água,合成水,Síntesis de agua,Синтез воды
+SYNTH_ELECTROLYSIS_DESC,Splits water to make rocket fuel and oxygen.,Separa a água: dá combustível para o foguete e oxigênio.,分解水，制造火箭燃料和氧气。,Separa el agua: da combustible para el cohete y oxígeno.,Расщепляет воду: топливо для ракеты и кислород.
+SYNTH_COMBUSTION_DESC,Burns hydrogen to make energy.,Queima hidrogênio para gerar energia.,燃烧氢气以产生能量。,Quema hidrógeno para generar energía.,Сжигает водород и даёт энергию.
+SYNTH_WATER_DESC,Joins hydrogen and oxygen to make water.,Junta hidrogênio e oxigênio para fazer água.,将氢气和氧气合成水。,Une hidrógeno y oxígeno para hacer agua.,Соединяет водород и кислород в воду.
+SYNTH_MAX,Max,Máx.,最大,Máx.,Макс.
+SYNTH_STOCK,You have %s,Você tem %s,现有 %s,Tienes %s,Есть %s
+SYNTH_LIMIT,Up to %s now (limited by: %s),Dá para até %s agora (limite: %s),目前最多 %s（受限于：%s）,Hasta %s ahora (límite: %s),Сейчас до %s (предел: %s)
+SYNTH_MISSING,Not enough: %s,Falta: %s,不足：%s,Falta: %s,Не хватает: %s

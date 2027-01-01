@@ -50,18 +50,18 @@ func test_synthesizer_conversions() -> void:
 	var level = await load_level(true)
 	var synth = level.find_children("*", "SynthesizerPanel", true, false)[0]
 	store.set_all({&"oxygen": 0, &"hydrogen": 10, &"energy": 1000, &"metal": 0, &"water": 10, &"organics": 0})
-	synth._on_hydrogen_input_text_changed("2") # combustão: 2 L H2 → 4 A/h
-	synth.convert_materials()
+	synth.rows[&"combustion"].set_amount(2.0) # combustão: 2 L H2 → 4 A/h
+	synth.rows[&"combustion"].convert_materials()
 	assert_almost(store.amount(&"hydrogen"), 8.0, "combustão gasta H2")
 	assert_almost(store.amount(&"energy"), 1004.0, "combustão gera energia")
-	synth._on_water_input_text_changed("4") # eletrólise: 4 L água + 12 A/h → 4 L H2 + 2 L O2
-	synth.convert_materials()
+	synth.rows[&"electrolysis"].set_amount(4.0) # eletrólise: 4 L água + 12 A/h → 4 L H2 + 2 L O2
+	synth.rows[&"electrolysis"].convert_materials()
 	assert_almost(store.amount(&"water"), 6.0)
 	assert_almost(store.amount(&"hydrogen"), 12.0, "eletrólise gera H2")
 	assert_almost(store.amount(&"oxygen"), 2.0)
 	assert_almost(store.amount(&"energy"), 1004.0 - 12.0)
-	synth._on_hydrogen_input_2_text_changed("2") # síntese: 2 L H2 + 1 L O2 → 2 L água
-	synth.convert_materials()
+	synth.rows[&"water_synthesis"].set_amount(2.0) # síntese: 2 L H2 + 1 L O2 → 2 L água
+	synth.rows[&"water_synthesis"].convert_materials()
 	assert_almost(store.amount(&"hydrogen"), 10.0, "síntese gasta H2")
 	assert_almost(store.amount(&"oxygen"), 1.0)
 	assert_almost(store.amount(&"water"), 8.0)
@@ -72,38 +72,53 @@ func test_synthesizer_loop_loses_energy() -> void:
 	var level = await load_level(true)
 	var synth = level.synthesizer_panel
 	store.set_all({&"oxygen": 0, &"hydrogen": 0, &"energy": 100, &"metal": 0, &"water": 10, &"organics": 0})
-	synth._on_water_input_text_changed("10")
-	synth.convert_materials()
-	synth._on_hydrogen_input_text_changed("10")
-	synth.convert_materials()
+	synth.rows[&"electrolysis"].set_amount(10.0)
+	synth.rows[&"electrolysis"].convert_materials()
+	synth.rows[&"combustion"].set_amount(10.0)
+	synth.rows[&"combustion"].convert_materials()
 	assert_almost(store.amount(&"hydrogen"), 0.0)
 	assert_almost(store.amount(&"energy"), 90.0, "gasta 30, devolve 20")
 	await free_level(level)
 
 func test_synthesizer_ignores_negative_and_empty_input() -> void:
 	var level = await load_level(true)
-	var synth = level.synthesizer_panel
 	store.set_all({&"oxygen": 10, &"hydrogen": 10, &"energy": 10, &"metal": 0, &"water": 10, &"organics": 0})
 	var before : Dictionary = store.to_dict()
-	assert_false(synth.can_convert(), "nada preenchido")
-	for handler in [synth._on_hydrogen_input_text_changed, synth._on_water_input_text_changed,
-			synth._on_hydrogen_input_2_text_changed, synth._on_oxygen_input_text_changed]:
-		handler.call("-5")
-		assert_false(synth.can_convert(), "%s com negativo" % handler.get_method())
-		synth.convert_materials()
+	for row in level.synthesizer_panel.rows.values():
+		for text in ["", "-5", "abc", "inf"]:
+			row._on_field_changed(text)
+			assert_false(row.can_convert(), "%s com \"%s\"" % [row.name, text])
+			row.convert_materials()
 	assert_eq(store.to_dict(), before)
 	await free_level(level)
 
-func test_synthesizer_oxygen_fills_hydrogen_and_water() -> void:
+func test_synthesizer_row_limits_and_messages() -> void:
 	var level = await load_level(true)
-	var synth = level.synthesizer_panel
-	synth.oxygen_input.text = "1."
-	synth._on_oxygen_input_text_changed("1.")
-	await wait_frames(2)
-	assert_eq(synth.oxygen_input.text, "1.", "não reescreve o que está sendo digitado")
-	assert_almost(synth.hydrogen_input_2.text.to_float(), 2.0)
-	assert_almost(synth.water_output.text.to_float(), 2.0)
-	synth.reset_values()
-	assert_eq([synth.oxygen_input.text, synth.hydrogen_input_2.text], ["", ""])
-	assert_almost(synth.water_output.text.to_float(), 0.0)
+	store.set_all({&"oxygen": 0, &"hydrogen": 0, &"energy": 20, &"metal": 0, &"water": 100, &"organics": 0})
+	var row : SynthesisRow = level.synthesizer_panel.rows[&"electrolysis"]
+	assert_almost(row.max_amount(), 6.66, "20 A/h dão para 6,66 L")
+	assert_eq(row.limiting_input(), &"energy")
+	row.refresh()
+	assert_true(row.message.text.contains(row.tr("ENERGY")), "diz o que limita")
+	row.field.text = "1,"
+	row._on_field_changed("1,5")
+	assert_almost(row.amount, 1.5, "vírgula decimal")
+	assert_eq(row.field.text, "1,", "não reescreve o que está sendo digitado")
+	row._on_field_changed("50")
+	assert_true(row.convert_button.disabled, "não dá para 50 L")
+	assert_eq(row.message.text, row.tr("SYNTH_MISSING") % row.tr("ENERGY"))
+	row.slider.value = 3.4
+	assert_almost(row.amount, 3.0, "controle deslizante em inteiros")
+	row.slider.value = row.slider.max_value
+	assert_almost(row.amount, 6.66, "no fim, o máximo exato")
+	row.max_button.pressed.emit()
+	row.convert_button.pressed.emit()
+	assert_almost(store.amount(&"hydrogen"), 6.66, "converteu o máximo")
+	assert_true(store.amount(&"energy") >= 0.0)
+	assert_true(row.message.text.contains(row.tr("HYDROGEN")), "mostra o que rendeu")
+	assert_eq(row.amount, 0.0)
+	var empty : SynthesisRow = level.synthesizer_panel.rows[&"water_synthesis"]
+	store.set_amount(&"oxygen", 0)
+	empty.refresh()
+	assert_true(empty.max_button.disabled and not empty.slider.editable, "sem oxigênio, nada a escolher")
 	await free_level(level)

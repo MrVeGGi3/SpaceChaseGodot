@@ -218,6 +218,7 @@ func _on_accelerate_time_pressed() -> void:
 func _on_construction_button_pressed() -> void:
 	constructions_sound.play()
 	studies_panel.close_all()
+	GameManager.synthesizer_requested = false
 	constructions_panel.show()
 
 func _on_studies_button_pressed() -> void:
@@ -225,6 +226,7 @@ func _on_studies_button_pressed() -> void:
 		return
 	studies_sound.play()
 	constructions_panel.hide()
+	GameManager.synthesizer_requested = false
 	studies_panel.show()
 
 func _play_time_sound():

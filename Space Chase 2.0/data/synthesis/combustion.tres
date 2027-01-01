@@ -5,6 +5,8 @@
 [resource]
 script = ExtResource("1_t1lul")
 id = &"combustion"
+name_key = "SYNTH_COMBUSTION"
+description_key = "SYNTH_COMBUSTION_DESC"
 primary_input = &"hydrogen"
 inputs = Dictionary[StringName, float]({
 &"hydrogen": 1.0
