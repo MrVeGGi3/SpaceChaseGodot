@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="ConstructionData" format=3]
+[gd_resource type="Resource" script_class="ConstructionData" format=3 uid="uid://cv5r0g480deky"]
 
-[ext_resource type="Script" path="res://data/production_data.gd" id="1_urcpe"]
-[ext_resource type="PackedScene" path="res://entities/constructions/solar_panel.tscn" id="2_ecg4e"]
-[ext_resource type="Script" path="res://data/construction_data.gd" id="3_th5ly"]
-[ext_resource type="Texture2D" path="res://assets/images/constructions/broken/solar_panel.png" id="9_broken"]
+[ext_resource type="Script" uid="uid://diajiqt1jf65l" path="res://data/production_data.gd" id="1_urcpe"]
+[ext_resource type="PackedScene" uid="uid://bjuilu88huipa" path="res://entities/constructions/solar_panel.tscn" id="2_ecg4e"]
+[ext_resource type="Script" uid="uid://bavxfxsutepxr" path="res://data/construction_data.gd" id="3_th5ly"]
+[ext_resource type="Texture2D" uid="uid://bpj63nj3kdj0l" path="res://assets/images/constructions/broken/solar_panel.png" id="9_broken"]
 
 [sub_resource type="Resource" id="Resource_eyjco"]
 script = ExtResource("1_urcpe")

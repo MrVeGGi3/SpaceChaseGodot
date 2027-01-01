@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="ConstructionData" format=3]
+[gd_resource type="Resource" script_class="ConstructionData" format=3 uid="uid://cljn2p4tamggi"]
 
-[ext_resource type="Script" path="res://data/production_data.gd" id="1_4x1d0"]
-[ext_resource type="PackedScene" path="res://entities/constructions/water_condenser.tscn" id="2_8rnvk"]
-[ext_resource type="Script" path="res://data/construction_data.gd" id="3_2gw8g"]
-[ext_resource type="Texture2D" path="res://assets/images/constructions/broken/water_condenser.png" id="9_broken"]
+[ext_resource type="Script" uid="uid://diajiqt1jf65l" path="res://data/production_data.gd" id="1_4x1d0"]
+[ext_resource type="PackedScene" uid="uid://cixii2imoxisb" path="res://entities/constructions/water_condenser.tscn" id="2_8rnvk"]
+[ext_resource type="Script" uid="uid://bavxfxsutepxr" path="res://data/construction_data.gd" id="3_2gw8g"]
+[ext_resource type="Texture2D" uid="uid://cif32xefaa4rb" path="res://assets/images/constructions/broken/water_condenser.png" id="9_broken"]
 
 [sub_resource type="Resource" id="Resource_nwnt6"]
 script = ExtResource("1_4x1d0")
