@@ -13,16 +13,19 @@ O jogador pode estudar para melhorar produção e construção. Três áreas.
 |---|---|---|---|---|---|---|
 | Metalurgia | + metal dos robôs | 2–4 kg | 5–7 kg | 8–10 kg | 11–13 kg | 14–18 kg |
 | Botânica | + orgânicos (teto e produção) | 1–2 kg | 3–5 kg | 7–9 kg | 11–13 kg | 15 kg |
-| Eletrônica | − tempo de construção de robôs | 400 s | 800 s | 1000 s | 1200 s | 1440 s |
+| Eletrônica | − tempo de construção de robôs | 80 min | 160 min | 200 min | 240 min | 288 min |
 | **XP p/ nível** (s reais) | | 1440 | 2000 | 2100 | 2300 | 2500 |
 
 ## Como funciona no código
-- Cada área é uma tela (`BotanicsStudiesUI`, `MechanicsStudiesUI`, `ElectronicStudiesUI`) que herda de `StudiesUI`.
-- **XP sobe enquanto a tela está aberta** (1 XP por segundo).
-- **Foco**: após 50 s com a tela aberta, multiplicador de XP vira **2×**. Fechar zera o foco.
-- O bônus do nível atual é escrito em `GameManager.bonus_*` todo frame.
+- Lista (`studies_panel.tscn`): um card (`study_card.tscn`) por área, com para que serve, nível e progresso.
+- As três áreas usam a mesma cena, `study_panel.tscn`; a subclasse só define `study`. Números em `data/studies/*.tres` ([[Bugs Conhecidos#B45]]).
+- A tela mostra nível, XP, tempo até o próximo nível (já contando o foco), bônus atual e o do próximo nível.
+- **XP sobe enquanto a tela está aberta** (1 XP por minuto de jogo).
+- **Foco**: após 50 min de jogo com a tela aberta, o XP vira **2×**. Fechar zera o foco.
+- Abrir Obras encerra o estudo. O visual vem de `ui/themes/slate_panel.tres`, o mesmo da janela da decolagem.
+- O bônus do nível atual é escrito em `GameManager.*_bonus` todo frame.
 
-> [!bug] Progressão quebrada
+> [!bug] Progressão quebrada (código antigo, corrigido nas Fases 1 e 2)
 > - `_upgrade_level()` compara `int` com `"1"`, `"2"`… (strings) → o XP necessário fica em 1440 para sempre.
 > - Arrays têm só 5 posições (nível 0–4); exibir "próximo nível" no nível 4 acessa índice 5 → **crash**. Nível 5 do GDD não existe.
 > - Valores aleatórios (`randi_range`) são sorteados quando o nó é criado e **não são salvos** → mudam a cada load.

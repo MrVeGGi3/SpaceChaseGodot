@@ -59,6 +59,7 @@ Levantados por leitura do código (não por execução). Caminhos relativos a `S
 | ✅ [[#B42]] | ⚪ | Descrição do robô de conserto (e do minerador em russo) sai do card | `constructions_panel.tscn` | 4 |
 | ✅ [[#B43]] | 🟠 | Web: ✔/✘ da decolagem e ● dos cards viram quadradinhos | `cockpit.gd`, `radar_conditions_list.gd`, `constructions_panel.gd` | 4 |
 | ✅ [[#B44]] | 🟠 | Estudar não ocupava o Barry: andava e construía ao mesmo tempo | `player.gd`, `construction.gd`, `study_panel.gd` | 4 |
+| ✅ [[#B45]] | 🟠 | Eletrônica usava a tabela antiga (até −1440 min) | `study_panel.gd` | 4 |
 | ✅ [[#B29]] | 🟡 | ESC não faz nada em sub-painéis de estudo, sintetizador e janelas de confirmação | `pause_menu.gd` (`blocking_panels`) | 2 |
 
 ---
@@ -272,3 +273,8 @@ A descrição do robô de conserto não quebrava linha, passava da borda e sumia
 **Várias coisas ao mesmo tempo** · 🟠 · ✅ Fase 4
 Com um estudo aberto, o clique direito ainda fazia o Barry andar e a obra dele continuava: estudar saía de graça, contra a decisão de 2026-12-03 ([[Estudos]]).
 **Corrigido (2027-01-01):** uma coisa por vez. Estudando, ele não anda e a obra dele pausa (robôs seguem). Numa obra, fica até terminar ou apertar **Parar** (guarda o progresso). Começar outra obra ou entrar na nave para a atual. Dentro da nave, o clique direito não move mais o Barry lá fora. Testes em `test_gameplay_buttons.gd`.
+
+### B45
+**Eletrônica com a tabela antiga** · 🟠 · ✅ Fase 4
+Quando as obras dos robôs passaram de 7200 para 1440 min, a Eletrônica foi escalada ×0,2 (80 a 288 min) em `data/studies/electronics.tres`, mas o painel não lia os `.tres`: tinha uma cópia com 400 a 1440. Já no nível 3 a obra batia no mínimo de 25%.
+**Corrigido (2027-01-01):** `StudyPanel` lê XP, faixas e foco de `StudyData`. Ao carregar, o bônus de saves antigos volta para a faixa do nível. Teste `test_bonus_comes_from_the_data`.

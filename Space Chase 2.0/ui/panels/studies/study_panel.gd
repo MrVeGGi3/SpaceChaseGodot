@@ -3,68 +3,63 @@ extends Control
 ## Base dos painéis de estudo (botânica, metalurgia, eletrônica). A subclasse só
 ## define `study`; XP e foco avançam com o TimeManager enquanto o painel está aberto.
 
-const MAX_LEVEL := 5
-## XP necessário para sair de cada nível (GDD fig. 2.9): índice = nível atual.
-const XP_PER_LEVEL := [1440.0, 2000.0, 2100.0, 2300.0, 2500.0]
+const ICONS : Dictionary[StringName, Texture2D] = {
+	&"metallurgy": preload("res://assets/icons/studies/metallurgy.png"),
+	&"botany": preload("res://assets/icons/studies/botany.png"),
+	&"electronics": preload("res://assets/icons/studies/electronics.png"),
+}
+const HUD := preload("res://ui/hud/status_hud.gd")
+const FOCUS_COLOR := Color(0.95, 0.8, 0.2)
+const FOCUS_ON_COLOR := Color(0.35, 0.95, 1.0)
+const PIP_OFF_COLOR := Color(1, 1, 1, 0.18)
+const PIP_ON_COLOR := Color(0.3, 0.78, 0.35)
 
-var level : int = 0
-var xp : float
-var xp_to_next_level : float = XP_PER_LEVEL[0]
-## Bônus sorteado ao subir de nível (salvo no save).
-var bonus : float = 0.0
-
-var focus_bar : ProgressBar
-var xp_bar : ProgressBar
-var level_label : Label
-var current_effects_text : RichTextLabel
-var next_level_effects_text : RichTextLabel
-
-var next_level_effects : Control
-var current_effects : Control
-
-var focus_minutes_for_boost : float = 50.0
-var focus_minutes : float = 0.0
-
-var xp_multiplier : float = 1.0
-## &"botany", &"metallurgy" ou &"electronics" (definido pela subclasse).
-var study : StringName
-
-var study_button 
-var level_button
+const DATA : Dictionary[StringName, StudyData] = {
+	&"metallurgy": preload("res://data/studies/metallurgy.tres"),
+	&"botany": preload("res://data/studies/botany.tres"),
+	&"electronics": preload("res://data/studies/electronics.tres"),
+}
 
 @export var studies_panel : Control
 
-# Faixas [mín, máx] por nível (0 a 5), conforme o GDD.
-const METAL_BONUS_RANGES := [[0, 0], [2, 4], [5, 7], [8, 10], [11, 13], [14, 18]]
-const ORGANIC_BONUS_RANGES := [[0, 0], [1, 2], [3, 5], [7, 9], [11, 13], [15, 15]]
-const ELECTRONIC_BONUS_RANGES := [[0, 0], [400, 400], [800, 800], [1000, 1000], [1200, 1200], [1440, 1440]]
+## &"botany", &"metallurgy" ou &"electronics" (definido pela subclasse).
+var study : StringName
+var level : int = 0
+var xp : float
+## Bônus sorteado ao subir de nível (salvo no save).
+var bonus : float = 0.0
+var focus_minutes : float = 0.0
+
+## XP, faixas de bônus e foco vêm de data/studies/*.tres.
+var data : StudyData:
+	get:
+		return DATA[study]
+var xp_to_next_level : float:
+	get:
+		return data.xp_for_level(level)
+
+@onready var focus_bar : ProgressBar = %FocusBoostBar
+@onready var focus_text : Label = %FocusText
+@onready var xp_bar : ProgressBar = %ExperienceBar
+@onready var xp_text : Label = %ExperienceText
+@onready var level_label : Label = %LevelNumber
+@onready var pips : HBoxContainer = %Pips
+@onready var current_effects_text : Label = %ActualUpgrade
+@onready var next_level_effects_text : Label = %NextUpgrade
 
 func is_max_level() -> bool:
-	return level >= MAX_LEVEL
+	return level >= data.max_level()
 
-func level_up():
+func level_up() -> void:
 	if is_max_level():
 		return
 	level += 1
 	xp = 0.0
-	xp_to_next_level = XP_PER_LEVEL[mini(level, XP_PER_LEVEL.size() - 1)]
-	var bonus_range : Array = _get_ranges()[level]
-	bonus = randi_range(bonus_range[0], bonus_range[1])
-
-func _get_ranges() -> Array:
-	match study:
-		&"metallurgy":
-			return METAL_BONUS_RANGES
-		&"botany":
-			return ORGANIC_BONUS_RANGES
-		_:
-			return ELECTRONIC_BONUS_RANGES
+	bonus = data.roll_bonus(level)
 
 func _get_range_text(for_level : int) -> String:
-	var bonus_range : Array = _get_ranges()[for_level]
-	if bonus_range[0] == bonus_range[1]:
-		return str(bonus_range[0])
-	return "%d–%d" % [bonus_range[0], bonus_range[1]]
+	var r : Vector2i = data.bonus_ranges[for_level]
+	return str(r.x) if r.x == r.y else "%d–%d" % [r.x, r.y]
 
 ## O bônus do nível atual vale para o jogo inteiro (produção e tempo de obra).
 func _apply_bonus() -> void:
@@ -78,43 +73,82 @@ func _apply_bonus() -> void:
 
 func _ready() -> void:
 	reset_progress()
-	set_text_nodes($ActualLevelEffects/ActualUpgrade, $LevelEffects/NextUpgrade, $LevelNumber)
-	set_progress_nodes($FocusBoostBar, $ExperienceBar)
-	set_buttons($StudyButton, $LevelButton)
-	set_effects_nodes($LevelEffects, $ActualLevelEffects)
-	hide_effects()
+	%Icon.texture = icon()
+	%Title.text = title_key()
+	%Description.text = description_key()
+	for i in data.max_level():
+		var pip := ColorRect.new()
+		pip.custom_minimum_size = Vector2(18, 8)
+		pips.add_child(pip)
+	# Barra própria: a cor muda quando o foco liga.
+	focus_bar.add_theme_stylebox_override("fill", focus_bar.get_theme_stylebox("fill").duplicate())
 
-func _process(delta : float) -> void:
+func _process(_delta : float) -> void:
 	_apply_bonus()
-	adjust_bars(delta)
-	update_hover_effects()
-	refresh_effects()
 	if xp >= xp_to_next_level:
 		level_up()
+	if is_visible_in_tree():
+		refresh()
 
 func _on_back_button_pressed() -> void:
 	hide()
 	studies_panel.show()
 
-func adjust_xp_bar(delta : float):
-	level_label.text = str(level)
-	
+# --- textos (também usados pelos cards da lista) --------------------------------
+
+func icon() -> Texture2D:
+	return ICONS[study]
+
+func title_key() -> String:
+	return "STUDY_" + String(study).to_upper()
+
+func description_key() -> String:
+	return title_key() + "_DESC"
+
+func level_text() -> String:
+	return tr("STUDY_LEVEL") % [level, data.max_level()]
+
+func effect_text(amount : String) -> String:
+	return tr(title_key() + "_EFFECT") % amount
+
+func has_focus_boost() -> bool:
+	return focus_minutes >= data.focus_minutes
+
+## Minutos de jogo até o próximo nível, contando o XP em dobro depois do foco.
+func minutes_to_next_level() -> float:
+	var missing := maxf(xp_to_next_level - xp, 0.0)
+	var before_focus := maxf(data.focus_minutes - focus_minutes, 0.0)
+	if missing <= before_focus:
+		return missing
+	return before_focus + (missing - before_focus) / data.focus_multiplier
+
+func refresh() -> void:
+	level_label.text = level_text()
+	for i in pips.get_child_count():
+		pips.get_child(i).color = PIP_ON_COLOR if i < level else PIP_OFF_COLOR
 	xp_bar.max_value = xp_to_next_level
-	xp_bar.value = xp
+	focus_bar.max_value = data.focus_minutes
+	focus_bar.value = focus_minutes
+	if is_max_level():
+		xp_bar.value = xp_to_next_level
+		xp_text.text = tr("MAX_LEVEL")
+	else:
+		xp_bar.value = xp
+		xp_text.text = tr("STUDY_XP_LEFT") % [int(xp), int(xp_to_next_level), HUD.format_remaining(minutes_to_next_level())]
+	# No nível máximo o foco não rende nada.
+	focus_bar.visible = not is_max_level()
+	focus_text.get_parent().visible = focus_bar.visible
+	var focused := has_focus_boost()
+	focus_text.text = tr("STUDY_FOCUS_ON") if focused else tr("STUDY_FOCUS_HINT") % int(ceilf(data.focus_minutes - focus_minutes))
+	(focus_bar.get_theme_stylebox("fill") as StyleBoxFlat).bg_color = FOCUS_ON_COLOR if focused else FOCUS_COLOR
+	refresh_effects()
 
-func set_progress_nodes(p_bar : ProgressBar, e_bar : ProgressBar):
-	focus_bar = p_bar 
-	xp_bar = e_bar
-	
-func set_text_nodes(al_effects : RichTextLabel, nl_effects : RichTextLabel, label_l : Label):
-	current_effects_text = al_effects
-	next_level_effects_text = nl_effects
-	level_label = label_l
+func refresh_effects() -> void:
+	current_effects_text.text = effect_text(str(int(bonus))) if level > 0 else tr("STUDY_NO_BONUS")
+	next_level_effects_text.text = tr("MAX_LEVEL") if is_max_level() else effect_text(_get_range_text(level + 1))
 
-func set_effects_nodes(nl_effects : Control, al_effects : Control):
-	next_level_effects = nl_effects
-	current_effects = al_effects
-	
+# --- save -----------------------------------------------------------------------
+
 func persist_key() -> String:
 	return "studies." + String(study)
 
@@ -126,23 +160,19 @@ func to_dict() -> Dictionary:
 		"bonus": bonus,
 	}
 
-## O XP para o próximo nível vem do nível; o bônus vai para o GameManager no _process.
-func from_dict(data : Dictionary) -> void:
-	level = clampi(int(data.get("level", 0)), 0, MAX_LEVEL)
-	xp = float(data.get("xp", 0.0))
-	xp_to_next_level = XP_PER_LEVEL[mini(level, XP_PER_LEVEL.size() - 1)]
-	focus_minutes = float(data.get("focus_minutes", 0.0))
-	bonus = float(data.get("bonus", 0.0))
+## O bônus vai para o GameManager no _process. Saves antigos têm Eletrônica fora da
+## tabela (B45): o valor volta para a faixa do nível.
+func from_dict(saved : Dictionary) -> void:
+	level = clampi(int(saved.get("level", 0)), 0, data.max_level())
+	xp = float(saved.get("xp", 0.0))
+	focus_minutes = float(saved.get("focus_minutes", 0.0))
+	var r : Vector2i = data.bonus_ranges[level]
+	bonus = clampf(float(saved.get("bonus", 0.0)), r.x, r.y)
 
 func reset_progress():
 	level = 0
 	xp = 0.0
-	xp_to_next_level = XP_PER_LEVEL[0]
 	bonus = 0.0
-
-func adjust_focus_bar(_delta : float):
-	focus_bar.value = focus_minutes
-	focus_bar.max_value = focus_minutes_for_boost
 
 func _enter_tree() -> void:
 	add_to_group(SaveSystem.PERSIST_GROUP)
@@ -160,76 +190,7 @@ func _on_study_visibility_changed() -> void:
 func _on_time_tick(minutes : float) -> void:
 	if not visible:
 		focus_minutes = 0.0
-		xp_multiplier = 1.0
 		return
-	focus_minutes = minf(focus_minutes + minutes, focus_minutes_for_boost)
-	if focus_minutes >= focus_minutes_for_boost:
-		xp_multiplier = 2.0
+	focus_minutes = minf(focus_minutes + minutes, data.focus_minutes)
 	if not is_max_level():
-		xp += minutes * xp_multiplier
-		
-func set_buttons(s_button, l_button):
-	study_button = s_button
-	level_button = l_button
-		
-func adjust_bars(delta : float):
-	adjust_focus_bar(delta)
-	adjust_xp_bar(delta)
-
-func update_hover_effects():
-	if visible and next_level_effects and current_effects:
-		if study_button.is_hovered():
-			current_effects.show()
-		elif level_button.is_hovered():
-			next_level_effects.show()
-		else:
-			hide_effects()
-	else:
-		return
-
-func hide_effects():
-	next_level_effects.hide()
-	current_effects.hide()
-
-
-
-func show_next_level_effects():
-	if is_max_level():
-		next_level_effects_text.text = tr("MAX_LEVEL")
-		return
-	var amount := _get_range_text(level + 1)
-	var message : String
-	match study:
-		&"metallurgy":
-			message = "+ {0} kg de {1}".format([amount, tr("METAL")])
-		&"electronics":
-			message = str("-{0}" + tr("MIN_OF") + "{1}").format([amount, tr("CONS_TITLE")])
-		&"botany":
-			message = " + {0} kg de {1}".format([amount, tr("ORGANICS")])
-	next_level_effects_text.text = message
-
-func show_current_effects():
-	var amount := str(int(bonus))
-	var actual_translation = TranslationServer.get_locale()
-	var message
-	match study:
-		&"metallurgy":
-			if actual_translation == "cmn":
-				message = str("+ {0}个" + "{1}" + tr("KG_OF")).format([amount, tr("METAL")])
-			else:
-				message = str("+{0}" + tr("KG_OF") + "{1}").format([amount, tr("METAL")])
-		&"electronics":
-			if actual_translation == "cmn":
-				message = str("-{0}个" + "{1}" + tr("MIN_OF")).format([amount, tr("CONS_TITLE")])
-			else:
-				message = str("-{0}" + tr("MIN_OF") + "{1}").format([amount, tr("CONS_TITLE")])
-		&"botany":
-			if actual_translation == "cmn":
-				message = str("+{0}个" + "{1}" + tr("KG_OF")).format([amount, tr("ORGANICS")])
-			else:
-				message = str("+{0}" + tr("KG_OF") + "{1}").format([amount, tr("ORGANICS")])
-	current_effects_text.text = message
-
-func refresh_effects():
-	show_current_effects()
-	show_next_level_effects()
+		xp += minutes * (data.focus_multiplier if has_focus_boost() else 1.0)

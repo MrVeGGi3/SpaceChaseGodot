@@ -77,7 +77,7 @@ func test_roundtrip_restores_everything() -> void:
 	assert_eq(level.player.vitals.depleted_minutes[&"sanity"], 30.0, "contagem de loucura")
 	assert_false(gm.is_player_outside, "dentro da nave")
 	assert_eq([botany.level, botany.xp, botany.bonus], [2, 300.0, 4.0], "botânica")
-	assert_eq(botany.xp_to_next_level, StudyPanel.XP_PER_LEVEL[2], "XP do nível derivado")
+	assert_eq(botany.xp_to_next_level, 2100.0, "XP do nível derivado")
 	var miners := ConstructionSystem.placed(&"miner_robot")
 	assert_eq(miners.size(), 1, "minerador recriado")
 	if miners.size() == 1:

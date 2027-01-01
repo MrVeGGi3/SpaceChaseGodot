@@ -27,7 +27,7 @@ var is_launching := false
 var _shake_origin := Vector2.ZERO
 
 const INTERIOR := preload("res://levels/inside_space_shuttle.gd")
-const PANEL_COLOR := Color(0.09, 0.12, 0.19, 0.97)
+const PANEL_THEME : Theme = preload("res://ui/themes/slate_panel.tres")
 
 func _ready() -> void:
 	_style_hotspots()
@@ -80,14 +80,7 @@ func _build_missing_panel() -> void:
 	missing_panel = PanelContainer.new()
 	missing_panel.name = "MissingPanel"
 	missing_panel.custom_minimum_size = Vector2(780, 0)
-	var style := StyleBoxFlat.new()
-	style.bg_color = PANEL_COLOR
-	style.border_color = INTERIOR.HOTSPOT_COLOR
-	style.set_border_width_all(3)
-	style.set_corner_radius_all(14)
-	style.shadow_color = Color(0, 0, 0, 0.5)
-	style.shadow_size = 24
-	missing_panel.add_theme_stylebox_override("panel", style)
+	missing_panel.theme = PANEL_THEME
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 16)
 	var title := Label.new()
@@ -114,22 +107,10 @@ func _build_missing_panel() -> void:
 	actions.alignment = BoxContainer.ALIGNMENT_CENTER
 	actions.add_theme_constant_override("separation", 16)
 	for button : Button in [radar, close]:
-		for state in [&"normal", &"hover", &"pressed"]:
-			var look := StyleBoxFlat.new()
-			look.bg_color = Color(0.2, 0.28, 0.38)
-			look.border_color = Color(0.45, 0.55, 0.65) if state == &"normal" else INTERIOR.HOTSPOT_COLOR
-			look.set_border_width_all(2)
-			look.set_corner_radius_all(8)
-			look.set_content_margin_all(8)
-			button.add_theme_stylebox_override(state, look)
 		actions.add_child(button)
 	for node in [title, _missing_list, actions]:
 		box.add_child(node)
-	var margin := MarginContainer.new()
-	for side in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 24)
-	margin.add_child(box)
-	missing_panel.add_child(margin)
+	missing_panel.add_child(box)
 	missing_panel.hide()
 	# O centro é do contêiner: o painel cresce com o texto e continua no meio da tela.
 	var center := CenterContainer.new()

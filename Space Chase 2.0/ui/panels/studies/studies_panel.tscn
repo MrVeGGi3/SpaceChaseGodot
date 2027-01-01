@@ -1,94 +1,76 @@
-[gd_scene load_steps=8 format=3 uid="uid://briv7ry08pp32"]
+[gd_scene format=3 uid="uid://briv7ry08pp32"]
 
-[ext_resource type="Texture2D" uid="uid://c74nxjdu7j7so" path="res://assets/icons/studies/metallurgy.png" id="1_aeqq3"]
-[ext_resource type="Script" uid="uid://l2crkv8xrq63" path="res://ui/panels/studies/studies_panel.gd" id="1_xn1u8"]
-[ext_resource type="Texture2D" uid="uid://ni2enu11sd3v" path="res://assets/icons/studies/botany.png" id="2_r51bo"]
-[ext_resource type="Texture2D" uid="uid://cvdx08c6m3mem" path="res://assets/icons/studies/electronics.png" id="3_r51bo"]
-[ext_resource type="FontFile" uid="uid://85of40xamnwn" path="res://assets/fonts/space.ttf" id="4_da2i7"]
-[ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://assets/fonts/efourpro_opr_p.ttf" id="5_c1yfe"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2yngs"]
-bg_color = Color(0.293965, 0.155743, 0.109027, 1)
+[ext_resource type="Script" uid="uid://l2crkv8xrq63" path="res://ui/panels/studies/studies_panel.gd" id="script"]
+[ext_resource type="PackedScene" path="res://ui/panels/studies/study_card.tscn" id="card"]
+[ext_resource type="FontFile" uid="uid://85of40xamnwn" path="res://assets/fonts/space.ttf" id="font"]
+[ext_resource type="Theme" path="res://ui/themes/slate_panel.tres" id="theme"]
 
 [node name="StudiesPanel" type="Control"]
 layout_mode = 3
 anchors_preset = 0
-script = ExtResource("1_xn1u8")
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Dim" type="ColorRect" parent="."]
 layout_mode = 0
-offset_left = 278.0
-offset_top = 121.0
-offset_right = 878.0
-offset_bottom = 471.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_2yngs")
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.35)
 
-[node name="Buttons" type="HBoxContainer" parent="."]
+[node name="ClickBlocker" type="Control" parent="."]
 layout_mode = 0
-offset_left = 277.0
-offset_top = 215.0
-offset_right = 877.0
-offset_bottom = 365.0
+anchors_preset = 0
+offset_left = 94.0
+offset_top = 66.0
+offset_right = 1152.0
+offset_bottom = 526.0
 
-[node name="MetallurgyButton" type="Button" parent="Buttons"]
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 66.0
+offset_right = 1078.0
+offset_bottom = 526.0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
 layout_mode = 2
-size_flags_horizontal = 3
 
-[node name="GearIcon" type="TextureRect" parent="Buttons/MetallurgyButton"]
-layout_mode = 0
-offset_left = 17.0
-offset_right = 465.0
-offset_bottom = 405.0
-scale = Vector2(0.356826, 0.356826)
-texture = ExtResource("1_aeqq3")
-
-[node name="BotanyButton" type="Button" parent="Buttons"]
+[node name="Box" type="VBoxContainer" parent="Center/Panel"]
 layout_mode = 2
-size_flags_horizontal = 3
+theme_override_constants/separation = 14
 
-[node name="BotanyIcon" type="TextureRect" parent="Buttons/BotanyButton"]
-layout_mode = 0
-offset_left = 14.0
-offset_top = -4.0
-offset_right = 390.0
-offset_bottom = 338.0
-scale = Vector2(0.446539, 0.446539)
-texture = ExtResource("2_r51bo")
-
-[node name="ElectronicsButton" type="Button" parent="Buttons"]
+[node name="StudiesLabel" type="Label" parent="Center/Panel/Box"]
 layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="ElectronicsIcon" type="TextureRect" parent="Buttons/ElectronicsButton"]
-layout_mode = 0
-offset_left = 19.0
-offset_right = 487.0
-offset_bottom = 452.0
-scale = Vector2(0.332404, 0.332404)
-texture = ExtResource("3_r51bo")
-
-[node name="StudiesLabel" type="Label" parent="."]
-layout_mode = 0
-offset_left = 443.0
-offset_top = 140.0
-offset_right = 725.0
-offset_bottom = 196.0
-theme_override_fonts/font = ExtResource("4_da2i7")
-theme_override_font_sizes/font_size = 40
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
 text = "STUDIES_TITLE"
 horizontal_alignment = 1
 
-[node name="BackButton" type="Button" parent="."]
-layout_mode = 0
-offset_left = 525.0
-offset_top = 419.0
-offset_right = 634.0
-offset_bottom = 466.0
-theme_override_fonts/font = ExtResource("5_c1yfe")
-theme_override_font_sizes/font_size = 25
+[node name="Cards" type="HBoxContainer" parent="Center/Panel/Box"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="MetallurgyButton" parent="Center/Panel/Box/Cards" instance=ExtResource("card")]
+layout_mode = 2
+
+[node name="BotanyButton" parent="Center/Panel/Box/Cards" instance=ExtResource("card")]
+layout_mode = 2
+
+[node name="ElectronicsButton" parent="Center/Panel/Box/Cards" instance=ExtResource("card")]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Center/Panel/Box"]
+custom_minimum_size = Vector2(160, 42)
+layout_mode = 2
+size_flags_horizontal = 4
 text = "BACK_HIDE"
 
-[connection signal="pressed" from="Buttons/MetallurgyButton" to="." method="_on_metallurgy_button_pressed"]
-[connection signal="pressed" from="Buttons/BotanyButton" to="." method="_on_botany_button_pressed"]
-[connection signal="pressed" from="Buttons/ElectronicsButton" to="." method="_on_electronics_button_pressed"]
-[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="Center/Panel/Box/Cards/MetallurgyButton" to="." method="_on_metallurgy_button_pressed"]
+[connection signal="pressed" from="Center/Panel/Box/Cards/BotanyButton" to="." method="_on_botany_button_pressed"]
+[connection signal="pressed" from="Center/Panel/Box/Cards/ElectronicsButton" to="." method="_on_electronics_button_pressed"]
+[connection signal="pressed" from="Center/Panel/Box/BackButton" to="." method="_on_back_button_pressed"]
