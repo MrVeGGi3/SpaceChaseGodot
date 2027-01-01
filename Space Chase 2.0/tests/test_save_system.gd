@@ -149,3 +149,28 @@ func test_slot_screens_show_real_saves_when_opened() -> void:
 	menu._on_continue_game_pressed()
 	assert_eq(menu.slot_select_screen.slot_view_3.GameTypeLabel.text, "SLOT_EMPTY", "atualiza ao reabrir")
 	menu.free()
+
+## B38: Continuar/Carregar num slot vazio abria uma partida zerada.
+func test_empty_slots_cannot_be_loaded() -> void:
+	saves.delete(TEST_SLOT)
+	var panel = level.save_load_panel
+	level.pause_menu._on_load_game_pressed()
+	assert_true(panel.saves_buttons[TEST_SLOT].disabled, "pausa: carregar vazio")
+	panel._back_to_pause()
+	level.pause_menu._on_save_game_pressed()
+	assert_false(panel.saves_buttons[TEST_SLOT].disabled, "pausa: salvar em vazio")
+	var menu = load("res://ui/menus/main_menu/main_menu.tscn").instantiate()
+	tree.root.add_child(menu)
+	await wait_frames(1)
+	var slots = menu.slot_select_screen
+	menu._on_continue_game_pressed()
+	assert_true(slots.saves_buttons[TEST_SLOT].disabled, "menu: continuar vazio")
+	slots._close()
+	saves.save(TEST_SLOT)
+	menu._on_continue_game_pressed()
+	assert_false(slots.saves_buttons[TEST_SLOT].disabled, "menu: continuar com save")
+	slots._close()
+	saves.delete(TEST_SLOT)
+	menu._on_start_new_game_pressed()
+	assert_false(slots.saves_buttons[TEST_SLOT].disabled, "menu: novo jogo em vazio")
+	menu.free()

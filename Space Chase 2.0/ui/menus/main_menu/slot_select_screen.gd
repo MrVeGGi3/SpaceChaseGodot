@@ -28,6 +28,7 @@ func _ready() -> void:
 func _on_visibility_changed() -> void:
 	if is_visible_in_tree():
 		_show_data()
+		activate_save_button()
 
 ## ESC: fecha a confirmação aberta; senão volta aos botões do menu.
 func _close() -> void:
@@ -114,6 +115,7 @@ func disable_save_button():
 	for button in saves_buttons:
 		button.disabled = true
 
+## Continuar só vale para slots com save; novo jogo usa qualquer um.
 func activate_save_button():
-	for button in saves_buttons:
-		button.disabled = false
+	for i in saves_buttons.size():
+		saves_buttons[i].disabled = not GameManager.is_new_game and not SaveSystem.has_save(i)

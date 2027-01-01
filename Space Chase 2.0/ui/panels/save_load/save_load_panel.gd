@@ -30,6 +30,7 @@ func _ready() -> void:
 func _on_visibility_changed() -> void:
 	if is_visible_in_tree():
 		_show_data()
+		activate_save_button()
 
 ## ESC: fecha a confirmação; com ela fechada, volta para a pausa.
 ## Durante o salvar/carregar (sem botões na janela) o ESC é ignorado.
@@ -121,9 +122,10 @@ func disable_save_button():
 	for button in saves_buttons:
 		button.disabled = true
 
+## Carregar só vale para slots com save; salvar usa qualquer um.
 func activate_save_button():
-	for button in saves_buttons:
-		button.disabled = false
+	for i in saves_buttons.size():
+		saves_buttons[i].disabled = save_or_load == "Load" and not SaveSystem.has_save(i)
 		
 func hide_pause_menu():
 	pause_menu.hide()

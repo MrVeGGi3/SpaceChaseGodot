@@ -53,14 +53,14 @@ func _on_no_pressed() -> void:
 func _on_save_game_pressed() -> void:
 	_play_button_sound()
 	save_load_panel.hide_pause_menu()
-	save_load_panel.show()
 	save_load_panel.save_or_load = "Save"
+	save_load_panel.show()
 
 func _on_load_game_pressed() -> void:
 	_play_button_sound()
 	save_load_panel.hide_pause_menu()
-	save_load_panel.show()
 	save_load_panel.save_or_load = "Load"
+	save_load_panel.show()
 
 func _on_yes_pressed() -> void:
 	_play_button_sound()

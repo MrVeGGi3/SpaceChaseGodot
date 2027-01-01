@@ -52,7 +52,7 @@ Levantados por leitura do código (não por execução). Caminhos relativos a `S
 | ✅ [[#B35]] | 🔴 | Painel do sintetizador com taxas antigas (energia infinita) e entrada negativa devolvia recurso | `ui/panels/synthesizer/synthesizer_panel.gd` | 4 |
 | [[#B36]] | 🟠 | Web: chinês vira quadradinhos em todas as telas | `assets/fonts/`, `project.godot` | 4 |
 | ✅ [[#B37]] | 🟠 | Telas de slots abrem com dados de exemplo em vez dos saves | `slot_select_screen.gd`, `save_load_panel.gd` | 4 |
-| [[#B38]] | 🟠 | "Continuar" em slot vazio abre partida com recursos em 0 | `slot_select_screen.gd` | 4 |
+| ✅ [[#B38]] | 🟠 | "Continuar" em slot vazio abre partida com recursos em 0 | `slot_select_screen.gd` | 4 |
 | [[#B39]] | 🟡 | Web: "Sair" congela o jogo na página | `ui/menus/main_menu/main_menu.gd` | 4 |
 | ✅ [[#B29]] | 🟡 | ESC não faz nada em sub-painéis de estudo, sintetizador e janelas de confirmação | `pause_menu.gd` (`blocking_panels`) | 2 |
 
@@ -234,9 +234,9 @@ Nenhuma fonte usada tem glifos chineses; no PC o Godot pega a do sistema, no nav
 **Corrigido (2027-01-01):** as duas telas chamam `_show_data()` sempre que aparecem; slot vazio mostra a chave `SLOT_EMPTY` ("Vazio"), sem datas; o título da tela da pausa também virou chave. Teste `test_slot_screens_show_real_saves_when_opened`.
 
 ### B38
-**Continuar em slot vazio** · 🟠 · aberto (todas as plataformas)
+**Continuar em slot vazio** · 🟠 · ✅ Fase 4 (todas as plataformas)
 `SaveSystem.load_slot` falha e avisa no console, mas o nível já abriu: partida com todos os recursos em 0.
-**Correção:** desabilitar slots vazios no Continuar.
+**Corrigido (2027-01-01):** Continuar (menu) e Carregar (pausa, mesmo problema) desabilitam os slots sem save válido. Teste `test_empty_slots_cannot_be_loaded`.
 
 ### B39
 **Sair congela na Web** · 🟡 · aberto
