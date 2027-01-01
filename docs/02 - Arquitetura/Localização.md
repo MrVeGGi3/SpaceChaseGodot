@@ -26,7 +26,7 @@ func _process(delta):
 > Em `Control`s (Label, Button, Window.title…), basta colocar a **chave** no texto do nó no editor: com `auto_translate_mode` ligado (padrão), o Godot traduz e reage à troca de idioma (`NOTIFICATION_TRANSLATION_CHANGED`). Os 9 scripts de localização e as dezenas de `tr()` em `_process` podem ser apagados.
 
 ## Problemas
-- Textos **hardcoded em português**: `"Não Criado"` (slot vazio), mensagens de estudo (`"kg de"`, `"horas de"`), `GameManager.const_status`.
+- Textos **hardcoded em português**: mensagens de estudo (`"kg de"`, `"horas de"`), `GameManager.const_status`.
 - Lógica de idioma específica (`if locale == "cmn"`) para ordem de palavras em `studies.gd` → usar placeholders na própria tradução (`"+{amount} kg de {resource}"`).
 - Chave com espaço: `"NO_ITENS_TO FLIGHT"`.
 - `cons_localization.gd` usa `CONS_SOLAR_PANEL` como descrição do painel (título repetido).

@@ -99,7 +99,7 @@ func test_slot_view_handles_empty_slot() -> void:
 	saves.delete(TEST_SLOT)
 	var view = level.save_load_panel.slot_view_3
 	view.show_slot(TEST_SLOT)
-	assert_eq(view.GameTypeLabel.text, "Não Criado")
+	assert_eq(view.GameTypeLabel.text, "SLOT_EMPTY")
 	tree.root.get_node("TimeManager").set_time(2, 9, 7, 5.0)
 	saves.save(TEST_SLOT)
 	view.show_slot(TEST_SLOT)
@@ -131,3 +131,21 @@ func test_migrates_v0_save() -> void:
 	assert_eq(gm.reactor_metal, 50.0)
 	assert_eq(level.botany_panel.level, 1)
 	assert_eq(gm.difficulty, "moderate")
+
+## B37: as telas de slots abriam com os textos de exemplo da cena.
+func test_slot_screens_show_real_saves_when_opened() -> void:
+	tree.root.get_node("TimeManager").set_time(2, 9, 7, 5.0)
+	saves.save(TEST_SLOT)
+	level.pause_menu._on_load_game_pressed()
+	assert_eq(level.save_load_panel.slot_view_3.GameDateTimeLabel.text, "02-09", "pausa")
+	var menu = load("res://ui/menus/main_menu/main_menu.tscn").instantiate()
+	tree.root.add_child(menu)
+	await wait_frames(1)
+	menu._on_continue_game_pressed()
+	assert_eq(menu.slot_select_screen.slot_view_3.GameDateTimeLabel.text, "02-09", "menu")
+	menu._on_continue_game_pressed()
+	menu.slot_select_screen._close()
+	saves.delete(TEST_SLOT)
+	menu._on_continue_game_pressed()
+	assert_eq(menu.slot_select_screen.slot_view_3.GameTypeLabel.text, "SLOT_EMPTY", "atualiza ao reabrir")
+	menu.free()

@@ -51,7 +51,7 @@ Levantados por leitura do código (não por execução). Caminhos relativos a `S
 | ✅ [[#B34]] | ⚪ | Sintetizador sem animação de cor da barra (erro a cada atualização da obra) | `entities/constructions/construction.gd` | 4 |
 | ✅ [[#B35]] | 🔴 | Painel do sintetizador com taxas antigas (energia infinita) e entrada negativa devolvia recurso | `ui/panels/synthesizer/synthesizer_panel.gd` | 4 |
 | [[#B36]] | 🟠 | Web: chinês vira quadradinhos em todas as telas | `assets/fonts/`, `project.godot` | 4 |
-| [[#B37]] | 🟠 | Telas de slots abrem com dados de exemplo em vez dos saves | `slot_select_screen.gd`, `save_load_panel.gd` | 4 |
+| ✅ [[#B37]] | 🟠 | Telas de slots abrem com dados de exemplo em vez dos saves | `slot_select_screen.gd`, `save_load_panel.gd` | 4 |
 | [[#B38]] | 🟠 | "Continuar" em slot vazio abre partida com recursos em 0 | `slot_select_screen.gd` | 4 |
 | [[#B39]] | 🟡 | Web: "Sair" congela o jogo na página | `ui/menus/main_menu/main_menu.gd` | 4 |
 | ✅ [[#B29]] | 🟡 | ESC não faz nada em sub-painéis de estudo, sintetizador e janelas de confirmação | `pause_menu.gd` (`blocking_panels`) | 2 |
@@ -229,9 +229,9 @@ Nenhuma fonte usada tem glifos chineses; no PC o Godot pega a do sistema, no nav
 **Correção:** usar uma delas como fonte reserva (`fallbacks`) das fontes do jogo e da padrão, e tirar a outra do projeto.
 
 ### B37
-**Slots com dados de exemplo** · 🟠 · aberto (todas as plataformas)
+**Slots com dados de exemplo** · 🟠 · ✅ Fase 4 (todas as plataformas)
 `_show_data()` existe nas duas telas de slots, mas ninguém a chama: ao abrir aparece "Interstelar, 20-12-2024" nos três, com ou sem save. Na pausa o slot só atualiza depois de salvar ou carregar nele.
-**Correção:** chamar ao mostrar a tela; trocar também o "Não Criado" fixo em português por chave.
+**Corrigido (2027-01-01):** as duas telas chamam `_show_data()` sempre que aparecem; slot vazio mostra a chave `SLOT_EMPTY` ("Vazio"), sem datas; o título da tela da pausa também virou chave. Teste `test_slot_screens_show_real_saves_when_opened`.
 
 ### B38
 **Continuar em slot vazio** · 🟠 · aberto (todas as plataformas)

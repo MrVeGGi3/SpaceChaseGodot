@@ -1516,7 +1516,7 @@ offset_top = 15.0
 offset_right = 520.0
 offset_bottom = 85.0
 theme = SubResource("Theme_cqxda")
-text = "Select Slot"
+text = "SELECT_SLOT"
 
 [node name="Save2" type="Button" parent="SaveLoadPanel"]
 offset_left = 24.0

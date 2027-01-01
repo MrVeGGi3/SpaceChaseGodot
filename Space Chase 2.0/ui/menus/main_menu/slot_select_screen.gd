@@ -23,8 +23,12 @@ func _ready() -> void:
 	UIStack.watch_window(new_game_window)
 	UIStack.watch_window(continue_game_window)
 	_fill_difficulties()
-	
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+	visibility_changed.connect(_on_visibility_changed)
+
+func _on_visibility_changed() -> void:
+	if is_visible_in_tree():
+		_show_data()
+
 ## ESC: fecha a confirmação aberta; senão volta aos botões do menu.
 func _close() -> void:
 	if new_game_window.visible or continue_game_window.visible:
@@ -39,7 +43,6 @@ func _show_data():
 	slot_view_1.show_slot(0)
 	slot_view_2.show_slot(1)
 	slot_view_3.show_slot(2)
-	
 
 func _on_continue_game_close_requested() -> void:
 	continue_game_window.hide()

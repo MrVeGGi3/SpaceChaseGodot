@@ -42,6 +42,8 @@ func show_slot(index : int) -> void:
 		pair[0].text = str(int(res.get(pair[1], 0)))
 
 func _clear_labels() -> void:
-	for label in [DateLabel, HourLabel, o2Label, H2Label, EnergyLabel, MetalLabel, OrganicsLabel, WaterLabel, GameDateTimeLabel, GameHourTimeLabel]:
+	for label in [o2Label, H2Label, EnergyLabel, MetalLabel, OrganicsLabel, WaterLabel]:
 		label.text = "0"
-	GameTypeLabel.text = "Não Criado"
+	for label in [DateLabel, HourLabel, GameDateTimeLabel, GameHourTimeLabel]:
+		label.text = ""
+	GameTypeLabel.text = "SLOT_EMPTY"

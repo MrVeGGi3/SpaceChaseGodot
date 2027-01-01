@@ -25,6 +25,11 @@ func _ready() -> void:
 	save_load_window.hide()
 	UIStack.register(self, _back_to_pause)
 	UIStack.watch_window(save_load_window)
+	visibility_changed.connect(_on_visibility_changed)
+
+func _on_visibility_changed() -> void:
+	if is_visible_in_tree():
+		_show_data()
 
 ## ESC: fecha a confirmação; com ela fechada, volta para a pausa.
 ## Durante o salvar/carregar (sem botões na janela) o ESC é ignorado.
@@ -42,7 +47,6 @@ func _back_to_pause() -> void:
 func _show_data():
 	for i in slot_views.size():
 		slot_views[i].show_slot(i)
-	
 
 func _on_save_1_pressed() -> void:
 	_play_button_sound()
