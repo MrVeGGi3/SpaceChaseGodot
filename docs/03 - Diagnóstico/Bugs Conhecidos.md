@@ -49,6 +49,7 @@ Levantados por leitura do código (não por execução). Caminhos relativos a `S
 | ✅ [[#B32]] | 🟠 | Barra de volume ia a +40 dB (0–100 tratado como 0–1) | `ui/panels/options/audio_control.gd` | 4 |
 | ✅ [[#B33]] | 🔴 | O₂ infinito: tanque enchia dentro da nave com o estoque em 0 | `systems/survival_system.gd` | 4 |
 | ✅ [[#B34]] | ⚪ | Sintetizador sem animação de cor da barra (erro a cada atualização da obra) | `entities/constructions/construction.gd` | 4 |
+| ✅ [[#B35]] | 🔴 | Painel do sintetizador com taxas antigas (energia infinita) e entrada negativa devolvia recurso | `ui/panels/synthesizer/synthesizer_panel.gd` | 4 |
 | ✅ [[#B29]] | 🟡 | ESC não faz nada em sub-painéis de estudo, sintetizador e janelas de confirmação | `pause_menu.gd` (`blocking_panels`) | 2 |
 
 ---
@@ -213,3 +214,7 @@ Dentro da nave, o tanque do traje recarregava 5/min mesmo com o estoque de O₂ 
 ### B34
 **Sintetizador sem animação de cor** · ⚪ · ✅ Fase 4
 A cena do sintetizador não tem `construction_progress_color` nem `maintenance_progress_color`; cada atualização da obra gerava `Animation not found`. `Construction` agora só toca a animação se ela existir.
+
+### B35
+**Energia infinita pelo painel do sintetizador** · 🔴 · ✅ Fase 4 (2027-01-01)
+O balanceamento mudou as receitas em `data/synthesis/` (combustão 2 A/h, eletrólise 3 A/h), mas o painel usava constantes próprias (64,6 e 41,6): cada litro de água dava 23 A/h de lucro. O bot lê as receitas, por isso não pegou. Digitar um valor negativo também devolvia recurso. Agora o painel calcula tudo pelas receitas (`SynthesisRecipe`) e negativo vale 0.
