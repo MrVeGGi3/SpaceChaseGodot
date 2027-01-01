@@ -14,6 +14,8 @@ var endings_label : Label
 
 func _ready() -> void:
 	hide_ui()
+	# No navegador quit() só congela a página (B39): quem fecha é a aba.
+	buttons.exit_game.visible = not OS.has_feature("web")
 	_build_endings_label()
 	refresh_endings()
 
