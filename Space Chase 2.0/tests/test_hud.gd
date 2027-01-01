@@ -112,3 +112,30 @@ func test_radar_list_fits_in_circle() -> void:
 			assert_false(control != close and rect.intersects(close.get_global_rect()), "%s: VOLTAR cobre a lista" % locale)
 		assert_true(close.get_global_rect().end.y < RESOURCE_BAR_TOP, "%s: VOLTAR sob a barra de recursos" % locale)
 	TranslationServer.set_locale(previous)
+
+## QA #11: painel opaco entre as barras do HUD, sem sobreposição e com as setas alinhadas.
+func test_synthesizer_panel_fits_between_huds() -> void:
+	const FREE_AREA := Rect2(97, 116, 1055, 411) # entre status, topo e barra de recursos
+	var previous := TranslationServer.get_locale()
+	var synth = level.synthesizer_panel
+	gm.synthesizer_requested = true
+	var panel : PanelContainer = synth.get_node("Panel")
+	assert_eq(panel.get_theme_stylebox("panel").bg_color.a, 1.0, "fundo opaco")
+	for locale in ["en", "pt_BR", "cmn", "es", "ru"]:
+		TranslationServer.set_locale(locale)
+		await wait_frames(4)
+		assert_true(synth.visible, "painel aberto")
+		assert_true(FREE_AREA.encloses(panel.get_global_rect()), "%s: %s sobre o HUD" % [locale, panel.get_global_rect()])
+		for box in panel.find_children("*", "BoxContainer", true, false):
+			var children : Array = box.get_children()
+			for i in children.size():
+				var rect : Rect2 = children[i].get_global_rect()
+				assert_true(panel.get_global_rect().encloses(rect), "%s: %s sai do painel" % [locale, children[i].name])
+				for j in i:
+					assert_false(rect.intersects(children[j].get_global_rect()), "%s: %s sobre %s" % [locale, children[i].name, children[j].name])
+		var arrows : Array = panel.find_children("Arrow", "TextureRect", true, false)
+		assert_eq(arrows.size(), 3, "uma seta por conversão")
+		for arrow in arrows:
+			assert_almost(arrow.global_position.x, arrows[0].global_position.x, "%s: setas alinhadas" % locale)
+	gm.synthesizer_requested = false
+	TranslationServer.set_locale(previous)

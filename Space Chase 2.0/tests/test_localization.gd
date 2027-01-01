@@ -92,7 +92,7 @@ func test_hud_labels_in_russian() -> void:
 
 ## QA #10: o painel do sintetizador e o carregamento tinham textos fixos em português.
 func test_synthesizer_and_loading_have_no_fixed_text() -> void:
-	const UNITS := ["L", "A/h"]
+	const UNITS := ["L", "A/h", "+"]
 	for scene_path in ["res://ui/panels/synthesizer/synthesizer_panel.tscn", "res://ui/menus/loading/loading_screen.tscn"]:
 		var root : Node = load(scene_path).instantiate()
 		for node in root.find_children("*", "", true, false):

@@ -2,16 +2,16 @@ class_name SynthesizerPanel
 extends Node2D
 ## Painel do Sintetizador: abre quando a construção pede (GameManager.synthesizer_requested).
 
-@onready var hydrogen_input: LineEdit = $HydrogenToEnergy/HydrogenInput
-@onready var water_input: LineEdit = $WaterToHydrogenOxygen/WaterInput
-@onready var hydrogen_input_2: LineEdit = $HydrogenOxygenToWater/HydrogenInput2
-@onready var oxygen_input: LineEdit = $HydrogenOxygenToWater/OxygenInput
+@onready var hydrogen_input: LineEdit = %HydrogenInput
+@onready var water_input: LineEdit = %WaterInput
+@onready var hydrogen_input_2: LineEdit = %HydrogenInput2
+@onready var oxygen_input: LineEdit = %OxygenInput
 
-@onready var energy_auto_fill: LineEdit = $WaterToHydrogenOxygen/EnergyAutoFill
-@onready var energy_output: LineEdit = $HydrogenToEnergy/EnergyOutput
-@onready var hydrogen_output: LineEdit = $WaterToHydrogenOxygen/HydrogenOutput
-@onready var oxygen_output: LineEdit = $WaterToHydrogenOxygen/OxygenOutput
-@onready var water_output: LineEdit = $HydrogenOxygenToWater/WaterOutput
+@onready var energy_auto_fill: LineEdit = %EnergyAutoFill
+@onready var energy_output: LineEdit = %EnergyOutput
+@onready var hydrogen_output: LineEdit = %HydrogenOutput
+@onready var oxygen_output: LineEdit = %OxygenOutput
+@onready var water_output: LineEdit = %WaterOutput
 
 const COMBUSTION : SynthesisRecipe = preload("res://data/synthesis/combustion.tres")
 const ELECTROLYSIS : SynthesisRecipe = preload("res://data/synthesis/electrolysis.tres")
@@ -23,7 +23,7 @@ var electrolysis_amount := 0.0
 var water_synthesis_amount := 0.0
 
 @onready var confirm_erase_window: Window = $ConfirmEraseWindow
-@onready var confirm_button: Button = $Confirm
+@onready var confirm_button: Button = %Confirm
 
 func _process(_delta: float) -> void:
 	_sync_visibility()

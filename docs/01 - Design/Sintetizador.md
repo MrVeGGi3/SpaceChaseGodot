@@ -16,7 +16,7 @@ Converte um tipo de recurso em outro. Construção única (ver [[Construções]]
 | H₂ 2 L | O₂ 1 L | Água 2 L | 1 L H₂ + 0,5 L O₂ → 1 L H₂O | `water_synthesis.tres` ✅ (via H₂ ou O₂) |
 
 ## Interface (GDD fig. 2.8)
-Três linhas `INPUT → OUTPUT`. Campos *Autofill* calculam a contrapartida automaticamente. Botão **SINTETIZAR** aplica todas as linhas; **Apagar** pede confirmação e zera.
+Três linhas entrada → saída, com a seta na mesma coluna. Campos vermelhos são digitados; os verdes são calculados (só leitura). **Confirmar** aplica todas as linhas; **Apagar** pede confirmação e zera; **Voltar** ou ESC fecha.
 
 ## Fluxo no código
 1. A construção no mapa mostra o botão "Converter" quando o jogador está perto e a obra está pronta (e sem pane elétrica).

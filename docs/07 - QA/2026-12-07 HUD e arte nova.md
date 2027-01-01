@@ -110,7 +110,9 @@ Escopo: HUD depois dos lotes de arte 2 (ícones, nave, radar), sprites de constr
 - **Correção:** chaves nos 5 idiomas, como no #4; corrigir a curiosidade.
 
 ### 11. Painel do sintetizador desorganizado — média
-- [ ] Corrigido
+- [x] Corrigido *(2027-01-01: layout refeito com containers, uma linha por conversão (entrada → saída) com setas na mesma coluna, fundo opaco e tudo entre as barras do HUD; campos calculados em verde e só leitura. Seta em `assets/icons/ui/arrow_right.svg`. Teste `test_synthesizer_panel_fits_between_huds` (5 idiomas). No caminho apareceu o [[Bugs Conhecidos#B35]], corrigido à parte.)*
+
+![[sintetizador_linhas.jpg|700]]
 - **Onde:** `ui/panels/synthesizer/synthesizer_panel.tscn`. Achado nas capturas do #10.
 - **O que acontece:** as 3 conversões não têm seta nem alinhamento (não dá para saber o que vira o quê); ícones passam por cima da barra de status; botões por cima da barra de recursos; o fundo translúcido deixa o mapa competir com o conteúdo.
 - **Correção:** refazer o layout com uma linha por conversão (entrada → saída), fundo opaco e botões fora do HUD.

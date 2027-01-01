@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://ms6kfek6qqtt"]
+[gd_scene format=3 uid="uid://ms6kfek6qqtt"]
 
 [ext_resource type="Script" uid="uid://buanvw04g60mf" path="res://ui/panels/synthesizer/synthesizer_panel.gd" id="1_0pyv0"]
 [ext_resource type="Theme" uid="uid://dpreusu3w6xc7" path="res://ui/themes/title.tres" id="2_4ci0f"]
@@ -10,6 +10,34 @@
 [ext_resource type="Texture2D" uid="uid://bprnrlptjv0yk" path="res://assets/icons/resources/water.png" id="8_u2aub"]
 [ext_resource type="Texture2D" uid="uid://yy47cs44sjl" path="res://assets/icons/resources/oxygen_tank.png" id="9_tlxbp"]
 [ext_resource type="FontFile" uid="uid://b4yua3jl2d103" path="res://assets/fonts/efourpro_opr_p.ttf" id="10_kfh1p"]
+[ext_resource type="Texture2D" path="res://assets/icons/ui/arrow_right.svg" id="11_arrow"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.0329671, 0.0727942, 0.233086, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.133, 0.9, 0.9, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_row"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.075, 0.14, 0.36, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kfh1p"]
 bg_color = Color(0, 0.811765, 0, 1)
@@ -32,317 +60,401 @@ bg_color = Color(0.62427, 0, 0.0555577, 1)
 [node name="SynthesizerPanel" type="Node2D"]
 script = ExtResource("1_0pyv0")
 
-[node name="Panel" type="Panel" parent="."]
-modulate = Color(1, 1, 0.184314, 1)
-offset_left = 1.0
-offset_top = 99.0
-offset_right = 41.0
-offset_bottom = 148.0
-scale = Vector2(28.7043, 11.1461)
+[node name="Panel" type="PanelContainer" parent="."]
+offset_left = 104.0
+offset_top = 122.0
+offset_right = 1144.0
+offset_bottom = 522.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
-[node name="SynthesizerTitle" type="Label" parent="."]
-offset_left = 253.0
-offset_top = 120.0
-offset_right = 903.0
-offset_bottom = 187.0
+[node name="Content" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="SynthesizerTitle" type="Label" parent="Panel/Content"]
+layout_mode = 2
 theme = ExtResource("2_4ci0f")
+theme_override_font_sizes/font_size = 40
 text = "CONS_SYNTHESIZER"
 horizontal_alignment = 1
 
-[node name="HydrogenToEnergy" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 22.0
-offset_top = -6.0
-offset_right = 62.0
-offset_bottom = 34.0
+[node name="HydrogenToEnergy" type="PanelContainer" parent="Panel/Content"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_row")
 
-[node name="HydrogenIcon" type="TextureRect" parent="HydrogenToEnergy"]
-layout_mode = 0
-offset_left = 217.0
-offset_top = 189.0
-offset_right = 729.0
-offset_bottom = 701.0
-scale = Vector2(0.199607, 0.226742)
+[node name="Line" type="HBoxContainer" parent="Panel/Content/HydrogenToEnergy"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Inputs" type="HBoxContainer" parent="Panel/Content/HydrogenToEnergy/Line"]
+custom_minimum_size = Vector2(446, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="HydrogenInputCell" type="HBoxContainer" parent="Panel/Content/HydrogenToEnergy/Line/Inputs"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="Panel/Content/HydrogenToEnergy/Line/Inputs/HydrogenInputCell"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
 texture = ExtResource("3_iq3ms")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="HydrogenInput" type="LineEdit" parent="HydrogenToEnergy"]
-layout_mode = 0
-offset_left = 376.0
-offset_top = 250.0
-offset_right = 443.063
-offset_bottom = 281.0
+[node name="HydrogenInput" type="LineEdit" parent="Panel/Content/HydrogenToEnergy/Line/Inputs/HydrogenInputCell"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 36)
+layout_mode = 2
+size_flags_vertical = 4
 theme = ExtResource("4_ayjek")
 alignment = 1
 
-[node name="EnergyOutput" type="LineEdit" parent="HydrogenToEnergy"]
-layout_mode = 0
-offset_left = 630.0
-offset_top = 250.0
-offset_right = 697.063
-offset_bottom = 281.0
-theme = ExtResource("4_o7hll")
-alignment = 1
-editable = false
-
-[node name="EnergyIcon" type="TextureRect" parent="HydrogenToEnergy"]
-layout_mode = 0
-offset_left = 801.0
-offset_top = 213.0
-offset_right = 1313.0
-offset_bottom = 725.0
-scale = Vector2(0.163497, 0.163497)
-texture = ExtResource("4_ceq7v")
-
-[node name="LitersLabel" type="Label" parent="HydrogenToEnergy"]
-layout_mode = 0
-offset_left = 465.0
-offset_top = 232.0
-offset_right = 505.0
-offset_bottom = 293.0
+[node name="Unit" type="Label" parent="Panel/Content/HydrogenToEnergy/Line/Inputs/HydrogenInputCell"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
 theme = ExtResource("6_m0rdw")
+theme_override_font_sizes/font_size = 24
 text = "L"
 
-[node name="AmpereHourLabel" type="Label" parent="HydrogenToEnergy"]
-layout_mode = 0
-offset_left = 715.0
-offset_top = 231.0
-offset_right = 783.0
-offset_bottom = 292.0
-theme = ExtResource("6_m0rdw")
-text = "A/h"
+[node name="Arrow" type="TextureRect" parent="Panel/Content/HydrogenToEnergy/Line"]
+custom_minimum_size = Vector2(56, 42)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("11_arrow")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="WaterToHydrogenOxygen" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 23.0
-offset_top = 110.0
-offset_right = 63.0
-offset_bottom = 150.0
+[node name="Outputs" type="HBoxContainer" parent="Panel/Content/HydrogenToEnergy/Line"]
+custom_minimum_size = Vector2(446, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
 
-[node name="WaterIcon" type="TextureRect" parent="WaterToHydrogenOxygen"]
-layout_mode = 0
-offset_left = 18.0
-offset_top = 194.0
-offset_right = 530.0
-offset_bottom = 706.0
-scale = Vector2(0.199607, 0.226742)
-texture = ExtResource("8_u2aub")
+[node name="EnergyOutputCell" type="HBoxContainer" parent="Panel/Content/HydrogenToEnergy/Line/Outputs"]
+layout_mode = 2
+theme_override_constants/separation = 6
 
-[node name="WaterInput" type="LineEdit" parent="WaterToHydrogenOxygen"]
-layout_mode = 0
-offset_left = 123.0
-offset_top = 257.0
-offset_right = 190.063
-offset_bottom = 288.0
-theme = ExtResource("4_ayjek")
-alignment = 1
+[node name="Icon" type="TextureRect" parent="Panel/Content/HydrogenToEnergy/Line/Outputs/EnergyOutputCell"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture = ExtResource("4_ceq7v")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="HydrogenOutput" type="LineEdit" parent="WaterToHydrogenOxygen"]
-layout_mode = 0
-offset_left = 569.0
-offset_top = 258.0
-offset_right = 636.063
-offset_bottom = 289.0
+[node name="EnergyOutput" type="LineEdit" parent="Panel/Content/HydrogenToEnergy/Line/Outputs/EnergyOutputCell"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 36)
+layout_mode = 2
+size_flags_vertical = 4
 theme = ExtResource("4_o7hll")
-theme_override_colors/clear_button_color = Color(0, 1, 0, 1)
-theme_override_colors/selection_color = Color(3.56168e-06, 0.615319, 1.73271e-06, 1)
 alignment = 1
 editable = false
 
-[node name="LitersLabel" type="Label" parent="WaterToHydrogenOxygen"]
-layout_mode = 0
-offset_left = 205.0
-offset_top = 240.0
-offset_right = 245.0
-offset_bottom = 301.0
+[node name="Unit" type="Label" parent="Panel/Content/HydrogenToEnergy/Line/Outputs/EnergyOutputCell"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
 theme = ExtResource("6_m0rdw")
+theme_override_font_sizes/font_size = 24
+text = "A/h"
+
+[node name="WaterToHydrogenOxygen" type="PanelContainer" parent="Panel/Content"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_row")
+
+[node name="Line" type="HBoxContainer" parent="Panel/Content/WaterToHydrogenOxygen"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Inputs" type="HBoxContainer" parent="Panel/Content/WaterToHydrogenOxygen/Line"]
+custom_minimum_size = Vector2(446, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="WaterInputCell" type="HBoxContainer" parent="Panel/Content/WaterToHydrogenOxygen/Line/Inputs"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="Panel/Content/WaterToHydrogenOxygen/Line/Inputs/WaterInputCell"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture = ExtResource("8_u2aub")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WaterInput" type="LineEdit" parent="Panel/Content/WaterToHydrogenOxygen/Line/Inputs/WaterInputCell"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 36)
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("4_ayjek")
+alignment = 1
+
+[node name="Unit" type="Label" parent="Panel/Content/WaterToHydrogenOxygen/Line/Inputs/WaterInputCell"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme = ExtResource("6_m0rdw")
+theme_override_font_sizes/font_size = 24
 text = "L"
 
-[node name="LitersLabel2" type="Label" parent="WaterToHydrogenOxygen"]
-layout_mode = 0
-offset_left = 650.0
-offset_top = 239.0
-offset_right = 718.0
-offset_bottom = 300.0
+[node name="Plus" type="Label" parent="Panel/Content/WaterToHydrogenOxygen/Line/Inputs"]
+layout_mode = 2
 theme = ExtResource("6_m0rdw")
-text = "L
-"
+theme_override_font_sizes/font_size = 28
+text = "+"
 
-[node name="HydrogenIcon" type="TextureRect" parent="WaterToHydrogenOxygen"]
-layout_mode = 0
-offset_left = 690.0
-offset_top = 197.0
-offset_right = 1202.0
-offset_bottom = 709.0
-scale = Vector2(0.199607, 0.226742)
-texture = ExtResource("3_iq3ms")
+[node name="EnergyAutoFillCell" type="HBoxContainer" parent="Panel/Content/WaterToHydrogenOxygen/Line/Inputs"]
+layout_mode = 2
+theme_override_constants/separation = 6
 
-[node name="OxygenOutput" type="LineEdit" parent="WaterToHydrogenOxygen"]
-layout_mode = 0
-offset_left = 807.0
-offset_top = 258.0
-offset_right = 874.063
-offset_bottom = 289.0
-theme = ExtResource("4_o7hll")
-editable = false
+[node name="Icon" type="TextureRect" parent="Panel/Content/WaterToHydrogenOxygen/Line/Inputs/EnergyAutoFillCell"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture = ExtResource("4_ceq7v")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="LitersLabel3" type="Label" parent="WaterToHydrogenOxygen"]
-layout_mode = 0
-offset_left = 892.0
-offset_top = 240.0
-offset_right = 960.0
-offset_bottom = 301.0
-theme = ExtResource("6_m0rdw")
-text = "L
-"
-
-[node name="OxygenIcon" type="TextureRect" parent="WaterToHydrogenOxygen"]
-layout_mode = 0
-offset_left = 935.0
-offset_top = 193.0
-offset_right = 1447.0
-offset_bottom = 705.0
-scale = Vector2(0.199607, 0.226742)
-texture = ExtResource("9_tlxbp")
-
-[node name="EnergyAutoFill" type="LineEdit" parent="WaterToHydrogenOxygen"]
-layout_mode = 0
-offset_left = 269.0
-offset_top = 260.0
-offset_right = 336.063
-offset_bottom = 291.0
+[node name="EnergyAutoFill" type="LineEdit" parent="Panel/Content/WaterToHydrogenOxygen/Line/Inputs/EnergyAutoFillCell"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 36)
+layout_mode = 2
+size_flags_vertical = 4
 theme = ExtResource("4_o7hll")
 alignment = 1
 editable = false
 
-[node name="AmpereHourLabel" type="Label" parent="WaterToHydrogenOxygen"]
-layout_mode = 0
-offset_left = 352.0
-offset_top = 241.0
-offset_right = 420.0
-offset_bottom = 302.0
+[node name="Unit" type="Label" parent="Panel/Content/WaterToHydrogenOxygen/Line/Inputs/EnergyAutoFillCell"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
 theme = ExtResource("6_m0rdw")
+theme_override_font_sizes/font_size = 24
 text = "A/h"
 
-[node name="EnergyIcon" type="TextureRect" parent="WaterToHydrogenOxygen"]
-layout_mode = 0
-offset_left = 431.0
-offset_top = 225.0
-offset_right = 943.0
-offset_bottom = 737.0
-scale = Vector2(0.163497, 0.163497)
-texture = ExtResource("4_ceq7v")
+[node name="Arrow" type="TextureRect" parent="Panel/Content/WaterToHydrogenOxygen/Line"]
+custom_minimum_size = Vector2(56, 42)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("11_arrow")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="HydrogenOxygenToWater" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Outputs" type="HBoxContainer" parent="Panel/Content/WaterToHydrogenOxygen/Line"]
+custom_minimum_size = Vector2(446, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
 
-[node name="HydrogenIcon" type="TextureRect" parent="HydrogenOxygenToWater"]
-layout_mode = 0
-offset_left = 196.0
-offset_top = 422.0
-offset_right = 708.0
-offset_bottom = 934.0
-scale = Vector2(0.199607, 0.226742)
+[node name="HydrogenOutputCell" type="HBoxContainer" parent="Panel/Content/WaterToHydrogenOxygen/Line/Outputs"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="Panel/Content/WaterToHydrogenOxygen/Line/Outputs/HydrogenOutputCell"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
 texture = ExtResource("3_iq3ms")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="HydrogenInput2" type="LineEdit" parent="HydrogenOxygenToWater"]
-layout_mode = 0
-offset_left = 316.0
-offset_top = 487.0
-offset_right = 383.063
-offset_bottom = 518.0
-theme = ExtResource("4_ayjek")
+[node name="HydrogenOutput" type="LineEdit" parent="Panel/Content/WaterToHydrogenOxygen/Line/Outputs/HydrogenOutputCell"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 36)
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("4_o7hll")
+alignment = 1
+editable = false
 
-[node name="LitersLabel2" type="Label" parent="HydrogenOxygenToWater"]
-layout_mode = 0
-offset_left = 403.0
-offset_top = 466.0
-offset_right = 471.0
-offset_bottom = 527.0
+[node name="Unit" type="Label" parent="Panel/Content/WaterToHydrogenOxygen/Line/Outputs/HydrogenOutputCell"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
 theme = ExtResource("6_m0rdw")
-text = "L
-"
+theme_override_font_sizes/font_size = 24
+text = "L"
 
-[node name="OxygenIcon" type="TextureRect" parent="HydrogenOxygenToWater"]
-layout_mode = 0
-offset_left = 460.0
-offset_top = 423.0
-offset_right = 972.0
-offset_bottom = 935.0
-scale = Vector2(0.199607, 0.226742)
+[node name="Plus" type="Label" parent="Panel/Content/WaterToHydrogenOxygen/Line/Outputs"]
+layout_mode = 2
+theme = ExtResource("6_m0rdw")
+theme_override_font_sizes/font_size = 28
+text = "+"
+
+[node name="OxygenOutputCell" type="HBoxContainer" parent="Panel/Content/WaterToHydrogenOxygen/Line/Outputs"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="Panel/Content/WaterToHydrogenOxygen/Line/Outputs/OxygenOutputCell"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
 texture = ExtResource("9_tlxbp")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="OxygenInput" type="LineEdit" parent="HydrogenOxygenToWater"]
-layout_mode = 0
-offset_left = 580.0
-offset_top = 488.0
-offset_right = 647.063
-offset_bottom = 519.0
+[node name="OxygenOutput" type="LineEdit" parent="Panel/Content/WaterToHydrogenOxygen/Line/Outputs/OxygenOutputCell"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 36)
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("4_o7hll")
+alignment = 1
+editable = false
+
+[node name="Unit" type="Label" parent="Panel/Content/WaterToHydrogenOxygen/Line/Outputs/OxygenOutputCell"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme = ExtResource("6_m0rdw")
+theme_override_font_sizes/font_size = 24
+text = "L"
+
+[node name="HydrogenOxygenToWater" type="PanelContainer" parent="Panel/Content"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_row")
+
+[node name="Line" type="HBoxContainer" parent="Panel/Content/HydrogenOxygenToWater"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Inputs" type="HBoxContainer" parent="Panel/Content/HydrogenOxygenToWater/Line"]
+custom_minimum_size = Vector2(446, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="HydrogenInput2Cell" type="HBoxContainer" parent="Panel/Content/HydrogenOxygenToWater/Line/Inputs"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="Panel/Content/HydrogenOxygenToWater/Line/Inputs/HydrogenInput2Cell"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture = ExtResource("3_iq3ms")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HydrogenInput2" type="LineEdit" parent="Panel/Content/HydrogenOxygenToWater/Line/Inputs/HydrogenInput2Cell"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 36)
+layout_mode = 2
+size_flags_vertical = 4
 theme = ExtResource("4_ayjek")
+alignment = 1
 
-[node name="LitersLabel3" type="Label" parent="HydrogenOxygenToWater"]
-layout_mode = 0
-offset_left = 663.0
-offset_top = 471.0
-offset_right = 731.0
-offset_bottom = 532.0
+[node name="Unit" type="Label" parent="Panel/Content/HydrogenOxygenToWater/Line/Inputs/HydrogenInput2Cell"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
 theme = ExtResource("6_m0rdw")
-text = "L
-"
+theme_override_font_sizes/font_size = 24
+text = "L"
 
-[node name="WaterIcon" type="TextureRect" parent="HydrogenOxygenToWater"]
-layout_mode = 0
-offset_left = 888.0
-offset_top = 435.0
-offset_right = 1400.0
-offset_bottom = 947.0
-scale = Vector2(0.168721, 0.191658)
+[node name="Plus" type="Label" parent="Panel/Content/HydrogenOxygenToWater/Line/Inputs"]
+layout_mode = 2
+theme = ExtResource("6_m0rdw")
+theme_override_font_sizes/font_size = 28
+text = "+"
+
+[node name="OxygenInputCell" type="HBoxContainer" parent="Panel/Content/HydrogenOxygenToWater/Line/Inputs"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="Panel/Content/HydrogenOxygenToWater/Line/Inputs/OxygenInputCell"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture = ExtResource("9_tlxbp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OxygenInput" type="LineEdit" parent="Panel/Content/HydrogenOxygenToWater/Line/Inputs/OxygenInputCell"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 36)
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("4_ayjek")
+alignment = 1
+
+[node name="Unit" type="Label" parent="Panel/Content/HydrogenOxygenToWater/Line/Inputs/OxygenInputCell"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme = ExtResource("6_m0rdw")
+theme_override_font_sizes/font_size = 24
+text = "L"
+
+[node name="Arrow" type="TextureRect" parent="Panel/Content/HydrogenOxygenToWater/Line"]
+custom_minimum_size = Vector2(56, 42)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("11_arrow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Outputs" type="HBoxContainer" parent="Panel/Content/HydrogenOxygenToWater/Line"]
+custom_minimum_size = Vector2(446, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="WaterOutputCell" type="HBoxContainer" parent="Panel/Content/HydrogenOxygenToWater/Line/Outputs"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="Panel/Content/HydrogenOxygenToWater/Line/Outputs/WaterOutputCell"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
 texture = ExtResource("8_u2aub")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="WaterOutput" type="LineEdit" parent="HydrogenOxygenToWater"]
-layout_mode = 0
-offset_left = 758.0
-offset_top = 486.0
-offset_right = 825.063
-offset_bottom = 517.0
+[node name="WaterOutput" type="LineEdit" parent="Panel/Content/HydrogenOxygenToWater/Line/Outputs/WaterOutputCell"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 36)
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("4_o7hll")
+alignment = 1
+editable = false
 
-[node name="LitersLabel4" type="Label" parent="HydrogenOxygenToWater"]
-layout_mode = 0
-offset_left = 839.0
-offset_top = 470.0
-offset_right = 907.0
-offset_bottom = 595.0
+[node name="Unit" type="Label" parent="Panel/Content/HydrogenOxygenToWater/Line/Outputs/WaterOutputCell"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
 theme = ExtResource("6_m0rdw")
-text = "L
-"
+theme_override_font_sizes/font_size = 24
+text = "L"
 
-[node name="Confirm" type="Button" parent="."]
-offset_left = 823.0
-offset_top = 561.0
-offset_right = 1023.0
-offset_bottom = 615.0
-theme_override_fonts/font = ExtResource("10_kfh1p")
-theme_override_font_sizes/font_size = 30
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_kfh1p")
-theme_override_styles/hover = SubResource("StyleBoxFlat_r5tii")
-theme_override_styles/normal = SubResource("StyleBoxFlat_uyddd")
-text = "SYNTH_CONFIRM"
+[node name="Buttons" type="HBoxContainer" parent="Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 60
+alignment = 1
 
-[node name="ClearButton" type="Button" parent="."]
-offset_left = 533.0
-offset_top = 563.0
-offset_right = 659.0
-offset_bottom = 617.0
+[node name="BackButton" type="Button" parent="Panel/Content/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 46)
+layout_mode = 2
 theme_override_fonts/font = ExtResource("10_kfh1p")
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_row")
+text = "BACK_HIDE"
+
+[node name="ClearButton" type="Button" parent="Panel/Content/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 46)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("10_kfh1p")
+theme_override_font_sizes/font_size = 26
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2clrb")
 theme_override_styles/hover = SubResource("StyleBoxFlat_ijd0y")
 theme_override_styles/normal = SubResource("StyleBoxFlat_n75mq")
 text = "SYNTH_CLEAR"
+
+[node name="Confirm" type="Button" parent="Panel/Content/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 46)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("10_kfh1p")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_kfh1p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_r5tii")
+theme_override_styles/normal = SubResource("StyleBoxFlat_uyddd")
+text = "SYNTH_CONFIRM"
 
 [node name="ConfirmEraseWindow" type="Window" parent="."]
 title = "SYNTH_CLEAR"
@@ -377,21 +489,12 @@ theme_override_fonts/font = ExtResource("10_kfh1p")
 theme_override_font_sizes/font_size = 25
 text = "NO_WINDOW_CONFIRM"
 
-[node name="BackButton" type="Button" parent="."]
-offset_left = 193.0
-offset_top = 562.0
-offset_right = 322.0
-offset_bottom = 616.0
-theme_override_fonts/font = ExtResource("10_kfh1p")
-theme_override_font_sizes/font_size = 30
-text = "BACK_HIDE"
-
-[connection signal="text_changed" from="HydrogenToEnergy/HydrogenInput" to="." method="_on_hydrogen_input_text_changed"]
-[connection signal="text_changed" from="WaterToHydrogenOxygen/WaterInput" to="." method="_on_water_input_text_changed"]
-[connection signal="text_changed" from="HydrogenOxygenToWater/HydrogenInput2" to="." method="_on_hydrogen_input_2_text_changed"]
-[connection signal="text_changed" from="HydrogenOxygenToWater/OxygenInput" to="." method="_on_oxygen_input_text_changed"]
-[connection signal="pressed" from="Confirm" to="." method="_on_confirm_pressed"]
-[connection signal="pressed" from="ClearButton" to="." method="_on_clear_button_pressed"]
+[connection signal="text_changed" from="Panel/Content/HydrogenToEnergy/Line/Inputs/HydrogenInputCell/HydrogenInput" to="." method="_on_hydrogen_input_text_changed"]
+[connection signal="text_changed" from="Panel/Content/WaterToHydrogenOxygen/Line/Inputs/WaterInputCell/WaterInput" to="." method="_on_water_input_text_changed"]
+[connection signal="text_changed" from="Panel/Content/HydrogenOxygenToWater/Line/Inputs/HydrogenInput2Cell/HydrogenInput2" to="." method="_on_hydrogen_input_2_text_changed"]
+[connection signal="text_changed" from="Panel/Content/HydrogenOxygenToWater/Line/Inputs/OxygenInputCell/OxygenInput" to="." method="_on_oxygen_input_text_changed"]
+[connection signal="pressed" from="Panel/Content/Buttons/Confirm" to="." method="_on_confirm_pressed"]
+[connection signal="pressed" from="Panel/Content/Buttons/ClearButton" to="." method="_on_clear_button_pressed"]
 [connection signal="pressed" from="ConfirmEraseWindow/Yes" to="." method="_on_yes_pressed"]
 [connection signal="pressed" from="ConfirmEraseWindow/No" to="." method="_on_no_pressed"]
-[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="Panel/Content/Buttons/BackButton" to="." method="_on_back_button_pressed"]
