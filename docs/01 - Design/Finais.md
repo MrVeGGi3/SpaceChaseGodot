@@ -36,4 +36,4 @@ O final vem de `DifficultyProfile.extra_ending` (`GameManager.ending_id()`). Cad
 2. O relatório chegou num envelope lacrado. A pane não foi um defeito. Alguém tinha alterado o código do pouso antes da decolagem.
 3. Barry leu duas vezes, guardou o envelope e olhou para o céu. Marte tinha sido a parte fácil.
 
-Relacionado: [[Dificuldade]], [[Visão Geral]].
+Relacionado: [[Dificuldade]], [[Visão Geral]], [[Briefing de Cutscenes]] (ilustrações dos finais).

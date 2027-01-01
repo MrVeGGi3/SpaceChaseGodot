@@ -23,6 +23,7 @@ atualizado: 2026-12-02
 - [[Condições de Vitória e Derrota]]
 - [[Dificuldade]] — Relax, Moderado, Realístico, Interestelar
 - [[Finais]] — epílogos Normal, Verdadeiro e Bônus
+- [[Briefing de Cutscenes]] — encomenda das 13 ilustrações para um artista
 - [[Interfaces]] — menus, HUD, save/load, loading, cockpit
 
 ### 02 — Arquitetura (o que o código *é* hoje)

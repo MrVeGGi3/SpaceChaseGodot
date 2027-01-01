@@ -151,5 +151,8 @@ Legenda de "Ajustar cena": proporção mudou → as escalas/colisões dessa cena
 | [x] | `icons/events/*` (4 de 4) | Ícones | feito: `GameEventData.icon` no aviso do HUD |
 | [x] | `icons/tools/repair_robot.png` | Ícones | feito: linha de robôs |
 
+> [!info] Cutscenes
+> As 13 ilustrações de abertura, decolagem e finais têm encomenda própria: [[Briefing de Cutscenes]].
+
 ## 6. Licença
 Antes de publicar ou vender, conferir os termos de uso do Gemini para imagens geradas e guardar os prompts usados (esta nota já serve de registro).
