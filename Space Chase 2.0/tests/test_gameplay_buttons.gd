@@ -21,7 +21,7 @@ func _click_at(pos : Vector2) -> void:
 
 func test_build_from_hud_places_construction() -> void:
 	ResourceStore.set_amount(&"metal", 9999)
-	level.get_node("StatusHUD/ToolsControl/ConstructionButton").pressed.emit()
+	level.get_node("StatusHUD/TopBarArea/TopBar/Row/ConstructionButton").pressed.emit()
 	assert_true(level.constructions_panel.visible, "HUD abre o painel de construções")
 	level.get_node("ConstructionsPanel/ConstructButtons/SolarPanelBuild").pressed.emit()
 	var placer = level.get_node("BuildPlacer")
@@ -71,6 +71,12 @@ func test_interior_hotspots_are_transparent_with_cyan_hover() -> void:
 		var hover := button.get_theme_stylebox(&"hover") as StyleBoxFlat
 		assert_true(hover != null and hover.border_color == level.inside_space_shuttle.HOTSPOT_COLOR, "%s brilho ciano" % name)
 		assert_true(button.tooltip_text.begins_with("INTERIOR_"), "%s dica traduzível" % name)
+		assert_false(button.flat, "%s: flat não desenha o brilho" % name)
+	for name in ["Cockpit", "TakeOffButton"]:
+		var button : Button = level.cockpit.get_node(name)
+		assert_true(button.get_theme_stylebox(&"normal") is StyleBoxEmpty, "%s transparente" % name)
+		assert_true(button.get_theme_stylebox(&"hover") is StyleBoxFlat and not button.flat, "%s brilho ciano" % name)
+		assert_true(button.tooltip_text.begins_with("COCKPIT_"), "%s dica traduzível" % name)
 
 
 ## B26: o destino do clique-para-andar é um ponto do mapa, não da tela.

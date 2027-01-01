@@ -47,6 +47,7 @@ func _ready() -> void:
 	else:
 		SaveSystem.load_slot(slot_index)
 	hide_ui_and_levels()
+	status_hud.show() # pode estar oculto na cena, para editar o que fica atrás dele
 
 func _on_game_over(reason : StringName):
 	if GameManager.is_game_over:

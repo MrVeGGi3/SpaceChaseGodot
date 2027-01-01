@@ -150,3 +150,5 @@ CURIOSITY_LAIKA,"The first animal to orbit the Earth: Laika the dog, in 1957.","
 CURIOSITY_MOON,"The first person to walk on the Moon: Neil Armstrong, in 1969.","O primeiro homem a pisar na Lua: Neil Armstrong, em 1969.",第一个登上月球的人：1969年的尼尔·阿姆斯特朗。,"El primer hombre en pisar la Luna: Neil Armstrong, en 1969.","Первый человек на Луне: Нил Армстронг, 1969 год."
 CURIOSITY_RASSOR,RASSOR is the name of NASA's mining robot.,RASSOR é o nome do robô de mineração da NASA.,RASSOR是美国宇航局采矿机器人的名字。,RASSOR es el nombre del robot minero de la NASA.,RASSOR — так называется робот-шахтёр NASA.
 SLOT_EMPTY,Empty,Vazio,空,Vacío,Пусто
+COCKPIT_RADAR,Radar,Radar,雷达,Radar,Радар
+COCKPIT_TAKE_OFF,Take off,Decolar,起飞,Despegar,Взлететь

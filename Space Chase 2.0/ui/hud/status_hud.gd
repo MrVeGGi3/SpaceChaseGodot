@@ -16,8 +16,8 @@ const WARNING_ICON_SIZE := 26
 const NO_POWER_ICON : Texture2D = preload("res://assets/icons/events/power_outage.png")
 
 @onready var player : Player = get_tree().get_first_node_in_group("player")
-@onready var hour_label = $HourLabel
-@onready var date_label = $DateLabel
+@onready var hour_label = $TopBarArea/TopBar/Row/HourLabel
+@onready var date_label = $TopBarArea/TopBar/Row/DateLabel
 
 #labels
 @onready var water_label = $ResourcesBackground/WaterVBoxContainer/Water
@@ -32,7 +32,7 @@ const NO_POWER_ICON : Texture2D = preload("res://assets/icons/events/power_outag
 @onready var oxygen_bar: ProgressBar = $OxygenVBoxContainer/OxygenProgressBar
 @onready var rest_bar: ProgressBar = $RestVBoxContainer/RestProgressBar
 @onready var sanity_bar: ProgressBar = $SanityVBoxContainer/SanityProgressBar
-@onready var time_scale_label: Label = $TimeScaleLabel
+@onready var time_scale_label: Label = $TopBarArea/TopBar/Row/TimeScaleLabel
 ## Imprevistos em andamento (EventDirector).
 @onready var event_label: RichTextLabel = $EventLabel
 @onready var survival : SurvivalSystem = $"../SurvivalSystem"
@@ -46,9 +46,9 @@ var _bands : Dictionary[StringName, StringName] = {}
 var _events : Array[GameEventData] = []
 var _without_power := false
 
-@onready var play_time_button: Button = $GameTimeDisplayBackground/TimeDisplay/PlayTime
-@onready var pause_time_button: Button = $GameTimeDisplayBackground/TimeDisplay/PauseTime
-@onready var accelerate_time_button: Button = $GameTimeDisplayBackground/TimeDisplay/AccelerateTime
+@onready var play_time_button: Button = $TopBarArea/TopBar/Row/TimeButtons/PlayTime
+@onready var pause_time_button: Button = $TopBarArea/TopBar/Row/TimeButtons/PauseTime
+@onready var accelerate_time_button: Button = $TopBarArea/TopBar/Row/TimeButtons/AccelerateTime
 
 @export var constructions_panel : Control
 @export var studies_panel : Control
@@ -196,7 +196,7 @@ func _process(_delta):
 	date_label.text = "%02d/%02d" % [TimeManager.day, TimeManager.month]
 	
 	
-	time_scale_label.text = tr("TIME_SCALE") + ": " + ("0 x" if TimeManager.paused else "%d x" % TimeManager.speed)
+	time_scale_label.text = "0x" if TimeManager.paused else "%dx" % TimeManager.speed
 	_update_countdowns()
 
 	

@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://wsgrpqkfr77x"]
+[gd_scene format=3 uid="uid://wsgrpqkfr77x"]
 
 [ext_resource type="Script" uid="uid://g2uwcvcbjg4i" path="res://entities/ship/space_shuttle.gd" id="1_6wih4"]
 [ext_resource type="Texture2D" uid="uid://btwaa5urtlkyb" path="res://assets/sprites/space_shuttle.png" id="2_6ge88"]
@@ -10,39 +10,39 @@ height = 38.6872
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f521c"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pfex5"]
-bg_color = Color(0.6, 0.87451, 0.6, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8vppk"]
 bg_color = Color(0.0823529, 0.470588, 0.282353, 1)
 
-[node name="SpaceShuttle" type="Node2D"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pfex5"]
+bg_color = Color(0.6, 0.87451, 0.6, 1)
+
+[node name="SpaceShuttle" type="Node2D" unique_id=1731461245]
 script = ExtResource("1_6wih4")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1368852968]
 position = Vector2(-13, -1)
 texture = ExtResource("2_6ge88")
 
-[node name="RigidBody2D" type="RigidBody2D" parent="Sprite2D"]
+[node name="RigidBody2D" type="RigidBody2D" parent="Sprite2D" unique_id=557121393]
 mass = 2000.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/RigidBody2D"]
-position = Vector2(13, -39)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/RigidBody2D" unique_id=1520374493]
+position = Vector2(-5, -67)
 scale = Vector2(8.40345, 10.8563)
 shape = SubResource("CapsuleShape2D_a3ful")
 
-[node name="Area2D" type="Area2D" parent="Sprite2D"]
+[node name="Area2D" type="Area2D" parent="Sprite2D" unique_id=910358583]
 modulate = Color(1, 0.0509804, 1, 1)
 position = Vector2(13, 96)
 scale = Vector2(6.03176, 6.66782)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D" unique_id=254466557]
 modulate = Color(1, 1, 0.929412, 1)
 self_modulate = Color(1, 0.996078, 0.72549, 1)
 shape = SubResource("RectangleShape2D_f521c")
 debug_color = Color(0.931341, 0.164308, 0.513493, 0.42)
 
-[node name="CanInteractUI" type="Control" parent="."]
+[node name="CanInteractUI" type="Control" parent="." unique_id=373918491]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 1.0
@@ -50,17 +50,17 @@ offset_top = 24.0
 offset_right = 41.0
 offset_bottom = 64.0
 
-[node name="EnterShipButton" type="Button" parent="CanInteractUI"]
+[node name="EnterShipButton" type="Button" parent="CanInteractUI" unique_id=829135063]
 layout_mode = 0
-offset_left = -82.0
-offset_top = -19.0
-offset_right = 28.0
-offset_bottom = 21.0
+offset_left = -192.0
+offset_top = -357.0
+offset_right = 48.0
+offset_bottom = -317.0
 scale = Vector2(1.49923, 1.49923)
 theme_override_fonts/font = ExtResource("3_pfex5")
 theme_override_font_sizes/font_size = 20
-theme_override_styles/pressed = SubResource("StyleBoxFlat_pfex5")
 theme_override_styles/normal = SubResource("StyleBoxFlat_8vppk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pfex5")
 text = "ENTER_ROCKET"
 
 [connection signal="body_entered" from="Sprite2D/Area2D" to="." method="_on_area_2d_body_entered"]

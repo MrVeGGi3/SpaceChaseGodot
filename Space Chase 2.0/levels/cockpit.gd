@@ -26,9 +26,21 @@ var _fade : ColorRect
 var is_launching := false
 var _shake_origin := Vector2.ZERO
 
+const INTERIOR := preload("res://levels/inside_space_shuttle.gd")
+const PANEL_COLOR := Color(0.09, 0.12, 0.19, 0.97)
+
 func _ready() -> void:
+	_style_hotspots()
 	_build_missing_panel()
 	_build_launch_layer()
+
+## Radar (tela da esquerda) e Decolar (console do meio): transparentes, com o mesmo
+## brilho ciano dos objetos do interior da nave.
+func _style_hotspots() -> void:
+	var styles := INTERIOR.hotspot_styles()
+	for button : Button in [$Cockpit, $TakeOffButton]:
+		for state in styles:
+			button.add_theme_stylebox_override(state, styles[state])
 
 func _process(_delta : float) -> void:
 	if is_launching:
@@ -58,6 +70,7 @@ func show_missing() -> void:
 	for c in GameManager.conditions():
 		var label := Label.new()
 		label.text = "%s %s — %s" % ["✔" if c.done else "✘", tr(c.name_key), GameManager.condition_progress(c)]
+		label.add_theme_font_size_override("font_size", 22)
 		label.add_theme_color_override("font_color", Color(0.4, 0.9, 0.4) if c.done else Color(0.95, 0.35, 0.3))
 		_missing_list.add_child(label)
 	missing_panel.show()
@@ -69,29 +82,42 @@ func _build_missing_panel() -> void:
 	add_child(layer)
 	missing_panel = PanelContainer.new()
 	missing_panel.name = "MissingPanel"
-	missing_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	missing_panel.position = Vector2(376, 184)
-	missing_panel.custom_minimum_size = Vector2(400, 0)
+	missing_panel.custom_minimum_size = Vector2(520, 0)
+	var style := StyleBoxFlat.new()
+	style.bg_color = PANEL_COLOR
+	style.border_color = INTERIOR.HOTSPOT_COLOR
+	style.set_border_width_all(3)
+	style.set_corner_radius_all(14)
+	style.shadow_color = Color(0, 0, 0, 0.5)
+	style.shadow_size = 24
+	missing_panel.add_theme_stylebox_override("panel", style)
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 10)
+	box.add_theme_constant_override("separation", 16)
 	var title := Label.new()
 	title.text = "TAKEOFF_MISSING_TITLE"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 24)
+	title.add_theme_font_size_override("font_size", 30)
 	_missing_list = VBoxContainer.new()
 	var close := Button.new()
 	close.text = "TAKEOFF_MISSING_CLOSE"
+	close.custom_minimum_size = Vector2(120, 42)
+	close.add_theme_font_size_override("font_size", 20)
 	close.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	close.pressed.connect(missing_panel.hide)
 	for node in [title, _missing_list, close]:
 		box.add_child(node)
 	var margin := MarginContainer.new()
 	for side in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 18)
+		margin.add_theme_constant_override("margin_" + side, 24)
 	margin.add_child(box)
 	missing_panel.add_child(margin)
 	missing_panel.hide()
-	layer.add_child(missing_panel)
+	# O centro é do contêiner: o painel cresce com o texto e continua no meio da tela.
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	center.add_child(missing_panel)
+	layer.add_child(center)
 	UIStack.register(missing_panel)
 
 # --- decolagem -----------------------------------------------------------------

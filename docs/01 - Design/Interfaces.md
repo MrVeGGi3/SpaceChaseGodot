@@ -38,6 +38,13 @@ tags: [design, ui]
 - Cards de construção com resumo por estado: ● Prontas (verde) · ● Em construção n (x%) (amarelo, maior %) · ● Quebradas n (x% consertado) (vermelho). Atualiza a cada 0,5 s com o painel aberto.
 - Aviso no HUD (abaixo do relógio): imprevistos ativos e **nave sem energia** à noite (o número da energia fica vermelho).
 
+## Ajustes de 2027-01-01
+- **Barra de cima:** refeita com contêineres (`StatusHUD/TopBarArea/TopBar`): Obras · hora · data · tempo (play, pausa, acelerar, `1x`) · Estudos. A largura acompanha o texto do idioma e a altura fica acima do botão Entrar do foguete.
+- **Cabine:** dois botões transparentes com brilho ciano no hover, como no interior da nave: console do meio = Decolar, tela do radar à esquerda = Radar (depósitos). Voltar fica embaixo, na cor da arte.
+- **O que falta para decolar:** janela no centro da tela em qualquer idioma (abria quase fora, no canto inferior direito).
+- O nível liga o `StatusHUD` ao começar: pode ocultá-lo no editor sem sumir do jogo.
+- Botão transparente não pode ter `flat = true`: o Godot deixa de desenhar o brilho.
+
 ## Conceitos do GDD ainda não feitos
 - Tooltip de estudos "melhorias já realizadas / próximo level" (fig. 2.10) — parcialmente feito.
 

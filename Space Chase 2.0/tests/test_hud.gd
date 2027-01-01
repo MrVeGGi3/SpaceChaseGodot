@@ -139,3 +139,36 @@ func test_synthesizer_panel_fits_between_huds() -> void:
 			assert_almost(arrow.global_position.x, arrows[0].global_position.x, "%s: setas alinhadas" % locale)
 	gm.synthesizer_requested = false
 	TranslationServer.set_locale(previous)
+
+const LOCALES := ["en", "pt_BR", "cmn", "es", "ru"]
+
+func test_hud_is_visible_when_the_level_starts() -> void:
+	assert_true(hud.visible, "HUD aparece mesmo salvo oculto na cena")
+
+## Nada vaza da barra de cima e ela não cobre o botão de entrar no foguete.
+func test_top_bar_holds_its_content_in_every_language() -> void:
+	var before := TranslationServer.get_locale()
+	var bar : Control = hud.get_node("TopBarArea/TopBar")
+	var enter : Control = level.get_node("SpaceShuttle/CanInteractUI/EnterShipButton")
+	for locale in LOCALES:
+		TranslationServer.set_locale(locale)
+		await wait_frames(3)
+		var rect := bar.get_global_rect()
+		assert_almost(rect.get_center().x, 589.0, "%s: centrada sobre a barra de recursos" % locale, 1.0)
+		assert_true(rect.position.x >= 94.0 and rect.end.x <= 1152.0, "%s: barra na tela %s" % [locale, rect])
+		for child : Control in bar.get_node("Row").get_children():
+			assert_true(rect.encloses(child.get_global_rect()), "%s: %s dentro da barra" % [locale, child.name])
+		assert_true(rect.end.y <= enter.get_global_rect().position.y, "%s: não cobre Entrar (%s, %s)" % [locale, rect.end.y, enter.get_global_rect()])
+	TranslationServer.set_locale(before)
+
+func test_missing_panel_is_centered() -> void:
+	var before := TranslationServer.get_locale()
+	for locale in LOCALES:
+		TranslationServer.set_locale(locale)
+		level.cockpit.show_missing()
+		await wait_frames(3)
+		var panel : Control = level.cockpit.missing_panel
+		var off := (panel.get_global_rect().get_center() - panel.get_viewport_rect().get_center()).abs()
+		assert_true(off.x <= 1.0 and off.y <= 1.0, "%s: no centro da tela (%s)" % [locale, off])
+		panel.hide()
+	TranslationServer.set_locale(before)
