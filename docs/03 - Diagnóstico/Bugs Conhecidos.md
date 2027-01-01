@@ -9,7 +9,7 @@ commit: d5c822e
 Levantados por leitura do código (não por execução). Caminhos relativos a `Space Chase 2.0/`. Linhas referem-se ao commit `d5c822e`.
 
 > [!success] Fase 1 concluída (2026-12-02)
-> ✅ = corrigido. Em aberto: B26 (clique em coordenadas de tela).
+> ✅ = corrigido. Nenhum bug em aberto (2027-01-01).
 > Também corrigido: `SpaceShuttle.gd` gerava erro quando um corpo que não é `CharacterBody2D` entrava na área da nave.
 
 **Severidade:** 🔴 crítico (crash ou impede o jogo) · 🟠 alto (regra central errada) · 🟡 médio · ⚪ baixo
@@ -41,7 +41,7 @@ Levantados por leitura do código (não por execução). Caminhos relativos a `S
 | ✅ [[#B23]] | ⚪ | ESC na tela de slots dispara no press e no release | `Data/save_screen.gd:42` | 2 |
 | ✅ [[#B24]] | ⚪ | Aceleração de tempo sem limite | `scripts/ui/StatusControl.gd:96` | 2 |
 | ✅ [[#B25]] | ⚪ | Meses de 29 dias | `scripts/level/main_level.gd:77` | 2 |
-| [[#B26]] | ⚪ | Clique-para-andar usa coordenada de tela | `scripts/characther/player.gd:34` | 3 |
+| ✅ [[#B26]] | ⚪ | Clique-para-andar usa coordenada de tela | `scripts/characther/player.gd:34` | 3 |
 | ✅ [[#B27]] | 🔴 | Sintetizador com sinal do H₂ invertido (energia infinita) | `scripts/constructions/Sintetizor.gd:87` | 2 |
 | ✅ [[#B28]] | 🔴 | Construção quebrada segue produzindo e o conserto nunca avança | `scripts/constructions/*.gd` (`simulate`) | 2 |
 | ✅ [[#B30]] | 🔴 | Colocação sempre vermelha: a área contava o próprio corpo da construção | `entities/constructions/construction.gd` (`is_blocked`) | 2 |
@@ -184,8 +184,8 @@ Ver lista S1–S11 em [[Sistema de Save#Bugs do save (resumo)]]. O mais grave: a
 `main_level.gd:77` — `if day == 30` com dia começando em 1.
 
 ### B26
-**Clique usa coordenada de tela** · ⚪
-`player.gd:34` usa `event.position` (viewport) como destino em coordenadas do mundo. Funciona só sem `Camera2D`/zoom. Usar `get_global_mouse_position()`.
+**Clique usa coordenada de tela** · ⚪ · ✅ Fase 4
+`player.gd:34` usa `event.position` (viewport) como destino em coordenadas do mundo. Funciona só sem `Camera2D`/zoom. **Corrigido (2027-01-01):** `get_parent().make_input_local(event)` converte o clique para o espaço do mapa. Hoje o nível não tem câmera, então nada muda na tela; fica pronto para câmera e zoom. Teste `test_click_to_walk_follows_camera`.
 
 ### B27
 **Sintetizador com sinal do H₂ invertido** · 🔴 ✅ *Fase 2 (ResourceStore.try_exchange)*

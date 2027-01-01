@@ -72,3 +72,26 @@ func test_interior_hotspots_are_transparent_with_cyan_hover() -> void:
 		assert_true(hover != null and hover.border_color == level.inside_space_shuttle.HOTSPOT_COLOR, "%s brilho ciano" % name)
 		assert_true(button.tooltip_text.begins_with("INTERIOR_"), "%s dica traduzível" % name)
 
+
+## B26: o destino do clique-para-andar é um ponto do mapa, não da tela.
+func test_click_to_walk_follows_camera() -> void:
+	tree.root.get_node("TimeManager").paused = true
+	var camera := Camera2D.new()
+	level.add_child(camera)
+	for setup in [[Vector2(576, 324), Vector2.ONE], [Vector2(900, 500), Vector2(2, 2)]]:
+		camera.position = setup[0]
+		camera.zoom = setup[1]
+		camera.make_current()
+		camera.force_update_scroll()
+		await wait_frames(2)
+		var goal := Vector2(850, 450)
+		var ev := InputEventMouseButton.new()
+		ev.button_index = MOUSE_BUTTON_RIGHT
+		ev.pressed = true
+		ev.position = tree.root.canvas_transform * goal
+		tree.root.push_input(ev, true)
+		assert_almost(level.player.target_position.distance_to(goal), 0.0, "zoom %s" % setup[1], 0.1)
+	assert_true(level.player.is_moving)
+	tree.root.get_node("TimeManager").paused = false
+	camera.free()
+	tree.root.canvas_transform = Transform2D.IDENTITY

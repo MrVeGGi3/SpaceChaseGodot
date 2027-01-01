@@ -39,7 +39,8 @@ func from_dict(data : Dictionary) -> void:
 func _input(event):
 	if event is InputEventMouseButton:
 		if event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
-			target_position = event.position
+			# Da tela para o espaço do mapa (o mesmo de `position`): vale com câmera e zoom.
+			target_position = get_parent().make_input_local(event).position
 			is_moving = true
 
 func _process(delta):
