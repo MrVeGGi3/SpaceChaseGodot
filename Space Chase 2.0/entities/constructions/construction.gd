@@ -114,10 +114,13 @@ func place() -> void:
 
 ## Tempo de construção com o bônus de Eletrônica aplicado (só robôs).
 func get_build_time() -> float:
-	if data.is_robot:
-		return maxf(data.build_minutes - GameManager.electronics_bonus,
-				data.build_minutes * MIN_BUILD_TIME_RATIO)
-	return data.build_minutes
+	return build_time_of(data)
+
+static func build_time_of(d : ConstructionData) -> float:
+	if d.is_robot:
+		return maxf(d.build_minutes - GameManager.electronics_bonus,
+				d.build_minutes * MIN_BUILD_TIME_RATIO)
+	return d.build_minutes
 
 # --- simulação --------------------------------------------------------------
 

@@ -5,6 +5,8 @@ extends Resource
 @export var id : StringName
 @export var name_key : String
 @export var description_key : String
+## Desenho do card no painel de Obras.
+@export var icon : Texture2D
 @export var scene : PackedScene
 ## Desenho no estado quebrado (mesmo tamanho de tela do sprite normal).
 @export var broken_texture : Texture2D

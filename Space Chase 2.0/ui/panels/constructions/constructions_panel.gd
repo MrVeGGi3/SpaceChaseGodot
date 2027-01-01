@@ -1,37 +1,21 @@
 extends Control
-## Painel de construções: um card por tipo com quantidade e resumo dos estados
+## Painel de Obras: um card (construction_card.tscn) por tipo, com resumo dos estados
 ## (GDD fig. 2.7): prontas (verde), em obra com % (amarelo), quebradas com % (vermelho).
 
 const READY_COLOR := Color(0.30, 0.78, 0.35)
 const BUILDING_COLOR := Color(0.95, 0.80, 0.20)
-const BROKEN_COLOR := Color(0.90, 0.25, 0.20)
+const BROKEN_COLOR := Color(1.0, 0.45, 0.38)
 ## Atualiza a % das obras enquanto o painel está aberto (segundos reais).
 const REFRESH_SECONDS := 0.5
 
-@export_category("Quantity Labels")
-@onready var repair_robot_quantity_label: Label = $RepairRobotContainer/RepairRobotDesc/RepairRobotQuantityLabel
-@onready var miner_quantity_label: Label = $MinerRobotContainer/MinerRobotContainer/MinerQuantityLabel
-@onready var water_quantity_label: Label = $WaterCondenserContainer/WaterCondenser/Condenser/WaterQuantityLabel
-@onready var hydroponics_quantity_label: Label = $HydroponicsContainer/Hydroponics/HydroponicsQuantityLabel
-@onready var synthesizer_quantity_label: Label = $SynthesizerContainer/Synthesizer/SynthesizerQuantityLabel
-@onready var solar_quantity_label: Label = $SolarPanelContainer/SolarPanel/SolarQuantityLabel
-
-## Onde fica o resumo de estados de cada card (a caixa de descrição).
-@onready var _status_parents : Dictionary[StringName, Control] = {
-	&"repair_robot": $RepairRobotContainer/RepairRobotDesc,
-	&"miner_robot": $MinerRobotContainer/MinerRobotDesc,
-	&"water_condenser": $WaterCondenserContainer/WaterCondenserDesc,
-	&"hydroponics": $HydroponicsContainer/HydroponicsDesc,
-	&"synthesizer": $SynthesizerContainer/SynthesizerDesc,
-	&"solar_panel": $SolarPanelContainer/SolarPanelDesc,
-}
-var status_labels : Dictionary[StringName, RichTextLabel] = {}
+var cards : Dictionary[StringName, ConstructionCard] = {}
 var _since_refresh := 0.0
 
 func _ready() -> void:
 	UIStack.register(self)
-	for id in _status_parents:
-		status_labels[id] = _make_status_label(_status_parents[id])
+	for card : ConstructionCard in $Center/Panel/Box/Cards.get_children():
+		cards[card.id] = card
+		card.build_pressed.connect(_build)
 	ConstructionSystem.registry_changed.connect(refresh)
 	visibility_changed.connect(refresh)
 	refresh()
@@ -45,17 +29,12 @@ func _process(delta : float) -> void:
 
 func refresh() -> void:
 	_since_refresh = 0.0
-	repair_robot_quantity_label.text = _quantity(&"repair_robot")
-	miner_quantity_label.text = _quantity(&"miner_robot")
-	water_quantity_label.text = ""
-	hydroponics_quantity_label.text = _quantity(&"hydroponics")
-	synthesizer_quantity_label.text = ""
-	solar_quantity_label.text = _quantity(&"solar_panel")
-	for id in status_labels:
-		status_labels[id].text = summary_bbcode(id)
+	for id in cards:
+		cards[id].refresh(summary_bbcode(id))
 
-func _quantity(id : StringName) -> String:
-	return "%d / %d" % [ConstructionSystem.count(id), ConstructionSystem.data(id).max_count]
+func _build(id : StringName) -> void:
+	var placer : BuildPlacer = get_tree().get_first_node_in_group(&"build_placer")
+	placer.start(id)
 
 ## Contagem por estado de um tipo: prontas, em obra (com a maior %) e quebradas
 ## (com a maior % de conserto). Só entram estados presentes.
@@ -94,18 +73,3 @@ func summary_bbcode(id : StringName) -> String:
 
 func _line(color : Color, text : String) -> String:
 	return "[color=#%s]• %s[/color]" % [color.to_html(false), text]
-
-func _make_status_label(parent : Control) -> RichTextLabel:
-	var label := RichTextLabel.new()
-	label.name = "StatusSummary"
-	label.bbcode_enabled = true
-	label.fit_content = true
-	label.scroll_active = false
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.position = Vector2(60, 262)
-	label.size = Vector2(540, 110)
-	label.add_theme_font_size_override("normal_font_size", 30)
-	label.add_theme_color_override("font_outline_color", Color.BLACK)
-	label.add_theme_constant_override("outline_size", 6)
-	parent.add_child(label)
-	return label

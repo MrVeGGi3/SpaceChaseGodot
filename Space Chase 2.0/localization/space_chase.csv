@@ -32,18 +32,18 @@ TO_TAKE_OFF,To Take Off,Para Decolar,准备起飞,Listo para Despegar,Подго
 HYPERDRIVE,Hyperdrive,Hiperdrive,超空间引擎,Hiperimpulsor,Гипердвигатель
 FUEL,Fuel,Combustível,燃料,Combustible,Топливо
 FIX_ROBOTS_NECESSARY,Fix Robots,Robôs de Conserto,修理机器人,Robots de Reparación,Ремонтные роботы
-CONS_FIX_ROBOT,Fix Robot,Robô de Construção,建造机器人,Robot Constructor,Строительный робот
-FIX_ROBOT_DESCRIPTION,Building Construction and Automatic Manutence,Aceleração de Construções e Manutenção Automática,加速建造与自动维护,Construcción y Mantenimiento Automático,Авто Строительство и обслуживание
+CONS_FIX_ROBOT,Repair Robot,Robô de Conserto,修理机器人,Robot de Reparación,Ремонтный робот
+FIX_ROBOT_DESCRIPTION,Helps build and repair. You need 10 to take off.,Ajuda em obras e consertos. São 10 para decolar.,协助建造和修理。起飞需要 10 个。,Ayuda a construir y reparar. Hacen falta 10 para despegar.,Помогает строить и чинить. Для взлёта нужно 10.
 CONS_MINER_ROBOT,Miner Robot,Robô de Mineração,采矿机器人,Robot Minero,Шахтёрский робот
-CONS_WATER_CONDENSER,Water Condenser,Condensador de Água,水凝器,Condensador de Agua,Водо-конденсатор
-CONS_HYDROPONICS,HIdroponics,Hidropônica,水培系统,Hidropónicos,Гидропоника
+CONS_WATER_CONDENSER,Water Condenser,Condensador de Água,水凝器,Condensador de Agua,Конденсатор воды
+CONS_HYDROPONICS,Hydroponics,Hidropônica,水培系统,Hidropónicos,Гидропоника
 CONS_SOLAR_PANEL,Solar Panel,Painel Solar,太阳能板,Panel Solar,Солнечная панель
 CONS_SYNTHESIZER,Synthesizer,Sintetizador,合成器,Sintetizador,Синтезатор
-CONS_MINER_DES,Collect Metal,Encontra Metal no Ambiente,在环境中探测金属,Recolectar Metal del Entorno,Сбор металла из окружающей среды
-CONS_HYDROPONICS_DES,Generate Food,Gera Orgânicos e Alimentos,生成有机物和食物,Generar Alimentos y Orgánicos,Производство пищи
-CONS_SYNTHESIZER_DES,Convert Resources,Converte Recursos em outros,转换资源,Convertir Recursos,Преобразовать ресурсы
-CONS_WATER_COND_DES,Generate Water from Air,Gera Água a partir do Ar,从空气中提取水,Generar Agua del Aire,Извлечение воды из воздуха
-CONS_SOLAR_PANEL_DES,Generate Energy,Gera Energia,产生能量,Generar Energía,Генерация энергии
+CONS_MINER_DES,Digs up metal. Collect it before it fills up.,Extrai metal. Colete antes de encher.,开采金属。装满前请收取。,Extrae metal. Recógelo antes de que se llene.,"Добывает металл. Забирайте, пока не заполнен."
+CONS_HYDROPONICS_DES,Grows food and releases oxygen.,Produz alimento e libera oxigênio.,种植食物并释放氧气。,Cultiva alimento y libera oxígeno.,Даёт пищу и кислород.
+CONS_SYNTHESIZER_DES,Turns water into hydrogen for the rocket fuel.,"Transforma água em hidrogênio, o combustível do foguete.",将水转化为氢气，即火箭燃料。,"Convierte agua en hidrógeno, el combustible del cohete.",Превращает воду в водород — топливо ракеты.
+CONS_WATER_COND_DES,Draws water from the air. Uses energy.,Tira água do ar. Gasta energia.,从空气中取水。消耗能量。,Saca agua del aire. Gasta energía.,Берёт воду из воздуха. Тратит энергию.
+CONS_SOLAR_PANEL_DES,Makes energy from 6:00 to 18:00.,Gera energia das 6h às 18h.,6:00 至 18:00 发电。,Genera energía de 6:00 a 18:00.,Даёт энергию с 6:00 до 18:00.
 LAST_TIME_PLAY,Last Time Played,Partida Anterior,上一局,Última Partida,Последняя игра
 OXYGEN,Oxigen,Oxigênio,氧气,Oxígeno,Кислород
 HYDROGEN,Hidrogen,Hidrogênio,氢气,Hidrógeno,Водород
@@ -96,8 +96,8 @@ EVENT_OXYGEN_LEAK,Oxygen leak,Vazamento de O₂,氧气泄漏,Fuga de O₂,Уте
 CONS_ROBOTS_ASSIGNED,Robots: %d (free: %d),Robôs: %d (livres: %d),机器人：%d（空闲：%d）,Robots: %d (libres: %d),Роботы: %d (свободно: %d)
 EVENT_OXYGEN_LEAK_DES,The ship is losing oxygen fast. Fix it inside the ship.,A nave está perdendo oxigênio rápido. Conserte dentro da nave.,飞船正在快速流失氧气。请在飞船内修复。,La nave está perdiendo oxígeno rápido. Repárala dentro de la nave.,Корабль быстро теряет кислород. Почините утечку внутри корабля.
 CONS_STATUS_READY,Ready: %d,Prontas: %d,完成：%d,Listas: %d,Готово: %d
-CONS_STATUS_BUILDING,Under construction: %d (%d%%),Em construção: %d (%d%%),建造中：%d（%d%%）,En construcción: %d (%d%%),Строится: %d (%d%%)
-CONS_STATUS_BROKEN,Broken: %d (%d%% fixed),Quebradas: %d (%d%% consertado),损坏：%d（已修复 %d%%）,Rotas: %d (%d%% reparado),Сломано: %d (починено %d%%)
+CONS_STATUS_BUILDING,Building: %d (%d%%),Em obra: %d (%d%%),建造中：%d（%d%%）,En obra: %d (%d%%),Строится: %d (%d%%)
+CONS_STATUS_BROKEN,Broken: %d (%d%% fixed),Quebradas: %d (reparo %d%%),损坏：%d（已修复 %d%%）,Rotas: %d (%d%% reparado),Сломано: %d (ремонт %d%%)
 CONS_BUILD,Construct,Construir,建造,Construir,Построить
 CONS_FIX,Fix,Consertar,修理,Reparar,Починить
 CONS_CONVERT,Convert,Converter,转换,Convertir,Конверсия
@@ -174,3 +174,9 @@ STUDY_FOCUS_HINT,%d min to double XP,%d min para XP em dobro,%d 分钟后经验�
 STUDY_FOCUS_ON,Double XP active,XP em dobro ativo,双倍经验已激活,Doble XP activo,Двойной опыт активен
 STUDY_BUSY,Barry does not walk or build while studying. Robots keep working.,"Estudando, o Barry não anda nem constrói. Os robôs continuam.",学习时巴里不能行走或建造。机器人继续工作。,"Mientras estudia, Barry no camina ni construye. Los robots siguen.",Во время учёбы Барри не ходит и не строит. Роботы работают.
 STUDY_STOP,Stop studying,Parar de estudar,停止学习,Dejar de estudiar,Закончить учёбу
+CONS_LIMIT,Limit,No limite,已达上限,Al límite,Предел
+CONS_NO_METAL,No metal,Falta metal,金属不足,Falta metal,Нет металла
+CONS_COST,Cost,Custo,费用,Coste,Стоимость
+CONS_TIME,Work time,Tempo de obra,建造时间,Tiempo de obra,Время постройки
+CONS_OUTPUT,Output per day,Produção por dia,每日产量,Producción por día,Производство в день
+PER_DAY,%s/day,%s/dia,%s/天,%s/día,%s/день

@@ -16,7 +16,7 @@ tags: [design, ui]
 | Dentro da nave | `scenes/level/InsideSpaceShuttle.tscn` | `level/inside_space_shuttle.gd` | Comer, Beber, Dormir, Música, Cabine, Sair |
 | Cabine | `scenes/level/Cockpit.tscn` | `Storage/cockpit.gd` | Radar e botão Decolar |
 | Radar | `scenes/level/RadarConditionsList.tscn` | `level/radar_conditions_list.gd` | Checklist de vitória |
-| Construções | `scenes/HUD/Constructions.tscn` | `ui/constructionsUI.gd`, `constructions/SpawnButton.gd` | |
+| Construções | `ui/panels/constructions/constructions_panel.tscn` | `constructions_panel.gd`, `construction_card.gd` | Um card por tipo |
 | Sintetizador | `scenes/HUD/SintetyzeInterfacer.tscn` | `constructions/Sintetizor.gd` | Ver [[Sintetizador]] |
 | Estudos | `scenes/HUD/Studies.tscn` + 3 sub-telas | `StudiesInterface.gd`, `studies/*` | Ver [[Estudos]] |
 | Pausa | `scenes/HUD/PauseMenu.tscn` | `ui/pause_menu.gd` | Salvar, Carregar, Menu, Voltar |
@@ -42,6 +42,8 @@ tags: [design, ui]
 - **Barra de cima:** refeita com contêineres (`StatusHUD/TopBarArea/TopBar`): Obras · hora · data · tempo (play, pausa, acelerar, `1x`) · Estudos. A largura acompanha o texto do idioma e a altura fica acima do botão Entrar do foguete.
 - **Cabine:** dois botões transparentes com brilho ciano no hover, como no interior da nave: console do meio = Decolar, tela do radar à esquerda = Radar (depósitos). Voltar fica embaixo, na cor da arte.
 - **O que falta para decolar:** janela no centro da tela em qualquer idioma (abria quase fora, no canto inferior direito).
+- **Obras:** painel refeito no tema de Estudos e da decolagem (`slate_panel.tres`). Cada card mostra para que serve, custo, tempo de obra (já com a Eletrônica), produção por dia, quantidade e estado. Os números vêm de `data/constructions/*.tres`. Sem metal o botão fica desligado e diz **Falta metal**; antes só dava para descobrir ao posicionar, com a obra em vermelho. Ganhou o botão Voltar.
+- **Nome único:** o "Robô de Construção" dos cards passou a **Robô de Conserto**, como na lista da decolagem.
 - O nível liga o `StatusHUD` ao começar: pode ocultá-lo no editor sem sumir do jogo.
 - Botão transparente não pode ter `flat = true`: o Godot deixa de desenhar o brilho.
 

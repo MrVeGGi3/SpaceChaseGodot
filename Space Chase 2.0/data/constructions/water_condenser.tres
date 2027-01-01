@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ConstructionData" format=3 uid="uid://cljn2p4tamggi"]
 
+[ext_resource type="Texture2D" path="res://assets/images/constructions/water_condenser.png" id="icon"]
 [ext_resource type="Script" uid="uid://diajiqt1jf65l" path="res://data/production_data.gd" id="1_4x1d0"]
 [ext_resource type="PackedScene" uid="uid://cixii2imoxisb" path="res://entities/constructions/water_condenser.tscn" id="2_8rnvk"]
 [ext_resource type="Script" uid="uid://bavxfxsutepxr" path="res://data/construction_data.gd" id="3_2gw8g"]
@@ -21,6 +22,7 @@ script = ExtResource("3_2gw8g")
 id = &"water_condenser"
 name_key = "CONS_WATER_CONDENSER"
 description_key = "CONS_WATER_COND_DES"
+icon = ExtResource("icon")
 scene = ExtResource("2_8rnvk")
 broken_texture = ExtResource("9_broken")
 cost = Dictionary[StringName, float]({

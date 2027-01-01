@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ConstructionData" format=3 uid="uid://dqclihvsuxp65"]
 
+[ext_resource type="Texture2D" path="res://assets/images/constructions/rassor.png" id="icon"]
 [ext_resource type="Script" uid="uid://diajiqt1jf65l" path="res://data/production_data.gd" id="1_te7rl"]
 [ext_resource type="PackedScene" uid="uid://dx2o2ve3myprn" path="res://entities/constructions/miner_robot.tscn" id="2_buqer"]
 [ext_resource type="Script" uid="uid://bavxfxsutepxr" path="res://data/construction_data.gd" id="3_kgq40"]
@@ -19,6 +20,7 @@ script = ExtResource("3_kgq40")
 id = &"miner_robot"
 name_key = "CONS_MINER_ROBOT"
 description_key = "CONS_MINER_DES"
+icon = ExtResource("icon")
 scene = ExtResource("2_buqer")
 broken_texture = ExtResource("9_broken")
 cost = Dictionary[StringName, float]({

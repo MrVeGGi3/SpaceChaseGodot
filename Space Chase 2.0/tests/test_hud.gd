@@ -84,7 +84,7 @@ func test_construction_card_summary() -> void:
 	assert_eq([s.broken.count, s.broken.percent], [1, 50], "1 quebrada, 50% consertado")
 	assert_false(s.has(&"ready") and panel.summary(&"hydroponics").size() > 0, "tipo sem construções não tem resumo")
 	panel.refresh()
-	var text : String = panel.status_labels[&"solar_panel"].text
+	var text : String = panel.cards[&"solar_panel"].status_label.text
 	assert_true(text.contains(panel.tr("CONS_STATUS_READY") % 2), "texto das prontas no card")
 
 ## QA #7: a lista e o VOLTAR cabem no círculo do radar, sem luz por cima da tela.

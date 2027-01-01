@@ -23,7 +23,7 @@ func test_build_from_hud_places_construction() -> void:
 	ResourceStore.set_amount(&"metal", 9999)
 	level.get_node("StatusHUD/TopBarArea/TopBar/Row/ConstructionButton").pressed.emit()
 	assert_true(level.constructions_panel.visible, "HUD abre o painel de construções")
-	level.get_node("ConstructionsPanel/ConstructButtons/SolarPanelBuild").pressed.emit()
+	level.constructions_panel.cards[&"solar_panel"].build_button.pressed.emit()
 	var placer = level.get_node("BuildPlacer")
 	assert_true(placer.is_placing(), "botão Construir entra em colocação")
 	if not placer.is_placing():
@@ -113,22 +113,50 @@ func test_only_one_piano_music_plays_at_a_time() -> void:
 	for music in inside.musics:
 		music.stop()
 
-## B42: a descrição do robô passava da borda e sumia atrás do card vizinho.
-func test_construction_descriptions_fit_their_cards() -> void:
+## B42: textos dentro do card, mesmo com os três estados ao mesmo tempo, em todo idioma.
+func test_construction_cards_fit_the_screen() -> void:
+	var S = Construction.State
+	for id in [&"repair_robot", &"solar_panel", &"hydroponics", &"miner_robot"]:
+		for state in [S.ACTIVE, S.PENDING, S.BROKEN]:
+			add_construction(level, id, state)
 	var panel : Control = level.constructions_panel
 	var before := TranslationServer.get_locale()
 	panel.show()
 	for locale in ["en", "pt_BR", "cmn", "es", "ru"]:
 		TranslationServer.set_locale(locale)
-		await wait_frames(2)
-		for id in panel._status_parents:
-			var card : Control = panel._status_parents[id]
-			var label : Label = card.find_children("*Description", "Label", false)[0]
-			var needed := label.get_minimum_size()
-			assert_true(label.position.x >= 0.0 and label.position.x + maxf(label.size.x, needed.x) <= card.size.x
-				and label.size.y <= 125.0, "%s em %s cabe no card: %s em %s" % [id, locale, label.get_rect(), card.size])
+		for metal in [9999, 0]:
+			ResourceStore.set_amount(&"metal", metal)
+			panel.refresh()
+			await wait_frames(3)
+			var box : Rect2 = panel.get_node("Center/Panel").get_global_rect()
+			assert_true(Rect2(94, 58, 1058, 472).encloses(box), "%s: painel %s" % [locale, box])
+			for id in panel.cards:
+				var card : Control = panel.cards[id]
+				assert_true(card.status_label.get_line_count() <= 3, "%s %s: estado quebra linha" % [locale, id])
+				assert_true(card.size.x <= 297.0, "%s %s: card alargou %s" % [locale, id, card.size])
 	TranslationServer.set_locale(before)
 	panel.hide()
+
+func test_construction_card_explains_cost_and_limits() -> void:
+	var panel : Control = level.constructions_panel
+	var card : ConstructionCard = panel.cards[&"water_condenser"]
+	ResourceStore.set_amount(&"metal", 19)
+	panel.show()
+	assert_true(card.build_button.disabled, "sem metal não constrói")
+	assert_eq(card.build_button.text, "CONS_NO_METAL")
+	ResourceStore.set_amount(&"metal", 20)
+	panel.refresh()
+	assert_false(card.build_button.disabled, "metal exato basta")
+	assert_eq(card.get_node("%CostText").text, "20 kg")
+	assert_eq(card.get_node("%TimeText").text, "1d")
+	assert_eq(card._daily_output(), "115", "0,08 L/min em 24 h")
+	assert_eq(panel.cards[&"solar_panel"]._daily_output(), "180", "só de dia")
+	assert_eq(panel.cards[&"miner_robot"]._daily_output(), "72–216")
+	add_construction(level, &"water_condenser")
+	panel.refresh()
+	assert_eq(card.build_button.text, "CONS_BUILT")
+	panel.get_node("Center/Panel/Box/Header/BackButton").pressed.emit()
+	assert_false(panel.visible, "Voltar fecha")
 
 func _right_click(at : Vector2) -> void:
 	var event := InputEventMouseButton.new()
